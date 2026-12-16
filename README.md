@@ -23,6 +23,8 @@ TIME for Kids 타임지(2026년 11월·12월, 총 4챕터)를 읽고 **단어 �
 
 1. **📰 타임지 보기** — 8쪽 고해상도 웹 이미지(가로 1400px progressive JPEG, q82 · A4 스캔의 흰 여백·회색 띠·그림자를 잘라낸 잡지 본판만). 확대(＋/− · 이미지 클릭 200% · 100~300%), 쪽 넘기기(버튼·번호·키보드 ←/→·모바일 스와이프), 상단 오디오 플레이어(재생/일시정지·위치 이동 · 기본 1.0× 재생). 11월호는 "음원 준비 중" 안내.
 2. **📖 단어 학습** — TIME for Kids **공식 단어 PDF**의 전체 단어(12월 1챕터 133 · 12월 2챕터 244 · 11월 1챕터 171 · 11월 2챕터 170개, 총 718개). 플래시카드/단어 목록 전환, **기사 섹션별 보기**(`[EL NIÑO]`, `[STARS IN ACTION!]` 등) + 전체·Power Words·다시 볼 단어 필터, 단어 뜻·기사 섹션·쪽 표시, 목록 위·아래 양쪽의 **📖 모르는 단어 학습하기** 버튼, 🔊 Web Speech 발음 듣기, `✓ 외웠어요 / 🔁 다시 볼래요` 진행 저장. 단어 데이터는 `data/vocab/{호수}.json` 하나만 바꾸면 화면이 그대로 바뀝니다.
+   - **본문 예문**: 단어마다 그 기사 지면에 실제로 쓰인 문장을 `example`(강조할 표기는 `exampleWord`)로 넣었습니다(718개 중 642개, 89.4%). 목록 줄에서는 두 줄까지, 플래시카드에서는 **영어 단어 바로 아래**에 보이며 예문 속 해당 단어는 노란 형광펜으로 강조됩니다. 매칭 결과·예문이 없는 단어 목록은 `tools/example_report.md`.
+   - **발음**: 카드가 열리면 단어를 자동으로 읽고, **단어를 탭**하면 단어를, **예문을 탭**하면 본문 문장 전체를 읽습니다(문장은 1.0×). 예문/단어 영역에서도 위·아래로 끌면 가림막이 그대로 움직입니다(짧은 탭만 발음).
    - 모르는 단어 학습은 클래스카드식 가림막: **아래로 내리면** 한글 뜻(아는 단어), **버튼이 아닌 플래시카드 영역(뜻 박스·손잡이·카드 여백)에서 위로 쓸어 올리면** 다시 덮이며 모르는 단어로 저장됩니다(짧고 빠른 위로 플릭도 인식).
 3. **❓ 내용 퀴즈** — 챕터마다 10문항 객관식(지면 내용 기반, 선지 순서는 매번 섞임). 답을 고르면 즉시 채점·해설 표시, 결과·문항별 확인, 점수는 `tfk_quiz_attempts`에 저장.
 4. **📝 내용 요약** — 챕터별 작성 가이드(단락별 안내·핵심 단어·최소 단어 수) + 학생 요약 입력 + 제출 후 **모범 요약(영어·한국어)** 확인 + `tfk_summaries`에 저장(수정 가능).
@@ -65,7 +67,8 @@ TIME for Kids 타임지(2026년 11월·12월, 총 4챕터)를 읽고 **단어 �
          "section": "STARS IN ACTION!", "part": "TIME for Kids SERVICE STARS",
          "page": "2-3", "powerWord": false } ] }
      ```
-   - 같은 챕터에 같은 단어가 여러 기사에 또 나오면 `id`가 `word` → `word~2`, `word~3`으로 구분됩니다(진행 저장 키는 `id`). `pos`·`meaningEn`·`example`·`exampleKo`가 있는 자료도 화면에 그대로 표시됩니다.
+   - 같은 챕터에 같은 단어가 여러 기사에 또 나오면 `id`가 `word` → `word~2`, `word~3`으로 구분됩니다(진행 저장 키는 `id`). `pos`·`meaningEn`·`example`(`exampleWord`)·`exampleKo`가 있는 자료도 화면에 그대로 표시됩니다.
+   - 본문 예문은 `python3 tools/build_examples.py --write`로 만듭니다. 스캔 지면 32쪽을 옮겨 적은 `work/tfk_text/{호수}-pNN.txt`를 읽어, 단어의 `section` → 그 기사 쪽 → 호수 전체 순서로 문장을 찾고 `example`·`exampleWord`를 채웁니다(굴절형·어근 매칭 포함). 지면에 없는 단어는 비워 두고 `tools/example_report.md`에 남깁니다.
 5. `python3 tools/build_data.py`는 호수 목록·퀴즈·요약·글쓰기 데이터를 다시 만드는 스크립트입니다(단어 JSON은 건드리지 않습니다).
 6. `python3 tools/test_app.py` → 통과 확인 후 커밋·푸시.
 
@@ -85,15 +88,17 @@ assets/pages/{호수ID}/page-01..08.jpg    (각 8쪽, 스캔 여백 크롭 · �
 assets/audio/2026-12-1.mp3, 2026-12-2.mp3 (96kbps로 재인코딩)
 setup_tfk_tables.sql     Supabase 테이블·RLS·트리거·권한
 tools/build_pages.py     PDF → 쪽 이미지 (스캔 여백 크롭 + 1400px JPEG)
+tools/build_examples.py  지면 텍스트(work/tfk_text) → 단어별 본문 예문(example) 채우기
+tools/example_report.md  본문 예문 매칭 결과·예문 없는 단어 목록
 tools/build_data.py      이번 4챕터 데이터 생성 스크립트
-tools/test_app.py        Playwright 점검 (로컬 202개 항목 + --live 라이브 점검)
+tools/test_app.py        Playwright 점검 (로컬 213개 항목 + --live 라이브 점검)
 screenshots/             점검 스크린샷 · test_report.json
 ```
 
 ## 점검
 
 ```bash
-python3 tools/test_app.py          # 로컬 서버 + 가짜 Supabase로 전체 흐름 202개 항목
+python3 tools/test_app.py          # 로컬 서버 + 가짜 Supabase로 전체 흐름 213개 항목
 python3 tools/test_app.py --live   # 배포된 GitHub Pages 라이브 화면 (데스크톱·모바일)
 ```
 

@@ -673,13 +673,13 @@
   }
 
   /* ── 📖 단어 학습 ───────────────────────────────────── */
-  function speak(text) {
+  function speak(text, rate) {
     if (!('speechSynthesis' in window)) { toast('이 브라우저에서는 발음 듣기를 쓸 수 없어요.'); return; }
     try {
       window.speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(text);
       u.lang = 'en-US';
-      u.rate = 0.85;
+      u.rate = rate || 0.85;
       var voices = window.speechSynthesis.getVoices() || [];
       var v = null;
       for (var i = 0; i < voices.length; i++) { if (/^en[-_]US/i.test(voices[i].lang) && /Google|Samantha|Aria|Jenny|Zira|Microsoft/i.test(voices[i].name)) { v = voices[i]; break; } }
@@ -687,6 +687,45 @@
       if (v) u.voice = v;
       window.speechSynthesis.speak(u);
     } catch (e) { toast('발음 듣기를 재생하지 못했어요.'); }
+  }
+
+  /* ── 본문 예문 표시·발음 도우미 ───────────────────── */
+  function escapeRe(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+  /* 예문 속에서 해당 단어(굴절형 포함)를 찾아 굵게 강조한 HTML을 만든다 */
+  function exampleHtml(w) {
+    var s = (w && w.example) || '';
+    if (!s) return '';
+    var surface = (w.exampleWord || w.word || '').trim();
+    var base = (w.word || '').trim();
+    var hits = [];
+    if (surface) hits.push(surface);
+    if (base && base.toLowerCase() !== surface.toLowerCase()) hits.push(base);
+    for (var i = 0; i < hits.length; i++) {
+      var rx = new RegExp('(^|[^A-Za-z])(' + escapeRe(hits[i]) + ')(?![A-Za-z])', 'i');
+      var m = rx.exec(s);
+      if (m) {
+        var start = m.index + m[1].length;
+        var end = start + m[2].length;
+        return esc(s.slice(0, start)) + '<span class="ex-hl">' + esc(s.slice(start, end)) + '</span>' + esc(s.slice(end));
+      }
+    }
+    return esc(s);
+  }
+
+  function exampleBlock(w) {
+    var s = (w && w.example) || '';
+    if (!s) return '';
+    return '<div class="fc-example-line" id="fcExampleHit" role="button" tabindex="0" ' +
+        'aria-label="본문 예문 읽어 주기">' +
+        '<span class="ex-text">' + exampleHtml(w) + '</span>' +
+        '<span class="ex-say" aria-hidden="true">🔊</span>' +
+      '</div>';
+  }
+
+  function speakExample(w) {
+    if (!w || !w.example) return;
+    speak(w.example, 1.0);
   }
 
   function vocabWords() {
@@ -871,6 +910,7 @@
           '<div class="w-head"><span class="w-word">' + esc(w.word) + '</span>' +
             (pos ? '<span class="w-pos">' + esc(pos) + '</span>' : '') + (wordIsPower(w) ? '<span class="power-badge">⭐ Power Word</span>' : '') + '</div>' +
           '<div class="w-meaning">' + esc(w.meaning) + '</div>' +
+          (w.example ? '<div class="w-example">' + exampleHtml(w) + '</div>' : '') +
           (meta ? '<div class="w-meta">' + esc(meta) + '</div>' : '') +
         '</div>' +
         '<div class="w-side"><button type="button" class="speak-btn" data-say="' + esc(w.word) + '" aria-label="' + esc(w.word) + ' 발음 듣기">🔊</button>' + badge + '</div>' +
@@ -940,16 +980,19 @@
         '<div class="flashcard vocab-card" id="flashcard">' +
           '<div class="fc-top"><span>' + (State.vocabIndex + 1) + ' / ' + queue.length + '</span>' +
             '<span class="v-badge ' + (known ? 'known' : 'learning') + '" id="vBadge">' + (known ? '✓ 아는 단어' : '🔁 모르는 단어') + '</span></div>' +
-          '<div class="fc-word">' + esc(w.word) + '</div>' +
-          '<button type="button" class="speak-btn fc-say" data-say="' + esc(w.word) + '" aria-label="' + esc(w.word) + ' 발음 듣기">🔊</button>' +
-          (meta ? '<div class="fc-meta">' + esc(meta) + '</div>' : '') +
+          '<div class="fc-word-row">' +
+            '<div class="fc-word" id="fcWordHit" role="button" tabindex="0" aria-label="' + esc(w.word) + ' 발음 다시 듣기">' + esc(w.word) + '</div>' +
+            '<button type="button" class="speak-btn fc-say" data-say="' + esc(w.word) + '" aria-label="' + esc(w.word) + ' 발음 듣기">🔊</button>' +
+          '</div>' +
+          exampleBlock(w) +
           (pos ? '<div class="fc-pos">' + esc(pos) + '</div>' : '') +
+          (meta ? '<div class="fc-meta">' + esc(meta) + '</div>' : '') +
           '<div class="v-reveal" id="vReveal">' +
             '<div class="v-body">' +
               '<div class="v-label">한글 뜻</div>' +
               '<div class="fc-meaning">' + esc(w.meaning) + '</div>' +
               (w.meaningEn ? '<div class="fc-meaning-en">' + esc(w.meaningEn) + '</div>' : '') +
-              (w.example ? '<div class="fc-example">' + esc(w.example) + (w.exampleKo ? '<div class="fc-example-ko">' + esc(w.exampleKo) + '</div>' : '') + '</div>' : '') +
+              (w.exampleKo ? '<div class="fc-example-ko">' + esc(w.exampleKo) + '</div>' : '') +
             '</div>' +
             '<div class="v-cover" id="vCover" role="button" tabindex="0" aria-label="가림막을 아래로 내려 뜻 보기" aria-expanded="false">' +
               '<div class="v-cover-main">' +
@@ -1006,6 +1049,7 @@
     if (!card || !reveal || !cover) return;
     var H = Math.max(60, reveal.clientHeight || cover.offsetHeight || 0);
     var open = false, dragging = false, startY = 0, startX = 0, startOffset = 0, moved = 0, startT = 0, onHandle = false, onCover = false;
+    var downTarget = null;
     var toggleBtn = $('#vToggle', panel);
     var handleText = $('#vHandleText', panel);
     var handleIcon = $('#vHandleIcon', panel);
@@ -1035,7 +1079,7 @@
     function onDown(e) {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       if (e.target.closest && e.target.closest('button')) return;  /* 발음 버튼 등은 그대로 누르게 */
-      dragging = true; moved = 0; startY = e.clientY; startX = e.clientX;
+      dragging = true; moved = 0; startY = e.clientY; startX = e.clientX; downTarget = e.target;
       startOffset = open ? H : 0; startT = Date.now();
       onHandle = !!(handle && (e.target === handle || handle.contains(e.target)));
       onCover = !!(e.target === cover || (cover.contains && cover.contains(e.target)));
@@ -1061,6 +1105,11 @@
       var px = Math.min(H, Math.max(0, startOffset + dy));
       if (moved < 8) {  /* 탭 */
         if (onHandle) { setOpen(!open); return; }
+        /* 단어를 탭하면 단어 발음, 예문을 탭하면 본문 문장 발음 (드래그와 구별) */
+        var exHit = downTarget && downTarget.closest ? downTarget.closest('#fcExampleHit') : null;
+        if (exHit) { speakExample(w); return; }
+        var wordHit = downTarget && downTarget.closest ? downTarget.closest('#fcWordHit') : null;
+        if (wordHit) { speak(w.word); return; }
         if (!open && onCover) { setOpen(true); return; }  /* 닫힌 가림막을 탭 → 뜻 보기 */
         paint(open ? H : 0);  /* 열린 뜻 영역 탭은 아무 일도 하지 않음 */
         return;
@@ -1089,6 +1138,17 @@
     card.addEventListener('pointermove', onMove);
     card.addEventListener('pointerup', onUp);
     card.addEventListener('pointercancel', onCancel);
+
+    /* 키보드: 단어·예문 영역에서 Enter/Space 로 발음 */
+    var wordHitEl = $('#fcWordHit', panel);
+    var exHitEl = $('#fcExampleHit', panel);
+    function sayKey(handler) {
+      return function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); handler(); }
+      };
+    }
+    if (wordHitEl) wordHitEl.addEventListener('keydown', sayKey(function () { speak(w.word); }));
+    if (exHitEl) exHitEl.addEventListener('keydown', sayKey(function () { speakExample(w); }));
 
     function onKey(e) {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(!open); }

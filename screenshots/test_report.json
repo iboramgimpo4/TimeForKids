@@ -1,5 +1,5 @@
 {
- "pass": 202,
+ "pass": 213,
  "fail": 0,
  "results": [
   {
@@ -70,7 +70,7 @@
   {
    "name": "숨김 토글 → tfk_issue_visibility 저장",
    "ok": true,
-   "detail": "[{'issue_id': '2026-11-2', 'visible': False, 'updated_at': '2026-12-16T10:05:23.138Z', 'id': 101, 'created_at': '2026-12-16T10:05:23.141Z'}]"
+   "detail": "[{'issue_id': '2026-11-2', 'visible': False, 'updated_at': '2026-12-16T10:28:53.254Z', 'id': 101, 'created_at': '2026-12-16T10:28:53.258Z'}]"
   },
   {
    "name": "숨김 상태 표시",
@@ -80,7 +80,7 @@
   {
    "name": "다시 공개로 되돌리기",
    "ok": true,
-   "detail": "[{'issue_id': '2026-11-2', 'visible': True, 'updated_at': '2026-12-16T10:05:24.070Z', 'id': 101, 'created_at': '2026-12-16T10:05:23.141Z'}]"
+   "detail": "[{'issue_id': '2026-11-2', 'visible': True, 'updated_at': '2026-12-16T10:28:54.202Z', 'id': 101, 'created_at': '2026-12-16T10:28:53.258Z'}]"
   },
   {
    "name": "제출물: 퀴즈 기록(8 / 10)",
@@ -165,7 +165,7 @@
   {
    "name": "프로필 is_active=false · withdrawn_at 기록",
    "ok": true,
-   "detail": "{'id': '33333333-3333-4333-8333-333333333333', 'username': 'junho2', 'display_name': '박준호', 'name': '박준호', 'is_admin': False, 'is_active': False, 'withdrawn_at': '2026-12-16T10:05:29.824Z'}"
+   "detail": "{'id': '33333333-3333-4333-8333-333333333333', 'username': 'junho2', 'display_name': '박준호', 'name': '박준호', 'is_admin': False, 'is_active': False, 'withdrawn_at': '2026-12-16T10:28:59.771Z'}"
   },
   {
    "name": "목록에 흐린 탈퇴 표시 · 탈퇴 배지 · 재가입 버튼",
@@ -345,7 +345,7 @@
   {
    "name": "▶ 재생 → 재생 중 · 시간 진행",
    "ok": true,
-   "detail": "{'paused': False, 't': 0.826337, 'rate': 1}"
+   "detail": "{'paused': False, 't': 0.836541, 'rate': 1}"
   },
   {
    "name": "재생 중에도 배속 1.0× 유지",
@@ -370,7 +370,7 @@
   {
    "name": "목록 첫 줄: aquarium · 수족관, 어항 · 기사 위치",
    "ok": true,
-   "detail": "✓ aquarium 수족관, 어항 STARS IN ACTION! · 2-3쪽 🔊 외웠어요"
+   "detail": "✓ aquarium 수족관, 어항 I founded Ivan the Angelfish, a nonprofit dedicated to improv"
   },
   {
    "name": "외운 단어 1 / 133 (기존 기록)",
@@ -390,7 +390,7 @@
   {
    "name": "하단 학습 버튼은 단어 목록 아래에 배치",
    "ok": true,
-   "detail": "{'lastBottom': 15026.390625, 'btnTop': 15059.390625}"
+   "detail": "{'lastBottom': 17747.765625, 'btnTop': 17780.765625}"
   },
   {
    "name": "기존에 외운 단어 표시",
@@ -415,7 +415,7 @@
   {
    "name": "체크가 tfk_vocab_progress 'learning'으로 저장",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T10:05:41.320Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T10:29:11.302Z'}"
   },
   {
    "name": "두 번째 체크 → (2개)",
@@ -455,7 +455,7 @@
   {
    "name": "모르는 단어 학습하기 → 체크한 단어만 (1 / 2) · 첫 카드 athlete",
    "ok": true,
-   "detail": "1 / 2 🔁 모르는 단어 athlete 🔊 STARS IN ACTION"
+   "detail": "1 / 2 🔁 모르는 단어 athlete 🔊 \"I love seeing "
   },
   {
    "name": "카드가 펼쳐지자마자 자동 발음(athlete)",
@@ -473,6 +473,51 @@
    "detail": ""
   },
   {
+   "name": "카드: 영어 단어 바로 아래에 본문 예문 표시",
+   "ok": true,
+   "detail": "\"I love seeing the smiles on the girls' faces, and I really enjoy help"
+  },
+  {
+   "name": "예문 속 해당 단어를 노란 형광펜으로 강조",
+   "ok": true,
+   "detail": "athletes"
+  },
+  {
+   "name": "예문은 단어 아래·뜻 가림막 위에 배치",
+   "ok": true,
+   "detail": "{'word': 428.75, 'ex': 438.75, 'exBottom': 505.25, 'reveal': 546.625}"
+  },
+  {
+   "name": "예문 표시만으로 가림막이 열리지 않음(닫힘 유지)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "단어를 탭하면 단어를 다시 읽음",
+   "ok": true,
+   "detail": "['aquarium', 'athlete', 'athlete']"
+  },
+  {
+   "name": "예문을 탭하면 본문 문장 전체를 읽음",
+   "ok": true,
+   "detail": "\"I love seeing the smiles on the girls' faces, and I really enjoy helping other athletes get what they need to thrive,\" Alani says."
+  },
+  {
+   "name": "예문 탭·단어 탭은 가림막 상태를 바꾸지 않음",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "예문에서 아래로 드래그 → 가림막 열림(발음 없음)",
+   "ok": true,
+   "detail": "['aquarium', 'athlete', 'athlete', '\"I love seeing the smiles on the girls\\' faces, and I really enjoy helping other athletes get what they need to thrive,\" Alani says.']"
+  },
+  {
+   "name": "예문 드래그 뒤 손잡이 탭으로 다시 덮기",
+   "ok": true,
+   "detail": ""
+  },
+  {
    "name": "가림막을 끝까지 내리면 뜻 공개(운동선수)",
    "ok": true,
    "detail": ""
@@ -480,7 +525,7 @@
   {
    "name": "끝까지 내리면 '아는 단어'로 인식·저장(✓ 아는 단어 배지)",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'known', 'id': 101, 'created_at': '2026-12-16T10:05:41.320Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'known', 'id': 101, 'created_at': '2026-12-16T10:29:11.302Z'}"
   },
   {
    "name": "아직 모르는 단어가 남아 0개 안내는 숨김",
@@ -490,7 +535,7 @@
   {
    "name": "다시 위로 덮으면 '모르는 단어'로 되돌림(🔁 모르는 단어)",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T10:05:41.320Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T10:29:11.302Z'}"
   },
   {
    "name": "다시 덮으면 뜻이 가려짐",
@@ -510,7 +555,7 @@
   {
    "name": "뜻 영역에서 위로 드래그 → 다시 덮임 + 모르는 단어로 저장",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T10:05:41.320Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T10:29:11.302Z'}"
   },
   {
    "name": "뜻 영역에서 빠른 위로 플릭 → 덮임",
@@ -535,7 +580,7 @@
   {
    "name": "다음 → benefit 카드 · 가림막 다시 덮임 · 자동 발음",
    "ok": true,
-   "detail": "['aquarium', 'athlete', 'athlete', 'benefit']"
+   "detail": "['aquarium', 'athlete', 'athlete', '\"I love seeing the smiles on the girls\\' faces, and I really enjoy helping other athletes get what they need to thrive,\" Alani says.', 'athlete', 'benefit']"
   },
   {
    "name": "학습 머리글: 외운 1개",
@@ -555,7 +600,7 @@
   {
    "name": "퀴즈 1번 단어는 체크한 단어(athlete/benefit)",
    "ok": true,
-   "detail": "benefit"
+   "detail": "athlete"
   },
   {
    "name": "퀴즈 선택지 4개(같은 챕터 뜻으로 채움)",
@@ -565,7 +610,7 @@
   {
    "name": "퀴즈 문항 자동 발음",
    "ok": true,
-   "detail": "['aquarium', 'athlete', 'athlete', 'benefit', 'benefit']"
+   "detail": "['aquarium', 'athlete', 'athlete', '\"I love seeing the smiles on the girls\\' faces, and I really enjoy helping other athletes get what they need to thrive,\" Alani says.', 'athlete', 'benefit', 'athlete']"
   },
   {
    "name": "퀴즈 🔊 버튼",
@@ -580,7 +625,7 @@
   {
    "name": "2번 단어도 체크한 단어",
    "ok": true,
-   "detail": "athlete"
+   "detail": "benefit"
   },
   {
    "name": "맞힌 답 → 정답 피드백",
@@ -595,7 +640,7 @@
   {
    "name": "틀린 단어 다시 모르는 단어로 체크 → 목록 1개",
    "ok": true,
-   "detail": "['benefit']"
+   "detail": "['athlete']"
   },
   {
    "name": "22개 더 체크 → 학습 버튼 개수 증가",
@@ -888,6 +933,16 @@
    "detail": "['author']"
   },
   {
+   "name": "모바일: 단어 아래 본문 예문 + 단어 강조",
+   "ok": true,
+   "detail": "\"It is the top issue among voters\" of both parties, the surv"
+  },
+  {
+   "name": "모바일: 예문 탭 → 문장 발음",
+   "ok": true,
+   "detail": "\"It is the top issue among voters\" of both parties, the survey authors write."
+  },
+  {
    "name": "모바일: 학습 화면 가로 넘침 없음",
    "ok": true,
    "detail": "0"
@@ -920,7 +975,7 @@
   {
    "name": "모바일: 위로 스와이프 → 'learning'으로 저장",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-2', 'word_id': 'author', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T10:06:28.452Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-2', 'word_id': 'author', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T10:30:01.101Z'}"
   },
   {
    "name": "모바일: 다시 손가락으로 내려 열기(아는 단어)",
@@ -930,7 +985,7 @@
   {
    "name": "모바일: 카드 하단 여백에서 위로 스와이프해도 덮임",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-2', 'word_id': 'author', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T10:06:28.452Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-2', 'word_id': 'author', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T10:30:01.101Z'}"
   },
   {
    "name": "모바일: 퀴즈 즉시 채점",

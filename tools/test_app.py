@@ -625,6 +625,43 @@ def test_student_desktop(browser, base, tag=""):
     check(tag + "진입 시 가림막 닫힘 · 🔁 모르는 단어 배지", page.locator("#vCover").get_attribute("aria-expanded") == "false" and "모르는 단어" in page.locator("#vBadge").inner_text() and page.locator("#vCover").is_visible())
     check(tag + "보조 버튼: 뜻 내리기 · 다시 듣기 · 아는 단어", page.locator("#vToggle").inner_text().find("내리기") >= 0 and page.locator("#fcSayBtn").is_visible() and page.locator("#fcKnown").is_visible())
 
+    # ── 본문 예문 표시 · 단어 강조 · 단어/예문 탭 발음 ──
+    ath_w = next(w for w in VOCAB["2026-12-1"] if w["id"] == "athlete")
+    ath_ex, ath_surface = ath_w["example"], ath_w.get("exampleWord", "athletes")
+    ex_text = page.locator("#fcExampleHit").inner_text()
+    check(tag + "카드: 영어 단어 바로 아래에 본문 예문 표시", page.locator("#fcExampleHit").is_visible() and ath_ex[:40] in ex_text, ex_text[:70])
+    check(tag + "예문 속 해당 단어를 노란 형광펜으로 강조", page.locator("#fcExampleHit .ex-hl").count() == 1 and page.locator("#fcExampleHit .ex-hl").inner_text().strip() == ath_surface, page.locator("#fcExampleHit .ex-hl").inner_text())
+    gap = page.evaluate("""() => {
+      var w = document.querySelector('#fcWordHit').getBoundingClientRect();
+      var e = document.querySelector('#fcExampleHit').getBoundingClientRect();
+      return {word: w.bottom, ex: e.top, exBottom: e.bottom, reveal: document.querySelector('#vReveal').getBoundingClientRect().top};
+    }""")
+    check(tag + "예문은 단어 아래·뜻 가림막 위에 배치", gap["ex"] >= gap["word"] - 2 and gap["exBottom"] <= gap["reveal"] + 2, gap)
+    check(tag + "예문 표시만으로 가림막이 열리지 않음(닫힘 유지)", page.locator("#vCover").get_attribute("aria-expanded") == "false")
+
+    n_say0 = page.evaluate("window.__SAY.length")
+    page.locator("#fcWordHit").click(); page.wait_for_timeout(300)
+    check(tag + "단어를 탭하면 단어를 다시 읽음", page.evaluate("window.__SAY.length") == n_say0 + 1 and page.evaluate("window.__SAY.slice(-1)[0]") == "athlete", page.evaluate("window.__SAY"))
+    n_say1 = page.evaluate("window.__SAY.length")
+    page.locator("#fcExampleHit").click(); page.wait_for_timeout(300)
+    check(tag + "예문을 탭하면 본문 문장 전체를 읽음", page.evaluate("window.__SAY.length") == n_say1 + 1 and page.evaluate("window.__SAY.slice(-1)[0]") == ath_ex, page.evaluate("window.__SAY.slice(-1)[0]"))
+    check(tag + "예문 탭·단어 탭은 가림막 상태를 바꾸지 않음", page.locator("#vCover").get_attribute("aria-expanded") == "false")
+
+    # 예문에서 시작한 드래그는 발음 대신 가림막을 움직인다(제스처 충돌 없음)
+    n_say2 = page.evaluate("window.__SAY.length")
+    ex_travel = page.evaluate("Math.max(60, document.querySelector('#vReveal').clientHeight)")
+    eb = page.locator("#fcExampleHit").bounding_box()
+    ex_x = eb["x"] + eb["width"] / 2
+    ex_y = eb["y"] + eb["height"] / 2
+    page.mouse.move(ex_x, ex_y); page.mouse.down()
+    for i in range(1, 13):
+        page.mouse.move(ex_x, ex_y + (ex_travel + 40) * i / 12)
+        page.wait_for_timeout(12)
+    page.mouse.up(); page.wait_for_timeout(450)
+    check(tag + "예문에서 아래로 드래그 → 가림막 열림(발음 없음)", page.locator("#vCover").get_attribute("aria-expanded") == "true" and page.evaluate("window.__SAY.length") == n_say2, page.evaluate("window.__SAY"))
+    page.locator("#vHandle").click(); page.wait_for_timeout(400)
+    check(tag + "예문 드래그 뒤 손잡이 탭으로 다시 덮기", page.locator("#vCover").get_attribute("aria-expanded") == "false")
+
     def drag_cover(dy, sel="#vCover", steps=12):
         box = page.locator(sel).bounding_box()
         x = box["x"] + box["width"] / 2
@@ -956,6 +993,10 @@ def test_mobile(browser, base, tag=""):
     check(tag + "모바일: 줄을 탭해 모르는 단어 체크", page.locator("#vocabBody .word-row").first.get_attribute("aria-checked") == "true" and "(1개)" in page.locator("#vocabStartStudy").inner_text())
     page.click("#vocabStartStudy"); page.wait_for_selector("#flashcard"); page.wait_for_timeout(350)
     check(tag + "모바일: 학습 카드 + 자동 발음(author)", "author" in page.locator("#flashcard").inner_text() and page.evaluate("window.__SAY.slice(-1)[0]") == "author", page.evaluate("window.__SAY"))
+    au_w = next(w for w in VOCAB["2026-12-2"] if w["id"] == "author")
+    check(tag + "모바일: 단어 아래 본문 예문 + 단어 강조", page.locator("#fcExampleHit").is_visible() and au_w["example"][:30] in page.locator("#fcExampleHit").inner_text() and page.locator("#fcExampleHit .ex-hl").count() == 1, page.locator("#fcExampleHit").inner_text()[:60])
+    page.locator("#fcExampleHit").click(); page.wait_for_timeout(300)
+    check(tag + "모바일: 예문 탭 → 문장 발음", page.evaluate("window.__SAY.slice(-1)[0]") == au_w["example"], page.evaluate("window.__SAY.slice(-1)[0]"))
     check(tag + "모바일: 학습 화면 가로 넘침 없음", overflow() <= 2, overflow())
     shot(page, f"{tag}33b_mobile_vocab_card.png")
     page.locator("#vCover").click(position={"x": 30, "y": 20}); page.wait_for_timeout(400)
@@ -1146,6 +1187,9 @@ def test_live(browser, tag="live "):
     page.locator("#vocabStartStudyBottom").scroll_into_view_if_needed()
     page.click("#vocabStartStudyBottom"); page.wait_for_selector("#flashcard"); page.wait_for_timeout(400)
     check(tag + "라이브: 체크한 단어만 학습 · 카드 자동 발음(athlete)", "athlete" in page.locator("#flashcard").inner_text() and page.evaluate("window.__SAY.slice(-1)[0]") == "athlete", page.evaluate("window.__SAY"))
+    check(tag + "라이브: 단어 아래 본문 예문 + 강조", page.locator("#fcExampleHit").is_visible() and page.locator("#fcExampleHit .ex-hl").count() == 1 and "athletes" in page.locator("#fcExampleHit").inner_text(), page.locator("#fcExampleHit").inner_text()[:60])
+    page.locator("#fcExampleHit").click(); page.wait_for_timeout(300)
+    check(tag + "라이브: 예문 탭 → 문장 읽기", page.evaluate("window.__SAY.slice(-1)[0]").find("athletes") >= 0, page.evaluate("window.__SAY.slice(-1)[0]"))
     check(tag + "라이브: 가림막이 덮인 채 시작", page.locator("#vCover").get_attribute("aria-expanded") == "false")
     _travel = page.evaluate("Math.max(60, document.querySelector('#vReveal').clientHeight)")
     _box = page.locator("#vCover").bounding_box()

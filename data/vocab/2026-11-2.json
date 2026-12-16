@@ -18,7 +18,9 @@
    "section": "SMALL BUT FIERCE",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Marcelo Levy, who cofounded Senda Verde, spoke with the Associated Press.",
+   "exampleWord": "cofounded"
   },
   {
    "id": "compare",
@@ -27,7 +29,9 @@
    "section": "SMALL BUT FIERCE",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "They compared Tigrino's DNA with DNA from other wild cats.",
+   "exampleWord": "compared"
   },
   {
    "id": "conservation",
@@ -36,7 +40,9 @@
    "section": "SMALL BUT FIERCE",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "He called Tigrino an \"ambassador for conservation.\"",
+   "exampleWord": "conservation"
   },
   {
    "id": "DNA",
@@ -45,7 +51,9 @@
    "section": "SMALL BUT FIERCE",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "They compared Tigrino's DNA with DNA from other wild cats.",
+   "exampleWord": "DNA"
   },
   {
    "id": "fierce",
@@ -63,7 +71,9 @@
    "section": "SMALL BUT FIERCE",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "In the Andes mountains, a tiny cat called a tlicayo has been identified.",
+   "exampleWord": "identified"
   },
   {
    "id": "journal",
@@ -72,7 +82,9 @@
    "section": "SMALL BUT FIERCE",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "\"This event constitutes a statistically rare, effectively once-in-a-lifetime observation,\" the study authors wrote in the journal Science Advances.",
+   "exampleWord": "journal"
   },
   {
    "id": "keeper",
@@ -81,7 +93,9 @@
    "section": "SMALL BUT FIERCE",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Tigrino's keepers thought he was a type of cat called an oncilla.",
+   "exampleWord": "keepers"
   },
   {
    "id": "oncilla",
@@ -90,7 +104,9 @@
    "section": "SMALL BUT FIERCE",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Tigrino's keepers thought he was a type of cat called an oncilla.",
+   "exampleWord": "oncilla"
   },
   {
    "id": "prowl",
@@ -99,7 +115,9 @@
    "section": "SMALL BUT FIERCE",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "A tlicayo prowls at the Senda Verde Wildlife Sanctuary, in Bolivia, on September 20.",
+   "exampleWord": "prowls"
   },
   {
    "id": "publish",
@@ -108,7 +126,9 @@
    "section": "SMALL BUT FIERCE",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Scientists introduced the cat in a study published on September 17 in Current Biology.",
+   "exampleWord": "published"
   },
   {
    "id": "realize",
@@ -117,7 +137,9 @@
    "section": "SMALL BUT FIERCE",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "They realized Tigrino is unlike them.",
+   "exampleWord": "realized"
   },
   {
    "id": "sanctuary",
@@ -126,7 +148,9 @@
    "section": "SMALL BUT FIERCE",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "A tlicayo prowls at the Senda Verde Wildlife Sanctuary, in Bolivia, on September 20.",
+   "exampleWord": "Sanctuary"
   },
   {
    "id": "species",
@@ -135,7 +159,9 @@
    "section": "SMALL BUT FIERCE",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "It's part of a newly recognized wild cat species.",
+   "exampleWord": "species"
   },
   {
    "id": "study",
@@ -144,7 +170,9 @@
    "section": "SMALL BUT FIERCE",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Scientists introduced the cat in a study published on September 17 in Current Biology.",
+   "exampleWord": "study"
   },
   {
    "id": "tigrino",
@@ -153,7 +181,9 @@
    "section": "SMALL BUT FIERCE",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "There's a tlicayo named Tigrino at the Senda Verde Wildlife Sanctuary.",
+   "exampleWord": "Tigrino"
   },
   {
    "id": "unique",
@@ -171,7 +201,9 @@
    "section": "YOUTH OLYMPICS PREVIEW",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "From October 31 to November 13, young athletes from all over the world will gather in Senegal for the 2026 Youth Olympic Games.",
+   "exampleWord": "athletes"
   },
   {
    "id": "design",
@@ -180,7 +212,9 @@
    "section": "YOUTH OLYMPICS PREVIEW",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Ayo was designed by 16-year-old Ndeye Mariama Diop, from Senegal.",
+   "exampleWord": "designed"
   },
   {
    "id": "entry",
@@ -189,7 +223,9 @@
    "section": "YOUTH OLYMPICS PREVIEW",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Her design was chosen from nearly 500 student entries.",
+   "exampleWord": "entries"
   },
   {
    "id": "event",
@@ -198,7 +234,9 @@
    "section": "YOUTH OLYMPICS PREVIEW",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Events will be held in three places: Dakar, Diamniadio, and Saly.",
+   "exampleWord": "Events"
   },
   {
    "id": "gather",
@@ -207,7 +245,9 @@
    "section": "YOUTH OLYMPICS PREVIEW",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "From October 31 to November 13, young athletes from all over the world will gather in Senegal for the 2026 Youth Olympic Games.",
+   "exampleWord": "gather"
   },
   {
    "id": "host",
@@ -216,7 +256,9 @@
    "section": "YOUTH OLYMPICS PREVIEW",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Cities along Route 66 are hosting festivals to celebrate its centennial.",
+   "exampleWord": "hosting"
   },
   {
    "id": "mascot",
@@ -225,7 +267,9 @@
    "section": "YOUTH OLYMPICS PREVIEW",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Look for the official Games mascot, Ayo the Lion.",
+   "exampleWord": "mascot"
   },
   {
    "id": "official",
@@ -234,7 +278,9 @@
    "section": "YOUTH OLYMPICS PREVIEW",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Look for the official Games mascot, Ayo the Lion.",
+   "exampleWord": "official"
   },
   {
    "id": "preview",
@@ -252,7 +298,9 @@
    "section": "YOUTH OLYMPICS PREVIEW",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "On September 14, torchbearers in Dakar carry the Olympic flame.",
+   "exampleWord": "torchbearers"
   },
   {
    "id": "traditional",
@@ -261,7 +309,9 @@
    "section": "YOUTH OLYMPICS PREVIEW",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The lion wears a traditional Senegalese hat called a tingandé, made from banana leaves.",
+   "exampleWord": "traditional"
   },
   {
    "id": "youth",
@@ -270,7 +320,9 @@
    "section": "YOUTH OLYMPICS PREVIEW",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "From October 31 to November 13, young athletes from all over the world will gather in Senegal for the 2026 Youth Olympic Games.",
+   "exampleWord": "Youth"
   },
   {
    "id": "autumn",
@@ -279,7 +331,9 @@
    "section": "HUGE HARVEST",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Proud gardeners pose with their prizewinning produce at the Harrogate Autumn Flower Show Giant Vegetable Competition, in Ripon, England, on September 18.",
+   "exampleWord": "Autumn"
   },
   {
    "id": "competition",
@@ -288,7 +342,9 @@
    "section": "HUGE HARVEST",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Proud gardeners pose with their prizewinning produce at the Harrogate Autumn Flower Show Giant Vegetable Competition, in Ripon, England, on September 18.",
+   "exampleWord": "Competition"
   },
   {
    "id": "gardener",
@@ -297,7 +353,9 @@
    "section": "HUGE HARVEST",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Proud gardeners pose with their prizewinning produce at the Harrogate Autumn Flower Show Giant Vegetable Competition, in Ripon, England, on September 18.",
+   "exampleWord": "gardeners"
   },
   {
    "id": "harvest",
@@ -315,7 +373,9 @@
    "section": "HUGE HARVEST",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Proud gardeners pose with their prizewinning produce at the Harrogate Autumn Flower Show Giant Vegetable Competition, in Ripon, England, on September 18.",
+   "exampleWord": "produce"
   },
   {
    "id": "announce",
@@ -324,7 +384,9 @@
    "section": "LUNAR CRATER FOUND",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "On September 16, scientists announced the discovery of a new moon crater.",
+   "exampleWord": "announced"
   },
   {
    "id": "constitute",
@@ -333,7 +395,9 @@
    "section": "LUNAR CRATER FOUND",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "\"This event constitutes a statistically rare, effectively once-in-a-lifetime observation,\" the study authors wrote in the journal Science Advances.",
+   "exampleWord": "constitutes"
   },
   {
    "id": "crater",
@@ -342,7 +406,9 @@
    "section": "LUNAR CRATER FOUND",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "On September 16, scientists announced the discovery of a new moon crater.",
+   "exampleWord": "crater"
   },
   {
    "id": "discovery",
@@ -351,7 +417,9 @@
    "section": "LUNAR CRATER FOUND",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "On September 16, scientists announced the discovery of a new moon crater.",
+   "exampleWord": "discovery"
   },
   {
    "id": "effectively",
@@ -360,7 +428,9 @@
    "section": "LUNAR CRATER FOUND",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "\"This event constitutes a statistically rare, effectively once-in-a-lifetime observation,\" the study authors wrote in the journal Science Advances.",
+   "exampleWord": "effectively"
   },
   {
    "id": "estimate",
@@ -369,7 +439,9 @@
    "section": "LUNAR CRATER FOUND",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Scientists estimate that the crater was made in spring 2024, when a meteorite must have crashed into the lunar surface.",
+   "exampleWord": "estimate"
   },
   {
    "id": "extremely",
@@ -378,7 +450,9 @@
    "section": "LUNAR CRATER FOUND",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The crater is extremely large: It measures more than 700 feet wide and nearly 150 feet deep.",
+   "exampleWord": "extremely"
   },
   {
    "id": "journal~2",
@@ -387,7 +461,9 @@
    "section": "LUNAR CRATER FOUND",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "\"This event constitutes a statistically rare, effectively once-in-a-lifetime observation,\" the study authors wrote in the journal Science Advances.",
+   "exampleWord": "journal"
   },
   {
    "id": "lunar",
@@ -396,7 +472,9 @@
    "section": "LUNAR CRATER FOUND",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Scientists estimate that the crater was made in spring 2024, when a meteorite must have crashed into the lunar surface.",
+   "exampleWord": "lunar"
   },
   {
    "id": "measure",
@@ -405,7 +483,9 @@
    "section": "LUNAR CRATER FOUND",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The crater is extremely large: It measures more than 700 feet wide and nearly 150 feet deep.",
+   "exampleWord": "measures"
   },
   {
    "id": "meteorite",
@@ -414,7 +494,9 @@
    "section": "LUNAR CRATER FOUND",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Scientists estimate that the crater was made in spring 2024, when a meteorite must have crashed into the lunar surface.",
+   "exampleWord": "meteorite"
   },
   {
    "id": "surface",
@@ -423,7 +505,9 @@
    "section": "LUNAR CRATER FOUND",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Scientists estimate that the crater was made in spring 2024, when a meteorite must have crashed into the lunar surface.",
+   "exampleWord": "surface"
   },
   {
    "id": "artist",
@@ -432,7 +516,9 @@
    "section": "STORIES ON DISPLAY",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "In a press release, Lucas said the museum was \"created to honor humanity's stories and the artists who illustrate them.\"",
+   "exampleWord": "artists"
   },
   {
    "id": "celebrate",
@@ -441,7 +527,9 @@
    "section": "STORIES ON DISPLAY",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Located in Los Angeles, California, the museum celebrates visual storytelling.",
+   "exampleWord": "celebrates"
   },
   {
    "id": "create",
@@ -450,7 +538,9 @@
    "section": "STORIES ON DISPLAY",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The museum was founded by George Lucas, who created the Star Wars and Indiana Jones franchises.",
+   "exampleWord": "created"
   },
   {
    "id": "exhibit",
@@ -459,7 +549,9 @@
    "section": "STORIES ON DISPLAY",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Exhibits range from prehistoric cave paintings to comics and movies.",
+   "exampleWord": "Exhibits"
   },
   {
    "id": "found",
@@ -468,7 +560,9 @@
    "section": "STORIES ON DISPLAY",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The museum was founded by George Lucas, who created the Star Wars and Indiana Jones franchises.",
+   "exampleWord": "founded"
   },
   {
    "id": "franchise",
@@ -477,7 +571,9 @@
    "section": "STORIES ON DISPLAY",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The museum was founded by George Lucas, who created the Star Wars and Indiana Jones franchises.",
+   "exampleWord": "franchises"
   },
   {
    "id": "honor",
@@ -486,7 +582,9 @@
    "section": "STORIES ON DISPLAY",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "In a press release, Lucas said the museum was \"created to honor humanity's stories and the artists who illustrate them.\"",
+   "exampleWord": "honor"
   },
   {
    "id": "humanity",
@@ -495,7 +593,9 @@
    "section": "STORIES ON DISPLAY",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "In a press release, Lucas said the museum was \"created to honor humanity's stories and the artists who illustrate them.\"",
+   "exampleWord": "humanity's"
   },
   {
    "id": "illustrate",
@@ -504,7 +604,9 @@
    "section": "STORIES ON DISPLAY",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "In a press release, Lucas said the museum was \"created to honor humanity's stories and the artists who illustrate them.\"",
+   "exampleWord": "illustrate"
   },
   {
    "id": "narrative",
@@ -513,7 +615,9 @@
    "section": "STORIES ON DISPLAY",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The Lucas Museum of Narrative Art opened to the public on September 22.",
+   "exampleWord": "Narrative"
   },
   {
    "id": "prehistoric",
@@ -522,7 +626,9 @@
    "section": "STORIES ON DISPLAY",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Exhibits range from prehistoric cave paintings to comics and movies.",
+   "exampleWord": "prehistoric"
   },
   {
    "id": "centennial",
@@ -531,7 +637,9 @@
    "section": "Photos",
    "part": "COVER STORY / U.S.",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "A classic car cruises through the Route 66 Centennial Kickoff Celebration, in Springfield, Missouri.",
+   "exampleWord": "Centennial"
   },
   {
    "id": "classic",
@@ -540,7 +648,9 @@
    "section": "Photos",
    "part": "COVER STORY / U.S.",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "A classic car cruises through the Route 66 Centennial Kickoff Celebration, in Springfield, Missouri.",
+   "exampleWord": "classic"
   },
   {
    "id": "exact",
@@ -549,7 +659,9 @@
    "section": "Photos",
    "part": "COVER STORY / U.S.",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The exact midway point of Route 66 is marked by a sign in Adrian, Texas.",
+   "exampleWord": "exact"
   },
   {
    "id": "historic",
@@ -558,7 +670,9 @@
    "section": "Photos",
    "part": "COVER STORY / U.S.",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Travel along Route 66 as the historic road turns 100.",
+   "exampleWord": "historic"
   },
   {
    "id": "midway",
@@ -567,7 +681,9 @@
    "section": "Photos",
    "part": "COVER STORY / U.S.",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The exact midway point of Route 66 is marked by a sign in Adrian, Texas.",
+   "exampleWord": "midway"
   },
   {
    "id": "mural",
@@ -576,7 +692,9 @@
    "section": "Photos",
    "part": "COVER STORY / U.S.",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "A mural adorns a Route 66 gift shop in Seligman, Arizona.",
+   "exampleWord": "mural"
   },
   {
    "id": "souvenir",
@@ -585,7 +703,9 @@
    "section": "Photos",
    "part": "COVER STORY / U.S.",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Travelers pull over to buy souvenirs.",
+   "exampleWord": "souvenirs"
   },
   {
    "id": "anniversary",
@@ -594,7 +714,9 @@
    "section": "MILES OF HISTORY",
    "part": "COVER STORY / U.S.",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "This year marks its centennial, or 100th anniversary.",
+   "exampleWord": "anniversary"
   },
   {
    "id": "beloved",
@@ -603,7 +725,9 @@
    "section": "MILES OF HISTORY",
    "part": "COVER STORY / U.S.",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Find out how communities along the road are celebrating this beloved highway.",
+   "exampleWord": "beloved"
   },
   {
    "id": "centennial~2",
@@ -612,7 +736,9 @@
    "section": "MILES OF HISTORY",
    "part": "COVER STORY / U.S.",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "This year marks its centennial, or 100th anniversary.",
+   "exampleWord": "centennial"
   },
   {
    "id": "commission",
@@ -621,7 +747,9 @@
    "section": "MILES OF HISTORY",
    "part": "COVER STORY / U.S.",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Route 66 Centennial Commission.",
+   "exampleWord": "Commission"
   },
   {
    "id": "community",
@@ -630,7 +758,9 @@
    "section": "MILES OF HISTORY",
    "part": "COVER STORY / U.S.",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Find out how communities along the road are celebrating this beloved highway.",
+   "exampleWord": "communities"
   },
   {
    "id": "connect",
@@ -639,7 +769,9 @@
    "section": "MILES OF HISTORY",
    "part": "COVER STORY / U.S.",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Many were not connected.",
+   "exampleWord": "connected"
   },
   {
    "id": "consider",
@@ -648,7 +780,9 @@
    "section": "MILES OF HISTORY",
    "part": "COVER STORY / U.S.",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Today, Route 66 is considered a historic road.",
+   "exampleWord": "considered"
   },
   {
    "id": "destination",
@@ -666,7 +800,9 @@
    "section": "MILES OF HISTORY",
    "part": "COVER STORY / U.S.",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "He's senior director of communications for Tulsa Regional Tourism.",
+   "exampleWord": "director"
   },
   {
    "id": "entirety",
@@ -684,7 +820,9 @@
    "section": "MILES OF HISTORY",
    "part": "COVER STORY / U.S.",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "It was established in 1926.",
+   "exampleWord": "established"
   },
   {
    "id": "historic~2",
@@ -693,7 +831,9 @@
    "section": "MILES OF HISTORY",
    "part": "COVER STORY / U.S.",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Today, Route 66 is considered a historic road.",
+   "exampleWord": "historic"
   },
   {
    "id": "host~2",
@@ -702,7 +842,9 @@
    "section": "MILES OF HISTORY",
    "part": "COVER STORY / U.S.",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Cities along Route 66 are hosting festivals to celebrate its centennial.",
+   "exampleWord": "hosting"
   },
   {
    "id": "identity",
@@ -711,7 +853,9 @@
    "section": "MILES OF HISTORY",
    "part": "COVER STORY / U.S.",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "\"Route 66 is such a big part of who Tulsa is as a city and our identity,\" Jonathan Huskey told TIME for Kids.",
+   "exampleWord": "identity"
   },
   {
    "id": "impact",
@@ -720,7 +864,9 @@
    "section": "MILES OF HISTORY",
    "part": "COVER STORY / U.S.",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Throughout the year, tourists and locals alike will be celebrating the road's impact.",
+   "exampleWord": "impact"
   },
   {
    "id": "interstate",
@@ -729,7 +875,9 @@
    "section": "MILES OF HISTORY",
    "part": "COVER STORY / U.S.",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "It's no longer part of the numbered highway system that includes newer interstate highways.",
+   "exampleWord": "interstate"
   },
   {
    "id": "kickoff",
@@ -738,7 +886,9 @@
    "section": "MILES OF HISTORY",
    "part": "COVER STORY / U.S.",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "A classic car cruises through the Route 66 Centennial Kickoff Celebration, in Springfield, Missouri.",
+   "exampleWord": "Kickoff"
   },
   {
    "id": "largely",
@@ -756,7 +906,9 @@
    "section": "MILES OF HISTORY",
    "part": "COVER STORY / U.S.",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "They could stop at gas stations, shops, and motels.",
+   "exampleWord": "motels"
   },
   {
    "id": "Native American",
@@ -765,7 +917,9 @@
    "section": "MILES OF HISTORY",
    "part": "COVER STORY / U.S.",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Roads in America, many of which started as Native American trails, were mostly made of dirt.",
+   "exampleWord": "Native American"
   },
   {
    "id": "organization",
@@ -774,7 +928,9 @@
    "section": "MILES OF HISTORY",
    "part": "COVER STORY / U.S.",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "It's an organization that promotes tourism.",
+   "exampleWord": "organization"
   },
   {
    "id": "originally",
@@ -801,7 +957,9 @@
    "section": "MILES OF HISTORY",
    "part": "COVER STORY / U.S.",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "By 1938, all of Route 66 had been paved.",
+   "exampleWord": "paved"
   },
   {
    "id": "prairie",
@@ -810,7 +968,9 @@
    "section": "MILES OF HISTORY",
    "part": "COVER STORY / U.S.",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "From rolling prairie to rugged desert, varied landscapes await those who drive Route 66.",
+   "exampleWord": "prairie"
   },
   {
    "id": "promote",
@@ -819,7 +979,9 @@
    "section": "MILES OF HISTORY",
    "part": "COVER STORY / U.S.",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "It's an organization that promotes tourism.",
+   "exampleWord": "promotes"
   },
   {
    "id": "quirky",
@@ -828,7 +990,9 @@
    "section": "MILES OF HISTORY",
    "part": "COVER STORY / U.S.",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "People enjoyed checking out quirky attractions along the way (see \"Pull Over!\").",
+   "exampleWord": "quirky"
   },
   {
    "id": "ramble",
@@ -837,7 +1001,9 @@
    "section": "MILES OF HISTORY",
    "part": "COVER STORY / U.S.",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "But visitors can still drive on much of it and enjoy the rambling ride.",
+   "exampleWord": "rambling"
   },
   {
    "id": "rugged",
@@ -846,7 +1012,9 @@
    "section": "MILES OF HISTORY",
    "part": "COVER STORY / U.S.",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "From rolling prairie to rugged desert, varied landscapes await those who drive Route 66.",
+   "exampleWord": "rugged"
   },
   {
    "id": "sightseeing",
@@ -855,7 +1023,9 @@
    "section": "MILES OF HISTORY",
    "part": "COVER STORY / U.S.",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Families used it for sightseeing.",
+   "exampleWord": "sightseeing"
   },
   {
    "id": "tourism",
@@ -864,7 +1034,9 @@
    "section": "MILES OF HISTORY",
    "part": "COVER STORY / U.S.",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "It's an organization that promotes tourism.",
+   "exampleWord": "tourism"
   },
   {
    "id": "trail",
@@ -873,7 +1045,9 @@
    "section": "MILES OF HISTORY",
    "part": "COVER STORY / U.S.",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Roads in America, many of which started as Native American trails, were mostly made of dirt.",
+   "exampleWord": "trails"
   },
   {
    "id": "varied",
@@ -882,7 +1056,9 @@
    "section": "MILES OF HISTORY",
    "part": "COVER STORY / U.S.",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "From rolling prairie to rugged desert, varied landscapes await those who drive Route 66.",
+   "exampleWord": "varied"
   },
   {
    "id": "attraction",
@@ -891,7 +1067,9 @@
    "section": "PULL OVER!",
    "part": "COVER STORY / U.S.",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Roadside attractions are a big part of what makes Route 66 so special.",
+   "exampleWord": "attractions"
   },
   {
    "id": "complete",
@@ -900,7 +1078,9 @@
    "section": "PULL OVER!",
    "part": "COVER STORY / U.S.",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "It was completed in 1972.",
+   "exampleWord": "completed"
   },
   {
    "id": "historic~3",
@@ -909,7 +1089,9 @@
    "section": "PULL OVER!",
    "part": "COVER STORY / U.S.",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Some are historic.",
+   "exampleWord": "historic"
   },
   {
    "id": "landmark",
@@ -918,7 +1100,9 @@
    "section": "PULL OVER!",
    "part": "COVER STORY / U.S.",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "This quirky Route 66 landmark is located in Catoosa, Oklahoma.",
+   "exampleWord": "landmark"
   },
   {
    "id": "quirky~2",
@@ -927,7 +1111,9 @@
    "section": "PULL OVER!",
    "part": "COVER STORY / U.S.",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "This quirky Route 66 landmark is located in Catoosa, Oklahoma.",
+   "exampleWord": "quirky"
   },
   {
    "id": "surrounding",
@@ -936,7 +1122,9 @@
    "section": "PULL OVER!",
    "part": "COVER STORY / U.S.",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Visitors can snap photos and enjoy a picnic in the surrounding park.",
+   "exampleWord": "surrounding"
   },
   {
    "id": "adaptable",
@@ -945,7 +1133,9 @@
    "section": "AW, RATS!",
    "part": "ANIMALS",
    "page": "6",
-   "powerWord": true
+   "powerWord": true,
+   "example": "They're \"super adaptable animals,\" Marco Wendt told TIME for Kids.",
+   "exampleWord": "adaptable"
   },
   {
    "id": "adaptation",
@@ -954,7 +1144,9 @@
    "section": "AW, RATS!",
    "part": "ANIMALS",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The rats' adaptations make them ideal for detection work.",
+   "exampleWord": "adaptations"
   },
   {
    "id": "ambassador",
@@ -963,7 +1155,9 @@
    "section": "AW, RATS!",
    "part": "ANIMALS",
    "page": "6",
-   "powerWord": true
+   "powerWord": true,
+   "example": "He met an APOPO rat ambassador.",
+   "exampleWord": "ambassador"
   },
   {
    "id": "creature",
@@ -972,7 +1166,9 @@
    "section": "AW, RATS!",
    "part": "ANIMALS",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "They're thought of as filthy creatures that spread disease.",
+   "exampleWord": "creatures"
   },
   {
    "id": "deadly",
@@ -981,7 +1177,9 @@
    "section": "AW, RATS!",
    "part": "ANIMALS",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "This is a deadly infectious disease.",
+   "exampleWord": "deadly"
   },
   {
    "id": "detect",
@@ -990,7 +1188,9 @@
    "section": "AW, RATS!",
    "part": "ANIMALS",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "HeroRats are trained to use their sense of smell to detect disease.",
+   "exampleWord": "detect"
   },
   {
    "id": "detection",
@@ -999,7 +1199,9 @@
    "section": "AW, RATS!",
    "part": "ANIMALS",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The rats' adaptations make them ideal for detection work.",
+   "exampleWord": "detection"
   },
   {
    "id": "disease",
@@ -1008,7 +1210,9 @@
    "section": "AW, RATS!",
    "part": "ANIMALS",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "HeroRats are trained to use their sense of smell to detect disease.",
+   "exampleWord": "disease"
   },
   {
    "id": "educate",
@@ -1026,7 +1230,9 @@
    "section": "AW, RATS!",
    "part": "ANIMALS",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "These cases were missed by health facilities.",
+   "exampleWord": "facilities"
   },
   {
    "id": "filthy",
@@ -1035,7 +1241,9 @@
    "section": "AW, RATS!",
    "part": "ANIMALS",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "They're thought of as filthy creatures that spread disease.",
+   "exampleWord": "filthy"
   },
   {
    "id": "identify~2",
@@ -1044,7 +1252,9 @@
    "section": "AW, RATS!",
    "part": "ANIMALS",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "In the Andes mountains, a tiny cat called a tlicayo has been identified.",
+   "exampleWord": "identified"
   },
   {
    "id": "infectious",
@@ -1053,7 +1263,9 @@
    "section": "AW, RATS!",
    "part": "ANIMALS",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "This is a deadly infectious disease.",
+   "exampleWord": "infectious"
   },
   {
    "id": "lab",
@@ -1062,7 +1274,9 @@
    "section": "AW, RATS!",
    "part": "ANIMALS",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "It might take a human lab tech four days to do the same.",
+   "exampleWord": "lab"
   },
   {
    "id": "organization~2",
@@ -1071,7 +1285,9 @@
    "section": "AW, RATS!",
    "part": "ANIMALS",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "APOPO is the organization that trains these animals.",
+   "exampleWord": "organization"
   },
   {
    "id": "patient",
@@ -1080,7 +1296,9 @@
    "section": "AW, RATS!",
    "part": "ANIMALS",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "They double-check patient samples.",
+   "exampleWord": "patient"
   },
   {
    "id": "pouched rat",
@@ -1089,7 +1307,9 @@
    "section": "AW, RATS!",
    "part": "ANIMALS",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "These African pouched rats use their sense of smell to save lives.",
+   "exampleWord": "pouched rats"
   },
   {
    "id": "sample",
@@ -1098,7 +1318,9 @@
    "section": "AW, RATS!",
    "part": "ANIMALS",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "One is TB. Trained rats can check 100 TB samples in 20 minutes.",
+   "exampleWord": "samples"
   },
   {
    "id": "scent",
@@ -1107,7 +1329,9 @@
    "section": "AW, RATS!",
    "part": "ANIMALS",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Young rats are trained on target scents.",
+   "exampleWord": "scents"
   },
   {
    "id": "target",
@@ -1116,7 +1340,9 @@
    "section": "AW, RATS!",
    "part": "ANIMALS",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Young rats are trained on target scents.",
+   "exampleWord": "target"
   },
   {
    "id": "treat",
@@ -1125,7 +1351,9 @@
    "section": "AW, RATS!",
    "part": "ANIMALS",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "All of these attractions are a treat for drivers in need of a break.",
+   "exampleWord": "treat"
   },
   {
    "id": "tuberculosis",
@@ -1134,7 +1362,9 @@
    "section": "AW, RATS!",
    "part": "ANIMALS",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "It helps detect cases of tuberculosis (TB).",
+   "exampleWord": "tuberculosis"
   },
   {
    "id": "wildlife",
@@ -1143,7 +1373,9 @@
    "section": "AW, RATS!",
    "part": "ANIMALS",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "A tlicayo prowls at the Senda Verde Wildlife Sanctuary, in Bolivia, on September 20.",
+   "exampleWord": "Wildlife"
   },
   {
    "id": "accessible",
@@ -1161,7 +1393,9 @@
    "section": "POKÉMON TURNS 30",
    "part": "BUSINESS",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "This year, Pokémon celebrates its 30th anniversary.",
+   "exampleWord": "anniversary"
   },
   {
    "id": "background",
@@ -1170,7 +1404,9 @@
    "section": "POKÉMON TURNS 30",
    "part": "BUSINESS",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Another championship attendee told Adam that Pokémon \"brings together people of all backgrounds and all ages.\"",
+   "exampleWord": "backgrounds"
   },
   {
    "id": "brand",
@@ -1179,7 +1415,9 @@
    "section": "POKÉMON TURNS 30",
    "part": "BUSINESS",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Since then, the brand has reached people all over the world.",
+   "exampleWord": "brand"
   },
   {
    "id": "champion",
@@ -1188,7 +1426,9 @@
    "section": "POKÉMON TURNS 30",
    "part": "BUSINESS",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "From August 28 to 30, more than 50,000 Pokémon fans gathered in San Francisco, California, for the 2026 Pokémon World Championships.",
+   "exampleWord": "Championships"
   },
   {
    "id": "championship",
@@ -1197,7 +1437,9 @@
    "section": "POKÉMON TURNS 30",
    "part": "BUSINESS",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "From August 28 to 30, more than 50,000 Pokémon fans gathered in San Francisco, California, for the 2026 Pokémon World Championships.",
+   "exampleWord": "Championships"
   },
   {
    "id": "competitive",
@@ -1215,7 +1457,9 @@
    "section": "POKÉMON TURNS 30",
    "part": "BUSINESS",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The basic goal: catching and training fantastical creatures.",
+   "exampleWord": "creatures"
   },
   {
    "id": "debut",
@@ -1224,7 +1468,9 @@
    "section": "POKÉMON TURNS 30",
    "part": "BUSINESS",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Pokémon debuted on February 27, 1996, in Japan.",
+   "exampleWord": "debuted"
   },
   {
    "id": "development",
@@ -1233,7 +1479,9 @@
    "section": "POKÉMON TURNS 30",
    "part": "BUSINESS",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Barry Sams is the vice president of game development and community engagement at the Pokémon Company International.",
+   "exampleWord": "development"
   },
   {
    "id": "emphasize",
@@ -1242,7 +1490,9 @@
    "section": "POKÉMON TURNS 30",
    "part": "BUSINESS",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "\"I just practice and practice,\" he told Adam, emphasizing that all that practice is a lot of fun.",
+   "exampleWord": "emphasizing"
   },
   {
    "id": "engagement",
@@ -1251,7 +1501,9 @@
    "section": "POKÉMON TURNS 30",
    "part": "BUSINESS",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Barry Sams is the vice president of game development and community engagement at the Pokémon Company International.",
+   "exampleWord": "engagement"
   },
   {
    "id": "expansion",
@@ -1278,7 +1530,9 @@
    "section": "POKÉMON TURNS 30",
    "part": "BUSINESS",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The museum was founded by George Lucas, who created the Star Wars and Indiana Jones franchises.",
+   "exampleWord": "franchises"
   },
   {
    "id": "glossy",
@@ -1296,7 +1550,9 @@
    "section": "POKÉMON TURNS 30",
    "part": "BUSINESS",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Pokémon was launched in Japan in 1996.",
+   "exampleWord": "launched"
   },
   {
    "id": "media",
@@ -1323,7 +1579,9 @@
    "section": "POKÉMON TURNS 30",
    "part": "BUSINESS",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "In a press release, Lucas said the museum was \"created to honor humanity's stories and the artists who illustrate them.\"",
+   "exampleWord": "release"
   },
   {
    "id": "trading card game",
@@ -1332,7 +1590,9 @@
    "section": "POKÉMON TURNS 30",
    "part": "BUSINESS",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "They enjoy Pokémon's video games and apps, in-person events—and, of course, the popular Pokémon Trading Card Game (TCG).",
+   "exampleWord": "Trading Card Game"
   },
   {
    "id": "valuable",
@@ -1350,7 +1610,9 @@
    "section": "POKÉMON TURNS 30",
    "part": "BUSINESS",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Barry Sams is the vice president of game development and community engagement at the Pokémon Company International.",
+   "exampleWord": "vice president"
   },
   {
    "id": "action-adventure",
@@ -1359,7 +1621,9 @@
    "section": "8 QUESTIONS FOR AARON BLABEY",
    "part": "INTERVIEW",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "So there's an environmental message in the middle of a chaotic action-adventure story.",
+   "exampleWord": "action-adventure"
   },
   {
    "id": "author",
@@ -1368,7 +1632,9 @@
    "section": "8 QUESTIONS FOR AARON BLABEY",
    "part": "INTERVIEW",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "TFK Kid Reporter Shaiyar Dhillon spoke with the author.",
+   "exampleWord": "author"
   },
   {
    "id": "axolotl",
@@ -1377,7 +1643,9 @@
    "section": "8 QUESTIONS FOR AARON BLABEY",
    "part": "INTERVIEW",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The book is about a kid who gets a pet axolotl.",
+   "exampleWord": "axolotl"
   },
   {
    "id": "chaotic",
@@ -1386,7 +1654,9 @@
    "section": "8 QUESTIONS FOR AARON BLABEY",
    "part": "INTERVIEW",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "So there's an environmental message in the middle of a chaotic action-adventure story.",
+   "exampleWord": "chaotic"
   },
   {
    "id": "character",
@@ -1395,7 +1665,9 @@
    "section": "8 QUESTIONS FOR AARON BLABEY",
    "part": "INTERVIEW",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Is there a character based on your cat, Maude?",
+   "exampleWord": "character"
   },
   {
    "id": "dastardly",
@@ -1413,7 +1685,9 @@
    "section": "8 QUESTIONS FOR AARON BLABEY",
    "part": "INTERVIEW",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "They're talking to all of us without our knowing and getting us to make terrible ecological choices to destroy our planet.",
+   "exampleWord": "destroy"
   },
   {
    "id": "ecological",
@@ -1422,7 +1696,9 @@
    "section": "8 QUESTIONS FOR AARON BLABEY",
    "part": "INTERVIEW",
    "page": "8",
-   "powerWord": true
+   "powerWord": true,
+   "example": "They're talking to all of us without our knowing and getting us to make terrible ecological choices to destroy our planet.",
+   "exampleWord": "ecological"
   },
   {
    "id": "environmental",
@@ -1431,7 +1707,9 @@
    "section": "8 QUESTIONS FOR AARON BLABEY",
    "part": "INTERVIEW",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "So there's an environmental message in the middle of a chaotic action-adventure story.",
+   "exampleWord": "environmental"
   },
   {
    "id": "frankly",
@@ -1449,7 +1727,9 @@
    "section": "8 QUESTIONS FOR AARON BLABEY",
    "part": "INTERVIEW",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "It's really gross.",
+   "exampleWord": "gross"
   },
   {
    "id": "humor",
@@ -1458,7 +1738,9 @@
    "section": "8 QUESTIONS FOR AARON BLABEY",
    "part": "INTERVIEW",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "You use humor.",
+   "exampleWord": "humor"
   },
   {
    "id": "inspire",
@@ -1467,7 +1749,9 @@
    "section": "8 QUESTIONS FOR AARON BLABEY",
    "part": "INTERVIEW",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Maude inspired her own series, Cat on the Run.",
+   "exampleWord": "inspired"
   },
   {
    "id": "intergalactic",
@@ -1476,7 +1760,9 @@
    "section": "8 QUESTIONS FOR AARON BLABEY",
    "part": "INTERVIEW",
    "page": "8",
-   "powerWord": true
+   "powerWord": true,
+   "example": "They're actually part of an intergalactic game show.",
+   "exampleWord": "intergalactic"
   },
   {
    "id": "middle-grade",
@@ -1485,7 +1771,9 @@
    "section": "8 QUESTIONS FOR AARON BLABEY",
    "part": "INTERVIEW",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "And I have another middle-grade series that I'm looking forward to, called the Awfuls.",
+   "exampleWord": "middle-grade"
   },
   {
    "id": "Pomeranian",
@@ -1503,7 +1791,9 @@
    "section": "8 QUESTIONS FOR AARON BLABEY",
    "part": "INTERVIEW",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "I had a series called Pig the Pug for little kids.",
+   "exampleWord": "Pug"
   },
   {
    "id": "spy",
@@ -1512,7 +1802,9 @@
    "section": "8 QUESTIONS FOR AARON BLABEY",
    "part": "INTERVIEW",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "How did you think up the idea of pets that spy?",
+   "exampleWord": "spy"
   },
   {
    "id": "studio",
@@ -1521,7 +1813,9 @@
    "section": "8 QUESTIONS FOR AARON BLABEY",
    "part": "INTERVIEW",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "I have a sign in my studio that says \"Don't be boring.\"",
+   "exampleWord": "studio"
   },
   {
    "id": "theme",
@@ -1530,7 +1824,9 @@
    "section": "8 QUESTIONS FOR AARON BLABEY",
    "part": "INTERVIEW",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "What are the book's themes?",
+   "exampleWord": "themes"
   }
  ]
 }

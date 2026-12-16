@@ -9,7 +9,9 @@
    "section": "MIDTERM ELECTIONS",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "\"It is the top issue among voters\" of both parties, the survey authors write.",
+   "exampleWord": "authors"
   },
   {
    "id": "ballot",
@@ -18,7 +20,9 @@
    "section": "MIDTERM ELECTIONS",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "All 435 seats in the House of Representatives are on the ballot.",
+   "exampleWord": "ballot"
   },
   {
    "id": "bill",
@@ -27,7 +31,9 @@
    "section": "MIDTERM ELECTIONS",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The party with the most seats in the House or Senate has an advantage when deciding which bills to consider and pass.",
+   "exampleWord": "bills"
   },
   {
    "id": "chamber",
@@ -36,7 +42,9 @@
    "section": "MIDTERM ELECTIONS",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Republicans now control both chambers of Congress.",
+   "exampleWord": "chambers"
   },
   {
    "id": "congressional",
@@ -54,7 +62,9 @@
    "section": "MIDTERM ELECTIONS",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Congress. This year, 470 seats in Congress are up for election.",
+   "exampleWord": "Congress"
   },
   {
    "id": "control",
@@ -63,7 +73,9 @@
    "section": "MIDTERM ELECTIONS",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Republicans now control both chambers of Congress.",
+   "exampleWord": "control"
   },
   {
    "id": "Democrat",
@@ -72,7 +84,9 @@
    "section": "MIDTERM ELECTIONS",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Democrats hope to change that.",
+   "exampleWord": "Democrats"
   },
   {
    "id": "determine",
@@ -81,7 +95,9 @@
    "section": "MIDTERM ELECTIONS",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The midterm results will help determine how much Congress supports his plans during his term's last two years.",
+   "exampleWord": "determine"
   },
   {
    "id": "eager",
@@ -90,7 +106,9 @@
    "section": "MIDTERM ELECTIONS",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Here's why the midterm elections are important, and why Americans are eager to cast their votes.",
+   "exampleWord": "eager"
   },
   {
    "id": "economic",
@@ -99,7 +117,9 @@
    "section": "MIDTERM ELECTIONS",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "An October Pew Research Center survey found that 84% of registered voters said economic issues are \"very important\" to how they cast their vote.",
+   "exampleWord": "economic"
   },
   {
    "id": "economy",
@@ -108,7 +128,9 @@
    "section": "MIDTERM ELECTIONS",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "According to polls, the biggest issue is the economy.",
+   "exampleWord": "economy"
   },
   {
    "id": "elect",
@@ -117,7 +139,9 @@
    "section": "MIDTERM ELECTIONS",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "They're held to elect members of the U.S.",
+   "exampleWord": "elect"
   },
   {
    "id": "election",
@@ -126,7 +150,9 @@
    "section": "MIDTERM ELECTIONS",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Election Day is November 3.",
+   "exampleWord": "Election"
   },
   {
    "id": "flexibility",
@@ -135,7 +161,9 @@
    "section": "MIDTERM ELECTIONS",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Early voting gives voters flexibility.",
+   "exampleWord": "flexibility"
   },
   {
    "id": "governor",
@@ -144,7 +172,9 @@
    "section": "MIDTERM ELECTIONS",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Voters in many states will choose governors and other state officials.",
+   "exampleWord": "governors"
   },
   {
    "id": "housing",
@@ -162,7 +192,9 @@
    "section": "MIDTERM ELECTIONS",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "They might also vote on local issues.",
+   "exampleWord": "issues"
   },
   {
    "id": "law",
@@ -180,7 +212,9 @@
    "section": "MIDTERM ELECTIONS",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "They might also vote on local issues.",
+   "exampleWord": "local"
   },
   {
    "id": "majority",
@@ -189,7 +223,9 @@
    "section": "MIDTERM ELECTIONS",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Midterm elections decide which political party has the majority in Congress.",
+   "exampleWord": "majority"
   },
   {
    "id": "midterm",
@@ -198,7 +234,9 @@
    "section": "MIDTERM ELECTIONS",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Here's why the midterm elections are important, and why Americans are eager to cast their votes.",
+   "exampleWord": "midterm"
   },
   {
    "id": "official",
@@ -207,7 +245,9 @@
    "section": "MIDTERM ELECTIONS",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Voters in many states will choose governors and other state officials.",
+   "exampleWord": "officials"
   },
   {
    "id": "party",
@@ -216,7 +256,9 @@
    "section": "MIDTERM ELECTIONS",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Midterm elections decide which political party has the majority in Congress.",
+   "exampleWord": "party"
   },
   {
    "id": "pass",
@@ -225,7 +267,9 @@
    "section": "MIDTERM ELECTIONS",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The party with the most seats in the House or Senate has an advantage when deciding which bills to consider and pass.",
+   "exampleWord": "pass"
   },
   {
    "id": "political",
@@ -234,7 +278,9 @@
    "section": "MIDTERM ELECTIONS",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Midterm elections decide which political party has the majority in Congress.",
+   "exampleWord": "political"
   },
   {
    "id": "polling place",
@@ -252,7 +298,9 @@
    "section": "MIDTERM ELECTIONS",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Presidential elections usually see more voters than midterms do.",
+   "exampleWord": "Presidential"
   },
   {
    "id": "publish",
@@ -261,7 +309,9 @@
    "section": "MIDTERM ELECTIONS",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Sisters Alone, which was published in September, is a tale of bravery and sisterhood.",
+   "exampleWord": "published"
   },
   {
    "id": "registered",
@@ -270,7 +320,9 @@
    "section": "MIDTERM ELECTIONS",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "An October Pew Research Center survey found that 84% of registered voters said economic issues are \"very important\" to how they cast their vote.",
+   "exampleWord": "registered"
   },
   {
    "id": "remaining",
@@ -279,7 +331,9 @@
    "section": "MIDTERM ELECTIONS",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "\"Without a safe and sustainable wildlife crossing, movement between these remaining areas of natural habitat is severely restricted,\" reads a statement on the state of California's website.",
+   "exampleWord": "remaining"
   },
   {
    "id": "Republican",
@@ -288,7 +342,9 @@
    "section": "MIDTERM ELECTIONS",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Republicans now control both chambers of Congress.",
+   "exampleWord": "Republicans"
   },
   {
    "id": "seat",
@@ -297,7 +353,9 @@
    "section": "MIDTERM ELECTIONS",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Congress. This year, 470 seats in Congress are up for election.",
+   "exampleWord": "seats"
   },
   {
    "id": "Senate",
@@ -306,7 +364,9 @@
    "section": "MIDTERM ELECTIONS",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "So are 35 of 100 Senate seats.",
+   "exampleWord": "Senate"
   },
   {
    "id": "state",
@@ -315,7 +375,9 @@
    "section": "MIDTERM ELECTIONS",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Voters in many states will choose governors and other state officials.",
+   "exampleWord": "states"
   },
   {
    "id": "support",
@@ -324,7 +386,9 @@
    "section": "MIDTERM ELECTIONS",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The midterm results will help determine how much Congress supports his plans during his term's last two years.",
+   "exampleWord": "supports"
   },
   {
    "id": "survey",
@@ -333,7 +397,9 @@
    "section": "MIDTERM ELECTIONS",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "An October Pew Research Center survey found that 84% of registered voters said economic issues are \"very important\" to how they cast their vote.",
+   "exampleWord": "survey"
   },
   {
    "id": "term",
@@ -342,7 +408,9 @@
    "section": "MIDTERM ELECTIONS",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Midterms are held almost halfway through a president's term.",
+   "exampleWord": "term"
   },
   {
    "id": "turnout",
@@ -351,7 +419,9 @@
    "section": "MIDTERM ELECTIONS",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "In the 2022 midterms, voter turnout reached about 46%.",
+   "exampleWord": "turnout"
   },
   {
    "id": "typically",
@@ -369,7 +439,9 @@
    "section": "MIDTERM ELECTIONS",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Voters in many states will choose governors and other state officials.",
+   "exampleWord": "Voters"
   },
   {
    "id": "discover",
@@ -378,7 +450,9 @@
    "section": "OLD BONES",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "A newly discovered dinosaur called Invictibellatrix amberina feasts in this illustration, based on a fossil.",
+   "exampleWord": "discovered"
   },
   {
    "id": "feast",
@@ -387,7 +461,9 @@
    "section": "OLD BONES",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "A newly discovered dinosaur called Invictibellatrix amberina feasts in this illustration, based on a fossil.",
+   "exampleWord": "feasts"
   },
   {
    "id": "fossil",
@@ -396,7 +472,9 @@
    "section": "OLD BONES",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "A newly discovered dinosaur called Invictibellatrix amberina feasts in this illustration, based on a fossil.",
+   "exampleWord": "fossil"
   },
   {
    "id": "illustration",
@@ -405,7 +483,9 @@
    "section": "OLD BONES",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "A newly discovered dinosaur called Invictibellatrix amberina feasts in this illustration, based on a fossil.",
+   "exampleWord": "illustration"
   },
   {
    "id": "introduce",
@@ -414,7 +494,9 @@
    "section": "OLD BONES",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The dino was introduced in an October 14 study.",
+   "exampleWord": "introduced"
   },
   {
    "id": "newly",
@@ -423,7 +505,9 @@
    "section": "OLD BONES",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "A newly discovered dinosaur called Invictibellatrix amberina feasts in this illustration, based on a fossil.",
+   "exampleWord": "newly"
   },
   {
    "id": "study",
@@ -432,7 +516,9 @@
    "section": "OLD BONES",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The dino was introduced in an October 14 study.",
+   "exampleWord": "study"
   },
   {
    "id": "announce",
@@ -450,7 +536,9 @@
    "section": "NOBELS ANNOUNCED",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The winners, called laureates, were recognized for contributions to fields such as chemistry, literature, and medicine.",
+   "exampleWord": "chemistry"
   },
   {
    "id": "committee",
@@ -459,7 +547,9 @@
    "section": "NOBELS ANNOUNCED",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "In a press release, the Nobel committee said Pillay \"brought hope to the victims of violence and conflict.\"",
+   "exampleWord": "committee"
   },
   {
    "id": "conflict",
@@ -468,7 +558,9 @@
    "section": "NOBELS ANNOUNCED",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "In a press release, the Nobel committee said Pillay \"brought hope to the victims of violence and conflict.\"",
+   "exampleWord": "conflict"
   },
   {
    "id": "contribution",
@@ -477,7 +569,9 @@
    "section": "NOBELS ANNOUNCED",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The winners, called laureates, were recognized for contributions to fields such as chemistry, literature, and medicine.",
+   "exampleWord": "contributions"
   },
   {
    "id": "field",
@@ -486,7 +580,9 @@
    "section": "NOBELS ANNOUNCED",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The winners, called laureates, were recognized for contributions to fields such as chemistry, literature, and medicine.",
+   "exampleWord": "fields"
   },
   {
    "id": "honor",
@@ -495,7 +591,9 @@
    "section": "NOBELS ANNOUNCED",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The Nobel Peace Prize honors people who have promoted peace.",
+   "exampleWord": "honors"
   },
   {
    "id": "judge",
@@ -504,7 +602,9 @@
    "section": "NOBELS ANNOUNCED",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "This year, it went to Navanethem Pillay, a judge from South Africa.",
+   "exampleWord": "judge"
   },
   {
    "id": "laureate",
@@ -513,7 +613,9 @@
    "section": "NOBELS ANNOUNCED",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The winners, called laureates, were recognized for contributions to fields such as chemistry, literature, and medicine.",
+   "exampleWord": "laureates"
   },
   {
    "id": "literature",
@@ -522,7 +624,9 @@
    "section": "NOBELS ANNOUNCED",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The winners, called laureates, were recognized for contributions to fields such as chemistry, literature, and medicine.",
+   "exampleWord": "literature"
   },
   {
    "id": "medicine",
@@ -531,7 +635,9 @@
    "section": "NOBELS ANNOUNCED",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The winners, called laureates, were recognized for contributions to fields such as chemistry, literature, and medicine.",
+   "exampleWord": "medicine"
   },
   {
    "id": "press release",
@@ -540,7 +646,9 @@
    "section": "NOBELS ANNOUNCED",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "In a press release, the Nobel committee said Pillay \"brought hope to the victims of violence and conflict.\"",
+   "exampleWord": "press release"
   },
   {
    "id": "promote",
@@ -549,7 +657,9 @@
    "section": "NOBELS ANNOUNCED",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The Nobel Peace Prize honors people who have promoted peace.",
+   "exampleWord": "promoted"
   },
   {
    "id": "victim",
@@ -558,7 +668,9 @@
    "section": "NOBELS ANNOUNCED",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "In a press release, the Nobel committee said Pillay \"brought hope to the victims of violence and conflict.\"",
+   "exampleWord": "victims"
   },
   {
    "id": "violence",
@@ -567,7 +679,9 @@
    "section": "NOBELS ANNOUNCED",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "In a press release, the Nobel committee said Pillay \"brought hope to the victims of violence and conflict.\"",
+   "exampleWord": "violence"
   },
   {
    "id": "achievement",
@@ -576,7 +690,9 @@
    "section": "STARSHIP IN ORBIT",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Despite the mishap, NASA administrator Jared Isaacman congratulated SpaceX on its \"inspirational\" achievement.",
+   "exampleWord": "achievement"
   },
   {
    "id": "administrator",
@@ -585,7 +701,9 @@
    "section": "STARSHIP IN ORBIT",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Despite the mishap, NASA administrator Jared Isaacman congratulated SpaceX on its \"inspirational\" achievement.",
+   "exampleWord": "administrator"
   },
   {
    "id": "congratulate",
@@ -594,7 +712,9 @@
    "section": "STARSHIP IN ORBIT",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Despite the mishap, NASA administrator Jared Isaacman congratulated SpaceX on its \"inspirational\" achievement.",
+   "exampleWord": "congratulated"
   },
   {
    "id": "despite",
@@ -603,7 +723,9 @@
    "section": "STARSHIP IN ORBIT",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Despite the mishap, NASA administrator Jared Isaacman congratulated SpaceX on its \"inspirational\" achievement.",
+   "exampleWord": "Despite"
   },
   {
    "id": "engine",
@@ -612,7 +734,9 @@
    "section": "STARSHIP IN ORBIT",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "An engine problem prompted leaders to end the planned 10-hour mission early.",
+   "exampleWord": "engine"
   },
   {
    "id": "inspirational",
@@ -621,7 +745,9 @@
    "section": "STARSHIP IN ORBIT",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Despite the mishap, NASA administrator Jared Isaacman congratulated SpaceX on its \"inspirational\" achievement.",
+   "exampleWord": "inspirational"
   },
   {
    "id": "liftoff",
@@ -630,7 +756,9 @@
    "section": "STARSHIP IN ORBIT",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "About three hours after liftoff, Starship splashed down in the Pacific Ocean, near Hawaii.",
+   "exampleWord": "liftoff"
   },
   {
    "id": "milestone",
@@ -639,7 +767,9 @@
    "section": "STARSHIP IN ORBIT",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "SpaceX's Starship reached orbit for the first time on September 28, marking a milestone for the rocket.",
+   "exampleWord": "milestone"
   },
   {
    "id": "mishap",
@@ -648,7 +778,9 @@
    "section": "STARSHIP IN ORBIT",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Despite the mishap, NASA administrator Jared Isaacman congratulated SpaceX on its \"inspirational\" achievement.",
+   "exampleWord": "mishap"
   },
   {
    "id": "mission",
@@ -657,7 +789,9 @@
    "section": "STARSHIP IN ORBIT",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "An engine problem prompted leaders to end the planned 10-hour mission early.",
+   "exampleWord": "mission"
   },
   {
    "id": "orbit",
@@ -666,7 +800,9 @@
    "section": "STARSHIP IN ORBIT",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "SpaceX's Starship reached orbit for the first time on September 28, marking a milestone for the rocket.",
+   "exampleWord": "orbit"
   },
   {
    "id": "prompt",
@@ -675,7 +811,9 @@
    "section": "STARSHIP IN ORBIT",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "An engine problem prompted leaders to end the planned 10-hour mission early.",
+   "exampleWord": "prompted"
   },
   {
    "id": "release",
@@ -684,7 +822,9 @@
    "section": "STARSHIP IN ORBIT",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "While in orbit, it released 26 Starlink satellites, which provide Internet service.",
+   "exampleWord": "released"
   },
   {
    "id": "satellite",
@@ -693,7 +833,9 @@
    "section": "STARSHIP IN ORBIT",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "While in orbit, it released 26 Starlink satellites, which provide Internet service.",
+   "exampleWord": "satellites"
   },
   {
    "id": "bobcat",
@@ -702,7 +844,9 @@
    "section": "Photos",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Other cat species, such as bobcats, will use the bridge too.",
+   "exampleWord": "bobcats"
   },
   {
    "id": "bridge",
@@ -711,7 +855,9 @@
    "section": "Photos",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Mountain lions will see separate parts of their habitat reconnected by the new bridge.",
+   "exampleWord": "bridge"
   },
   {
    "id": "capture",
@@ -720,7 +866,9 @@
    "section": "Photos",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "This view captured on August 23 shows the bridge from above, covered in soil and native plants.",
+   "exampleWord": "captured"
   },
   {
    "id": "crossing",
@@ -729,7 +877,9 @@
    "section": "Photos",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "A work in progress for more than four years, the crossing nears its final stage.",
+   "exampleWord": "crossing"
   },
   {
    "id": "final",
@@ -738,7 +888,9 @@
    "section": "Photos",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "A work in progress for more than four years, the crossing nears its final stage.",
+   "exampleWord": "final"
   },
   {
    "id": "gather",
@@ -747,7 +899,9 @@
    "section": "Photos",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Reporters gather at the site of the crossing on April 22.",
+   "exampleWord": "gather"
   },
   {
    "id": "habitat",
@@ -756,7 +910,9 @@
    "section": "Photos",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Mountain lions will see separate parts of their habitat reconnected by the new bridge.",
+   "exampleWord": "habitat"
   },
   {
    "id": "native",
@@ -765,7 +921,9 @@
    "section": "Photos",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "This view captured on August 23 shows the bridge from above, covered in soil and native plants.",
+   "exampleWord": "native"
   },
   {
    "id": "reconnect",
@@ -774,7 +932,9 @@
    "section": "Photos",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Mountain lions will see separate parts of their habitat reconnected by the new bridge.",
+   "exampleWord": "reconnected"
   },
   {
    "id": "reporter",
@@ -783,7 +943,9 @@
    "section": "Photos",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Reporters gather at the site of the crossing on April 22.",
+   "exampleWord": "Reporters"
   },
   {
    "id": "separate",
@@ -792,7 +954,9 @@
    "section": "Photos",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Mountain lions will see separate parts of their habitat reconnected by the new bridge.",
+   "exampleWord": "separate"
   },
   {
    "id": "site",
@@ -801,7 +965,9 @@
    "section": "Photos",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Reporters gather at the site of the crossing on April 22.",
+   "exampleWord": "site"
   },
   {
    "id": "soil",
@@ -810,7 +976,9 @@
    "section": "Photos",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "This view captured on August 23 shows the bridge from above, covered in soil and native plants.",
+   "exampleWord": "soil"
   },
   {
    "id": "species",
@@ -819,7 +987,9 @@
    "section": "Photos",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Other cat species, such as bobcats, will use the bridge too.",
+   "exampleWord": "species"
   },
   {
    "id": "stage",
@@ -828,7 +998,9 @@
    "section": "Photos",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "A work in progress for more than four years, the crossing nears its final stage.",
+   "exampleWord": "stage"
   },
   {
    "id": "wildlife",
@@ -837,7 +1009,9 @@
    "section": "Photos",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "After more than four years of construction, the Wallis Annenberg Wildlife Crossing is nearly complete.",
+   "exampleWord": "Wildlife"
   },
   {
    "id": "adaptable",
@@ -846,7 +1020,9 @@
    "section": "WILDLIFE CROSSING",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "\"Wildlife is often more curious and adaptable than we expect,\" Riley says.",
+   "exampleWord": "adaptable"
   },
   {
    "id": "barrier",
@@ -855,7 +1031,9 @@
    "section": "WILDLIFE CROSSING",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Sikich told TIME for Kids that the 101 freeway \"is a major barrier\" for the lions.",
+   "exampleWord": "barrier"
   },
   {
    "id": "biologist",
@@ -864,7 +1042,9 @@
    "section": "WILDLIFE CROSSING",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": true
+   "powerWord": true,
+   "example": "Jeff Sikich is a wildlife biologist.",
+   "exampleWord": "biologist"
   },
   {
    "id": "bobcat~2",
@@ -873,7 +1053,9 @@
    "section": "WILDLIFE CROSSING",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Other cat species, such as bobcats, will use the bridge too.",
+   "exampleWord": "bobcats"
   },
   {
    "id": "campaign",
@@ -882,7 +1064,9 @@
    "section": "WILDLIFE CROSSING",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "She helped lead the campaign to build the crossing.",
+   "exampleWord": "campaign"
   },
   {
    "id": "collar",
@@ -891,7 +1075,9 @@
    "section": "WILDLIFE CROSSING",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Scientists will use remote cameras and tracking collars to see what animals show up.",
+   "exampleWord": "collars"
   },
   {
    "id": "construction",
@@ -900,7 +1086,9 @@
    "section": "WILDLIFE CROSSING",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Construction of the bridge began more than four years ago.",
+   "exampleWord": "Construction"
   },
   {
    "id": "coyote",
@@ -909,7 +1097,9 @@
    "section": "WILDLIFE CROSSING",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Coyotes, foxes, and other animals will safely make their way across.",
+   "exampleWord": "Coyotes"
   },
   {
    "id": "crossing~2",
@@ -918,7 +1108,9 @@
    "section": "WILDLIFE CROSSING",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The Wallis Annenberg Wildlife Crossing will open on December 2.",
+   "exampleWord": "Crossing"
   },
   {
    "id": "curious",
@@ -927,7 +1119,9 @@
    "section": "WILDLIFE CROSSING",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "\"Wildlife is often more curious and adaptable than we expect,\" Riley says.",
+   "exampleWord": "curious"
   },
   {
    "id": "discover~2",
@@ -936,7 +1130,9 @@
    "section": "WILDLIFE CROSSING",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "A newly discovered dinosaur called Invictibellatrix amberina feasts in this illustration, based on a fossil.",
+   "exampleWord": "discovered"
   },
   {
    "id": "encounter",
@@ -945,7 +1141,9 @@
    "section": "WILDLIFE CROSSING",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "When animal groups remain apart for a long time, they encounter problems.",
+   "exampleWord": "encounter"
   },
   {
    "id": "entire",
@@ -954,7 +1152,9 @@
    "section": "WILDLIFE CROSSING",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The entire population gets weaker.",
+   "exampleWord": "entire"
   },
   {
    "id": "essentially",
@@ -963,7 +1163,9 @@
    "section": "WILDLIFE CROSSING",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "\"Wildlife within the Santa Monica Mountains is essentially trapped.\"",
+   "exampleWord": "essentially"
   },
   {
    "id": "eventually",
@@ -981,7 +1183,9 @@
    "section": "WILDLIFE CROSSING",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Beth Pratt works for the National Wildlife Federation.",
+   "exampleWord": "Federation"
   },
   {
    "id": "freeway",
@@ -990,7 +1194,9 @@
    "section": "WILDLIFE CROSSING",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Freeways are a problem for wild animals.",
+   "exampleWord": "Freeways"
   },
   {
    "id": "habitat~2",
@@ -999,7 +1205,9 @@
    "section": "WILDLIFE CROSSING",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Mountain lions will see separate parts of their habitat reconnected by the new bridge.",
+   "exampleWord": "habitat"
   },
   {
    "id": "hardship",
@@ -1017,7 +1225,9 @@
    "section": "WILDLIFE CROSSING",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "\"Lizards, insects, and small mammals might even make their homes on or near the crossing as the native plants grow.\"",
+   "exampleWord": "insects"
   },
   {
    "id": "investigate",
@@ -1026,7 +1236,9 @@
    "section": "WILDLIFE CROSSING",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "But the lizard was already investigating.",
+   "exampleWord": "investigating"
   },
   {
    "id": "inviting",
@@ -1044,7 +1256,9 @@
    "section": "WILDLIFE CROSSING",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "\"Lizards, insects, and small mammals might even make their homes on or near the crossing as the native plants grow.\"",
+   "exampleWord": "Lizards"
   },
   {
    "id": "mammal",
@@ -1053,7 +1267,9 @@
    "section": "WILDLIFE CROSSING",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "\"Lizards, insects, and small mammals might even make their homes on or near the crossing as the native plants grow.\"",
+   "exampleWord": "mammals"
   },
   {
    "id": "mate",
@@ -1062,7 +1278,9 @@
    "section": "WILDLIFE CROSSING",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "For example, Sikich says, the mountain lions \"have fewer opportunities to find mates from other areas.\"",
+   "exampleWord": "mates"
   },
   {
    "id": "movement",
@@ -1071,7 +1289,9 @@
    "section": "WILDLIFE CROSSING",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "\"Without a safe and sustainable wildlife crossing, movement between these remaining areas of natural habitat is severely restricted,\" reads a statement on the state of California's website.",
+   "exampleWord": "movement"
   },
   {
    "id": "native~2",
@@ -1080,7 +1300,9 @@
    "section": "WILDLIFE CROSSING",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "This view captured on August 23 shows the bridge from above, covered in soil and native plants.",
+   "exampleWord": "native"
   },
   {
    "id": "officially",
@@ -1098,7 +1320,9 @@
    "section": "WILDLIFE CROSSING",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "For example, Sikich says, the mountain lions \"have fewer opportunities to find mates from other areas.\"",
+   "exampleWord": "opportunities"
   },
   {
    "id": "pile",
@@ -1107,7 +1331,9 @@
    "section": "WILDLIFE CROSSING",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Small rock piles provide hiding places.",
+   "exampleWord": "piles"
   },
   {
    "id": "population",
@@ -1116,7 +1342,9 @@
    "section": "WILDLIFE CROSSING",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The entire population gets weaker.",
+   "exampleWord": "population"
   },
   {
    "id": "recreation",
@@ -1125,7 +1353,9 @@
    "section": "WILDLIFE CROSSING",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "He works for the Santa Monica Mountains National Recreation Area.",
+   "exampleWord": "Recreation"
   },
   {
    "id": "remote",
@@ -1134,7 +1364,9 @@
    "section": "WILDLIFE CROSSING",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Scientists will use remote cameras and tracking collars to see what animals show up.",
+   "exampleWord": "remote"
   },
   {
    "id": "restrict",
@@ -1143,7 +1375,9 @@
    "section": "WILDLIFE CROSSING",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "\"Without a safe and sustainable wildlife crossing, movement between these remaining areas of natural habitat is severely restricted,\" reads a statement on the state of California's website.",
+   "exampleWord": "restricted"
   },
   {
    "id": "scramble",
@@ -1170,7 +1404,9 @@
    "section": "WILDLIFE CROSSING",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Mountain lions will see separate parts of their habitat reconnected by the new bridge.",
+   "exampleWord": "separate"
   },
   {
    "id": "severely",
@@ -1179,7 +1415,9 @@
    "section": "WILDLIFE CROSSING",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "\"Without a safe and sustainable wildlife crossing, movement between these remaining areas of natural habitat is severely restricted,\" reads a statement on the state of California's website.",
+   "exampleWord": "severely"
   },
   {
    "id": "soil~2",
@@ -1188,7 +1426,9 @@
    "section": "WILDLIFE CROSSING",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "This view captured on August 23 shows the bridge from above, covered in soil and native plants.",
+   "exampleWord": "soil"
   },
   {
    "id": "species~2",
@@ -1197,7 +1437,9 @@
    "section": "WILDLIFE CROSSING",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Other cat species, such as bobcats, will use the bridge too.",
+   "exampleWord": "species"
   },
   {
    "id": "split",
@@ -1206,7 +1448,9 @@
    "section": "WILDLIFE CROSSING",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "They split habitats.",
+   "exampleWord": "split"
   },
   {
    "id": "statement",
@@ -1215,7 +1459,9 @@
    "section": "WILDLIFE CROSSING",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "\"Without a safe and sustainable wildlife crossing, movement between these remaining areas of natural habitat is severely restricted,\" reads a statement on the state of California's website.",
+   "exampleWord": "statement"
   },
   {
    "id": "structure",
@@ -1233,7 +1479,9 @@
    "section": "WILDLIFE CROSSING",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": true
+   "powerWord": true,
+   "example": "\"Without a safe and sustainable wildlife crossing, movement between these remaining areas of natural habitat is severely restricted,\" reads a statement on the state of California's website.",
+   "exampleWord": "sustainable"
   },
   {
    "id": "track",
@@ -1242,7 +1490,9 @@
    "section": "WILDLIFE CROSSING",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Scientists will use remote cameras and tracking collars to see what animals show up.",
+   "exampleWord": "tracking"
   },
   {
    "id": "trap",
@@ -1251,7 +1501,9 @@
    "section": "WILDLIFE CROSSING",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "\"Wildlife within the Santa Monica Mountains is essentially trapped.\"",
+   "exampleWord": "trapped"
   },
   {
    "id": "wildlife~2",
@@ -1260,7 +1512,9 @@
    "section": "WILDLIFE CROSSING",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The world's largest wildlife bridge will open in California next month.",
+   "exampleWord": "wildlife"
   },
   {
    "id": "ambassador",
@@ -1269,7 +1523,9 @@
    "section": "REMEMBERING P-22",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Jeff Sikich has called P-22 an \"important ambassador for urban wildlife.\"",
+   "exampleWord": "ambassador"
   },
   {
    "id": "challenge",
@@ -1278,7 +1534,9 @@
    "section": "REMEMBERING P-22",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "P-22 showed how a big cat might manage to live in a busy city, despite the many challenges.",
+   "exampleWord": "challenges"
   },
   {
    "id": "decade",
@@ -1287,7 +1545,9 @@
    "section": "REMEMBERING P-22",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "For a decade, scientists tracked and studied him.",
+   "exampleWord": "decade"
   },
   {
    "id": "despite~2",
@@ -1296,7 +1556,9 @@
    "section": "REMEMBERING P-22",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "P-22 showed how a big cat might manage to live in a busy city, despite the many challenges.",
+   "exampleWord": "despite"
   },
   {
    "id": "gather~2",
@@ -1305,7 +1567,9 @@
    "section": "REMEMBERING P-22",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "People gathered for a memorial (left) in his honor in 2023.",
+   "exampleWord": "gathered"
   },
   {
    "id": "legacy",
@@ -1314,7 +1578,9 @@
    "section": "REMEMBERING P-22",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The new wildlife crossing is part of his legacy.",
+   "exampleWord": "legacy"
   },
   {
    "id": "memorial",
@@ -1323,7 +1589,9 @@
    "section": "REMEMBERING P-22",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "People gathered for a memorial (left) in his honor in 2023.",
+   "exampleWord": "memorial"
   },
   {
    "id": "track~2",
@@ -1332,7 +1600,9 @@
    "section": "REMEMBERING P-22",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "For a decade, scientists tracked and studied him.",
+   "exampleWord": "tracked"
   },
   {
    "id": "urban",
@@ -1341,7 +1611,9 @@
    "section": "REMEMBERING P-22",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Jeff Sikich has called P-22 an \"important ambassador for urban wildlife.\"",
+   "exampleWord": "urban"
   },
   {
    "id": "wildlife~3",
@@ -1350,7 +1622,9 @@
    "section": "REMEMBERING P-22",
    "part": "COVER STORY / ENVIRONMENT",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Jeff Sikich has called P-22 an \"important ambassador for urban wildlife.\"",
+   "exampleWord": "wildlife"
   },
   {
    "id": "analog",
@@ -1359,7 +1633,9 @@
    "section": "PRACTICE MISSION",
    "part": "SPACE",
    "page": "6",
-   "powerWord": true
+   "powerWord": true,
+   "example": "This \"sandbox\" section of the analog facility will let participants practice walking on a simulated Mars surface.",
+   "exampleWord": "analog"
   },
   {
    "id": "astronaut",
@@ -1368,7 +1644,9 @@
    "section": "PRACTICE MISSION",
    "part": "SPACE",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The simulation will give NASA data to help astronauts \"be healthy, be happy, and be successful\" on future missions, Whiting says.",
+   "exampleWord": "astronauts"
   },
   {
    "id": "communication",
@@ -1377,7 +1655,9 @@
    "section": "PRACTICE MISSION",
    "part": "SPACE",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "They'll face communication delays.",
+   "exampleWord": "communication"
   },
   {
    "id": "data",
@@ -1386,7 +1666,9 @@
    "section": "PRACTICE MISSION",
    "part": "SPACE",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The simulation will give NASA data to help astronauts \"be healthy, be happy, and be successful\" on future missions, Whiting says.",
+   "exampleWord": "data"
   },
   {
    "id": "deep-space",
@@ -1395,7 +1677,9 @@
    "section": "PRACTICE MISSION",
    "part": "SPACE",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "It will help NASA understand what astronauts might go through during deep-space travel or while living on Mars.",
+   "exampleWord": "deep-space"
   },
   {
    "id": "delay",
@@ -1404,7 +1688,9 @@
    "section": "PRACTICE MISSION",
    "part": "SPACE",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "They'll face communication delays.",
+   "exampleWord": "delays"
   },
   {
    "id": "develop",
@@ -1413,7 +1699,9 @@
    "section": "PRACTICE MISSION",
    "part": "SPACE",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "\"We want to develop permanent habitation on the moon, and learn how to do that really well,\" Whiting says.",
+   "exampleWord": "develop"
   },
   {
    "id": "emergency",
@@ -1422,7 +1710,9 @@
    "section": "PRACTICE MISSION",
    "part": "SPACE",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "On a real Mars mission, for example, it would be hard for NASA to send help in an emergency.",
+   "exampleWord": "emergency"
   },
   {
    "id": "entirely",
@@ -1431,7 +1721,9 @@
    "section": "PRACTICE MISSION",
    "part": "SPACE",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The catch? It'll take place entirely on Earth.",
+   "exampleWord": "entirely"
   },
   {
    "id": "exploration",
@@ -1440,7 +1732,9 @@
    "section": "PRACTICE MISSION",
    "part": "SPACE",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "It's called the Moon and Mars Exploration Analog.",
+   "exampleWord": "Exploration"
   },
   {
    "id": "facility",
@@ -1449,7 +1743,9 @@
    "section": "PRACTICE MISSION",
    "part": "SPACE",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "They'll live in two facilities.",
+   "exampleWord": "facilities"
   },
   {
    "id": "habitat~3",
@@ -1458,7 +1754,9 @@
    "section": "PRACTICE MISSION",
    "part": "SPACE",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The other is modeled after a Mars habitat.",
+   "exampleWord": "habitat"
   },
   {
    "id": "habitation",
@@ -1467,7 +1765,9 @@
    "section": "PRACTICE MISSION",
    "part": "SPACE",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "\"We want to develop permanent habitation on the moon, and learn how to do that really well,\" Whiting says.",
+   "exampleWord": "habitation"
   },
   {
    "id": "interior",
@@ -1476,7 +1776,9 @@
    "section": "PRACTICE MISSION",
    "part": "SPACE",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "One looks like the interior of a spacecraft.",
+   "exampleWord": "interior"
   },
   {
    "id": "mission~2",
@@ -1485,7 +1787,9 @@
    "section": "PRACTICE MISSION",
    "part": "SPACE",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "NASA is seeking four volunteers for a yearlong mission.",
+   "exampleWord": "mission"
   },
   {
    "id": "multiple",
@@ -1494,7 +1798,9 @@
    "section": "PRACTICE MISSION",
    "part": "SPACE",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "A NASA press release says this mission will simulate \"multiple parts of a moon or Mars mission.\"",
+   "exampleWord": "multiple"
   },
   {
    "id": "participant",
@@ -1503,7 +1809,9 @@
    "section": "PRACTICE MISSION",
    "part": "SPACE",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The four participants will live in the facilities.",
+   "exampleWord": "participants"
   },
   {
    "id": "permanent",
@@ -1512,7 +1820,9 @@
    "section": "PRACTICE MISSION",
    "part": "SPACE",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "\"We want to develop permanent habitation on the moon, and learn how to do that really well,\" Whiting says.",
+   "exampleWord": "permanent"
   },
   {
    "id": "pretend",
@@ -1521,7 +1831,9 @@
    "section": "PRACTICE MISSION",
    "part": "SPACE",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Or to pretend to go to Mars, at least?",
+   "exampleWord": "pretend"
   },
   {
    "id": "recruit",
@@ -1530,7 +1842,9 @@
    "section": "PRACTICE MISSION",
    "part": "SPACE",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Recruits will go to the Johnson Space Center.",
+   "exampleWord": "Recruits"
   },
   {
    "id": "seek",
@@ -1539,7 +1853,9 @@
    "section": "PRACTICE MISSION",
    "part": "SPACE",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "NASA is seeking four volunteers for a yearlong mission.",
+   "exampleWord": "seeking"
   },
   {
    "id": "simulate",
@@ -1548,7 +1864,9 @@
    "section": "PRACTICE MISSION",
    "part": "SPACE",
    "page": "6",
-   "powerWord": true
+   "powerWord": true,
+   "example": "This \"sandbox\" section of the analog facility will let participants practice walking on a simulated Mars surface.",
+   "exampleWord": "simulated"
   },
   {
    "id": "spacecraft",
@@ -1557,7 +1875,9 @@
    "section": "PRACTICE MISSION",
    "part": "SPACE",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "One looks like the interior of a spacecraft.",
+   "exampleWord": "spacecraft"
   },
   {
    "id": "spacewalk",
@@ -1566,7 +1886,9 @@
    "section": "PRACTICE MISSION",
    "part": "SPACE",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "They'll go on virtual spacewalks.",
+   "exampleWord": "spacewalks"
   },
   {
    "id": "supplies",
@@ -1575,7 +1897,9 @@
    "section": "PRACTICE MISSION",
    "part": "SPACE",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "It would be hard to deliver supplies.",
+   "exampleWord": "supplies"
   },
   {
    "id": "virtual",
@@ -1584,7 +1908,9 @@
    "section": "PRACTICE MISSION",
    "part": "SPACE",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "They'll go on virtual spacewalks.",
+   "exampleWord": "virtual"
   },
   {
    "id": "volunteer",
@@ -1593,7 +1919,9 @@
    "section": "PRACTICE MISSION",
    "part": "SPACE",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "NASA is seeking four volunteers for a yearlong mission.",
+   "exampleWord": "volunteers"
   },
   {
    "id": "yearlong",
@@ -1602,7 +1930,9 @@
    "section": "PRACTICE MISSION",
    "part": "SPACE",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "NASA is seeking four volunteers for a yearlong mission.",
+   "exampleWord": "yearlong"
   },
   {
    "id": "accidental",
@@ -1620,7 +1950,9 @@
    "section": "Ask Angela",
    "part": "HEALTH",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The next time you meet, act normal.",
+   "exampleWord": "act"
   },
   {
    "id": "address",
@@ -1638,7 +1970,9 @@
    "section": "Ask Angela",
    "part": "HEALTH",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "How can I apologize?",
+   "exampleWord": "apologize"
   },
   {
    "id": "apology",
@@ -1647,7 +1981,9 @@
    "section": "Ask Angela",
    "part": "HEALTH",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Match your apology to the mistake.",
+   "exampleWord": "apology"
   },
   {
    "id": "assume",
@@ -1656,7 +1992,9 @@
    "section": "Ask Angela",
    "part": "HEALTH",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "I shouldn't have assumed.\"",
+   "exampleWord": "assumed"
   },
   {
    "id": "awkward",
@@ -1665,7 +2003,9 @@
    "section": "Ask Angela",
    "part": "HEALTH",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Q: I said something awkward at school.",
+   "exampleWord": "awkward"
   },
   {
    "id": "blunder",
@@ -1674,7 +2014,9 @@
    "section": "Ask Angela",
    "part": "HEALTH",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "For a minor blunder, one sincere apology is enough.",
+   "exampleWord": "blunder"
   },
   {
    "id": "consider",
@@ -1683,7 +2025,9 @@
    "section": "Ask Angela",
    "part": "HEALTH",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Pause and consider.",
+   "exampleWord": "consider"
   },
   {
    "id": "embarrassed",
@@ -1692,7 +2036,9 @@
    "section": "Ask Angela",
    "part": "HEALTH",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "I'm feeling embarrassed.",
+   "exampleWord": "embarrassed"
   },
   {
    "id": "embarrassment",
@@ -1701,7 +2047,9 @@
    "section": "Ask Angela",
    "part": "HEALTH",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "After saying something you regret, you might turn red with embarrassment.",
+   "exampleWord": "embarrassment"
   },
   {
    "id": "error",
@@ -1719,7 +2067,9 @@
    "section": "Ask Angela",
    "part": "HEALTH",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "I spoke with etiquette experts to learn how you can dig yourself out of an awkward situation—and when you should take a breath and let it go.",
+   "exampleWord": "etiquette"
   },
   {
    "id": "excuse",
@@ -1728,7 +2078,9 @@
    "section": "Ask Angela",
    "part": "HEALTH",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "People often try to defend or excuse an unfortunate remark, says Karina Schumann.",
+   "exampleWord": "excuse"
   },
   {
    "id": "expert",
@@ -1737,7 +2089,9 @@
    "section": "Ask Angela",
    "part": "HEALTH",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Angela Haupt connects with experts and shares their words of wisdom.",
+   "exampleWord": "experts"
   },
   {
    "id": "explanation",
@@ -1746,7 +2100,9 @@
    "section": "Ask Angela",
    "part": "HEALTH",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "An explanation can sometimes make what happened easier to understand, Schumann says.",
+   "exampleWord": "explanation"
   },
   {
    "id": "impact",
@@ -1755,7 +2111,9 @@
    "section": "Ask Angela",
    "part": "HEALTH",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Pause. Note the impact of what you said.",
+   "exampleWord": "impact"
   },
   {
    "id": "instantly",
@@ -1773,7 +2131,9 @@
    "section": "Ask Angela",
    "part": "HEALTH",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Sikich told TIME for Kids that the 101 freeway \"is a major barrier\" for the lions.",
+   "exampleWord": "major"
   },
   {
    "id": "minor",
@@ -1782,7 +2142,9 @@
    "section": "Ask Angela",
    "part": "HEALTH",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "For a minor blunder, one sincere apology is enough.",
+   "exampleWord": "minor"
   },
   {
    "id": "normal",
@@ -1791,7 +2153,9 @@
    "section": "Ask Angela",
    "part": "HEALTH",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The next time you meet, act normal.",
+   "exampleWord": "normal"
   },
   {
    "id": "pause",
@@ -1800,7 +2164,9 @@
    "section": "Ask Angela",
    "part": "HEALTH",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Pause and consider.",
+   "exampleWord": "Pause"
   },
   {
    "id": "phrase",
@@ -1818,7 +2184,9 @@
    "section": "Ask Angela",
    "part": "HEALTH",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "She's a psychologist.",
+   "exampleWord": "psychologist"
   },
   {
    "id": "reaction",
@@ -1836,7 +2204,9 @@
    "section": "Ask Angela",
    "part": "HEALTH",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "After saying something you regret, you might turn red with embarrassment.",
+   "exampleWord": "regret"
   },
   {
    "id": "remark",
@@ -1845,7 +2215,9 @@
    "section": "Ask Angela",
    "part": "HEALTH",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "People often try to defend or excuse an unfortunate remark, says Karina Schumann.",
+   "exampleWord": "remark"
   },
   {
    "id": "repeated",
@@ -1854,7 +2226,9 @@
    "section": "Ask Angela",
    "part": "HEALTH",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Resist making repeated apologies.",
+   "exampleWord": "repeated"
   },
   {
    "id": "resist",
@@ -1863,7 +2237,9 @@
    "section": "Ask Angela",
    "part": "HEALTH",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Resist making repeated apologies.",
+   "exampleWord": "Resist"
   },
   {
    "id": "sincere",
@@ -1872,7 +2248,9 @@
    "section": "Ask Angela",
    "part": "HEALTH",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "For a minor blunder, one sincere apology is enough.",
+   "exampleWord": "sincere"
   },
   {
    "id": "trigger",
@@ -1890,7 +2268,9 @@
    "section": "Ask Angela",
    "part": "HEALTH",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "People often try to defend or excuse an unfortunate remark, says Karina Schumann.",
+   "exampleWord": "unfortunate"
   },
   {
    "id": "wellness",
@@ -1899,7 +2279,9 @@
    "section": "Ask Angela",
    "part": "HEALTH",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Angela Haupt is a health and wellness editor at TIME.",
+   "exampleWord": "wellness"
   },
   {
    "id": "wisdom",
@@ -1908,7 +2290,9 @@
    "section": "Ask Angela",
    "part": "HEALTH",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Angela Haupt connects with experts and shares their words of wisdom.",
+   "exampleWord": "wisdom"
   },
   {
    "id": "adventure",
@@ -1917,7 +2301,9 @@
    "section": "THE CATS BACK",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The Cat and his Things are back, in a new time-traveling adventure based on the beloved Dr. Seuss books.",
+   "exampleWord": "adventure"
   },
   {
    "id": "attitude",
@@ -1926,7 +2312,9 @@
    "section": "THE CATS BACK",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "XOCHITL GOMEZ, who voices Gabby, told TFK Kid Reporter Bevy Lustig that she wanted to make Gabby fun, \"but also add a little attitude.\"",
+   "exampleWord": "attitude"
   },
   {
    "id": "beloved",
@@ -1935,7 +2323,9 @@
    "section": "THE CATS BACK",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The Cat and his Things are back, in a new time-traveling adventure based on the beloved Dr. Seuss books.",
+   "exampleWord": "beloved"
   },
   {
    "id": "classic",
@@ -1944,7 +2334,9 @@
    "section": "THE CATS BACK",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The result is a thrilling twist on a classic story.",
+   "exampleWord": "classic"
   },
   {
    "id": "embrace",
@@ -1953,7 +2345,9 @@
    "section": "THE CATS BACK",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "She has a harder time embracing their new home.",
+   "exampleWord": "embracing"
   },
   {
    "id": "energetic",
@@ -1962,7 +2356,9 @@
    "section": "THE CATS BACK",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "TIAGO MARTINEZ (left) voices Sebastian, who is a \"very positive, energetic kid,\" the actor told TFK Kid Reporter Adam Sadi.",
+   "exampleWord": "energetic"
   },
   {
    "id": "expanded",
@@ -1971,7 +2367,9 @@
    "section": "THE CATS BACK",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "With new characters and an expanded world, the movie \"has moments for everyone,\" Tiago says.",
+   "exampleWord": "expanded"
   },
   {
    "id": "mayhem",
@@ -1980,7 +2378,9 @@
    "section": "THE CATS BACK",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "He brings his signature mayhem.",
+   "exampleWord": "mayhem"
   },
   {
    "id": "positive",
@@ -1989,7 +2389,9 @@
    "section": "THE CATS BACK",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "TIAGO MARTINEZ (left) voices Sebastian, who is a \"very positive, energetic kid,\" the actor told TFK Kid Reporter Adam Sadi.",
+   "exampleWord": "positive"
   },
   {
    "id": "sibling",
@@ -1998,7 +2400,9 @@
    "section": "THE CATS BACK",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Siblings Gabby and Sebastian have moved to a new town with their mom.",
+   "exampleWord": "Siblings"
   },
   {
    "id": "signature",
@@ -2007,7 +2411,9 @@
    "section": "THE CATS BACK",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "He brings his signature mayhem.",
+   "exampleWord": "signature"
   },
   {
    "id": "theater",
@@ -2016,7 +2422,9 @@
    "section": "THE CATS BACK",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Things get way out of hand in The Cat in the Hat, in theaters now.",
+   "exampleWord": "theaters"
   },
   {
    "id": "thrilling",
@@ -2025,7 +2433,9 @@
    "section": "THE CATS BACK",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The result is a thrilling twist on a classic story.",
+   "exampleWord": "thrilling"
   },
   {
    "id": "time-traveling",
@@ -2034,7 +2444,9 @@
    "section": "THE CATS BACK",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The Cat and his Things are back, in a new time-traveling adventure based on the beloved Dr. Seuss books.",
+   "exampleWord": "time-traveling"
   },
   {
    "id": "twist",
@@ -2043,7 +2455,9 @@
    "section": "THE CATS BACK",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The result is a thrilling twist on a classic story.",
+   "exampleWord": "twist"
   },
   {
    "id": "voice",
@@ -2052,7 +2466,9 @@
    "section": "THE CATS BACK",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "TIAGO MARTINEZ (left) voices Sebastian, who is a \"very positive, energetic kid,\" the actor told TFK Kid Reporter Adam Sadi.",
+   "exampleWord": "voices"
   },
   {
    "id": "author~2",
@@ -2061,7 +2477,9 @@
    "section": "BRAVING THE STORM",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The book is about \"two sisters who have had a crack in their relationship ever since their mother died,\" author SHIFA SALTAGI SAFADI told TIME for Kids.",
+   "exampleWord": "author"
   },
   {
    "id": "blizzard",
@@ -2079,7 +2497,9 @@
    "section": "BRAVING THE STORM",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Sisters Alone, which was published in September, is a tale of bravery and sisterhood.",
+   "exampleWord": "bravery"
   },
   {
    "id": "complete",
@@ -2088,7 +2508,9 @@
    "section": "BRAVING THE STORM",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Safadi enjoys writing in verse because of the \"many beautiful things\" it can do: \"I love the way that verse tells a complete story with so few words,\" she says.",
+   "exampleWord": "complete"
   },
   {
    "id": "crack",
@@ -2097,7 +2519,9 @@
    "section": "BRAVING THE STORM",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The book is about \"two sisters who have had a crack in their relationship ever since their mother died,\" author SHIFA SALTAGI SAFADI told TIME for Kids.",
+   "exampleWord": "crack"
   },
   {
    "id": "heal",
@@ -2115,7 +2539,9 @@
    "section": "BRAVING THE STORM",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "\"I think about every single word on the page and how it makes the reader feel, how it sounds musically, how it looks on the page visually.\"",
+   "exampleWord": "musically"
   },
   {
    "id": "poetry",
@@ -2124,7 +2550,9 @@
    "section": "BRAVING THE STORM",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The book is written in verse, as poetry.",
+   "exampleWord": "poetry"
   },
   {
    "id": "publish~2",
@@ -2133,7 +2561,9 @@
    "section": "BRAVING THE STORM",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Sisters Alone, which was published in September, is a tale of bravery and sisterhood.",
+   "exampleWord": "published"
   },
   {
    "id": "relationship",
@@ -2142,7 +2572,9 @@
    "section": "BRAVING THE STORM",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The book is about \"two sisters who have had a crack in their relationship ever since their mother died,\" author SHIFA SALTAGI SAFADI told TIME for Kids.",
+   "exampleWord": "relationship"
   },
   {
    "id": "rhythm",
@@ -2151,7 +2583,9 @@
    "section": "BRAVING THE STORM",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "It has rhythm.",
+   "exampleWord": "rhythm"
   },
   {
    "id": "sisterhood",
@@ -2160,7 +2594,9 @@
    "section": "BRAVING THE STORM",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Sisters Alone, which was published in September, is a tale of bravery and sisterhood.",
+   "exampleWord": "sisterhood"
   },
   {
    "id": "survive",
@@ -2169,7 +2605,9 @@
    "section": "BRAVING THE STORM",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "They lean on each other in order to survive the storm.\"",
+   "exampleWord": "survive"
   },
   {
    "id": "tale",
@@ -2178,7 +2616,9 @@
    "section": "BRAVING THE STORM",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Sisters Alone, which was published in September, is a tale of bravery and sisterhood.",
+   "exampleWord": "tale"
   },
   {
    "id": "verse",
@@ -2187,7 +2627,9 @@
    "section": "BRAVING THE STORM",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The book is written in verse, as poetry.",
+   "exampleWord": "verse"
   },
   {
    "id": "visually",
@@ -2196,7 +2638,9 @@
    "section": "BRAVING THE STORM",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "\"I think about every single word on the page and how it makes the reader feel, how it sounds musically, how it looks on the page visually.\"",
+   "exampleWord": "visually"
   }
  ]
 }

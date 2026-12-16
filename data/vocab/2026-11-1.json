@@ -9,7 +9,9 @@
    "section": "EL NIÑO",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "But it affects the weather all over the world.",
+   "exampleWord": "affects"
   },
   {
    "id": "alert",
@@ -18,7 +20,9 @@
    "section": "EL NIÑO",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Adults can sign up for emergency alerts and pay attention to local forecasts.",
+   "exampleWord": "alerts"
   },
   {
    "id": "associate professor",
@@ -27,7 +31,9 @@
    "section": "EL NIÑO",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "\"This El Niño could be a record-setting event,\" says Erin Coughlan de Perez, associate professor of climate science at Tufts University, in Massachusetts.",
+   "exampleWord": "associate professor"
   },
   {
    "id": "climate",
@@ -36,7 +42,9 @@
    "section": "EL NIÑO",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "\"This El Niño could be a record-setting event,\" says Erin Coughlan de Perez, associate professor of climate science at Tufts University, in Massachusetts.",
+   "exampleWord": "climate"
   },
   {
    "id": "conditions",
@@ -72,7 +80,9 @@
    "section": "EL NIÑO",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The effects typically last nine to 12 months.",
+   "exampleWord": "effects"
   },
   {
    "id": "El Niño",
@@ -81,7 +91,9 @@
    "section": "EL NIÑO",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Dek: El Niño has arrived.",
+   "exampleWord": "El Niño"
   },
   {
    "id": "emergency",
@@ -90,7 +102,9 @@
    "section": "EL NIÑO",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Adults can sign up for emergency alerts and pay attention to local forecasts.",
+   "exampleWord": "emergency"
   },
   {
    "id": "event",
@@ -99,7 +113,9 @@
    "section": "EL NIÑO",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "\"This El Niño could be a record-setting event,\" says Erin Coughlan de Perez, associate professor of climate science at Tufts University, in Massachusetts.",
+   "exampleWord": "event"
   },
   {
    "id": "expert",
@@ -108,7 +124,9 @@
    "section": "EL NIÑO",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Experts predict it might be the strongest in history.",
+   "exampleWord": "Experts"
   },
   {
    "id": "forecast",
@@ -117,7 +135,9 @@
    "section": "EL NIÑO",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Adults can sign up for emergency alerts and pay attention to local forecasts.",
+   "exampleWord": "forecasts"
   },
   {
    "id": "form",
@@ -126,7 +146,9 @@
    "section": "EL NIÑO",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "This year's El Niño began forming in the early summer.",
+   "exampleWord": "forming"
   },
   {
    "id": "gather",
@@ -135,7 +157,9 @@
    "section": "EL NIÑO",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The warm water gathers near Indonesia and Australia.",
+   "exampleWord": "gathers"
   },
   {
    "id": "in advance",
@@ -153,7 +177,9 @@
    "section": "EL NIÑO",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "El Niño also increases risk of severe weather.",
+   "exampleWord": "increases"
   },
   {
    "id": "last",
@@ -162,7 +188,9 @@
    "section": "EL NIÑO",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The effects typically last nine to 12 months.",
+   "exampleWord": "last"
   },
   {
    "id": "occur",
@@ -171,7 +199,9 @@
    "section": "EL NIÑO",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "It occurs, on average, every two to seven years.",
+   "exampleWord": "occurs"
   },
   {
    "id": "on average",
@@ -180,7 +210,9 @@
    "section": "EL NIÑO",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "It occurs, on average, every two to seven years.",
+   "exampleWord": "on average"
   },
   {
    "id": "opposite",
@@ -189,7 +221,9 @@
    "section": "EL NIÑO",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "During an El Niño year, the opposite happens.",
+   "exampleWord": "opposite"
   },
   {
    "id": "Pacific Ocean",
@@ -198,7 +232,9 @@
    "section": "EL NIÑO",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "It starts in the Pacific Ocean.",
+   "exampleWord": "Pacific Ocean"
   },
   {
    "id": "pattern",
@@ -207,7 +243,9 @@
    "section": "EL NIÑO",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "El Niño is a huge natural weather pattern.",
+   "exampleWord": "pattern"
   },
   {
    "id": "pay attention to",
@@ -216,7 +254,9 @@
    "section": "EL NIÑO",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Adults can sign up for emergency alerts and pay attention to local forecasts.",
+   "exampleWord": "pay attention to"
   },
   {
    "id": "predict",
@@ -225,7 +265,9 @@
    "section": "EL NIÑO",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Experts predict it might be the strongest in history.",
+   "exampleWord": "predict"
   },
   {
    "id": "record-setting",
@@ -234,7 +276,9 @@
    "section": "EL NIÑO",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "\"This El Niño could be a record-setting event,\" says Erin Coughlan de Perez, associate professor of climate science at Tufts University, in Massachusetts.",
+   "exampleWord": "record-setting"
   },
   {
    "id": "reverse",
@@ -243,7 +287,9 @@
    "section": "EL NIÑO",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "They might even blow in reverse.",
+   "exampleWord": "reverse"
   },
   {
    "id": "risk",
@@ -252,7 +298,9 @@
    "section": "EL NIÑO",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "El Niño also increases risk of severe weather.",
+   "exampleWord": "risk"
   },
   {
    "id": "rise",
@@ -261,7 +309,9 @@
    "section": "EL NIÑO",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The cold water rises from the deep ocean and gathers in the east.",
+   "exampleWord": "rises"
   },
   {
    "id": "severe",
@@ -270,7 +320,9 @@
    "section": "EL NIÑO",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "El Niño also increases risk of severe weather.",
+   "exampleWord": "severe"
   },
   {
    "id": "set up",
@@ -279,7 +331,9 @@
    "section": "EL NIÑO",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "For example, leaders in the southern U.S. might set up warming centers to prepare for cold weather.",
+   "exampleWord": "set up"
   },
   {
    "id": "shift",
@@ -288,7 +342,9 @@
    "section": "EL NIÑO",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The pattern is caused by shifting winds.",
+   "exampleWord": "shifting"
   },
   {
    "id": "sign up for",
@@ -297,7 +353,9 @@
    "section": "EL NIÑO",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Adults can sign up for emergency alerts and pay attention to local forecasts.",
+   "exampleWord": "sign up for"
   },
   {
    "id": "slow down",
@@ -306,7 +364,9 @@
    "section": "EL NIÑO",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Trade winds slow down.",
+   "exampleWord": "slow down"
   },
   {
    "id": "strengthen",
@@ -351,7 +411,9 @@
    "section": "EL NIÑO",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "They're called trade winds.",
+   "exampleWord": "trade winds"
   },
   {
    "id": "typically",
@@ -360,7 +422,9 @@
    "section": "EL NIÑO",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The effects typically last nine to 12 months.",
+   "exampleWord": "typically"
   },
   {
    "id": "warming center",
@@ -369,7 +433,9 @@
    "section": "EL NIÑO",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "For example, leaders in the southern U.S. might set up warming centers to prepare for cold weather.",
+   "exampleWord": "warming centers"
   },
   {
    "id": "administrator",
@@ -378,7 +444,9 @@
    "section": "TELESCOPE TAKES OFF",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Jared Isaacman, NASA administrator, says it \"will give us a new atlas of the universe.\"",
+   "exampleWord": "administrator"
   },
   {
    "id": "antenna",
@@ -387,7 +455,9 @@
    "section": "TELESCOPE TAKES OFF",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Its antenna will send pictures and data back to Earth at record speed.",
+   "exampleWord": "antenna"
   },
   {
    "id": "area",
@@ -396,7 +466,9 @@
    "section": "TELESCOPE TAKES OFF",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The space telescope can see an area of sky 100 times larger than the Hubble or the James Webb can.",
+   "exampleWord": "area"
   },
   {
    "id": "atlas",
@@ -405,7 +477,9 @@
    "section": "TELESCOPE TAKES OFF",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Jared Isaacman, NASA administrator, says it \"will give us a new atlas of the universe.\"",
+   "exampleWord": "atlas"
   },
   {
    "id": "data",
@@ -414,7 +488,9 @@
    "section": "TELESCOPE TAKES OFF",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Its antenna will send pictures and data back to Earth at record speed.",
+   "exampleWord": "data"
   },
   {
    "id": "hunt for",
@@ -423,7 +499,9 @@
    "section": "TELESCOPE TAKES OFF",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "For three months, it will hunt for previously undiscovered space objects.",
+   "exampleWord": "hunt for"
   },
   {
    "id": "launch",
@@ -432,7 +510,9 @@
    "section": "TELESCOPE TAKES OFF",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "On August 30, NASA launched the Nancy Grace Roman Space Telescope from Kennedy Space Center, in Florida.",
+   "exampleWord": "launched"
   },
   {
    "id": "previously",
@@ -441,7 +521,9 @@
    "section": "TELESCOPE TAKES OFF",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "For three months, it will hunt for previously undiscovered space objects.",
+   "exampleWord": "previously"
   },
   {
    "id": "record",
@@ -450,7 +532,9 @@
    "section": "TELESCOPE TAKES OFF",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Its antenna will send pictures and data back to Earth at record speed.",
+   "exampleWord": "record"
   },
   {
    "id": "space object",
@@ -459,7 +543,9 @@
    "section": "TELESCOPE TAKES OFF",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "For three months, it will hunt for previously undiscovered space objects.",
+   "exampleWord": "space objects"
   },
   {
    "id": "space telescope",
@@ -468,7 +554,9 @@
    "section": "TELESCOPE TAKES OFF",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "On August 30, NASA launched the Nancy Grace Roman Space Telescope from Kennedy Space Center, in Florida.",
+   "exampleWord": "Space Telescope"
   },
   {
    "id": "take off",
@@ -486,7 +574,9 @@
    "section": "TELESCOPE TAKES OFF",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "For three months, it will hunt for previously undiscovered space objects.",
+   "exampleWord": "undiscovered"
   },
   {
    "id": "universe",
@@ -495,7 +585,9 @@
    "section": "TELESCOPE TAKES OFF",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Jared Isaacman, NASA administrator, says it \"will give us a new atlas of the universe.\"",
+   "exampleWord": "universe"
   },
   {
    "id": "cub",
@@ -504,7 +596,9 @@
    "section": "TIGER CUB CARE",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Three Sumatran tiger cubs born at Attica Zoological Park, in Athens, Greece, are now two months old.",
+   "exampleWord": "cubs"
   },
   {
    "id": "head keeper",
@@ -513,7 +607,9 @@
    "section": "TIGER CUB CARE",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "\"The Sumatran tiger is one of the most threatened tiger species in the world,\" says Theodoros Babilis, head keeper of cats and monkeys at the zoo.",
+   "exampleWord": "head keeper"
   },
   {
    "id": "ID",
@@ -522,7 +618,9 @@
    "section": "TIGER CUB CARE",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "On September 8, the cubs received ID microchips and their first vaccinations.",
+   "exampleWord": "ID"
   },
   {
    "id": "in the wild",
@@ -531,7 +629,9 @@
    "section": "TIGER CUB CARE",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "There are only about 400 Sumatran tigers left in the wild.",
+   "exampleWord": "in the wild"
   },
   {
    "id": "microchip",
@@ -540,7 +640,9 @@
    "section": "TIGER CUB CARE",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "On September 8, the cubs received ID microchips and their first vaccinations.",
+   "exampleWord": "microchips"
   },
   {
    "id": "milestone",
@@ -549,7 +651,9 @@
    "section": "TIGER CUB CARE",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Their birth is a milestone for the critically endangered species.",
+   "exampleWord": "milestone"
   },
   {
    "id": "receive",
@@ -558,7 +662,9 @@
    "section": "TIGER CUB CARE",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "On September 8, the cubs received ID microchips and their first vaccinations.",
+   "exampleWord": "received"
   },
   {
    "id": "species",
@@ -567,7 +673,9 @@
    "section": "TIGER CUB CARE",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Their birth is a milestone for the critically endangered species.",
+   "exampleWord": "species"
   },
   {
    "id": "Sumatran",
@@ -576,7 +684,9 @@
    "section": "TIGER CUB CARE",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Three Sumatran tiger cubs born at Attica Zoological Park, in Athens, Greece, are now two months old.",
+   "exampleWord": "Sumatran"
   },
   {
    "id": "threatened",
@@ -585,7 +695,9 @@
    "section": "TIGER CUB CARE",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "\"The Sumatran tiger is one of the most threatened tiger species in the world,\" says Theodoros Babilis, head keeper of cats and monkeys at the zoo.",
+   "exampleWord": "threatened"
   },
   {
    "id": "vaccination",
@@ -594,7 +706,9 @@
    "section": "TIGER CUB CARE",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "On September 8, the cubs received ID microchips and their first vaccinations.",
+   "exampleWord": "vaccinations"
   },
   {
    "id": "zoological park",
@@ -603,7 +717,9 @@
    "section": "TIGER CUB CARE",
    "part": "NEWS BRIEF",
    "page": "2-3",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Three Sumatran tiger cubs born at Attica Zoological Park, in Athens, Greece, are now two months old.",
+   "exampleWord": "Zoological Park"
   },
   {
    "id": "adventure",
@@ -612,7 +728,9 @@
    "section": "WORLDS GREATEST PLACES",
    "part": "COVER STORY / WORLD",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Soaring heights, underwater exploration, ancient treasures: This year's list is all about adventure.",
+   "exampleWord": "adventure"
   },
   {
    "id": "ancient",
@@ -621,7 +739,9 @@
    "section": "WORLDS GREATEST PLACES",
    "part": "COVER STORY / WORLD",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Soaring heights, underwater exploration, ancient treasures: This year's list is all about adventure.",
+   "exampleWord": "ancient"
   },
   {
    "id": "artifact",
@@ -630,7 +750,9 @@
    "section": "WORLDS GREATEST PLACES",
    "part": "COVER STORY / WORLD",
    "page": "4",
-   "powerWord": true
+   "powerWord": true,
+   "example": "It's filled with thousands of artifacts.",
+   "exampleWord": "artifacts"
   },
   {
    "id": "assemble",
@@ -648,7 +770,9 @@
    "section": "WORLDS GREATEST PLACES",
    "part": "COVER STORY / WORLD",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Enjoy the view from 2,050 feet in the air on the HUAJIANG CANYON BRIDGE.",
+   "exampleWord": "CANYON"
   },
   {
    "id": "carving",
@@ -657,7 +781,9 @@
    "section": "WORLDS GREATEST PLACES",
    "part": "COVER STORY / WORLD",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "It contains thousands of miles of ancient rock carvings.",
+   "exampleWord": "carvings"
   },
   {
    "id": "connect",
@@ -666,7 +792,9 @@
    "section": "WORLDS GREATEST PLACES",
    "part": "COVER STORY / WORLD",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Would you dare to walk on the glass path connecting two mountains?",
+   "exampleWord": "connecting"
   },
   {
    "id": "contain",
@@ -675,7 +803,9 @@
    "section": "WORLDS GREATEST PLACES",
    "part": "COVER STORY / WORLD",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "It contains thousands of miles of ancient rock carvings.",
+   "exampleWord": "contains"
   },
   {
    "id": "creature",
@@ -693,7 +823,9 @@
    "section": "WORLDS GREATEST PLACES",
    "part": "COVER STORY / WORLD",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "MURUJUGA CULTURAL LANDSCAPE is in Western Australia.",
+   "exampleWord": "CULTURAL"
   },
   {
    "id": "depict",
@@ -702,7 +834,9 @@
    "section": "WORLDS GREATEST PLACES",
    "part": "COVER STORY / WORLD",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Some depict extinct animals, such as the Tasmanian tiger.",
+   "exampleWord": "depict"
   },
   {
    "id": "destination",
@@ -720,7 +854,9 @@
    "section": "WORLDS GREATEST PLACES",
    "part": "COVER STORY / WORLD",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "TFK editors pick our favorites.",
+   "exampleWord": "editors"
   },
   {
    "id": "elevator",
@@ -729,7 +865,9 @@
    "section": "WORLDS GREATEST PLACES",
    "part": "COVER STORY / WORLD",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Visitors can also go up in a glass elevator.",
+   "exampleWord": "elevator"
   },
   {
    "id": "exploration",
@@ -738,7 +876,9 @@
    "section": "WORLDS GREATEST PLACES",
    "part": "COVER STORY / WORLD",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Soaring heights, underwater exploration, ancient treasures: This year's list is all about adventure.",
+   "exampleWord": "exploration"
   },
   {
    "id": "extinct",
@@ -747,7 +887,9 @@
    "section": "WORLDS GREATEST PLACES",
    "part": "COVER STORY / WORLD",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Some depict extinct animals, such as the Tasmanian tiger.",
+   "exampleWord": "extinct"
   },
   {
    "id": "intriguing",
@@ -765,7 +907,9 @@
    "section": "WORLDS GREATEST PLACES",
    "part": "COVER STORY / WORLD",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "MURUJUGA CULTURAL LANDSCAPE is in Western Australia.",
+   "exampleWord": "LANDSCAPE"
   },
   {
    "id": "located",
@@ -783,7 +927,9 @@
    "section": "WORLDS GREATEST PLACES",
    "part": "COVER STORY / WORLD",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The Pyramids of Giza are nearby.",
+   "exampleWord": "Pyramids"
   },
   {
    "id": "rainforest",
@@ -792,7 +938,9 @@
    "section": "WORLDS GREATEST PLACES",
    "part": "COVER STORY / WORLD",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Visitors see rivers and rainforests.",
+   "exampleWord": "rainforests"
   },
   {
    "id": "remote",
@@ -801,7 +949,9 @@
    "section": "WORLDS GREATEST PLACES",
    "part": "COVER STORY / WORLD",
    "page": "4",
-   "powerWord": true
+   "powerWord": true,
+   "example": "It's in China's remote Guizhou Province.",
+   "exampleWord": "remote"
   },
   {
    "id": "review",
@@ -819,7 +969,9 @@
    "section": "WORLDS GREATEST PLACES",
    "part": "COVER STORY / WORLD",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Goggles on! REEFLINE is an underwater sculpture park and snorkel trail.",
+   "exampleWord": "sculpture"
   },
   {
    "id": "snorkel",
@@ -828,7 +980,9 @@
    "section": "WORLDS GREATEST PLACES",
    "part": "COVER STORY / WORLD",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Goggles on! REEFLINE is an underwater sculpture park and snorkel trail.",
+   "exampleWord": "snorkel"
   },
   {
    "id": "Tasmanian tiger",
@@ -837,7 +991,9 @@
    "section": "WORLDS GREATEST PLACES",
    "part": "COVER STORY / WORLD",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Some depict extinct animals, such as the Tasmanian tiger.",
+   "exampleWord": "Tasmanian tiger"
   },
   {
    "id": "tomb",
@@ -846,7 +1002,9 @@
    "section": "WORLDS GREATEST PLACES",
    "part": "COVER STORY / WORLD",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "It holds every item found in King Tut's tomb.",
+   "exampleWord": "tomb"
   },
   {
    "id": "trail",
@@ -855,7 +1013,9 @@
    "section": "WORLDS GREATEST PLACES",
    "part": "COVER STORY / WORLD",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "It's a 174-mile trail.",
+   "exampleWord": "trail"
   },
   {
    "id": "trek",
@@ -873,7 +1033,9 @@
    "section": "WORLDS GREATEST PLACES",
    "part": "COVER STORY / WORLD",
    "page": "4",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Soaring heights, underwater exploration, ancient treasures: This year's list is all about adventure.",
+   "exampleWord": "underwater"
   },
   {
    "id": "academically",
@@ -882,7 +1044,9 @@
    "section": "AI SCHOOLS LOG ON",
    "part": "TECHNOLOGY",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "\"You're getting what you need academically in a very concise amount of time,\" Arnold told TFK.",
+   "exampleWord": "academically"
   },
   {
    "id": "announce",
@@ -891,7 +1055,9 @@
    "section": "AI SCHOOLS LOG ON",
    "part": "TECHNOLOGY",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "On September 2, New York City announced it would ban AI in public elementary and middle schools.",
+   "exampleWord": "announced"
   },
   {
    "id": "artificial intelligence",
@@ -900,7 +1066,9 @@
    "section": "AI SCHOOLS LOG ON",
    "part": "TECHNOLOGY",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Alpha School students are taught by artificial intelligence, or AI.",
+   "exampleWord": "artificial intelligence"
   },
   {
    "id": "ban",
@@ -909,7 +1077,9 @@
    "section": "AI SCHOOLS LOG ON",
    "part": "TECHNOLOGY",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "On September 2, New York City announced it would ban AI in public elementary and middle schools.",
+   "exampleWord": "ban"
   },
   {
    "id": "collaborate",
@@ -918,7 +1088,9 @@
    "section": "AI SCHOOLS LOG ON",
    "part": "TECHNOLOGY",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Alpha School students collaborate while taking a break from their individual AI-learning programs.",
+   "exampleWord": "collaborate"
   },
   {
    "id": "concise",
@@ -927,7 +1099,9 @@
    "section": "AI SCHOOLS LOG ON",
    "part": "TECHNOLOGY",
    "page": "6",
-   "powerWord": true
+   "powerWord": true,
+   "example": "\"You're getting what you need academically in a very concise amount of time,\" Arnold told TFK.",
+   "exampleWord": "concise"
   },
   {
    "id": "district",
@@ -936,7 +1110,9 @@
    "section": "AI SCHOOLS LOG ON",
    "part": "TECHNOLOGY",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Many school districts are cutting back on classroom tech.",
+   "exampleWord": "districts"
   },
   {
    "id": "elementary",
@@ -945,7 +1121,9 @@
    "section": "AI SCHOOLS LOG ON",
    "part": "TECHNOLOGY",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "On September 2, New York City announced it would ban AI in public elementary and middle schools.",
+   "exampleWord": "elementary"
   },
   {
    "id": "environment",
@@ -954,7 +1132,9 @@
    "section": "AI SCHOOLS LOG ON",
    "part": "TECHNOLOGY",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Read about these new learning environments.",
+   "exampleWord": "environments"
   },
   {
    "id": "expert~2",
@@ -963,7 +1143,9 @@
    "section": "AI SCHOOLS LOG ON",
    "part": "TECHNOLOGY",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The workshops are taught by experts or guides.",
+   "exampleWord": "experts"
   },
   {
    "id": "finance",
@@ -972,7 +1154,9 @@
    "section": "AI SCHOOLS LOG ON",
    "part": "TECHNOLOGY",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "They teach kids skills such as finance and public speaking.",
+   "exampleWord": "finance"
   },
   {
    "id": "found",
@@ -981,7 +1165,9 @@
    "section": "AI SCHOOLS LOG ON",
    "part": "TECHNOLOGY",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "It holds every item found in King Tut's tomb.",
+   "exampleWord": "found"
   },
   {
    "id": "guide",
@@ -990,7 +1176,9 @@
    "section": "AI SCHOOLS LOG ON",
    "part": "TECHNOLOGY",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Classrooms are led by adult guides.",
+   "exampleWord": "guides"
   },
   {
    "id": "individual",
@@ -999,7 +1187,9 @@
    "section": "AI SCHOOLS LOG ON",
    "part": "TECHNOLOGY",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Alpha School students collaborate while taking a break from their individual AI-learning programs.",
+   "exampleWord": "individual"
   },
   {
    "id": "limit",
@@ -1008,7 +1198,9 @@
    "section": "AI SCHOOLS LOG ON",
    "part": "TECHNOLOGY",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Public schools in Los Angeles, California, have strict new limits on screen time.",
+   "exampleWord": "limits"
   },
   {
    "id": "model",
@@ -1017,7 +1209,9 @@
    "section": "AI SCHOOLS LOG ON",
    "part": "TECHNOLOGY",
    "page": "6",
-   "powerWord": true
+   "powerWord": true,
+   "example": "These are private schools built on an AI-powered learning model.",
+   "exampleWord": "model"
   },
   {
    "id": "network",
@@ -1026,7 +1220,9 @@
    "section": "AI SCHOOLS LOG ON",
    "part": "TECHNOLOGY",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "But the network of Alpha Schools is growing.",
+   "exampleWord": "network"
   },
   {
    "id": "prefer",
@@ -1035,7 +1231,9 @@
    "section": "AI SCHOOLS LOG ON",
    "part": "TECHNOLOGY",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Other students prefer a more traditional classroom.",
+   "exampleWord": "prefer"
   },
   {
    "id": "private",
@@ -1044,7 +1242,9 @@
    "section": "AI SCHOOLS LOG ON",
    "part": "TECHNOLOGY",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "These are private schools built on an AI-powered learning model.",
+   "exampleWord": "private"
   },
   {
    "id": "public",
@@ -1053,7 +1253,9 @@
    "section": "AI SCHOOLS LOG ON",
    "part": "TECHNOLOGY",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Public schools in Los Angeles, California, have strict new limits on screen time.",
+   "exampleWord": "Public"
   },
   {
    "id": "session",
@@ -1062,7 +1264,9 @@
    "section": "AI SCHOOLS LOG ON",
    "part": "TECHNOLOGY",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "GROUP SESSION Alpha School students collaborate while taking a break from their individual AI-learning programs.",
+   "exampleWord": "SESSION"
   },
   {
    "id": "software",
@@ -1071,7 +1275,9 @@
    "section": "AI SCHOOLS LOG ON",
    "part": "TECHNOLOGY",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Students use computers with AI software.",
+   "exampleWord": "software"
   },
   {
    "id": "standard",
@@ -1080,7 +1286,9 @@
    "section": "AI SCHOOLS LOG ON",
    "part": "TECHNOLOGY",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "It teaches standard subjects such as math and writing for two hours a day.",
+   "exampleWord": "standard"
   },
   {
    "id": "strict",
@@ -1089,7 +1297,9 @@
    "section": "AI SCHOOLS LOG ON",
    "part": "TECHNOLOGY",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Public schools in Los Angeles, California, have strict new limits on screen time.",
+   "exampleWord": "strict"
   },
   {
    "id": "supervise",
@@ -1098,7 +1308,9 @@
    "section": "AI SCHOOLS LOG ON",
    "part": "TECHNOLOGY",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "They supervise as students finish their lessons on their own.",
+   "exampleWord": "supervise"
   },
   {
    "id": "traditional",
@@ -1107,7 +1319,9 @@
    "section": "AI SCHOOLS LOG ON",
    "part": "TECHNOLOGY",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Other students prefer a more traditional classroom.",
+   "exampleWord": "traditional"
   },
   {
    "id": "workshop",
@@ -1116,7 +1330,9 @@
    "section": "AI SCHOOLS LOG ON",
    "part": "TECHNOLOGY",
    "page": "6",
-   "powerWord": false
+   "powerWord": false,
+   "example": "McKayla enjoys Alpha's \"life skills workshops.\"",
+   "exampleWord": "workshops"
   },
   {
    "id": "amazed",
@@ -1125,7 +1341,9 @@
    "section": "MAGIC NUMBERS",
    "part": "CAREERS",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "I hope that when I present it, people are amazed.",
+   "exampleWord": "amazed"
   },
   {
    "id": "appropriate",
@@ -1134,7 +1352,9 @@
    "section": "MAGIC NUMBERS",
    "part": "CAREERS",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Mathemagician is the appropriate description of what I do.",
+   "exampleWord": "appropriate"
   },
   {
    "id": "audience",
@@ -1143,7 +1363,9 @@
    "section": "MAGIC NUMBERS",
    "part": "CAREERS",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "A lot of times, my performances will involve questions from the audience.",
+   "exampleWord": "audience"
   },
   {
    "id": "calculation",
@@ -1152,7 +1374,9 @@
    "section": "MAGIC NUMBERS",
    "part": "CAREERS",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "I'm doing the calculation.",
+   "exampleWord": "calculation"
   },
   {
    "id": "calculator",
@@ -1161,7 +1385,9 @@
    "section": "MAGIC NUMBERS",
    "part": "CAREERS",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "He solves equations faster than some calculators do.",
+   "exampleWord": "calculators"
   },
   {
    "id": "career",
@@ -1170,7 +1396,9 @@
    "section": "MAGIC NUMBERS",
    "part": "CAREERS",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "He spoke with a TFK Kid Reporter about his unique career.",
+   "exampleWord": "career"
   },
   {
    "id": "cheat",
@@ -1179,7 +1407,9 @@
    "section": "MAGIC NUMBERS",
    "part": "CAREERS",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "I'm not cheating.",
+   "exampleWord": "cheating"
   },
   {
    "id": "description",
@@ -1188,7 +1418,9 @@
    "section": "MAGIC NUMBERS",
    "part": "CAREERS",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Mathemagician is the appropriate description of what I do.",
+   "exampleWord": "description"
   },
   {
    "id": "digit",
@@ -1206,7 +1438,9 @@
    "section": "MAGIC NUMBERS",
    "part": "CAREERS",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "I present mathematics in a magical way, to entertain and to inspire people to enjoy mathematics more.",
+   "exampleWord": "entertain"
   },
   {
    "id": "equation",
@@ -1215,7 +1449,9 @@
    "section": "MAGIC NUMBERS",
    "part": "CAREERS",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "He solves equations faster than some calculators do.",
+   "exampleWord": "equations"
   },
   {
    "id": "inspire",
@@ -1224,7 +1460,9 @@
    "section": "MAGIC NUMBERS",
    "part": "CAREERS",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "I present mathematics in a magical way, to entertain and to inspire people to enjoy mathematics more.",
+   "exampleWord": "inspire"
   },
   {
    "id": "involve",
@@ -1233,7 +1471,9 @@
    "section": "MAGIC NUMBERS",
    "part": "CAREERS",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "A lot of times, my performances will involve questions from the audience.",
+   "exampleWord": "involve"
   },
   {
    "id": "lecture",
@@ -1242,7 +1482,9 @@
    "section": "MAGIC NUMBERS",
    "part": "CAREERS",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "When something catches my eye, I add it to my performances or my lectures.",
+   "exampleWord": "lectures"
   },
   {
    "id": "magician",
@@ -1251,7 +1493,9 @@
    "section": "MAGIC NUMBERS",
    "part": "CAREERS",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "I read books by other magicians.",
+   "exampleWord": "magicians"
   },
   {
    "id": "mathemagician",
@@ -1260,7 +1504,9 @@
    "section": "MAGIC NUMBERS",
    "part": "CAREERS",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Are you the only mathemagician?",
+   "exampleWord": "mathemagician"
   },
   {
    "id": "mathematician",
@@ -1269,7 +1515,9 @@
    "section": "MAGIC NUMBERS",
    "part": "CAREERS",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "I read articles by other mathematicians.",
+   "exampleWord": "mathematicians"
   },
   {
    "id": "multiply",
@@ -1287,7 +1535,9 @@
    "section": "MAGIC NUMBERS",
    "part": "CAREERS",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Arthur Benjamin is a performer who mixes magic with math.",
+   "exampleWord": "performer"
   },
   {
    "id": "performance",
@@ -1296,7 +1546,9 @@
    "section": "MAGIC NUMBERS",
    "part": "CAREERS",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "In my performances, I race calculators.",
+   "exampleWord": "performances"
   },
   {
    "id": "performer",
@@ -1305,7 +1557,9 @@
    "section": "MAGIC NUMBERS",
    "part": "CAREERS",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Arthur Benjamin is a performer who mixes magic with math.",
+   "exampleWord": "performer"
   },
   {
    "id": "present",
@@ -1314,7 +1568,9 @@
    "section": "MAGIC NUMBERS",
    "part": "CAREERS",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "I present mathematics in a magical way, to entertain and to inspire people to enjoy mathematics more.",
+   "exampleWord": "present"
   },
   {
    "id": "square",
@@ -1332,7 +1588,9 @@
    "section": "MAGIC NUMBERS",
    "part": "CAREERS",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "But I've been using the term for a long time.",
+   "exampleWord": "term"
   },
   {
    "id": "unique",
@@ -1341,7 +1599,9 @@
    "section": "MAGIC NUMBERS",
    "part": "CAREERS",
    "page": "7",
-   "powerWord": false
+   "powerWord": false,
+   "example": "He spoke with a TFK Kid Reporter about his unique career.",
+   "exampleWord": "unique"
   },
   {
    "id": "celebrate",
@@ -1350,7 +1610,9 @@
    "section": "FORGET ME NOT",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "They spoke with TIME for Kids about how Forgotten Island celebrates Filipino culture.",
+   "exampleWord": "celebrates"
   },
   {
    "id": "childhood",
@@ -1368,7 +1630,9 @@
    "section": "FORGET ME NOT",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "They spoke with TIME for Kids about how Forgotten Island celebrates Filipino culture.",
+   "exampleWord": "culture"
   },
   {
    "id": "director",
@@ -1386,7 +1650,9 @@
    "section": "FORGET ME NOT",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "They spoke with TIME for Kids about how Forgotten Island celebrates Filipino culture.",
+   "exampleWord": "Filipino"
   },
   {
    "id": "Filipino American",
@@ -1395,7 +1661,9 @@
    "section": "FORGET ME NOT",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Mercado is Filipino American.",
+   "exampleWord": "Filipino American"
   },
   {
    "id": "folklore",
@@ -1404,7 +1672,9 @@
    "section": "FORGET ME NOT",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The island was inspired by the folklore of the Philippines.",
+   "exampleWord": "folklore"
   },
   {
    "id": "friendship",
@@ -1413,7 +1683,9 @@
    "section": "FORGET ME NOT",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The friends must escape before they forget their friendship.",
+   "exampleWord": "friendship"
   },
   {
    "id": "memory",
@@ -1422,7 +1694,9 @@
    "section": "FORGET ME NOT",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "It feeds on memories.",
+   "exampleWord": "memories"
   },
   {
    "id": "mystical",
@@ -1431,7 +1705,9 @@
    "section": "FORGET ME NOT",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "In the new movie Forgotten Island, Jo and Reissa are best friends trapped on a mystical island called Nakali.",
+   "exampleWord": "mystical"
   },
   {
    "id": "storytelling",
@@ -1440,7 +1716,9 @@
    "section": "FORGET ME NOT",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "He says the language adds \"another layer of storytelling.\"",
+   "exampleWord": "storytelling"
   },
   {
    "id": "Tagalog",
@@ -1449,7 +1727,9 @@
    "section": "FORGET ME NOT",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "The movie features Tagalog, a language spoken in the Philippines.",
+   "exampleWord": "Tagalog"
   },
   {
    "id": "urge",
@@ -1458,7 +1738,9 @@
    "section": "FORGET ME NOT",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Slater urges young readers to step up and take action in their community.",
+   "exampleWord": "urges"
   },
   {
    "id": "adventurous",
@@ -1467,7 +1749,9 @@
    "section": "RABBIT RESCUE",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Sam's an adventurous kid who joins the cause.",
+   "exampleWord": "adventurous"
   },
   {
    "id": "community",
@@ -1476,7 +1760,9 @@
    "section": "RABBIT RESCUE",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Slater urges young readers to step up and take action in their community.",
+   "exampleWord": "community"
   },
   {
    "id": "debut",
@@ -1485,7 +1771,9 @@
    "section": "RABBIT RESCUE",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Four bunnies, one neighborhood park, and a race against time: The Wild Season is DASHKA SLATER's middle-grade nonfiction debut.",
+   "exampleWord": "debut"
   },
   {
    "id": "dump",
@@ -1494,7 +1782,9 @@
    "section": "RABBIT RESCUE",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "It tells the true story of four pet rabbits dumped in Golden Gate Heights Park, in San Francisco, California.",
+   "exampleWord": "dumped"
   },
   {
    "id": "middle-grade",
@@ -1503,7 +1793,9 @@
    "section": "RABBIT RESCUE",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Four bunnies, one neighborhood park, and a race against time: The Wild Season is DASHKA SLATER's middle-grade nonfiction debut.",
+   "exampleWord": "middle-grade"
   },
   {
    "id": "neighborhood",
@@ -1512,7 +1804,9 @@
    "section": "RABBIT RESCUE",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Four bunnies, one neighborhood park, and a race against time: The Wild Season is DASHKA SLATER's middle-grade nonfiction debut.",
+   "exampleWord": "neighborhood"
   },
   {
    "id": "nonfiction",
@@ -1521,7 +1815,9 @@
    "section": "RABBIT RESCUE",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Four bunnies, one neighborhood park, and a race against time: The Wild Season is DASHKA SLATER's middle-grade nonfiction debut.",
+   "exampleWord": "nonfiction"
   },
   {
    "id": "rescue",
@@ -1539,7 +1835,9 @@
    "section": "RABBIT RESCUE",
    "part": "TIME OFF",
    "page": "8",
-   "powerWord": false
+   "powerWord": false,
+   "example": "Slater urges young readers to step up and take action in their community.",
+   "exampleWord": "urges"
   }
  ]
 }
