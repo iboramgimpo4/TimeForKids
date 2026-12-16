@@ -22,7 +22,7 @@ TIME for Kids 타임지(2026년 11월·12월, 총 4챕터)를 읽고 **단어 �
 ## 학생 화면 — 챕터마다 5개 탭
 
 1. **📰 타임지 보기** — 8쪽 고해상도 웹 이미지(가로 1400px JPEG). 확대(＋/− · 이미지 클릭 200% · 100~300%), 쪽 넘기기(버튼·번호·키보드 ←/→·모바일 스와이프), 상단 오디오 플레이어(재생/일시정지·위치 이동 · 기본 1.0× 재생). 11월호는 "음원 준비 중" 안내.
-2. **📖 단어 학습** — TIME for Kids **공식 단어 PDF**의 전체 단어(12월 1챕터 133 · 12월 2챕터 244 · 11월 1챕터 171 · 11월 2챕터 170개, 총 718개). 플래시카드/단어 목록 전환, **기사 섹션별 보기**(`[EL NIÑO]`, `[STARS IN ACTION!]` 등) + 전체·Power Words·다시 볼 단어 필터, 단어 뜻·기사 섹션·쪽 표시, 🔊 Web Speech 발음 듣기, `✓ 외웠어요 / 🔁 다시 볼래요` 진행 저장. 단어 데이터는 `data/vocab/{호수}.json` 하나만 바꾸면 화면이 그대로 바뀝니다.
+2. **📖 단어 학습** — TIME for Kids **공식 단어 PDF**의 전체 단어(12월 1챕터 133 · 12월 2챕터 244 · 11월 1챕터 171 · 11월 2챕터 170개, 총 718개). 플래시카드/단어 목록 전환, **기사 섹션별 보기**(`[EL NIÑO]`, `[STARS IN ACTION!]` 등) + 전체·Power Words·다시 볼 단어 필터, 단어 뜻·기사 섹션·쪽 표시, 목록 위·아래 양쪽의 **📖 모르는 단어 학습하기** 버튼, 🔊 Web Speech 발음 듣기, `✓ 외웠어요 / 🔁 다시 볼래요` 진행 저장. 단어 데이터는 `data/vocab/{호수}.json` 하나만 바꾸면 화면이 그대로 바뀝니다.
 3. **❓ 내용 퀴즈** — 챕터마다 10문항 객관식(지면 내용 기반, 선지 순서는 매번 섞임). 답을 고르면 즉시 채점·해설 표시, 결과·문항별 확인, 점수는 `tfk_quiz_attempts`에 저장.
 4. **📝 내용 요약** — 챕터별 작성 가이드(단락별 안내·핵심 단어·최소 단어 수) + 학생 요약 입력 + 제출 후 **모범 요약(영어·한국어)** 확인 + `tfk_summaries`에 저장(수정 가능).
 5. **✍️ 자기 글쓰기** — 주제별 프롬프트(영어·한국어·힌트·시작 문장) + **🔍 문법·철자 검사**(LanguageTool `https://api.languagetool.org/v2/check`, `language=en-US`) → 오류 문맥/메시지/하이라이트 미리보기 + 제안 원클릭 적용(적용하면 자동 재검사) + `tfk_writings`에 제출 + **선생님 첨삭(교정문·코멘트)** 표시.
@@ -84,14 +84,14 @@ assets/audio/2026-12-1.mp3, 2026-12-2.mp3 (96kbps로 재인코딩)
 setup_tfk_tables.sql     Supabase 테이블·RLS·트리거·권한
 tools/build_pages.py     PDF → 쪽 이미지
 tools/build_data.py      이번 4챕터 데이터 생성 스크립트
-tools/test_app.py        Playwright 점검 (로컬 181개 항목 + --live 라이브 점검)
+tools/test_app.py        Playwright 점검 (로컬 186개 항목 + --live 라이브 점검)
 screenshots/             점검 스크린샷 · test_report.json
 ```
 
 ## 점검
 
 ```bash
-python3 tools/test_app.py          # 로컬 서버 + 가짜 Supabase로 전체 흐름 181개 항목
+python3 tools/test_app.py          # 로컬 서버 + 가짜 Supabase로 전체 흐름 186개 항목
 python3 tools/test_app.py --live   # 배포된 GitHub Pages 라이브 화면 (데스크톱·모바일)
 ```
 

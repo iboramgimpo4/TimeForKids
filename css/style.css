@@ -226,6 +226,9 @@ body.admin-mode .main { max-width: 1120px; margin: 0 auto; }
 
 /* ── 단어 학습 ────────────────────────────────────────── */
 .vocab-study-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.vocab-study-bar-bottom { margin-top: 16px; margin-bottom: 0; padding-top: 16px; border-top: 1px dashed var(--line-strong); }
+.vocab-bottom-note { font-size: 13px; font-weight: 700; color: var(--muted); }
+.vocab-study-bar-bottom .vocab-cta { box-shadow: 0 4px 14px rgba(213, 38, 31, .16); }
 .vocab-cta { font-size: 16px; padding: 12px 22px; box-shadow: 0 6px 18px rgba(213, 38, 31, .22); }
 .vocab-cta .cta-n { font-weight: 800; }
 .vocab-cta:disabled { box-shadow: none; }

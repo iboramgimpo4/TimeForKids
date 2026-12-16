@@ -813,14 +813,28 @@
         '<button type="button" class="chip' + (State.vocabFilter === 'need' ? ' on' : '') + '" data-vfilter="need">🔁 모르는 단어 ' + learning + '</button>' +
         '<span class="vocab-hint">' + (State.vocabFilter === 'need' ? '체크한 모르는 단어만 보여요' : '모르는 단어를 누르면 체크돼요') + '</span>' +
       '</div>' +
-      '<div id="vocabBody"></div>';
+      '<div id="vocabBody"></div>' +
+      '<div class="vocab-study-bar vocab-study-bar-bottom" id="vocabBottomBar">' +
+        '<button type="button" class="btn primary vocab-cta" id="vocabStartStudyBottom"' + (learning ? '' : ' disabled') + '>' +
+          '📖 모르는 단어 학습하기 <span class="cta-n">(' + learning + '개)</span></button>' +
+        (!learning && poolN
+          ? '<button type="button" class="btn vocab-cta-2nd" id="vocabQuizStartBottom">🎯 단어 퀴즈 ' + quizTotal() + '문제 풀기</button>'
+          : '') +
+        (learning
+          ? '<span class="vocab-bottom-note" id="vocabBottomNote">체크한 ' + learning + '개 단어만 모아서 학습해요.</span>'
+          : '<span class="vocab-bottom-note" id="vocabEmptyNoteBottom">아직 체크한 단어가 없어요. 먼저 리스트에서 모르는 단어를 눌러 체크해 주세요.</span>') +
+      '</div>';
     panel.innerHTML = html;
     panel.onclick = null;
 
     var startBtn = $('#vocabStartStudy', panel);
     if (startBtn) startBtn.addEventListener('click', startVocabStudy);
+    var startBtnBottom = $('#vocabStartStudyBottom', panel);
+    if (startBtnBottom) startBtnBottom.addEventListener('click', startVocabStudy);
     var quizBtn = $('#vocabQuizStart', panel);
     if (quizBtn) quizBtn.addEventListener('click', startVocabQuiz);
+    var quizBtnBottom = $('#vocabQuizStartBottom', panel);
+    if (quizBtnBottom) quizBtnBottom.addEventListener('click', startVocabQuiz);
     $$('[data-vfilter]', panel).forEach(function (b) {
       b.addEventListener('click', function () {
         State.vocabFilter = b.getAttribute('data-vfilter');

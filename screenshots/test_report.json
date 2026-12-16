@@ -1,5 +1,5 @@
 {
- "pass": 181,
+ "pass": 186,
  "fail": 0,
  "results": [
   {
@@ -70,7 +70,7 @@
   {
    "name": "숨김 토글 → tfk_issue_visibility 저장",
    "ok": true,
-   "detail": "[{'issue_id': '2026-11-2', 'visible': False, 'updated_at': '2026-12-16T09:38:58.485Z', 'id': 101, 'created_at': '2026-12-16T09:38:58.489Z'}]"
+   "detail": "[{'issue_id': '2026-11-2', 'visible': False, 'updated_at': '2026-12-16T09:42:54.944Z', 'id': 101, 'created_at': '2026-12-16T09:42:54.949Z'}]"
   },
   {
    "name": "숨김 상태 표시",
@@ -80,7 +80,7 @@
   {
    "name": "다시 공개로 되돌리기",
    "ok": true,
-   "detail": "[{'issue_id': '2026-11-2', 'visible': True, 'updated_at': '2026-12-16T09:38:59.417Z', 'id': 101, 'created_at': '2026-12-16T09:38:58.489Z'}]"
+   "detail": "[{'issue_id': '2026-11-2', 'visible': True, 'updated_at': '2026-12-16T09:42:55.891Z', 'id': 101, 'created_at': '2026-12-16T09:42:54.949Z'}]"
   },
   {
    "name": "제출물: 퀴즈 기록(8 / 10)",
@@ -165,7 +165,7 @@
   {
    "name": "프로필 is_active=false · withdrawn_at 기록",
    "ok": true,
-   "detail": "{'id': '33333333-3333-4333-8333-333333333333', 'username': 'junho2', 'display_name': '박준호', 'name': '박준호', 'is_admin': False, 'is_active': False, 'withdrawn_at': '2026-12-16T09:39:05.240Z'}"
+   "detail": "{'id': '33333333-3333-4333-8333-333333333333', 'username': 'junho2', 'display_name': '박준호', 'name': '박준호', 'is_admin': False, 'is_active': False, 'withdrawn_at': '2026-12-16T09:43:01.654Z'}"
   },
   {
    "name": "목록에 흐린 탈퇴 표시 · 탈퇴 배지 · 재가입 버튼",
@@ -345,7 +345,7 @@
   {
    "name": "▶ 재생 → 재생 중 · 시간 진행",
    "ok": true,
-   "detail": "{'paused': False, 't': 0.815085, 'rate': 1}"
+   "detail": "{'paused': False, 't': 0.830852, 'rate': 1}"
   },
   {
    "name": "재생 중에도 배속 1.0× 유지",
@@ -383,6 +383,16 @@
    "detail": "아직 체크한 단어가 없어요. 먼저 리스트에서 모르는 단어를 눌러 체크해 주세요."
   },
   {
+   "name": "목록 맨 아래에도 학습 버튼(0개 잠김) + 먼저 체크 안내",
+   "ok": true,
+   "detail": "📖 모르는 단어 학습하기 (0개) 아직 체크한 단어가 없어요. 먼저 리스트에서 모르는 단어를 눌러 체크해 주세요."
+  },
+  {
+   "name": "하단 학습 버튼은 단어 목록 아래에 배치",
+   "ok": true,
+   "detail": "{'lastBottom': 15026.390625, 'btnTop': 15059.390625}"
+  },
+  {
    "name": "기존에 외운 단어 표시",
    "ok": true,
    "detail": ""
@@ -398,9 +408,14 @@
    "detail": "📖 모르는 단어 학습하기\n(1개)"
   },
   {
+   "name": "하단 학습 버튼도 실시간 (1개) 활성",
+   "ok": true,
+   "detail": "📖 모르는 단어 학습하기\n(1개)"
+  },
+  {
    "name": "체크가 tfk_vocab_progress 'learning'으로 저장",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T09:39:16.851Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T09:43:13.259Z'}"
   },
   {
    "name": "두 번째 체크 → (2개)",
@@ -433,6 +448,11 @@
    "detail": ""
   },
   {
+   "name": "맨 아래 학습 버튼 클릭 → 플래시카드 진입·맨 위로 스크롤",
+   "ok": true,
+   "detail": "0"
+  },
+  {
    "name": "모르는 단어 학습하기 → 체크한 단어만 (1 / 2) · 첫 카드 athlete",
    "ok": true,
    "detail": "1 / 2 🔁 모르는 단어 athlete 🔊 STARS IN ACTION"
@@ -460,7 +480,7 @@
   {
    "name": "끝까지 내리면 '아는 단어'로 인식·저장(✓ 아는 단어 배지)",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'known', 'id': 101, 'created_at': '2026-12-16T09:39:16.851Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'known', 'id': 101, 'created_at': '2026-12-16T09:43:13.259Z'}"
   },
   {
    "name": "아직 모르는 단어가 남아 0개 안내는 숨김",
@@ -470,7 +490,7 @@
   {
    "name": "다시 위로 덮으면 '모르는 단어'로 되돌림(🔁 모르는 단어)",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T09:39:16.851Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T09:43:13.259Z'}"
   },
   {
    "name": "다시 덮으면 뜻이 가려짐",
@@ -591,6 +611,11 @@
    "name": "목록 복귀: 외운 단어 25 · 학습 버튼 잠김",
    "ok": true,
    "detail": "외운 단어 25 / 133"
+  },
+  {
+   "name": "하단 버튼도 잠김 (0개) + 단어 퀴즈 버튼",
+   "ok": true,
+   "detail": "📖 모르는 단어 학습하기 (0개) 🎯 단어 퀴즈 20문제 풀기 아직 체크한 단어가 없어요. 먼저 리스트에서 모르는 단어를 눌러 체크해 주세요."
   },
   {
    "name": "퀴즈 시작 화면: 10문항 · 최고 점수 8 / 10",
