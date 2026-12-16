@@ -758,6 +758,20 @@
     var st = vocabStatusMap();
     return sectionVocab().filter(function (w) { return st[wordKey(w)] === 'learning'; });
   }
+  /* 기사 전체(섹션 필터 밖 포함)에서 아직 가림막을 덮고 있는 모르는 단어 */
+  function learningVocabAll() {
+    var st = vocabStatusMap();
+    return vocabWords().filter(function (w) { return st[wordKey(w)] === 'learning'; });
+  }
+  /* 학습 세트(큐) 중 아직 가림막을 다시 덮은 단어 수 — 0이 되아야 다 이해한 것으로 본다 */
+  function vocabSetLeft() {
+    var st = vocabStatusMap();
+    return (State.vocabQueue || []).filter(function (id) { return st[id] !== 'known'; }).length;
+  }
+  /* 단어 퀴즈는 학습 세트를 전부 내리고 기사의 모르는 단어도 0개일 때만 나온다 */
+  function vocabQuizReady() {
+    return quizTotal() > 0 && vocabSetLeft() === 0 && learningVocabAll().length === 0;
+  }
   function filteredVocab() {
     var words = sectionVocab();
     var st = vocabStatusMap();
@@ -968,7 +982,7 @@
     var known = st[wordKey(w)] === 'known';
     var meta = wordMeta(w);
     var pos = posKo(w.pos);
-    var left = learningVocab().length;
+    var ready = vocabQuizReady();
 
     panel.innerHTML =
       '<div class="study-head">' +
@@ -1014,7 +1028,7 @@
           '<button type="button" class="btn primary" id="fcNext">다음 ▶</button>' +
         '</div>' +
         '<p class="fc-swipe-hint" id="fcSwipeHint">👈 카드를 왼쪽으로 밀면 다음 단어 · 오른쪽으로 밀면 이전 단어</p>' +
-        '<div class="vocab-callout" id="vocabDoneCallout"' + (left ? ' hidden' : '') + '>' +
+        '<div class="vocab-callout" id="vocabDoneCallout"' + (ready ? '' : ' hidden') + '>' +
           '<span>🎉 모르는 단어 0개!</span>' +
           '<button type="button" class="btn primary" id="vocabQuizStart">🎯 단어 퀴즈 ' + quizTotal() + '문제 풀기</button>' +
         '</div>' +
@@ -1217,7 +1231,8 @@
   function updateVocabCallout() {
     var el = $('#vocabDoneCallout');
     if (!el) return;
-    el.hidden = learningVocab().length > 0;
+    /* 하나라도 다시 덮었으면(=learning) 아직 다 이해하지 못한 것이므로 퀴즈 버튼도 감춘다 */
+    el.hidden = !vocabQuizReady();
   }
 
   function stepVocab(delta) {
@@ -1230,23 +1245,27 @@
   }
 
   function renderVocabStudyDone(panel) {
-    var left = learningVocab().length;
-    var done = State.vocabStudyDone;
+    var setLeft = vocabSetLeft();
+    var allLeft = learningVocabAll().length;
+    var remaining = Math.max(setLeft, allLeft);  /* 아직 다 내리지 못한(다시 덮은) 단어 */
     var qn = quizTotal();
+    var ready = remaining === 0 && qn > 0;
     panel.innerHTML =
       '<div class="study-head">' +
         '<button type="button" class="btn small ghost" id="vocabBack">← 목록으로 돌아가기</button>' +
         '<span class="study-title">📖 모르는 단어 학습</span>' +
       '</div>' +
       '<div class="vocab-done card">' +
-        '<div class="done-emoji">' + (left ? '💪' : '🎉') + '</div>' +
-        '<h3>' + (left ? '학습을 마쳤어요' : '모르는 단어를 모두 외웠어요!') + '</h3>' +
-        '<p class="muted">' + (left
-          ? '아직 모르는 단어 ' + left + '개가 남아 있어요. 다시 학습해 볼까요?'
-          : '체크한 ' + (State.vocabQueue || []).length + '개 단어를 모두 아는 단어로 바꿨어요. 이제 단어 퀴즈로 확인해 볼까요?') + '</p>' +
+        '<div class="done-emoji">' + (ready ? '🎉' : '💪') + '</div>' +
+        '<h3' + (ready ? '' : ' id="vocabRemainTitle"') + '>' + (ready
+          ? '모르는 단어를 모두 외웠어요!'
+          : '아직 모르는 단어 ' + remaining + '개가 남아 있어요') + '</h3>' +
+        '<p class="muted">' + (ready
+          ? '체크한 ' + (State.vocabQueue || []).length + '개 단어를 모두 아는 단어로 바꿨어요. 이제 단어 퀴즈로 확인해 볼까요?'
+          : '가림막을 다시 덮은 단어는 아직 이해하지 못한 단어예요. 남은 단어를 모두 내리면 단어 퀴즈가 나와요.') + '</p>' +
         '<div class="btn-row" style="justify-content:center">' +
-          (left ? '<button type="button" class="btn primary" id="vocabRestart">🔁 남은 ' + left + '개 다시 학습</button>' : '') +
-          (qn ? '<button type="button" class="btn ' + (left ? '' : 'primary') + '" id="vocabQuizStart">🎯 단어 퀴즈 ' + qn + '문제 풀기</button>' : '') +
+          (ready ? '' : '<button type="button" class="btn primary" id="vocabRestart">🔁 남은 ' + remaining + '개만 다시 학습하기</button>') +
+          (ready ? '<button type="button" class="btn primary" id="vocabQuizStart">🎯 단어 퀴즈 ' + qn + '문제 풀기</button>' : '') +
         '</div>' +
       '</div>';
 
@@ -1254,7 +1273,9 @@
       var id = e.target.closest('button') ? e.target.closest('button').id : '';
       if (id === 'vocabBack') { leaveVocabStudy(); return; }
       if (id === 'vocabRestart') {
-        State.vocabQueue = learningVocab().map(wordKey);
+        var rest = learningVocabAll();
+        if (!rest.length) rest = learningVocab();
+        State.vocabQueue = rest.map(wordKey);
         State.vocabIndex = 0;
         State.vocabStudyDone = 0;
         State.vocabSpeakNext = true;

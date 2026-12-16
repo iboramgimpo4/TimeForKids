@@ -1075,11 +1075,67 @@ def test_vocab_swipe(browser, base, tag=""):
     st = state()
     check(tag + "작은 탭은 그대로 단어 발음 · 카드 그대로", say_n() == n5 + 1 and last_say() == words[2] and st["top"] == "3 / 3", page.evaluate("window.__SAY"))
 
-    # 마지막 카드에서 왼쪽으로 밀면 학습 마침 화면(다음 ▶ 과 같은 동작)
+    # 마지막 카드에서 왼쪽으로 밀면 완료 화면: 아직 덮인 단어가 있으면 퀴즈 대신 남은 단어 다시 학습
     swipe(-150)
     st = state()
-    check(tag + "마지막 카드에서 왼쪽으로 밀면 학습 마침 화면", st["gone"] and "학습을 마쳤어요" in st["body"], st["body"][:60].replace("\n", " "))
+    body = st["body"]
+    check(tag + "마지막 카드에서 왼쪽으로 밀면 남은 단어 안내(학습 마침)", st["gone"] and "아직 모르는 단어 2개가 남아 있어요" in body, body[:70].replace("\n", " "))
+    check(tag + "남은 단어가 있으면 퀴즈 버튼은 나오지 않음", page.locator("#vocabQuizStart").count() == 0, page.locator("#tab-vocab").inner_text()[:120].replace("\n", " "))
+    check(tag + "'남은 N개만 다시 학습하기' 버튼", page.locator("#vocabRestart").is_visible() and "남은 2개만 다시 학습하기" in page.locator("#vocabRestart").inner_text(), page.locator("#vocabRestart").inner_text())
     shot(page, f"{tag}12b_vocab_swipe_done_desktop.png")
+
+    page.click("#vocabRestart"); page.wait_for_selector("#flashcard"); page.wait_for_timeout(400)
+    st = state()
+    check(tag + "다시 학습하기 → 남은 2개만 첫 카드부터", st["top"] == "1 / 2" and st["word"] in (words[1], words[2]) and st["cover"] == "false", (st["top"], st["word"]))
+    check(tag + "남은 단어가 있는 동안 0개 안내·퀴즈 버튼 숨김", page.locator("#vocabDoneCallout").is_hidden())
+
+    # ── 퀴즈는 학습 세트를 전부 내려야 나온다 ──
+    check(tag + "퀴즈 조건 시험: 첫 카드 " + words[1], st["word"] == words[1] and st["top"] == "1 / 2", (st["word"], st["top"]))
+
+    def lower_cover(fy=0.5):
+        travel2 = page.evaluate("Math.max(60, document.querySelector('#vReveal').clientHeight)")
+        b = page.locator("#vCover").bounding_box()
+        x = b["x"] + b["width"] / 2
+        y = b["y"] + b["height"] * fy
+        page.mouse.move(x, y); page.mouse.down()
+        for k in range(1, 13):
+            page.mouse.move(x, y + (travel2 + 30) * k / 12)
+            page.wait_for_timeout(12)
+        page.mouse.up(); page.wait_for_timeout(450)
+
+    lower_cover()
+    st = state()
+    check(tag + "첫 단어를 내리면 아는 단어 · 그러나 남은 단어가 있어 퀴즈는 아직", st["cover"] == "true" and page.locator("#vocabDoneCallout").is_hidden() and not page.locator("#vocabQuizStart").is_visible(), st["badge"])
+
+    swipe(-150)   # 두 번째(마지막) 카드
+    st = state()
+    check(tag + "두 번째 카드로 이동 · 가림막 덮임", st["top"] == "2 / 2" and st["word"] == words[2] and st["cover"] == "false", (st["top"], st["word"]))
+    lower_cover()
+    st = state()
+    callout = page.locator("#vocabDoneCallout")
+    check(tag + "학습 세트를 전부 내리면 0개 안내 + 퀴즈 버튼", callout.is_visible() and "모르는 단어 0개" in callout.inner_text() and page.locator("#vocabQuizStart").is_visible(), callout.inner_text().replace("\n", " ")[:70])
+    learned = page.evaluate("window.__DB.tfk_vocab_progress.filter(function(x){return x.issue_id==='2026-12-1' && x.status==='learning';}).length")
+    check(tag + "서버 기록도 모르는 단어 0개", learned == 0, learned)
+    shot(page, f"{tag}12d_vocab_quiz_ready_desktop.png")
+
+    # 다시 위로 덮으면 → 아직 이해 못한 단어 1개 → 퀴즈 버튼이 즉시 사라진다
+    page.locator("#vHandle").click(); page.wait_for_timeout(450)
+    st = state()
+    rel = page.evaluate("window.__DB.tfk_vocab_progress.filter(function(x){return x.issue_id==='2026-12-1' && x.status==='learning';}).length")
+    check(tag + "다시 덮으면 모르는 단어 1개로 돌아감", st["cover"] == "false" and "모르는 단어" in st["badge"] and rel == 1, (st["badge"], rel))
+    check(tag + "다시 덮는 순간 0개 안내·퀴즈 버튼이 사라짐", page.locator("#vocabDoneCallout").is_hidden() and not page.locator("#vocabQuizStart").is_visible())
+    shot(page, f"{tag}12e_vocab_quiz_hidden_again_desktop.png")
+
+    # 다시 끝까지 내리면 퀴즈가 다시 나온다
+    lower_cover()
+    st = state()
+    check(tag + "다시 끝까지 내리면 퀴즈 버튼이 다시 나옴", st["cover"] == "true" and page.locator("#vocabDoneCallout").is_visible() and page.locator("#vocabQuizStart").is_visible(), page.locator("#vocabDoneCallout").inner_text().replace("\n", " ")[:60])
+
+    # 마지막 카드에서 넘기면 이번엔 완료+퀴즈 화면
+    swipe(-150)
+    st = state()
+    check(tag + "전부 내린 뒤 마지막 카드를 넘기면 완료 화면 + 퀴즈", st["gone"] and "모르는 단어를 모두 외웠어요" in st["body"] and page.locator("#vocabQuizStart").is_visible() and page.locator("#vocabRestart").count() == 0, st["body"][:70].replace("\n", " "))
+    shot(page, f"{tag}12f_vocab_all_known_done_desktop.png")
     check(tag + "가로 스와이프 시험 콘솔 오류 0건", len(c.errors) == 0, "; ".join(c.errors[:3]))
     c.close()
 
@@ -1430,7 +1486,7 @@ def test_live(browser, tag="live "):
         page.mouse.move(_sx - 150 * _i / 10, _sy)
         page.wait_for_timeout(12)
     page.mouse.up(); page.wait_for_timeout(520)
-    check(tag + "라이브: 마지막 카드에서 왼쪽 스와이프 → 학습 마침 화면", page.locator("#flashcard").count() == 0 and "학습을 마쳤어요" in page.locator("#tab-vocab").inner_text(), page.locator("#tab-vocab").inner_text()[:60].replace("\n", " "))
+    check(tag + "라이브: 마지막 카드에서 왼쪽 스와이프 → 완료 화면 + 퀴즈", page.locator("#flashcard").count() == 0 and "모르는 단어를 모두 외웠어요" in page.locator("#tab-vocab").inner_text() and page.locator("#vocabQuizStart").is_visible(), page.locator("#tab-vocab").inner_text()[:70].replace("\n", " "))
     page.click("#vocabQuizStart"); page.wait_for_selector(".vq-word"); page.wait_for_timeout(400)
     check(tag + "라이브: 단어 퀴즈 1문항 · 체크한 단어(athlete)", "1 / 1" in page.locator(".quiz-meta").inner_text() and page.locator(".vq-word").inner_text().strip() == "athlete", page.locator(".quiz-meta").inner_text())
     _opts = page.locator("#tab-vocab .quiz-opt")
