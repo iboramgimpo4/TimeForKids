@@ -242,6 +242,13 @@ body.admin-mode .main { max-width: 1120px; margin: 0 auto; }
 .vocab-cta-2nd:hover { background: #D8F0E2; border-color: #9FD4B6; }
 /* 클래스카드식 가림막 */
 .vocab-card { cursor: default; justify-content: flex-start; text-align: center; padding: 34px 22px 22px; touch-action: none; user-select: none; -webkit-user-select: none; }
+/* 가로 스와이프로 카드 넘기기: 끌리는 동안은 손가락을 그대로 따라오고, 놓으면 부드럽게 돌아온다 */
+.vocab-card.swiping { transition: none; cursor: grabbing; will-change: transform; }
+.vocab-card.settling { transition: transform .2s ease; }
+.fc-swipe-hint {
+  margin: 10px 0 2px; text-align: center; font-size: 11.5px; font-weight: 700;
+  color: var(--muted); line-height: 1.45;
+}
 .vocab-card .fc-word { font-size: clamp(28px, 4.6vw, 40px); }
 .v-reveal.open .v-body { cursor: grab; }
 .v-reveal { position: relative; width: 100%; margin-top: 16px; border-radius: 14px; overflow: hidden; background: var(--paper); text-align: left; }

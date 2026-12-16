@@ -1,5 +1,5 @@
 {
- "pass": 213,
+ "pass": 237,
  "fail": 0,
  "results": [
   {
@@ -70,7 +70,7 @@
   {
    "name": "숨김 토글 → tfk_issue_visibility 저장",
    "ok": true,
-   "detail": "[{'issue_id': '2026-11-2', 'visible': False, 'updated_at': '2026-12-16T10:28:53.254Z', 'id': 101, 'created_at': '2026-12-16T10:28:53.258Z'}]"
+   "detail": "[{'issue_id': '2026-11-2', 'visible': False, 'updated_at': '2026-12-16T10:47:05.542Z', 'id': 101, 'created_at': '2026-12-16T10:47:05.546Z'}]"
   },
   {
    "name": "숨김 상태 표시",
@@ -80,7 +80,7 @@
   {
    "name": "다시 공개로 되돌리기",
    "ok": true,
-   "detail": "[{'issue_id': '2026-11-2', 'visible': True, 'updated_at': '2026-12-16T10:28:54.202Z', 'id': 101, 'created_at': '2026-12-16T10:28:53.258Z'}]"
+   "detail": "[{'issue_id': '2026-11-2', 'visible': True, 'updated_at': '2026-12-16T10:47:06.474Z', 'id': 101, 'created_at': '2026-12-16T10:47:05.546Z'}]"
   },
   {
    "name": "제출물: 퀴즈 기록(8 / 10)",
@@ -165,7 +165,7 @@
   {
    "name": "프로필 is_active=false · withdrawn_at 기록",
    "ok": true,
-   "detail": "{'id': '33333333-3333-4333-8333-333333333333', 'username': 'junho2', 'display_name': '박준호', 'name': '박준호', 'is_admin': False, 'is_active': False, 'withdrawn_at': '2026-12-16T10:28:59.771Z'}"
+   "detail": "{'id': '33333333-3333-4333-8333-333333333333', 'username': 'junho2', 'display_name': '박준호', 'name': '박준호', 'is_admin': False, 'is_active': False, 'withdrawn_at': '2026-12-16T10:47:11.660Z'}"
   },
   {
    "name": "목록에 흐린 탈퇴 표시 · 탈퇴 배지 · 재가입 버튼",
@@ -345,7 +345,7 @@
   {
    "name": "▶ 재생 → 재생 중 · 시간 진행",
    "ok": true,
-   "detail": "{'paused': False, 't': 0.836541, 'rate': 1}"
+   "detail": "{'paused': False, 't': 0.815777, 'rate': 1}"
   },
   {
    "name": "재생 중에도 배속 1.0× 유지",
@@ -415,7 +415,7 @@
   {
    "name": "체크가 tfk_vocab_progress 'learning'으로 저장",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T10:29:11.302Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T10:47:23.291Z'}"
   },
   {
    "name": "두 번째 체크 → (2개)",
@@ -525,7 +525,7 @@
   {
    "name": "끝까지 내리면 '아는 단어'로 인식·저장(✓ 아는 단어 배지)",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'known', 'id': 101, 'created_at': '2026-12-16T10:29:11.302Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'known', 'id': 101, 'created_at': '2026-12-16T10:47:23.291Z'}"
   },
   {
    "name": "아직 모르는 단어가 남아 0개 안내는 숨김",
@@ -535,7 +535,7 @@
   {
    "name": "다시 위로 덮으면 '모르는 단어'로 되돌림(🔁 모르는 단어)",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T10:29:11.302Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T10:47:23.291Z'}"
   },
   {
    "name": "다시 덮으면 뜻이 가려짐",
@@ -555,7 +555,7 @@
   {
    "name": "뜻 영역에서 위로 드래그 → 다시 덮임 + 모르는 단어로 저장",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T10:29:11.302Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T10:47:23.291Z'}"
   },
   {
    "name": "뜻 영역에서 빠른 위로 플릭 → 덮임",
@@ -600,7 +600,7 @@
   {
    "name": "퀴즈 1번 단어는 체크한 단어(athlete/benefit)",
    "ok": true,
-   "detail": "athlete"
+   "detail": "benefit"
   },
   {
    "name": "퀴즈 선택지 4개(같은 챕터 뜻으로 채움)",
@@ -610,7 +610,7 @@
   {
    "name": "퀴즈 문항 자동 발음",
    "ok": true,
-   "detail": "['aquarium', 'athlete', 'athlete', '\"I love seeing the smiles on the girls\\' faces, and I really enjoy helping other athletes get what they need to thrive,\" Alani says.', 'athlete', 'benefit', 'athlete']"
+   "detail": "['aquarium', 'athlete', 'athlete', '\"I love seeing the smiles on the girls\\' faces, and I really enjoy helping other athletes get what they need to thrive,\" Alani says.', 'athlete', 'benefit', 'benefit']"
   },
   {
    "name": "퀴즈 🔊 버튼",
@@ -625,7 +625,7 @@
   {
    "name": "2번 단어도 체크한 단어",
    "ok": true,
-   "detail": "benefit"
+   "detail": "athlete"
   },
   {
    "name": "맞힌 답 → 정답 피드백",
@@ -640,7 +640,7 @@
   {
    "name": "틀린 단어 다시 모르는 단어로 체크 → 목록 1개",
    "ok": true,
-   "detail": "['athlete']"
+   "detail": "['benefit']"
   },
   {
    "name": "22개 더 체크 → 학습 버튼 개수 증가",
@@ -868,6 +868,126 @@
    "detail": ""
   },
   {
+   "name": "스와이프 시험 준비: 모르는 단어 3개 체크",
+   "ok": true,
+   "detail": "(['city council', 'clinic', 'donate'], '📖 모르는 단어 학습하기\\n(3개)')"
+  },
+  {
+   "name": "스와이프: 첫 카드 1 / 3 · 가로 넘기기 안내 문구",
+   "ok": true,
+   "detail": "('1 / 3', 'city council', '👈 카드를 왼쪽으로 밀면 다음 단어 · 오른쪽으로 밀면 이전 단어')"
+  },
+  {
+   "name": "스와이프: 카드가 펼쳐지자마자 자동 발음",
+   "ok": true,
+   "detail": "['city council']"
+  },
+  {
+   "name": "가로로 끄는 동안 카드가 손가락을 따라 왼쪽으로 밀림",
+   "ok": true,
+   "detail": "(-28, 0, 'matrix(1, 0, 0, 1, -28, 0)')"
+  },
+  {
+   "name": "가로로 끄는 동안 가림막은 세로로 움직이지 않음",
+   "ok": true,
+   "detail": "(0, 'false')"
+  },
+  {
+   "name": "오른쪽에서 왼쪽으로 밀면 다음 카드",
+   "ok": true,
+   "detail": "('2 / 3', 'clinic')"
+  },
+  {
+   "name": "넘어간 새 카드는 가림막이 덮인 채 시작 · 자동 발음",
+   "ok": true,
+   "detail": "('false', '🔁 모르는 단어', ['city council', 'clinic'])"
+  },
+  {
+   "name": "넘긴 뒤 카드 위치 원위치(밀린 채 남지 않음)",
+   "ok": true,
+   "detail": "(0, 'matrix(1, 0, 0, 1, 0, -2)')"
+  },
+  {
+   "name": "왼쪽에서 오른쪽으로 밀면 이전 카드",
+   "ok": true,
+   "detail": "('1 / 3', 'city council', ['city council', 'clinic', 'city council'])"
+  },
+  {
+   "name": "짧은 가로 밀기(30px)는 카드를 넘기지 않고 제자리",
+   "ok": true,
+   "detail": "('1 / 3', 0, 'matrix(1, 0, 0, 1, 0, -2)')"
+  },
+  {
+   "name": "첫 카드에서 오른쪽으로 밀면 그대로(이전 카드 없음)",
+   "ok": true,
+   "detail": "1 / 3"
+  },
+  {
+   "name": "세로로 내리면 그대로 가림막 열림 · 카드는 1 / 3 그대로",
+   "ok": true,
+   "detail": "('1 / 3', 'true', '✓ 아는 단어')"
+  },
+  {
+   "name": "가림막이 열린 카드에서 가로로 밀어도 다음 카드로 넘어감",
+   "ok": true,
+   "detail": "('2 / 3', 'false', ['city council', 'clinic', 'city council', 'clinic'])"
+  },
+  {
+   "name": "단어 글자에서 시작한 가로 밀기도 다음 카드로",
+   "ok": true,
+   "detail": "('3 / 3', 'donate')"
+  },
+  {
+   "name": "작은 탭은 그대로 단어 발음 · 카드 그대로",
+   "ok": true,
+   "detail": "['city council', 'clinic', 'city council', 'clinic', 'donate', 'donate']"
+  },
+  {
+   "name": "마지막 카드에서 왼쪽으로 밀면 학습 마침 화면",
+   "ok": true,
+   "detail": "← 목록으로 돌아가기 📖 모르는 단어 학습 💪 학습을 마쳤어요  아직 모르는 단어 2개가 남아 있어요. 다시"
+  },
+  {
+   "name": "가로 스와이프 시험 콘솔 오류 0건",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "모바일 스와이프: 첫 카드 1 / 3 · 자동 발음",
+   "ok": true,
+   "detail": "('1 / 3', ['aquarium'])"
+  },
+  {
+   "name": "모바일: 손가락으로 왼쪽 스와이프 → 다음 카드 · 자동 발음",
+   "ok": true,
+   "detail": "('2 / 3', 'athlete', ['aquarium', 'athlete'])"
+  },
+  {
+   "name": "모바일: 손가락으로 오른쪽 스와이프 → 이전 카드 · 자동 발음",
+   "ok": true,
+   "detail": "('1 / 3', 'aquarium')"
+  },
+  {
+   "name": "모바일: 세로 손가락 스와이프는 가림막 열기 · 카드 그대로 1 / 3",
+   "ok": true,
+   "detail": "('1 / 3', 'true')"
+  },
+  {
+   "name": "모바일: 열린 가림막 위 가로 스와이프 → 다음 카드 · 가림막 덮임",
+   "ok": true,
+   "detail": "('2 / 3', 'false')"
+  },
+  {
+   "name": "모바일 스와이프: 가로 넘침 없음",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "모바일 스와이프 콘솔 오류 0건",
+   "ok": true,
+   "detail": ""
+  },
+  {
    "name": "12월 1챕터가 숨겨지면 최신 공개 호수(12월 2챕터) 자동 오픈",
    "ok": true,
    "detail": "TIME FOR KIDS · VOL. 17, NO. 6 Animal Effort: Wildlife Cross"
@@ -975,7 +1095,7 @@
   {
    "name": "모바일: 위로 스와이프 → 'learning'으로 저장",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-2', 'word_id': 'author', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T10:30:01.101Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-2', 'word_id': 'author', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T10:48:27.856Z'}"
   },
   {
    "name": "모바일: 다시 손가락으로 내려 열기(아는 단어)",
@@ -985,7 +1105,7 @@
   {
    "name": "모바일: 카드 하단 여백에서 위로 스와이프해도 덮임",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-2', 'word_id': 'author', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T10:30:01.101Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-2', 'word_id': 'author', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T10:48:27.856Z'}"
   },
   {
    "name": "모바일: 퀴즈 즉시 채점",

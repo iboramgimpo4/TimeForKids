@@ -939,6 +939,224 @@ def test_student_desktop(browser, base, tag=""):
 
 
 # ══════════════════════════════════════════════════════════════
+# 2b. 단어 카드 가로 스와이프로 넘기기
+# ══════════════════════════════════════════════════════════════
+def test_vocab_swipe(browser, base, tag=""):
+    c = Ctx(browser, base, S1)
+    page = c.goto()
+    page.wait_for_selector("#studentView:not([hidden])", timeout=8000)
+    page.wait_for_selector("#readerImg")
+    page.wait_for_timeout(600)
+    page.click("#tabs button[data-tab='vocab']")
+    page.wait_for_selector("#vocabBody .word-row")
+    page.wait_for_timeout(300)
+
+    ids = []
+    for i in (5, 6, 7):
+        row = page.locator("#vocabBody .word-row").nth(i)
+        ids.append(row.get_attribute("data-id"))
+        row.click()
+        page.wait_for_timeout(140)
+    words = [page.locator("#vocabBody .word-row[data-id='%s'] .w-word" % i).inner_text().strip() for i in ids]
+    check(tag + "스와이프 시험 준비: 모르는 단어 3개 체크", "(3개)" in page.locator("#vocabStartStudy").inner_text() and len(set(words)) == 3, (words, page.locator("#vocabStartStudy").inner_text()))
+    page.click("#vocabStartStudy"); page.wait_for_selector("#flashcard"); page.wait_for_timeout(400)
+
+    def state():
+        return page.evaluate("""() => {
+          var card = document.querySelector('#flashcard');
+          if (!card) return {gone: true, body: (document.querySelector('#tab-vocab')||{}).innerText || ''};
+          var cover = document.querySelector('#vCover');
+          var top = card.querySelector('.fc-top'), word = card.querySelector('.fc-word');
+          var hint = document.querySelector('#fcSwipeHint');
+          function mat(el) {
+            var t = getComputedStyle(el).transform;
+            if (!t || t === 'none') return {x: 0, y: 0};
+            var m = new DOMMatrixReadOnly(t);
+            return {x: m.m41, y: m.m42};
+          }
+          var cm = mat(card), cv = mat(cover);
+          return {gone: false, top: top && top.firstElementChild ? top.firstElementChild.textContent.trim() : '', word: word ? word.innerText.trim() : '',
+                  cover: cover.getAttribute('aria-expanded'), badge: (document.querySelector('#vBadge')||{}).innerText || '',
+                  transform: getComputedStyle(card).transform, tx: cm.x, ty: cm.y, coverY: cv.y,
+                  hint: hint ? hint.innerText.trim() : '', hintVisible: hint ? hint.offsetParent !== null : false};
+        }""")
+
+    def say_n():
+        return page.evaluate("window.__SAY.length")
+
+    def last_say():
+        return page.evaluate("window.__SAY.slice(-1)[0]")
+
+    def card_box(fy=0.5):
+        b = page.locator("#flashcard").bounding_box()
+        return b["x"] + b["width"] / 2, b["y"] + b["height"] * fy
+
+    def swipe(dx, dy=0.0, fy=0.5, steps=10, settle=450):
+        x, y = card_box(fy)
+        page.mouse.move(x, y); page.mouse.down()
+        for k in range(1, steps + 1):
+            page.mouse.move(x + dx * k / steps, y + dy * k / steps)
+            page.wait_for_timeout(12)
+        page.mouse.up(); page.wait_for_timeout(settle)
+
+    st = state()
+    check(tag + "스와이프: 첫 카드 1 / 3 · 가로 넘기기 안내 문구", st["top"] == "1 / 3" and st["word"] == words[0] and st["hintVisible"] and "왼쪽으로" in st["hint"] and "다음 단어" in st["hint"], (st["top"], st["word"], st["hint"]))
+    check(tag + "스와이프: 카드가 펼쳐지자마자 자동 발음", last_say() == words[0], page.evaluate("window.__SAY"))
+
+    # 가로로 끄는 도중: 카드는 따라오고 가림막은 세로로 흔들리지 않는다
+    x0, y0 = card_box(0.5)
+    n0 = say_n()
+    page.mouse.move(x0, y0); page.mouse.down()
+    for k in range(1, 9):
+        page.mouse.move(x0 - 80 * k / 8, y0 + 6 * k / 8)
+        page.wait_for_timeout(12)
+    mid = state()
+    check(tag + "가로로 끄는 동안 카드가 손가락을 따라 왼쪽으로 밀림", -80 * 0.35 - 6 <= mid["tx"] <= -80 * 0.35 + 6 and abs(mid["ty"]) <= 0.5, (mid["tx"], mid["ty"], mid["transform"]))
+    check(tag + "가로로 끄는 동안 가림막은 세로로 움직이지 않음", abs(mid["coverY"]) < 1 and mid["cover"] == "false", (mid["coverY"], mid["cover"]))
+    page.mouse.up(); page.wait_for_timeout(450)
+    st = state()
+    check(tag + "오른쪽에서 왼쪽으로 밀면 다음 카드", st["top"] == "2 / 3" and st["word"] == words[1], (st["top"], st["word"]))
+    check(tag + "넘어간 새 카드는 가림막이 덮인 채 시작 · 자동 발음", st["cover"] == "false" and "모르는 단어" in st["badge"] and say_n() > n0 and last_say() == words[1], (st["cover"], st["badge"], page.evaluate("window.__SAY")))
+    check(tag + "넘긴 뒤 카드 위치 원위치(밀린 채 남지 않음)", abs(st["tx"]) < 1, (st["tx"], st["transform"]))
+    shot(page, f"{tag}12a_vocab_swipe_next_desktop.png")
+
+    # 왼쪽에서 오른쪽으로 밀면 이전 카드
+    n1 = say_n()
+    swipe(140)
+    st = state()
+    check(tag + "왼쪽에서 오른쪽으로 밀면 이전 카드", st["top"] == "1 / 3" and st["word"] == words[0] and st["cover"] == "false" and say_n() > n1 and last_say() == words[0], (st["top"], st["word"], page.evaluate("window.__SAY")))
+
+    # 짧은 가로 밀기(< 45px)는 카드를 넘기지 않는다
+    n2 = say_n()
+    swipe(-30, steps=6)
+    st = state()
+    check(tag + "짧은 가로 밀기(30px)는 카드를 넘기지 않고 제자리", st["top"] == "1 / 3" and st["word"] == words[0] and say_n() == n2 and abs(st["tx"]) < 1, (st["top"], st["tx"], st["transform"]))
+
+    # 첫 카드에서 오른쪽으로 밀면 그대로(이전 카드 없음)
+    swipe(150)
+    st = state()
+    check(tag + "첫 카드에서 오른쪽으로 밀면 그대로(이전 카드 없음)", st["top"] == "1 / 3" and st["word"] == words[0] and say_n() == n2, st["top"])
+
+    # 세로 제스처는 그대로 가림막: 카드는 넘어가지 않는다
+    travel = page.evaluate("Math.max(60, document.querySelector('#vReveal').clientHeight)")
+    cb = page.locator("#vCover").bounding_box()
+    vx = cb["x"] + cb["width"] / 2
+    vy = cb["y"] + cb["height"] / 2
+    n3 = say_n()
+    page.mouse.move(vx, vy); page.mouse.down()
+    for k in range(1, 13):
+        page.mouse.move(vx, vy + (travel + 30) * k / 12)
+        page.wait_for_timeout(12)
+    page.mouse.up(); page.wait_for_timeout(450)
+    st = state()
+    check(tag + "세로로 내리면 그대로 가림막 열림 · 카드는 1 / 3 그대로", st["top"] == "1 / 3" and st["word"] == words[0] and st["cover"] == "true" and "아는 단어" in st["badge"] and say_n() == n3, (st["top"], st["cover"], st["badge"]))
+
+    # 가림막이 열린 카드에서 가로로 밀면 다음 카드(덮인 채로)
+    n4 = say_n()
+    swipe(-150, fy=0.5)
+    st = state()
+    check(tag + "가림막이 열린 카드에서 가로로 밀어도 다음 카드로 넘어감", st["top"] == "2 / 3" and st["word"] == words[1] and st["cover"] == "false" and say_n() > n4 and last_say() == words[1], (st["top"], st["cover"], page.evaluate("window.__SAY")))
+
+    # 단어 글자에서 시작한 가로 밀기도 카드 넘기기(발음이 아니라)
+    wb = page.locator("#fcWordHit").bounding_box()
+    wx = wb["x"] + wb["width"] / 2
+    wy = wb["y"] + wb["height"] / 2
+    page.mouse.move(wx, wy); page.mouse.down()
+    for k in range(1, 11):
+        page.mouse.move(wx - 150 * k / 10, wy)
+        page.wait_for_timeout(12)
+    page.mouse.up(); page.wait_for_timeout(450)
+    st = state()
+    check(tag + "단어 글자에서 시작한 가로 밀기도 다음 카드로", st["top"] == "3 / 3" and st["word"] == words[2] and last_say() == words[2], (st["top"], st["word"]))
+
+    # 작은 탭(< 8px)은 그대로 단어 발음
+    n5 = say_n()
+    page.locator("#fcWordHit").click(); page.wait_for_timeout(300)
+    st = state()
+    check(tag + "작은 탭은 그대로 단어 발음 · 카드 그대로", say_n() == n5 + 1 and last_say() == words[2] and st["top"] == "3 / 3", page.evaluate("window.__SAY"))
+
+    # 마지막 카드에서 왼쪽으로 밀면 학습 마침 화면(다음 ▶ 과 같은 동작)
+    swipe(-150)
+    st = state()
+    check(tag + "마지막 카드에서 왼쪽으로 밀면 학습 마침 화면", st["gone"] and "학습을 마쳤어요" in st["body"], st["body"][:60].replace("\n", " "))
+    shot(page, f"{tag}12b_vocab_swipe_done_desktop.png")
+    check(tag + "가로 스와이프 시험 콘솔 오류 0건", len(c.errors) == 0, "; ".join(c.errors[:3]))
+    c.close()
+
+    # ── 모바일 실터치(CDP) ──
+    m = Ctx(browser, base, S1, viewport={"width": 390, "height": 844}, mobile=True)
+    mp = m.goto()
+    mp.wait_for_selector("#studentView:not([hidden])", timeout=8000)
+    mp.wait_for_selector("#readerImg")
+    mp.wait_for_timeout(700)
+    mp.click("#tabs button[data-tab='vocab']")
+    mp.wait_for_selector("#vocabBody .word-row")
+    mp.wait_for_timeout(300)
+    mids = []
+    for i in (0, 1, 2):
+        row = mp.locator("#vocabBody .word-row").nth(i)
+        mids.append(row.get_attribute("data-id"))
+        row.click(); mp.wait_for_timeout(140)
+    mwords = [mp.locator("#vocabBody .word-row[data-id='%s'] .w-word" % i).inner_text().strip() for i in mids]
+    mp.click("#vocabStartStudy"); mp.wait_for_selector("#flashcard"); mp.wait_for_timeout(400)
+
+    def mstate():
+        return mp.evaluate("""() => {
+          var card = document.querySelector('#flashcard');
+          if (!card) return {gone: true};
+          var top = card.querySelector('.fc-top'), word = card.querySelector('.fc-word');
+          var t = getComputedStyle(card).transform;
+          var tx = (!t || t === 'none') ? 0 : new DOMMatrixReadOnly(t).m41;
+          return {gone: false, top: top && top.firstElementChild ? top.firstElementChild.textContent.trim() : '', word: word ? word.innerText.trim() : '',
+                  cover: document.querySelector('#vCover').getAttribute('aria-expanded'), tx: tx};
+        }""")
+
+    def msay():
+        return mp.evaluate("window.__SAY.slice(-1)[0]")
+
+    cdp = m.ctx.new_cdp_session(mp)
+
+    def touch_swipe(x0, y0, dx=0, dy=0, steps=12):
+        cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x0, "y": y0}]})
+        for k in range(1, steps + 1):
+            cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": x0 + dx * k / steps, "y": y0 + dy * k / steps}]})
+            mp.wait_for_timeout(16)
+        cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+        mp.wait_for_timeout(520)
+
+    mp.evaluate("document.querySelector('#flashcard').scrollIntoView({block:'center'})")
+    mp.wait_for_timeout(200)
+    mbox = mp.locator("#flashcard").bounding_box()
+    mcx = mbox["x"] + mbox["width"] / 2
+    mcy = mbox["y"] + mbox["height"] / 2
+    check(tag + "모바일 스와이프: 첫 카드 1 / 3 · 자동 발음", mstate()["top"] == "1 / 3" and mstate()["word"] == mwords[0] and msay() == mwords[0], (mstate()["top"], mp.evaluate("window.__SAY")))
+
+    touch_swipe(mcx, mcy, dx=-150)
+    ms = mstate()
+    check(tag + "모바일: 손가락으로 왼쪽 스와이프 → 다음 카드 · 자동 발음", ms["top"] == "2 / 3" and ms["word"] == mwords[1] and ms["cover"] == "false" and msay() == mwords[1], (ms["top"], ms["word"], mp.evaluate("window.__SAY")))
+    shot(mp, f"{tag}12c_vocab_swipe_next_mobile.png")
+
+    touch_swipe(mcx, mcy, dx=150)
+    ms = mstate()
+    check(tag + "모바일: 손가락으로 오른쪽 스와이프 → 이전 카드 · 자동 발음", ms["top"] == "1 / 3" and ms["word"] == mwords[0] and msay() == mwords[0], (ms["top"], ms["word"]))
+
+    # 세로 손가락 스와이프는 그대로 가림막
+    mtravel = mp.evaluate("Math.max(60, document.querySelector('#vReveal').clientHeight)")
+    cbox = mp.locator("#vCover").bounding_box()
+    touch_swipe(cbox["x"] + cbox["width"] / 2, cbox["y"] + cbox["height"] / 2, dy=mtravel + 24)
+    ms = mstate()
+    check(tag + "모바일: 세로 손가락 스와이프는 가림막 열기 · 카드 그대로 1 / 3", ms["top"] == "1 / 3" and ms["word"] == mwords[0] and ms["cover"] == "true", (ms["top"], ms["cover"]))
+
+    # 열린 가림막 위에서 가로 스와이프 → 다음 카드(가림막 덮인 채)
+    touch_swipe(mcx, mcy, dx=-150)
+    ms = mstate()
+    check(tag + "모바일: 열린 가림막 위 가로 스와이프 → 다음 카드 · 가림막 덮임", ms["top"] == "2 / 3" and ms["word"] == mwords[1] and ms["cover"] == "false" and msay() == mwords[1], (ms["top"], ms["cover"]))
+    check(tag + "모바일 스와이프: 가로 넘침 없음", mp.evaluate("document.documentElement.scrollWidth - window.innerWidth") <= 2, mp.evaluate("document.documentElement.scrollWidth - window.innerWidth"))
+    check(tag + "모바일 스와이프 콘솔 오류 0건", len(m.errors) == 0, "; ".join(m.errors[:3]))
+    m.close()
+
+
+# ══════════════════════════════════════════════════════════════
 # 3. 숨긴 호수 · 최신 공개 호수 자동 오픈
 # ══════════════════════════════════════════════════════════════
 def test_hidden_issue(browser, base, tag=""):
@@ -1203,6 +1421,16 @@ def test_live(browser, tag="live "):
     check(tag + "라이브: 가림막을 끝까지 내리면 뜻 공개 + 아는 단어", "운동선수" in page.locator("#vReveal .v-body").inner_text() and "아는 단어" in page.locator("#vBadge").inner_text())
     check(tag + "라이브: 모르는 단어 0개 → 단어 퀴즈 버튼", page.locator("#vocabDoneCallout").is_visible() and "퀴즈 1문제" in page.locator("#vocabDoneCallout").inner_text(), page.locator("#vocabDoneCallout").inner_text()[:50].replace("\n", " "))
     shot(page, tag.replace(" ", "_") + "40b_live_vocab_cover.png")
+    check(tag + "라이브: 카드에 가로 스와이프 안내", page.locator("#fcSwipeHint").is_visible() and "다음 단어" in page.locator("#fcSwipeHint").inner_text(), page.locator("#fcSwipeHint").inner_text())
+    _sb = page.locator("#flashcard").bounding_box()
+    _sx = _sb["x"] + _sb["width"] / 2
+    _sy = _sb["y"] + _sb["height"] / 2
+    page.mouse.move(_sx, _sy); page.mouse.down()
+    for _i in range(1, 11):
+        page.mouse.move(_sx - 150 * _i / 10, _sy)
+        page.wait_for_timeout(12)
+    page.mouse.up(); page.wait_for_timeout(520)
+    check(tag + "라이브: 마지막 카드에서 왼쪽 스와이프 → 학습 마침 화면", page.locator("#flashcard").count() == 0 and "학습을 마쳤어요" in page.locator("#tab-vocab").inner_text(), page.locator("#tab-vocab").inner_text()[:60].replace("\n", " "))
     page.click("#vocabQuizStart"); page.wait_for_selector(".vq-word"); page.wait_for_timeout(400)
     check(tag + "라이브: 단어 퀴즈 1문항 · 체크한 단어(athlete)", "1 / 1" in page.locator(".quiz-meta").inner_text() and page.locator(".vq-word").inner_text().strip() == "athlete", page.locator(".quiz-meta").inner_text())
     _opts = page.locator("#tab-vocab .quiz-opt")
@@ -1316,6 +1544,7 @@ def main():
                 test_admin_features(browser, BASE)
                 test_withdraw_rejoin(browser, BASE)
                 test_student_desktop(browser, BASE)
+                test_vocab_swipe(browser, BASE)
                 test_hidden_issue(browser, BASE)
                 test_mobile(browser, BASE)
                 test_mobile_preview(browser, BASE)

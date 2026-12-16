@@ -1013,6 +1013,7 @@
           '</div>' +
           '<button type="button" class="btn primary" id="fcNext">다음 ▶</button>' +
         '</div>' +
+        '<p class="fc-swipe-hint" id="fcSwipeHint">👈 카드를 왼쪽으로 밀면 다음 단어 · 오른쪽으로 밀면 이전 단어</p>' +
         '<div class="vocab-callout" id="vocabDoneCallout"' + (left ? ' hidden' : '') + '>' +
           '<span>🎉 모르는 단어 0개!</span>' +
           '<button type="button" class="btn primary" id="vocabQuizStart">🎯 단어 퀴즈 ' + quizTotal() + '문제 풀기</button>' +
@@ -1040,7 +1041,8 @@
   }
 
   /* 클래스카드식 가림막: 아래로 내리면 뜻이 드러나고, 위로 쓸어 올리면 다시 덮여 모르는 단어가 된다.
-     제스처는 버튼을 뺀 플래시카드 전체(뜻 보기/뜻 영역/손잡이/단어 위 여백)에서 받는다. */
+     같은 카드 위에서 가로로 밀면 다음(←)/이전(→) 카드로 넘어간다.
+     제스처는 버튼을 뺀 플래시카드 전체(뜻 보기/뜻 영역/손잡이/단어·예문 위 여백)에서 받는다. */
   function wireVocabCover(panel, w) {
     var card = $('#flashcard', panel);
     var reveal = $('#vReveal', panel);
@@ -1050,11 +1052,25 @@
     var H = Math.max(60, reveal.clientHeight || cover.offsetHeight || 0);
     var open = false, dragging = false, startY = 0, startX = 0, startOffset = 0, moved = 0, startT = 0, onHandle = false, onCover = false;
     var downTarget = null;
+    /* 손가락이 처음 움직인 방향을 10px에서 정한다: 가로면 카드 넘기기, 세로면 가림막, 8px 미만이면 탭 */
+    var AXIS_LOCK = 10, SWIPE_MIN = 45, TAP_MAX = 8;
+    var axis = null;  /* null | 'x' | 'y' */
     var toggleBtn = $('#vToggle', panel);
     var handleText = $('#vHandleText', panel);
     var handleIcon = $('#vHandleIcon', panel);
 
     function paint(px) { cover.style.transform = 'translateY(' + px + 'px)'; }
+    /* 가로로 끌리는 카드: 손가락을 따라 살짝만 밀린다(카드가 사라지지 않게) */
+    function paintSwipe(dx) {
+      var shift = Math.max(-120, Math.min(120, dx * 0.35));
+      card.style.transform = 'translateX(' + shift.toFixed(1) + 'px)';
+    }
+    function settleSwipe() {
+      card.classList.remove('swiping');
+      card.classList.add('settling');
+      card.style.transform = '';
+      window.setTimeout(function () { card.classList.remove('settling'); }, 240);
+    }
     function label() {
       if (toggleBtn) toggleBtn.textContent = open ? '↑ 다시 덮기' : '↓ 뜻 끝까지 내리기';
       if (handleText) handleText.textContent = open ? '다시 덮기' : '뜻 보기';
@@ -1079,19 +1095,37 @@
     function onDown(e) {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       if (e.target.closest && e.target.closest('button')) return;  /* 발음 버튼 등은 그대로 누르게 */
-      dragging = true; moved = 0; startY = e.clientY; startX = e.clientX; downTarget = e.target;
+      dragging = true; moved = 0; axis = null; startY = e.clientY; startX = e.clientX; downTarget = e.target;
       startOffset = open ? H : 0; startT = Date.now();
       onHandle = !!(handle && (e.target === handle || handle.contains(e.target)));
       onCover = !!(e.target === cover || (cover.contains && cover.contains(e.target)));
       cover.classList.add('dragging');
       if (handle) handle.classList.toggle('dragging', onHandle);
+      card.classList.remove('settling');
       try { card.setPointerCapture(e.pointerId); } catch (err) { /* 무시 */ }
       e.preventDefault();
     }
     function onMove(e) {
       if (!dragging) return;
+      var dx = e.clientX - startX;
       var dy = e.clientY - startY;
-      if (Math.abs(dy) > moved) moved = Math.abs(dy);
+      var adx = Math.abs(dx), ady = Math.abs(dy);
+      if (adx > moved) moved = adx;
+      if (ady > moved) moved = ady;
+      if (!axis && (adx >= AXIS_LOCK || ady >= AXIS_LOCK)) {
+        axis = adx > ady ? 'x' : 'y';
+        if (axis === 'x') {  /* 가로 → 가림막은 그대로 두고 카드만 따라 움직인다 */
+          cover.classList.remove('dragging');
+          if (handle) handle.classList.remove('dragging');
+          card.classList.add('swiping');
+          paint(open ? H : 0);
+        }
+      }
+      if (axis === 'x') {
+        paintSwipe(dx);
+        e.preventDefault();
+        return;
+      }
       paint(Math.min(H, Math.max(0, startOffset + dy)));
       e.preventDefault();
     }
@@ -1100,10 +1134,19 @@
       dragging = false;
       cover.classList.remove('dragging');
       if (handle) handle.classList.remove('dragging');
+      var dx = e.clientX - startX;
       var dy = e.clientY - startY;
       var dt = Date.now() - startT;
       var px = Math.min(H, Math.max(0, startOffset + dy));
-      if (moved < 8) {  /* 탭 */
+      if (axis === 'x') {  /* 가로 스와이프: 왼쪽으로 밀면 다음 카드, 오른쪽으로 밀면 이전 카드 */
+        var queueLen = (State.vocabQueue || []).length;
+        settleSwipe();
+        if (moved < TAP_MAX) { axis = null; return; }
+        if (dx <= -SWIPE_MIN && State.vocabIndex < queueLen) { stepVocab(1); return; }
+        if (dx >= SWIPE_MIN && State.vocabIndex > 0) { stepVocab(-1); return; }
+        return;  /* 짧은 가로 밀기·첫/끝 카드 → 제자리 */
+      }
+      if (moved < TAP_MAX) {  /* 탭 */
         if (onHandle) { setOpen(!open); return; }
         /* 단어를 탭하면 단어 발음, 예문을 탭하면 본문 문장 발음 (드래그와 구별) */
         var exHit = downTarget && downTarget.closest ? downTarget.closest('#fcExampleHit') : null;
@@ -1131,6 +1174,7 @@
       dragging = false;
       cover.classList.remove('dragging');
       if (handle) handle.classList.remove('dragging');
+      if (axis === 'x') settleSwipe();
       paint(open ? H : 0);
     }
 
