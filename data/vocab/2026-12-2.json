@@ -1,205 +1,2202 @@
 {
  "source": "2026년 12월 타임지 2챕터 · Vol. 17, No. 6 (November 6, 2026)",
+ "vocabSource": "TIME for Kids Official Vocabulary · K36_No.5to6 Vocabularies 2단.pdf · p.4-7",
  "words": [
   {
-   "word": "biologist",
-   "pos": "noun",
-   "meaning": "생물학자",
-   "meaningEn": "a scientist who studies living things",
-   "example": "Jeff Sikich is a wildlife biologist for the Santa Monica Mountains National Recreation Area.",
-   "exampleKo": "제프 시키치는 산타모니카 산맥 국립 휴양지의 야생동물 생물학자입니다.",
-   "page": 4,
-   "power": true
+   "id": "author",
+   "word": "author",
+   "meaning": "연구 결과를 작성한 사람, 작가",
+   "section": "MIDTERM ELECTIONS",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
   },
   {
-   "word": "sustainable",
-   "pos": "adjective",
-   "meaning": "지속 가능한",
-   "meaningEn": "able to be maintained over time",
-   "example": "Without a safe and sustainable wildlife crossing, movement between these areas is severely restricted.",
-   "exampleKo": "안전하고 지속 가능한 야생동물 통로가 없으면 이 지역들 사이의 이동이 심하게 제한됩니다.",
-   "page": 5,
-   "power": true
+   "id": "ballot",
+   "word": "ballot",
+   "meaning": "투표용지",
+   "section": "MIDTERM ELECTIONS",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
   },
   {
+   "id": "bill",
+   "word": "bill",
+   "meaning": "의회에서 논의하는 법률안, 청구서",
+   "section": "MIDTERM ELECTIONS",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "chamber",
+   "word": "chamber",
+   "meaning": "상원이나 하원처럼 의회를 이루는 기관, 방",
+   "section": "MIDTERM ELECTIONS",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "congressional",
+   "word": "congressional",
+   "meaning": "미국 의회의",
+   "section": "MIDTERM ELECTIONS",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "Congress",
+   "word": "Congress",
+   "meaning": "미국 의회",
+   "section": "MIDTERM ELECTIONS",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "control",
+   "word": "control",
+   "meaning": "주도권을 가지다, 통제하다",
+   "section": "MIDTERM ELECTIONS",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "Democrat",
+   "word": "Democrat",
+   "meaning": "미국 민주당원",
+   "section": "MIDTERM ELECTIONS",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "determine",
+   "word": "determine",
+   "meaning": "결정하다",
+   "section": "MIDTERM ELECTIONS",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "eager",
+   "word": "eager",
+   "meaning": "몹시 하고 싶어 하는",
+   "section": "MIDTERM ELECTIONS",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "economic",
+   "word": "economic",
+   "meaning": "경제의",
+   "section": "MIDTERM ELECTIONS",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "economy",
+   "word": "economy",
+   "meaning": "경제",
+   "section": "MIDTERM ELECTIONS",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "elect",
+   "word": "elect",
+   "meaning": "투표로 뽑다, 선출하다",
+   "section": "MIDTERM ELECTIONS",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "election",
+   "word": "election",
+   "meaning": "선거",
+   "section": "MIDTERM ELECTIONS",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "flexibility",
+   "word": "flexibility",
+   "meaning": "상황에 맞게 선택하거나 바꿀 수 있는 여유, 유연성",
+   "section": "MIDTERM ELECTIONS",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "governor",
+   "word": "governor",
+   "meaning": "주지사",
+   "section": "MIDTERM ELECTIONS",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "housing",
+   "word": "housing",
+   "meaning": "주거, 주택",
+   "section": "MIDTERM ELECTIONS",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "issue",
+   "word": "issue",
+   "meaning": "중요하게 논의되는 문제나 쟁점, 문제",
+   "section": "MIDTERM ELECTIONS",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "law",
+   "word": "law",
+   "meaning": "법",
+   "section": "MIDTERM ELECTIONS",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "local",
+   "word": "local",
+   "meaning": "지역의",
+   "section": "MIDTERM ELECTIONS",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "majority",
+   "word": "majority",
+   "meaning": "과반수, 절반을 넘는 수",
+   "section": "MIDTERM ELECTIONS",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "midterm",
+   "word": "midterm",
+   "meaning": "임기 중간의",
+   "section": "MIDTERM ELECTIONS",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "official",
+   "word": "official",
+   "meaning": "공직자, 공식적인",
+   "section": "MIDTERM ELECTIONS",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "party",
+   "word": "party",
+   "meaning": "정당, 파티, 모임",
+   "section": "MIDTERM ELECTIONS",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "pass",
+   "word": "pass",
+   "meaning": "법안을 통과시키다, 지나가다",
+   "section": "MIDTERM ELECTIONS",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "political",
+   "word": "political",
+   "meaning": "정치의",
+   "section": "MIDTERM ELECTIONS",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "polling place",
+   "word": "polling place",
+   "meaning": "투표소",
+   "section": "MIDTERM ELECTIONS",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "presidential",
+   "word": "presidential",
+   "meaning": "대통령의, 대통령 선거의",
+   "section": "MIDTERM ELECTIONS",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "publish",
+   "word": "publish",
+   "meaning": "발표하다, 출판하다",
+   "section": "MIDTERM ELECTIONS",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "registered",
+   "word": "registered",
+   "meaning": "등록된",
+   "section": "MIDTERM ELECTIONS",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "remaining",
+   "word": "remaining",
+   "meaning": "남아 있는",
+   "section": "MIDTERM ELECTIONS",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "Republican",
+   "word": "Republican",
+   "meaning": "미국 공화당원",
+   "section": "MIDTERM ELECTIONS",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "seat",
+   "word": "seat",
+   "meaning": "의회의 의석, 좌석",
+   "section": "MIDTERM ELECTIONS",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "Senate",
+   "word": "Senate",
+   "meaning": "미국 의회의 상원",
+   "section": "MIDTERM ELECTIONS",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "state",
+   "word": "state",
+   "meaning": "미국을 이루는 주, 상태",
+   "section": "MIDTERM ELECTIONS",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "support",
+   "word": "support",
+   "meaning": "지지, 도움, 지원",
+   "section": "MIDTERM ELECTIONS",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "survey",
+   "word": "survey",
+   "meaning": "설문 조사",
+   "section": "MIDTERM ELECTIONS",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "term",
+   "word": "term",
+   "meaning": "임기, 기간",
+   "section": "MIDTERM ELECTIONS",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "turnout",
+   "word": "turnout",
+   "meaning": "투표율, 투표 참여자 수, 참석자 수",
+   "section": "MIDTERM ELECTIONS",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "typically",
+   "word": "typically",
+   "meaning": "보통, 일반적으로",
+   "section": "MIDTERM ELECTIONS",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "voter",
+   "word": "voter",
+   "meaning": "유권자, 투표하는 사람",
+   "section": "MIDTERM ELECTIONS",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "discover",
+   "word": "discover",
+   "meaning": "발견하다",
+   "section": "OLD BONES",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "feast",
+   "word": "feast",
+   "meaning": "음식을 실컷 먹다, 잔치를 벌이다",
+   "section": "OLD BONES",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "fossil",
+   "word": "fossil",
+   "meaning": "화석",
+   "section": "OLD BONES",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "illustration",
+   "word": "illustration",
+   "meaning": "삽화, 설명을 돕기 위한 그림",
+   "section": "OLD BONES",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "introduce",
+   "word": "introduce",
+   "meaning": "처음 알리다, 소개하다",
+   "section": "OLD BONES",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "newly",
+   "word": "newly",
+   "meaning": "새롭게, 최근에",
+   "section": "OLD BONES",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "study",
+   "word": "study",
+   "meaning": "연구, 공부",
+   "section": "OLD BONES",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "announce",
+   "word": "announce",
+   "meaning": "발표하다, 알리다",
+   "section": "NOBELS ANNOUNCED",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "chemistry",
+   "word": "chemistry",
+   "meaning": "화학",
+   "section": "NOBELS ANNOUNCED",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "committee",
+   "word": "committee",
+   "meaning": "위원회",
+   "section": "NOBELS ANNOUNCED",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "conflict",
+   "word": "conflict",
+   "meaning": "갈등, 충돌",
+   "section": "NOBELS ANNOUNCED",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "contribution",
+   "word": "contribution",
+   "meaning": "기여, 보탠 노력이나 성과",
+   "section": "NOBELS ANNOUNCED",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "field",
+   "word": "field",
+   "meaning": "학문이나 활동의 분야, 들판",
+   "section": "NOBELS ANNOUNCED",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "honor",
+   "word": "honor",
+   "meaning": "공로를 기리다, 명예를 주다",
+   "section": "NOBELS ANNOUNCED",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "judge",
+   "word": "judge",
+   "meaning": "판사, 판단하다",
+   "section": "NOBELS ANNOUNCED",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "laureate",
+   "word": "laureate",
+   "meaning": "큰 상이나 영예를 받은 사람",
+   "section": "NOBELS ANNOUNCED",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "literature",
+   "word": "literature",
+   "meaning": "문학",
+   "section": "NOBELS ANNOUNCED",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "medicine",
+   "word": "medicine",
+   "meaning": "의학, 약",
+   "section": "NOBELS ANNOUNCED",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "press release",
+   "word": "press release",
+   "meaning": "언론에 알리기 위해 내놓는 보도 자료",
+   "section": "NOBELS ANNOUNCED",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "promote",
+   "word": "promote",
+   "meaning": "평화 등이 이루어지도록 힘쓰다, 홍보하다",
+   "section": "NOBELS ANNOUNCED",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "victim",
+   "word": "victim",
+   "meaning": "피해자",
+   "section": "NOBELS ANNOUNCED",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "violence",
+   "word": "violence",
+   "meaning": "폭력",
+   "section": "NOBELS ANNOUNCED",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "achievement",
+   "word": "achievement",
+   "meaning": "이루어 낸 성과, 업적",
+   "section": "STARSHIP IN ORBIT",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "administrator",
+   "word": "administrator",
+   "meaning": "기관을 이끄는 책임자, 관리자",
+   "section": "STARSHIP IN ORBIT",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "congratulate",
+   "word": "congratulate",
+   "meaning": "축하하다",
+   "section": "STARSHIP IN ORBIT",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "despite",
+   "word": "despite",
+   "meaning": "~에도 불구하고",
+   "section": "STARSHIP IN ORBIT",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "engine",
+   "word": "engine",
+   "meaning": "엔진, 동력 장치",
+   "section": "STARSHIP IN ORBIT",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "inspirational",
+   "word": "inspirational",
+   "meaning": "영감을 주는, 의욕을 북돋우는",
+   "section": "STARSHIP IN ORBIT",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "liftoff",
+   "word": "liftoff",
+   "meaning": "로켓의 발사, 이륙",
+   "section": "STARSHIP IN ORBIT",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "milestone",
+   "word": "milestone",
+   "meaning": "발전 과정의 중요한 단계, 거리를 표시하는 이정표",
+   "section": "STARSHIP IN ORBIT",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "mishap",
+   "word": "mishap",
+   "meaning": "예상하지 못한 사고나 문제",
+   "section": "STARSHIP IN ORBIT",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "mission",
+   "word": "mission",
+   "meaning": "우주 비행 임무, 임무",
+   "section": "STARSHIP IN ORBIT",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "orbit",
+   "word": "orbit",
+   "meaning": "천체 주위를 도는 궤도",
+   "section": "STARSHIP IN ORBIT",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "prompt",
+   "word": "prompt",
+   "meaning": "어떤 행동을 하게 만들다, 재촉하다",
+   "section": "STARSHIP IN ORBIT",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "release",
+   "word": "release",
+   "meaning": "위성을 우주로 내보내다, 풀어 주다",
+   "section": "STARSHIP IN ORBIT",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "satellite",
+   "word": "satellite",
+   "meaning": "인공위성, 위성",
+   "section": "STARSHIP IN ORBIT",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "bobcat",
+   "word": "bobcat",
+   "meaning": "보브캣, 짧은 꼬리를 가진 북아메리카의 야생 고양잇과 동물",
+   "section": "Photos",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "bridge",
+   "word": "bridge",
+   "meaning": "다리",
+   "section": "Photos",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "capture",
+   "word": "capture",
+   "meaning": "사진으로 담다, 붙잡다",
+   "section": "Photos",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "crossing",
+   "word": "crossing",
+   "meaning": "야생동물이 도로 등을 건너도록 만든 이동 통로, 횡단",
+   "section": "Photos",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "final",
+   "word": "final",
+   "meaning": "마지막의",
+   "section": "Photos",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "gather",
+   "word": "gather",
+   "meaning": "모이다, 모으다",
+   "section": "Photos",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "habitat",
    "word": "habitat",
-   "pos": "noun",
-   "meaning": "서식지",
-   "meaningEn": "the natural home of an animal or plant",
-   "example": "Freeways are a problem for wild animals. They split habitats.",
-   "exampleKo": "고속도로는 야생동물에게 문제입니다. 서식지를 갈라놓기 때문입니다.",
-   "page": 5,
-   "power": false
+   "meaning": "동식물의 서식지",
+   "section": "Photos",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
   },
   {
-   "word": "barrier",
-   "pos": "noun",
-   "meaning": "장벽, 방해물",
-   "meaningEn": "something that blocks movement or progress",
-   "example": "Sikich told TIME for Kids that the 101 freeway is a major barrier for the lions.",
-   "exampleKo": "시키치는 101번 고속도로가 사자들에게 큰 장벽이라고 TFK에 말했습니다.",
-   "page": 5,
-   "power": false
+   "id": "native",
+   "word": "native",
+   "meaning": "그 지역에서 원래부터 자라는, 태어난 곳의",
+   "section": "Photos",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
   },
   {
-   "word": "freeway",
-   "pos": "noun",
-   "meaning": "고속도로",
-   "meaningEn": "a wide road for fast traffic",
-   "example": "Freeways are a problem for wild animals.",
-   "exampleKo": "고속도로는 야생동물에게 골칫거리입니다.",
-   "page": 5,
-   "power": false
+   "id": "reconnect",
+   "word": "reconnect",
+   "meaning": "다시 연결하다",
+   "section": "Photos",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
   },
   {
-   "word": "split",
-   "pos": "verb",
-   "meaning": "갈라놓다, 나누다",
-   "meaningEn": "to divide into separate parts",
-   "example": "Freeways split habitats.",
-   "exampleKo": "고속도로는 서식지를 갈라놓습니다.",
-   "page": 5,
-   "power": false
+   "id": "reporter",
+   "word": "reporter",
+   "meaning": "기자",
+   "section": "Photos",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
   },
   {
-   "word": "restrict",
-   "pos": "verb",
-   "meaning": "제한하다",
-   "meaningEn": "to limit something",
-   "example": "Movement between these remaining areas of natural habitat is severely restricted.",
-   "exampleKo": "남아 있는 자연 서식지 사이의 이동이 심각하게 제한됩니다.",
-   "page": 5,
-   "power": false
+   "id": "separate",
+   "word": "separate",
+   "meaning": "서로 떨어진, 분리하다",
+   "section": "Photos",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
   },
   {
-   "word": "trap",
-   "pos": "verb",
-   "meaning": "가두다",
-   "meaningEn": "to keep someone or something in a place and prevent escape",
-   "example": "Wildlife within the Santa Monica Mountains is essentially trapped.",
-   "exampleKo": "산타모니카 산맥 안의 야생동물은 사실상 갇혀 있습니다.",
-   "page": 5,
-   "power": false
+   "id": "site",
+   "word": "site",
+   "meaning": "공사나 활동이 이루어지는 현장, 장소",
+   "section": "Photos",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
   },
   {
-   "word": "mate",
-   "pos": "noun",
-   "meaning": "짝",
-   "meaningEn": "a partner in a relationship between animals",
-   "example": "Mountain lions have fewer opportunities to find mates from other areas.",
-   "exampleKo": "퓨마들은 다른 지역에서 짝을 찾을 기회가 줄어듭니다.",
-   "page": 5,
-   "power": false
+   "id": "soil",
+   "word": "soil",
+   "meaning": "흙, 토양",
+   "section": "Photos",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
   },
   {
+   "id": "species",
+   "word": "species",
+   "meaning": "생물의 종",
+   "section": "Photos",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "stage",
+   "word": "stage",
+   "meaning": "과정의 단계, 무대",
+   "section": "Photos",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "wildlife",
+   "word": "wildlife",
+   "meaning": "야생동물",
+   "section": "Photos",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "adaptable",
    "word": "adaptable",
-   "pos": "adjective",
-   "meaning": "적응력이 좋은",
-   "meaningEn": "able to change to suit new conditions",
-   "example": "Wildlife is often more curious and adaptable than we expect.",
-   "exampleKo": "야생동물은 우리가 생각하는 것보다 호기심 많고 적응력이 좋은 경우가 많습니다.",
-   "page": 5,
-   "power": false
+   "meaning": "새로운 환경에 잘 적응하는",
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
   },
   {
+   "id": "barrier",
+   "word": "barrier",
+   "meaning": "이동을 막는 장벽, 장애물",
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "biologist",
+   "word": "biologist",
+   "meaning": "생물학자",
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": true
+  },
+  {
+   "id": "bobcat~2",
+   "word": "bobcat",
+   "meaning": "보브캣, 짧은 꼬리를 가진 북아메리카의 야생 고양잇과 동물",
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "campaign",
    "word": "campaign",
-   "pos": "noun",
-   "meaning": "(사회적) 운동, 캠페인",
-   "meaningEn": "organized actions to achieve a particular goal",
-   "example": "She helped lead the campaign to build the crossing.",
-   "exampleKo": "그녀는 이 통로를 만들기 위한 캠페인을 이끄는 데 힘을 보탰습니다.",
-   "page": 5,
-   "power": false
+   "meaning": "목표를 이루기 위해 함께 벌이는 활동, 조직적인 운동",
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
   },
   {
-   "word": "remote",
-   "pos": "adjective",
-   "meaning": "멀리 떨어진, 원격의",
-   "meaningEn": "controlled from a distance",
-   "example": "Scientists will use remote cameras and tracking collars to see what animals show up.",
-   "exampleKo": "과학자들은 어떤 동물이 나타나는지 보려고 원격 카메라와 추적 목걸이를 사용할 것입니다.",
-   "page": 5,
-   "power": false
-  },
-  {
+   "id": "collar",
    "word": "collar",
-   "pos": "noun",
-   "meaning": "(동물 목에 채우는) 목걸이",
-   "meaningEn": "a band worn around an animal's neck",
-   "example": "Scientists will use remote cameras and tracking collars.",
-   "exampleKo": "과학자들은 원격 카메라와 추적 목걸이를 사용할 것입니다.",
-   "page": 5,
-   "power": false
+   "meaning": "동물의 목에 채우는 목걸이, 옷깃",
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
   },
   {
+   "id": "construction",
+   "word": "construction",
+   "meaning": "건설, 공사",
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "coyote",
+   "word": "coyote",
+   "meaning": "코요테, 북아메리카에 사는 개과의 야생동물",
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "crossing~2",
+   "word": "crossing",
+   "meaning": "동물이 도로 등을 건너도록 만든 이동 통로, 횡단",
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "curious",
+   "word": "curious",
+   "meaning": "호기심이 많은",
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "discover~2",
+   "word": "discover",
+   "meaning": "발견하다, 알아내다",
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "encounter",
+   "word": "encounter",
+   "meaning": "어려움 등을 겪다, 우연히 만나다",
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "entire",
+   "word": "entire",
+   "meaning": "전체의",
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "essentially",
+   "word": "essentially",
+   "meaning": "사실상, 본질적으로",
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "eventually",
+   "word": "eventually",
+   "meaning": "결국, 마침내",
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "federation",
+   "word": "federation",
+   "meaning": "여러 단체가 모인 연맹이나 연합회",
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "freeway",
+   "word": "freeway",
+   "meaning": "고속도로",
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "habitat~2",
+   "word": "habitat",
+   "meaning": "동식물의 서식지",
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "hardship",
+   "word": "hardship",
+   "meaning": "어려움, 고난",
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "insect",
+   "word": "insect",
+   "meaning": "곤충",
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "investigate",
+   "word": "investigate",
+   "meaning": "자세히 살펴보다, 조사하다",
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "inviting",
+   "word": "inviting",
+   "meaning": "다가가고 싶게 만드는, 편안하고 매력적인",
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "lizard",
    "word": "lizard",
-   "pos": "noun",
    "meaning": "도마뱀",
-   "meaningEn": "a small reptile with a long tail and four legs",
-   "example": "Riley remembers a small fence lizard.",
-   "exampleKo": "라일리는 작은 울타리 도마뱀을 기억합니다.",
-   "page": 5,
-   "power": false
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
   },
   {
+   "id": "mammal",
+   "word": "mammal",
+   "meaning": "포유류",
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "mate",
+   "word": "mate",
+   "meaning": "번식할 짝, 친구",
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "movement",
+   "word": "movement",
+   "meaning": "이동, 움직임",
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "native~2",
+   "word": "native",
+   "meaning": "그 지역에서 원래부터 자라는, 태어난 곳의",
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "officially",
+   "word": "officially",
+   "meaning": "공식적으로",
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "opportunity",
+   "word": "opportunity",
+   "meaning": "기회",
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "pile",
+   "word": "pile",
+   "meaning": "무더기",
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "population",
+   "word": "population",
+   "meaning": "한 지역에 사는 같은 종의 동물 무리, 인구",
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "recreation",
+   "word": "recreation",
+   "meaning": "휴식이나 즐거움을 위한 활동",
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "remote",
+   "word": "remote",
+   "meaning": "멀리서 작동하거나 관찰하는, 외딴",
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "restrict",
+   "word": "restrict",
+   "meaning": "제한하다",
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "scramble",
+   "word": "scramble",
+   "meaning": "발을 바쁘게 움직여 기어오르다, 급히 움직이다",
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "segment",
+   "word": "segment",
+   "meaning": "도로 등의 한 구간, 부분",
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "separate~2",
+   "word": "separate",
+   "meaning": "갈라놓다, 분리하다",
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "severely",
+   "word": "severely",
+   "meaning": "심하게, 매우 크게",
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "soil~2",
+   "word": "soil",
+   "meaning": "흙, 토양",
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "species~2",
+   "word": "species",
+   "meaning": "생물의 종",
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "split",
+   "word": "split",
+   "meaning": "나누다, 갈라놓다",
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "statement",
+   "word": "statement",
+   "meaning": "공식적으로 밝힌 설명이나 입장, 진술",
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "structure",
+   "word": "structure",
+   "meaning": "다리 같은 건축물, 구조",
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "sustainable",
+   "word": "sustainable",
+   "meaning": "계속 유지할 수 있는, 지속 가능한",
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": true
+  },
+  {
+   "id": "track",
+   "word": "track",
+   "meaning": "위치나 움직임을 추적하다, 자국",
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "trap",
+   "word": "trap",
+   "meaning": "갇히게 하다, 덫",
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "wildlife~2",
+   "word": "wildlife",
+   "meaning": "야생동물",
+   "section": "WILDLIFE CROSSING",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "ambassador",
    "word": "ambassador",
-   "pos": "noun",
-   "meaning": "대사, 홍보대사",
-   "meaningEn": "a person or thing that represents something to others",
-   "example": "Jeff Sikich has called P-22 an important ambassador for urban wildlife.",
-   "exampleKo": "제프 시키치는 P-22를 도시 야생동물의 중요한 대사라고 불렀습니다.",
-   "page": 5,
-   "power": false
+   "meaning": "어떤 대상의 의미나 중요성을 알리는 대표, 대사",
+   "section": "REMEMBERING P-22",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
   },
   {
+   "id": "challenge",
+   "word": "challenge",
+   "meaning": "살아가며 겪는 어려움, 도전",
+   "section": "REMEMBERING P-22",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "decade",
+   "word": "decade",
+   "meaning": "10 년",
+   "section": "REMEMBERING P-22",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "despite~2",
+   "word": "despite",
+   "meaning": "~에도 불구하고",
+   "section": "REMEMBERING P-22",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "gather~2",
+   "word": "gather",
+   "meaning": "모이다, 모으다",
+   "section": "REMEMBERING P-22",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "legacy",
+   "word": "legacy",
+   "meaning": "죽은 뒤에도 남아 있는 영향이나 의미, 유산",
+   "section": "REMEMBERING P-22",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "memorial",
+   "word": "memorial",
+   "meaning": "세상을 떠난 존재를 기리는 추모 행사, 기념물",
+   "section": "REMEMBERING P-22",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "track~2",
+   "word": "track",
+   "meaning": "위치와 움직임을 추적하다, 자국",
+   "section": "REMEMBERING P-22",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "urban",
+   "word": "urban",
+   "meaning": "도시의",
+   "section": "REMEMBERING P-22",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "wildlife~3",
+   "word": "wildlife",
+   "meaning": "야생동물",
+   "section": "REMEMBERING P-22",
+   "part": "COVER STORY / ENVIRONMENT",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "analog",
    "word": "analog",
-   "pos": "noun",
-   "meaning": "유사물, 비슷하게 흉내 낸 것",
-   "meaningEn": "something similar or comparable to something else",
-   "example": "It's called the Moon and Mars Exploration Analog.",
-   "exampleKo": "그것은 '달·화성 탐사 아날로그'라고 불립니다.",
-   "page": 6,
-   "power": true
+   "meaning": "실제 우주 임무와 비슷한 조건을 만든 모의 환경이나 활동, 다른 것과 비슷하거나 비교할 수 있는 것",
+   "section": "PRACTICE MISSION",
+   "part": "SPACE",
+   "page": "6",
+   "powerWord": true
   },
   {
-   "word": "simulated",
-   "pos": "adjective",
-   "meaning": "모의의, 시뮬레이션된",
-   "meaningEn": "reproducing the appearance or effects of something",
-   "example": "They're needed for a yearlong simulated mission to space.",
-   "exampleKo": "그들은 1년 동안 이어지는 모의 우주 임무에 필요합니다.",
-   "page": 6,
-   "power": true
+   "id": "astronaut",
+   "word": "astronaut",
+   "meaning": "우주비행사",
+   "section": "PRACTICE MISSION",
+   "part": "SPACE",
+   "page": "6",
+   "powerWord": false
   },
   {
-   "word": "volunteer",
-   "pos": "noun",
-   "meaning": "지원자, 자원봉사자",
-   "meaningEn": "a person who offers to do something without being forced",
-   "example": "NASA is seeking four volunteers for a yearlong mission.",
-   "exampleKo": "미 항공우주국은 1년 임무에 참여할 지원자 네 명을 찾고 있습니다.",
-   "page": 6,
-   "power": false
+   "id": "communication",
+   "word": "communication",
+   "meaning": "통신, 의사소통",
+   "section": "PRACTICE MISSION",
+   "part": "SPACE",
+   "page": "6",
+   "powerWord": false
   },
   {
-   "word": "habitation",
-   "pos": "noun",
-   "meaning": "거주, 주거",
-   "meaningEn": "the act of living in a place",
-   "example": "We want to develop permanent habitation on the moon.",
-   "exampleKo": "우리는 달에 영구적인 거주지를 개발하고 싶습니다.",
-   "page": 6,
-   "power": false
+   "id": "data",
+   "word": "data",
+   "meaning": "연구나 판단에 쓰는 자료, 데이터",
+   "section": "PRACTICE MISSION",
+   "part": "SPACE",
+   "page": "6",
+   "powerWord": false
   },
   {
+   "id": "deep-space",
+   "word": "deep-space",
+   "meaning": "지구에서 멀리 떨어진 우주의",
+   "section": "PRACTICE MISSION",
+   "part": "SPACE",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "delay",
    "word": "delay",
-   "pos": "noun",
-   "meaning": "지연, 지체",
-   "meaningEn": "a period of waiting before something happens",
-   "example": "They'll face communication delays.",
-   "exampleKo": "그들은 통신 지연을 겪게 될 것입니다.",
-   "page": 6,
-   "power": false
+   "meaning": "지연, 늦어짐",
+   "section": "PRACTICE MISSION",
+   "part": "SPACE",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "develop",
+   "word": "develop",
+   "meaning": "개발하다, 발달하다",
+   "section": "PRACTICE MISSION",
+   "part": "SPACE",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "emergency",
+   "word": "emergency",
+   "meaning": "즉시 도움이 필요한 위급한 상황",
+   "section": "PRACTICE MISSION",
+   "part": "SPACE",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "entirely",
+   "word": "entirely",
+   "meaning": "완전히, 전적으로",
+   "section": "PRACTICE MISSION",
+   "part": "SPACE",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "exploration",
+   "word": "exploration",
+   "meaning": "탐사, 탐험",
+   "section": "PRACTICE MISSION",
+   "part": "SPACE",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "facility",
+   "word": "facility",
+   "meaning": "특정한 목적을 위해 만든 시설",
+   "section": "PRACTICE MISSION",
+   "part": "SPACE",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "habitat~3",
+   "word": "habitat",
+   "meaning": "사람이 생활하도록 만든 거주 공간, 동식물의 서식지",
+   "section": "PRACTICE MISSION",
+   "part": "SPACE",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "habitation",
+   "word": "habitation",
+   "meaning": "사람이 어떤 곳에 거주하는 것",
+   "section": "PRACTICE MISSION",
+   "part": "SPACE",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "interior",
+   "word": "interior",
+   "meaning": "내부, 안쪽",
+   "section": "PRACTICE MISSION",
+   "part": "SPACE",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "mission~2",
+   "word": "mission",
+   "meaning": "탐사나 훈련을 위해 맡은 임무, 임무",
+   "section": "PRACTICE MISSION",
+   "part": "SPACE",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "multiple",
+   "word": "multiple",
+   "meaning": "여러 부분으로 이루어진, 다수의",
+   "section": "PRACTICE MISSION",
+   "part": "SPACE",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "participant",
+   "word": "participant",
+   "meaning": "참가자",
+   "section": "PRACTICE MISSION",
+   "part": "SPACE",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "permanent",
+   "word": "permanent",
+   "meaning": "오래 유지되는, 영구적인",
+   "section": "PRACTICE MISSION",
+   "part": "SPACE",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "pretend",
+   "word": "pretend",
+   "meaning": "실제가 아닌 일을 실제인 것처럼 하다",
+   "section": "PRACTICE MISSION",
+   "part": "SPACE",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "recruit",
+   "word": "recruit",
+   "meaning": "새로 뽑힌 참가자, 새로 모집하다",
+   "section": "PRACTICE MISSION",
+   "part": "SPACE",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "seek",
+   "word": "seek",
+   "meaning": "찾다, 구하다",
+   "section": "PRACTICE MISSION",
+   "part": "SPACE",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "simulate",
+   "word": "simulate",
+   "meaning": "실제와 비슷한 상황을 만들어 재현하다",
+   "section": "PRACTICE MISSION",
+   "part": "SPACE",
+   "page": "6",
+   "powerWord": true
+  },
+  {
+   "id": "spacecraft",
+   "word": "spacecraft",
+   "meaning": "우주선",
+   "section": "PRACTICE MISSION",
+   "part": "SPACE",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "spacewalk",
+   "word": "spacewalk",
+   "meaning": "우주선 밖에서 활동하는 우주 유영",
+   "section": "PRACTICE MISSION",
+   "part": "SPACE",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "supplies",
+   "word": "supplies",
+   "meaning": "생활이나 활동에 필요한 물품",
+   "section": "PRACTICE MISSION",
+   "part": "SPACE",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "virtual",
+   "word": "virtual",
+   "meaning": "컴퓨터로 만들어 실제처럼 느끼게 하는 가상의",
+   "section": "PRACTICE MISSION",
+   "part": "SPACE",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "volunteer",
+   "word": "volunteer",
+   "meaning": "스스로 참여하겠다고 나선 사람, 자원봉사자",
+   "section": "PRACTICE MISSION",
+   "part": "SPACE",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "yearlong",
+   "word": "yearlong",
+   "meaning": "1 년 동안 계속되는",
+   "section": "PRACTICE MISSION",
+   "part": "SPACE",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "accidental",
+   "word": "accidental",
+   "meaning": "일부러 하지 않은, 우연히 일어난",
+   "section": "Ask Angela",
+   "part": "HEALTH",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "act",
+   "word": "act",
+   "meaning": "행동하다, 연기하다",
+   "section": "Ask Angela",
+   "part": "HEALTH",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "address",
+   "word": "address",
+   "meaning": "질문이나 문제를 다루다, 주소",
+   "section": "Ask Angela",
+   "part": "HEALTH",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "apologize",
+   "word": "apologize",
+   "meaning": "사과하다",
+   "section": "Ask Angela",
+   "part": "HEALTH",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "apology",
+   "word": "apology",
+   "meaning": "사과",
+   "section": "Ask Angela",
+   "part": "HEALTH",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "assume",
+   "word": "assume",
+   "meaning": "확인하지 않고 그렇다고 생각하다, 가정하다",
+   "section": "Ask Angela",
+   "part": "HEALTH",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "awkward",
+   "word": "awkward",
+   "meaning": "어색하고 난처한",
+   "section": "Ask Angela",
+   "part": "HEALTH",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "blunder",
+   "word": "blunder",
+   "meaning": "부주의해서 저지른 실수",
+   "section": "Ask Angela",
+   "part": "HEALTH",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "consider",
+   "word": "consider",
+   "meaning": "곰곰이 생각하다, 고려하다",
+   "section": "Ask Angela",
+   "part": "HEALTH",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "embarrassed",
+   "word": "embarrassed",
+   "meaning": "부끄럽고 당황한",
+   "section": "Ask Angela",
+   "part": "HEALTH",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "embarrassment",
+   "word": "embarrassment",
+   "meaning": "부끄러움, 당황스러움",
+   "section": "Ask Angela",
+   "part": "HEALTH",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "error",
+   "word": "error",
+   "meaning": "잘못, 오류",
+   "section": "Ask Angela",
+   "part": "HEALTH",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "etiquette",
+   "word": "etiquette",
+   "meaning": "사람 사이에서 지켜야 할 예절",
+   "section": "Ask Angela",
+   "part": "HEALTH",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "excuse",
+   "word": "excuse",
+   "meaning": "변명하다, 용서하다",
+   "section": "Ask Angela",
+   "part": "HEALTH",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "expert",
+   "word": "expert",
+   "meaning": "전문가",
+   "section": "Ask Angela",
+   "part": "HEALTH",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "explanation",
+   "word": "explanation",
+   "meaning": "설명",
+   "section": "Ask Angela",
+   "part": "HEALTH",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "impact",
+   "word": "impact",
+   "meaning": "말이나 행동이 다른 사람에게 미친 영향, 충격",
+   "section": "Ask Angela",
+   "part": "HEALTH",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "instantly",
+   "word": "instantly",
+   "meaning": "즉시, 곧바로",
+   "section": "Ask Angela",
+   "part": "HEALTH",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "major",
+   "word": "major",
+   "meaning": "중대한, 큰",
+   "section": "Ask Angela",
+   "part": "HEALTH",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "minor",
+   "word": "minor",
+   "meaning": "사소한, 작은",
+   "section": "Ask Angela",
+   "part": "HEALTH",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "normal",
+   "word": "normal",
+   "meaning": "평소와 같은, 정상적인",
+   "section": "Ask Angela",
+   "part": "HEALTH",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "pause",
+   "word": "pause",
+   "meaning": "잠시 멈추다",
+   "section": "Ask Angela",
+   "part": "HEALTH",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "phrase",
+   "word": "phrase",
+   "meaning": "특정한 말로 표현하다, 구, 어구",
+   "section": "Ask Angela",
+   "part": "HEALTH",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "psychologist",
+   "word": "psychologist",
+   "meaning": "심리학자",
+   "section": "Ask Angela",
+   "part": "HEALTH",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "reaction",
+   "word": "reaction",
+   "meaning": "반응",
+   "section": "Ask Angela",
+   "part": "HEALTH",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "regret",
+   "word": "regret",
+   "meaning": "후회하다",
+   "section": "Ask Angela",
+   "part": "HEALTH",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "remark",
+   "word": "remark",
+   "meaning": "누군가가 한 말, 의견을 말하다",
+   "section": "Ask Angela",
+   "part": "HEALTH",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "repeated",
+   "word": "repeated",
+   "meaning": "되풀이되는",
+   "section": "Ask Angela",
+   "part": "HEALTH",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "resist",
+   "word": "resist",
+   "meaning": "하고 싶은 행동을 참다, 저항하다",
+   "section": "Ask Angela",
+   "part": "HEALTH",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "sincere",
+   "word": "sincere",
+   "meaning": "진심 어린",
+   "section": "Ask Angela",
+   "part": "HEALTH",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "trigger",
+   "word": "trigger",
+   "meaning": "어떤 반응을 일으키다, 방아쇠",
+   "section": "Ask Angela",
+   "part": "HEALTH",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "unfortunate",
+   "word": "unfortunate",
+   "meaning": "유감스러운, 좋지 않은, 불운한",
+   "section": "Ask Angela",
+   "part": "HEALTH",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "wellness",
+   "word": "wellness",
+   "meaning": "몸과 마음이 건강한 상태",
+   "section": "Ask Angela",
+   "part": "HEALTH",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "wisdom",
+   "word": "wisdom",
+   "meaning": "지혜",
+   "section": "Ask Angela",
+   "part": "HEALTH",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "adventure",
+   "word": "adventure",
+   "meaning": "모험",
+   "section": "THE CATS BACK",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "attitude",
+   "word": "attitude",
+   "meaning": "자기 생각을 드러내는 당당하거나 톡 쏘는 태도, 태도",
+   "section": "THE CATS BACK",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "beloved",
+   "word": "beloved",
+   "meaning": "많은 사랑을 받는",
+   "section": "THE CATS BACK",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "classic",
+   "word": "classic",
+   "meaning": "오랫동안 사랑받는 작품, 고전",
+   "section": "THE CATS BACK",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "embrace",
+   "word": "embrace",
+   "meaning": "새 환경을 기꺼이 받아들이다, 껴안다",
+   "section": "THE CATS BACK",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "energetic",
+   "word": "energetic",
+   "meaning": "활기찬, 에너지가 넘치는",
+   "section": "THE CATS BACK",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "expanded",
+   "word": "expanded",
+   "meaning": "범위가 더 넓어진, 확장된",
+   "section": "THE CATS BACK",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "mayhem",
+   "word": "mayhem",
+   "meaning": "큰 소동, 혼란",
+   "section": "THE CATS BACK",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "positive",
+   "word": "positive",
+   "meaning": "밝고 긍정적인",
+   "section": "THE CATS BACK",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "sibling",
+   "word": "sibling",
+   "meaning": "형제나 자매",
+   "section": "THE CATS BACK",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "signature",
+   "word": "signature",
+   "meaning": "그 인물만의 특징적인, 서명",
+   "section": "THE CATS BACK",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "theater",
+   "word": "theater",
+   "meaning": "영화관, 극장",
+   "section": "THE CATS BACK",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "thrilling",
+   "word": "thrilling",
+   "meaning": "짜릿하고 신나는",
+   "section": "THE CATS BACK",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "time-traveling",
+   "word": "time-traveling",
+   "meaning": "시간 여행을 하는",
+   "section": "THE CATS BACK",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "twist",
+   "word": "twist",
+   "meaning": "원작에 더한 색다른 변화, 비틀기",
+   "section": "THE CATS BACK",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "voice",
+   "word": "voice",
+   "meaning": "등장인물의 목소리를 연기하다, 목소리",
+   "section": "THE CATS BACK",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "author~2",
+   "word": "author",
+   "meaning": "작가, 저자",
+   "section": "BRAVING THE STORM",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "blizzard",
+   "word": "blizzard",
+   "meaning": "거센 바람과 함께 몰아치는 눈보라",
+   "section": "BRAVING THE STORM",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "bravery",
+   "word": "bravery",
+   "meaning": "용기",
+   "section": "BRAVING THE STORM",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "complete",
+   "word": "complete",
+   "meaning": "온전한, 완전한",
+   "section": "BRAVING THE STORM",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "crack",
+   "word": "crack",
+   "meaning": "관계에 생긴 틈이나 문제, 금, 갈라진 틈",
+   "section": "BRAVING THE STORM",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "heal",
+   "word": "heal",
+   "meaning": "관계의 상처를 회복하다, 상처를 낫게 하다",
+   "section": "BRAVING THE STORM",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "musically",
+   "word": "musically",
+   "meaning": "음악처럼 소리와 리듬이 느껴지게",
+   "section": "BRAVING THE STORM",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "poetry",
+   "word": "poetry",
+   "meaning": "시, 시 문학",
+   "section": "BRAVING THE STORM",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "publish~2",
+   "word": "publish",
+   "meaning": "출간하다, 출판하다",
+   "section": "BRAVING THE STORM",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "relationship",
+   "word": "relationship",
+   "meaning": "사람 사이의 관계",
+   "section": "BRAVING THE STORM",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "rhythm",
+   "word": "rhythm",
+   "meaning": "리듬, 규칙적으로 이어지는 소리의 흐름",
+   "section": "BRAVING THE STORM",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "sisterhood",
+   "word": "sisterhood",
+   "meaning": "자매 사이의 유대와 우애",
+   "section": "BRAVING THE STORM",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "survive",
+   "word": "survive",
+   "meaning": "어려움이나 위험을 견디고 살아남다",
+   "section": "BRAVING THE STORM",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "tale",
+   "word": "tale",
+   "meaning": "이야기",
+   "section": "BRAVING THE STORM",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "verse",
+   "word": "verse",
+   "meaning": "시, 운문",
+   "section": "BRAVING THE STORM",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "visually",
+   "word": "visually",
+   "meaning": "눈에 보이는 모습으로, 시각적으로",
+   "section": "BRAVING THE STORM",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
   }
  ]
 }

@@ -8,12 +8,12 @@ TIME for Kids 타임지(2026년 11월·12월, 총 4챕터)를 읽고 **단어 �
 
 ## 이번에 올라간 호수
 
-| 호수 ID | 달 | 챕터 | 잡지 호수 | 날짜 | 음원 |
-|---|---|---|---|---|---|
-| `2026-12-1` | 12월 타임지 | 1챕터 | Vol. 17, No. 5 | October 23, 2026 | ✅ `assets/audio/2026-12-1.mp3` |
-| `2026-12-2` | 12월 타임지 | 2챕터 | Vol. 17, No. 6 | November 6, 2026 | ✅ `assets/audio/2026-12-2.mp3` |
-| `2026-11-1` | 11월 타임지 | 1챕터 | Vol. 17, No. 3 | September 25, 2026 | 음원 준비 중 |
-| `2026-11-2` | 11월 타임지 | 2챕터 | Vol. 17, No. 4 | October 9, 2026 | 음원 준비 중 |
+| 호수 ID | 달 | 챕터 | 잡지 호수 | 날짜 | 단어(공식) | 음원 |
+|---|---|---|---|---|---|---|
+| `2026-12-1` | 12월 타임지 | 1챕터 | Vol. 17, No. 5 | October 23, 2026 | 133개 | ✅ `assets/audio/2026-12-1.mp3` |
+| `2026-12-2` | 12월 타임지 | 2챕터 | Vol. 17, No. 6 | November 6, 2026 | 244개 | ✅ `assets/audio/2026-12-2.mp3` |
+| `2026-11-1` | 11월 타임지 | 1챕터 | Vol. 17, No. 3 | September 25, 2026 | 171개 | 음원 준비 중 |
+| `2026-11-2` | 11월 타임지 | 2챕터 | Vol. 17, No. 4 | October 9, 2026 | 170개 | 음원 준비 중 |
 
 - 로그인하면 **가장 최신 공개 호수(2026년 12월 타임지 1챕터)** 가 자동으로 열립니다.
 - 왼쪽 사이드바(모바일은 ☰ 서랍 메뉴): `2026년 → 12월 타임지(1·2챕터) / 11월 타임지(1·2챕터)`.
@@ -22,7 +22,7 @@ TIME for Kids 타임지(2026년 11월·12월, 총 4챕터)를 읽고 **단어 �
 ## 학생 화면 — 챕터마다 5개 탭
 
 1. **📰 타임지 보기** — 8쪽 고해상도 웹 이미지(가로 1400px JPEG). 확대(＋/− · 이미지 클릭 200% · 100~300%), 쪽 넘기기(버튼·번호·키보드 ←/→·모바일 스와이프), 상단 오디오 플레이어(재생/일시정지·위치 이동·**0.85× / 1.0×** 배속). 11월호는 "음원 준비 중" 안내.
-2. **📖 단어 학습** — 챕터마다 20개(Power Words 포함). 플래시카드/단어 목록 전환, 전체·Power Words·다시 볼 단어 필터, 뜻·품사·영어 정의·예문·예문 해설, 🔊 Web Speech 발음 듣기, `✓ 외웠어요 / 🔁 다시 볼래요` 진행 저장. 단어 데이터는 `data/vocab/{호수}.json` 하나만 바꾸면 화면이 그대로 바뀝니다.
+2. **📖 단어 학습** — TIME for Kids **공식 단어 PDF**의 전체 단어(12월 1챕터 133 · 12월 2챕터 244 · 11월 1챕터 171 · 11월 2챕터 170개, 총 718개). 플래시카드/단어 목록 전환, **기사 섹션별 보기**(`[EL NIÑO]`, `[STARS IN ACTION!]` 등) + 전체·Power Words·다시 볼 단어 필터, 단어 뜻·기사 섹션·쪽 표시, 🔊 Web Speech 발음 듣기, `✓ 외웠어요 / 🔁 다시 볼래요` 진행 저장. 단어 데이터는 `data/vocab/{호수}.json` 하나만 바꾸면 화면이 그대로 바뀝니다.
 3. **❓ 내용 퀴즈** — 챕터마다 10문항 객관식(지면 내용 기반, 선지 순서는 매번 섞임). 답을 고르면 즉시 채점·해설 표시, 결과·문항별 확인, 점수는 `tfk_quiz_attempts`에 저장.
 4. **📝 내용 요약** — 챕터별 작성 가이드(단락별 안내·핵심 단어·최소 단어 수) + 학생 요약 입력 + 제출 후 **모범 요약(영어·한국어)** 확인 + `tfk_summaries`에 저장(수정 가능).
 5. **✍️ 자기 글쓰기** — 주제별 프롬프트(영어·한국어·힌트·시작 문장) + **🔍 문법·철자 검사**(LanguageTool `https://api.languagetool.org/v2/check`, `language=en-US`) → 오류 문맥/메시지/하이라이트 미리보기 + 제안 원클릭 적용(적용하면 자동 재검사) + `tfk_writings`에 제출 + **선생님 첨삭(교정문·코멘트)** 표시.
@@ -54,17 +54,16 @@ TIME for Kids 타임지(2026년 11월·12월, 총 4챕터)를 읽고 **단어 �
    ```
 2. 음원이 있으면 `assets/audio/{호수ID}.mp3`로 넣고 `data/issues.json`에 `audioReady: true`.
 3. `data/issues.json`에 호수 항목 추가(달·챕터·제목·잡지 호수·날짜·accent 색).
-4. `data/vocab/{호수ID}.json` (단어 15~20개), `data/quiz/{호수ID}.json` (10문항), `data/summary/{호수ID}.json`, `data/writing/{호수ID}.json` 작성.
-   - 단어 PDF가 오면 `data/vocab/{호수ID}.json`의 `words` 배열만 교체하면 됩니다. 형식:
+4. `data/vocab/{호수ID}.json` (공식 단어 PDF 전체), `data/quiz/{호수ID}.json` (10문항), `data/summary/{호수ID}.json`, `data/writing/{호수ID}.json` 작성.
+   - 단어 PDF가 오면 `data/vocab/{호수ID}.json`의 `words` 배열만 교체하면 됩니다. 공식 단어 PDF 기준 형식(뜻은 PDF의 한국어 뜻, `page`는 지면 쪽, `section`은 기사 제목, `powerWord`는 Power Word 표시):
      ```json
-     { "source": "…", "words": [
-       { "word": "equip", "pos": "verb", "meaning": "~에게 필요한 것을 제공하다",
-         "meaningEn": "to provide someone with the things they need",
-         "example": "Ledger equips first responders with helpful items.",
-         "exampleKo": "레저는 응급 구조 요원들에게 도움이 되는 물품을 제공합니다.",
-         "page": 1, "power": false } ] }
+     { "source": "…", "vocabSource": "TIME for Kids Official Vocabulary · …", "words": [
+       { "id": "aquarium", "word": "aquarium", "meaning": "수족관, 어항",
+         "section": "STARS IN ACTION!", "part": "TIME for Kids SERVICE STARS",
+         "page": "2-3", "powerWord": false } ] }
      ```
-5. `python3 tools/build_data.py`는 이번 4챕터 데이터를 다시 만드는 스크립트입니다(새 호수는 JSON을 직접 추가해도 됩니다).
+   - 같은 챕터에 같은 단어가 여러 기사에 또 나오면 `id`가 `word` → `word~2`, `word~3`으로 구분됩니다(진행 저장 키는 `id`). `pos`·`meaningEn`·`example`·`exampleKo`가 있는 자료도 화면에 그대로 표시됩니다.
+5. `python3 tools/build_data.py`는 호수 목록·퀴즈·요약·글쓰기 데이터를 다시 만드는 스크립트입니다(단어 JSON은 건드리지 않습니다).
 6. `python3 tools/test_app.py` → 통과 확인 후 커밋·푸시.
 
 ## 파일 구조

@@ -1,205 +1,1545 @@
 {
  "source": "2026년 11월 타임지 1챕터 · Vol. 17, No. 3 (September 25, 2026)",
+ "vocabSource": "TIME for Kids Official Vocabulary · K36_No.3to4 Vocabularies 2단.pdf · p.1-3",
  "words": [
   {
-   "word": "artifact",
-   "pos": "noun",
-   "meaning": "유물",
-   "meaningEn": "a human-made object from an earlier time",
-   "example": "The Grand Egyptian Museum is filled with thousands of artifacts.",
-   "exampleKo": "대 이집트 박물관은 수천 점의 유물로 가득 차 있습니다.",
-   "page": 4,
-   "power": true
+   "id": "affect",
+   "word": "affect",
+   "meaning": "영향을 주다",
+   "section": "EL NIÑO",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
   },
   {
-   "word": "remote",
-   "pos": "adjective",
-   "meaning": "외진, 멀리 떨어진",
-   "meaningEn": "far away from populated places",
-   "example": "It's in China's remote Guizhou Province.",
-   "exampleKo": "그것은 중국의 외진 구이저우성에 있습니다.",
-   "page": 5,
-   "power": true
+   "id": "alert",
+   "word": "alert",
+   "meaning": "경보, 알림",
+   "section": "EL NIÑO",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
   },
   {
-   "word": "tomb",
-   "pos": "noun",
-   "meaning": "무덤, 묘",
-   "meaningEn": "a place where a dead person is buried",
-   "example": "It holds every item found in King Tut's tomb.",
-   "exampleKo": "그곳에는 투탕카멘 왕의 무덤에서 나온 모든 유물이 있습니다.",
-   "page": 4,
-   "power": false
+   "id": "associate professor",
+   "word": "associate professor",
+   "meaning": "부교수",
+   "section": "EL NIÑO",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
   },
   {
-   "word": "pyramid",
-   "pos": "noun",
-   "meaning": "피라미드",
-   "meaningEn": "a large stone building with a square base and four triangular sides",
-   "example": "The Pyramids of Giza are nearby.",
-   "exampleKo": "기자 피라미드가 가까이에 있습니다.",
-   "page": 4,
-   "power": false
+   "id": "climate",
+   "word": "climate",
+   "meaning": "기후",
+   "section": "EL NIÑO",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
   },
   {
-   "word": "trail",
-   "pos": "noun",
-   "meaning": "길, 등산로",
-   "meaningEn": "a long path through the countryside",
-   "example": "It's a 174-mile trail.",
-   "exampleKo": "그것은 174마일 길이의 등산로입니다.",
-   "page": 4,
-   "power": false
+   "id": "conditions",
+   "word": "conditions",
+   "meaning": "기상 상태, 조건",
+   "section": "EL NIÑO",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
   },
   {
-   "word": "rainforest",
-   "pos": "noun",
-   "meaning": "열대우림",
-   "meaningEn": "a thick forest in a warm, wet part of the world",
-   "example": "Visitors see rivers and rainforests.",
-   "exampleKo": "방문객들은 강과 열대우림을 봅니다.",
-   "page": 4,
-   "power": false
+   "id": "deliver",
+   "word": "deliver",
+   "meaning": "가져오다, 배달하다",
+   "section": "EL NIÑO",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
   },
   {
-   "word": "iguana",
-   "pos": "noun",
-   "meaning": "이구아나",
-   "meaningEn": "a large tropical lizard",
-   "example": "Look for animals, such as monkeys and iguanas.",
-   "exampleKo": "원숭이와 이구아나 같은 동물들을 찾아보세요.",
-   "page": 4,
-   "power": false
+   "id": "drought",
+   "word": "drought",
+   "meaning": "가뭄",
+   "section": "EL NIÑO",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
   },
   {
-   "word": "sculpture",
-   "pos": "noun",
-   "meaning": "조각(품)",
-   "meaningEn": "a work of art made by shaping stone, metal, or other material",
-   "example": "REEFLINE is an underwater sculpture park and snorkel trail.",
-   "exampleKo": "REEFLINE은 바닷속 조각 공원이자 스노클링 코스입니다.",
-   "page": 5,
-   "power": false
+   "id": "effect",
+   "word": "effect",
+   "meaning": "영향, 효과",
+   "section": "EL NIÑO",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
   },
   {
-   "word": "goggles",
-   "pos": "noun",
-   "meaning": "물안경, 고글",
-   "meaningEn": "a pair of glasses that fit closely around the eyes to protect them",
-   "example": "Goggles on! REEFLINE is an underwater sculpture park and snorkel trail.",
-   "exampleKo": "물안경을 쓰세요! REEFLINE은 바닷속 조각 공원이자 스노클링 코스입니다.",
-   "page": 5,
-   "power": false
+   "id": "El Niño",
+   "word": "El Niño",
+   "meaning": "엘니뇨",
+   "section": "EL NIÑO",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
   },
   {
-   "word": "ancient",
-   "pos": "adjective",
-   "meaning": "고대의",
-   "meaningEn": "very old, from long ago",
-   "example": "It contains thousands of miles of ancient rock carvings.",
-   "exampleKo": "그곳에는 수천 마일에 걸친 고대 암각화가 있습니다.",
-   "page": 5,
-   "power": false
+   "id": "emergency",
+   "word": "emergency",
+   "meaning": "긴급 상황, 비상사태",
+   "section": "EL NIÑO",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
   },
   {
-   "word": "carving",
-   "pos": "noun",
-   "meaning": "새김, 조각",
-   "meaningEn": "a shape or pattern cut into a surface",
-   "example": "It contains thousands of miles of ancient rock carvings.",
-   "exampleKo": "그곳에는 수천 마일에 걸친 고대 암각화가 있습니다.",
-   "page": 5,
-   "power": false
+   "id": "event",
+   "word": "event",
+   "meaning": "기상 현상, 사건",
+   "section": "EL NIÑO",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
   },
   {
-   "word": "depict",
-   "pos": "verb",
-   "meaning": "묘사하다, 나타내다",
-   "meaningEn": "to show or describe something in a picture or story",
-   "example": "Some depict extinct animals, such as the Tasmanian tiger.",
-   "exampleKo": "일부는 태즈메이니아 호랑이처럼 멸종한 동물을 나타냅니다.",
-   "page": 5,
-   "power": false
+   "id": "expert",
+   "word": "expert",
+   "meaning": "전문가",
+   "section": "EL NIÑO",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
   },
   {
-   "word": "extinct",
-   "pos": "adjective",
-   "meaning": "멸종한",
-   "meaningEn": "no longer existing",
-   "example": "Some depict extinct animals, such as the Tasmanian tiger.",
-   "exampleKo": "일부는 태즈메이니아 호랑이처럼 멸종한 동물을 나타냅니다.",
-   "page": 5,
-   "power": false
+   "id": "forecast",
+   "word": "forecast",
+   "meaning": "예보, 예측",
+   "section": "EL NIÑO",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
   },
   {
-   "word": "telescope",
-   "pos": "noun",
-   "meaning": "망원경",
-   "meaningEn": "a tool that makes distant objects look larger",
-   "example": "On August 30, NASA launched the Nancy Grace Roman Space Telescope.",
-   "exampleKo": "8월 30일, NASA는 낸시 그레이스 로먼 우주 망원경을 발사했습니다.",
-   "page": 3,
-   "power": false
+   "id": "form",
+   "word": "form",
+   "meaning": "생기다, 형성하다",
+   "section": "EL NIÑO",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
   },
   {
-   "word": "launch",
-   "pos": "verb",
-   "meaning": "발사하다",
-   "meaningEn": "to send something into the sky or space",
-   "example": "On August 30, NASA launched the Nancy Grace Roman Space Telescope.",
-   "exampleKo": "8월 30일, NASA는 낸시 그레이스 로먼 우주 망원경을 발사했습니다.",
-   "page": 3,
-   "power": false
+   "id": "gather",
+   "word": "gather",
+   "meaning": "모이다, 모으다",
+   "section": "EL NIÑO",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
   },
   {
+   "id": "in advance",
+   "word": "in advance",
+   "meaning": "미리",
+   "section": "EL NIÑO",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "increase",
+   "word": "increase",
+   "meaning": "높이다, 증가하다",
+   "section": "EL NIÑO",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "last",
+   "word": "last",
+   "meaning": "계속되다, 마지막의",
+   "section": "EL NIÑO",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "occur",
+   "word": "occur",
+   "meaning": "일어나다, 발생하다",
+   "section": "EL NIÑO",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "on average",
+   "word": "on average",
+   "meaning": "평균적으로",
+   "section": "EL NIÑO",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "opposite",
+   "word": "opposite",
+   "meaning": "반대의",
+   "section": "EL NIÑO",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "Pacific Ocean",
+   "word": "Pacific Ocean",
+   "meaning": "태평양",
+   "section": "EL NIÑO",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "pattern",
+   "word": "pattern",
+   "meaning": "되풀이되는 현상이나 방식, 무늬",
+   "section": "EL NIÑO",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "pay attention to",
+   "word": "pay attention to",
+   "meaning": "주의를 기울이다",
+   "section": "EL NIÑO",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "predict",
+   "word": "predict",
+   "meaning": "예측하다",
+   "section": "EL NIÑO",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "record-setting",
+   "word": "record-setting",
+   "meaning": "새로운 기록을 세우는",
+   "section": "EL NIÑO",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "reverse",
+   "word": "reverse",
+   "meaning": "반대 방향, 반대의",
+   "section": "EL NIÑO",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "risk",
+   "word": "risk",
+   "meaning": "위험 가능성, 위험",
+   "section": "EL NIÑO",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "rise",
+   "word": "rise",
+   "meaning": "올라오다, 상승하다",
+   "section": "EL NIÑO",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "severe",
+   "word": "severe",
+   "meaning": "심한, 혹독한",
+   "section": "EL NIÑO",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "set up",
+   "word": "set up",
+   "meaning": "마련하다, 설치하다",
+   "section": "EL NIÑO",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "shift",
+   "word": "shift",
+   "meaning": "방향이 바뀌다, 옮기다",
+   "section": "EL NIÑO",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "sign up for",
+   "word": "sign up for",
+   "meaning": "신청하다",
+   "section": "EL NIÑO",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "slow down",
+   "word": "slow down",
+   "meaning": "약해지다, 속도를 늦추다",
+   "section": "EL NIÑO",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "strengthen",
+   "word": "strengthen",
+   "meaning": "강해지다, 강화하다",
+   "section": "EL NIÑO",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "system",
+   "word": "system",
+   "meaning": "기상 현상, 체계",
+   "section": "EL NIÑO",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "temperature",
+   "word": "temperature",
+   "meaning": "온도",
+   "section": "EL NIÑO",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "tornado",
+   "word": "tornado",
+   "meaning": "토네이도, 강한 회오리바람",
+   "section": "EL NIÑO",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "trade winds",
+   "word": "trade winds",
+   "meaning": "무역풍",
+   "section": "EL NIÑO",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "typically",
+   "word": "typically",
+   "meaning": "보통, 일반적으로",
+   "section": "EL NIÑO",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "warming center",
+   "word": "warming center",
+   "meaning": "추위를 피해 따뜻하게 머무는 시설",
+   "section": "EL NIÑO",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "administrator",
+   "word": "administrator",
+   "meaning": "기관의 책임자, 관리자",
+   "section": "TELESCOPE TAKES OFF",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "antenna",
    "word": "antenna",
-   "pos": "noun",
-   "meaning": "안테나",
-   "meaningEn": "a device that sends or receives radio signals",
-   "example": "Its antenna will send pictures and data back to Earth at record speed.",
-   "exampleKo": "그 안테나는 기록적인 속도로 사진과 데이터를 지구로 보낼 것입니다.",
-   "page": 3,
-   "power": false
+   "meaning": "전파를 주고받는 안테나",
+   "section": "TELESCOPE TAKES OFF",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
   },
   {
+   "id": "area",
+   "word": "area",
+   "meaning": "구역, 넓이",
+   "section": "TELESCOPE TAKES OFF",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "atlas",
+   "word": "atlas",
+   "meaning": "지도책",
+   "section": "TELESCOPE TAKES OFF",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "data",
+   "word": "data",
+   "meaning": "자료, 데이터",
+   "section": "TELESCOPE TAKES OFF",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "hunt for",
+   "word": "hunt for",
+   "meaning": "찾아다니다, 사냥감을 찾다",
+   "section": "TELESCOPE TAKES OFF",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "launch",
+   "word": "launch",
+   "meaning": "우주로 발사하다, 시작하다",
+   "section": "TELESCOPE TAKES OFF",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "previously",
+   "word": "previously",
+   "meaning": "이전에",
+   "section": "TELESCOPE TAKES OFF",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "record",
+   "word": "record",
+   "meaning": "최고 기록, 기록",
+   "section": "TELESCOPE TAKES OFF",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "space object",
+   "word": "space object",
+   "meaning": "우주 천체",
+   "section": "TELESCOPE TAKES OFF",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "space telescope",
+   "word": "space telescope",
+   "meaning": "우주 망원경",
+   "section": "TELESCOPE TAKES OFF",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "take off",
+   "word": "take off",
+   "meaning": "이륙하다, 벗다",
+   "section": "TELESCOPE TAKES OFF",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "undiscovered",
+   "word": "undiscovered",
+   "meaning": "아직 발견되지 않은",
+   "section": "TELESCOPE TAKES OFF",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "universe",
    "word": "universe",
-   "pos": "noun",
    "meaning": "우주",
-   "meaningEn": "all of space and everything in it",
-   "example": "It will give us a new atlas of the universe.",
-   "exampleKo": "그것은 우리에게 우주의 새로운 지도를 보여 줄 것입니다.",
-   "page": 3,
-   "power": false
+   "section": "TELESCOPE TAKES OFF",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
   },
   {
-   "word": "endangered",
-   "pos": "adjective",
-   "meaning": "멸종 위기에 처한",
-   "meaningEn": "at risk of disappearing completely",
-   "example": "Their birth is a milestone for the critically endangered species.",
-   "exampleKo": "그들의 탄생은 심각한 멸종 위기에 놓인 종에게 이정표입니다.",
-   "page": 3,
-   "power": false
+   "id": "cub",
+   "word": "cub",
+   "meaning": "호랑이·사자·곰 등의 새끼",
+   "section": "TIGER CUB CARE",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
   },
   {
-   "word": "model",
-   "pos": "noun",
-   "meaning": "모델, 본보기(구조·예시)",
-   "meaningEn": "a structure or example that can be followed",
-   "example": "These are private schools built on an AI-powered learning model.",
-   "exampleKo": "이들은 AI 기반 학습 모델 위에 세워진 사립학교입니다.",
-   "page": 6,
-   "power": true
+   "id": "head keeper",
+   "word": "head keeper",
+   "meaning": "책임 사육사",
+   "section": "TIGER CUB CARE",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
   },
   {
+   "id": "ID",
+   "word": "ID",
+   "meaning": "신원 확인, 신분증",
+   "section": "TIGER CUB CARE",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "in the wild",
+   "word": "in the wild",
+   "meaning": "야생에서",
+   "section": "TIGER CUB CARE",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "microchip",
+   "word": "microchip",
+   "meaning": "아주 작은 전자 칩",
+   "section": "TIGER CUB CARE",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "milestone",
+   "word": "milestone",
+   "meaning": "중요한 진전, 중요한 단계",
+   "section": "TIGER CUB CARE",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "receive",
+   "word": "receive",
+   "meaning": "받다",
+   "section": "TIGER CUB CARE",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "species",
+   "word": "species",
+   "meaning": "생물의 종",
+   "section": "TIGER CUB CARE",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "Sumatran",
+   "word": "Sumatran",
+   "meaning": "수마트라섬의",
+   "section": "TIGER CUB CARE",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "threatened",
+   "word": "threatened",
+   "meaning": "멸종 위기에 처한, 위협받는",
+   "section": "TIGER CUB CARE",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "vaccination",
+   "word": "vaccination",
+   "meaning": "예방접종",
+   "section": "TIGER CUB CARE",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "zoological park",
+   "word": "zoological park",
+   "meaning": "동물원",
+   "section": "TIGER CUB CARE",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "adventure",
+   "word": "adventure",
+   "meaning": "모험",
+   "section": "WORLDS GREATEST PLACES",
+   "part": "COVER STORY / WORLD",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "ancient",
+   "word": "ancient",
+   "meaning": "아주 오래된, 고대의",
+   "section": "WORLDS GREATEST PLACES",
+   "part": "COVER STORY / WORLD",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "artifact",
+   "word": "artifact",
+   "meaning": "유물, 사람이 만든 물건",
+   "section": "WORLDS GREATEST PLACES",
+   "part": "COVER STORY / WORLD",
+   "page": "4",
+   "powerWord": true
+  },
+  {
+   "id": "assemble",
+   "word": "assemble",
+   "meaning": "모아 만들다, 조립하다",
+   "section": "WORLDS GREATEST PLACES",
+   "part": "COVER STORY / WORLD",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "canyon",
+   "word": "canyon",
+   "meaning": "깊은 협곡",
+   "section": "WORLDS GREATEST PLACES",
+   "part": "COVER STORY / WORLD",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "carving",
+   "word": "carving",
+   "meaning": "새겨 놓은 그림이나 무늬, 조각품",
+   "section": "WORLDS GREATEST PLACES",
+   "part": "COVER STORY / WORLD",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "connect",
+   "word": "connect",
+   "meaning": "연결하다",
+   "section": "WORLDS GREATEST PLACES",
+   "part": "COVER STORY / WORLD",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "contain",
+   "word": "contain",
+   "meaning": "담고 있다, 포함하다",
+   "section": "WORLDS GREATEST PLACES",
+   "part": "COVER STORY / WORLD",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "creature",
+   "word": "creature",
+   "meaning": "생물, 동물",
+   "section": "WORLDS GREATEST PLACES",
+   "part": "COVER STORY / WORLD",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "cultural",
+   "word": "cultural",
+   "meaning": "문화의, 문화와 관련된",
+   "section": "WORLDS GREATEST PLACES",
+   "part": "COVER STORY / WORLD",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "depict",
+   "word": "depict",
+   "meaning": "그림으로 나타내다, 묘사하다",
+   "section": "WORLDS GREATEST PLACES",
+   "part": "COVER STORY / WORLD",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "destination",
+   "word": "destination",
+   "meaning": "여행지, 목적지",
+   "section": "WORLDS GREATEST PLACES",
+   "part": "COVER STORY / WORLD",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "editor",
+   "word": "editor",
+   "meaning": "편집자",
+   "section": "WORLDS GREATEST PLACES",
+   "part": "COVER STORY / WORLD",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "elevator",
+   "word": "elevator",
+   "meaning": "엘리베이터, 승강기",
+   "section": "WORLDS GREATEST PLACES",
+   "part": "COVER STORY / WORLD",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "exploration",
+   "word": "exploration",
+   "meaning": "탐험, 탐사",
+   "section": "WORLDS GREATEST PLACES",
+   "part": "COVER STORY / WORLD",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "extinct",
+   "word": "extinct",
+   "meaning": "멸종한",
+   "section": "WORLDS GREATEST PLACES",
+   "part": "COVER STORY / WORLD",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "intriguing",
+   "word": "intriguing",
+   "meaning": "호기심을 끄는, 매우 흥미로운",
+   "section": "WORLDS GREATEST PLACES",
+   "part": "COVER STORY / WORLD",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "landscape",
+   "word": "landscape",
+   "meaning": "경관, 풍경",
+   "section": "WORLDS GREATEST PLACES",
+   "part": "COVER STORY / WORLD",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "located",
+   "word": "located",
+   "meaning": "위치한",
+   "section": "WORLDS GREATEST PLACES",
+   "part": "COVER STORY / WORLD",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "pyramid",
+   "word": "pyramid",
+   "meaning": "피라미드",
+   "section": "WORLDS GREATEST PLACES",
+   "part": "COVER STORY / WORLD",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "rainforest",
+   "word": "rainforest",
+   "meaning": "열대우림",
+   "section": "WORLDS GREATEST PLACES",
+   "part": "COVER STORY / WORLD",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "remote",
+   "word": "remote",
+   "meaning": "외딴, 멀리 떨어진",
+   "section": "WORLDS GREATEST PLACES",
+   "part": "COVER STORY / WORLD",
+   "page": "4",
+   "powerWord": true
+  },
+  {
+   "id": "review",
+   "word": "review",
+   "meaning": "살펴보다, 검토하다",
+   "section": "WORLDS GREATEST PLACES",
+   "part": "COVER STORY / WORLD",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "sculpture",
+   "word": "sculpture",
+   "meaning": "조각 작품, 조각",
+   "section": "WORLDS GREATEST PLACES",
+   "part": "COVER STORY / WORLD",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "snorkel",
+   "word": "snorkel",
+   "meaning": "스노클을 이용해 물속을 구경하다, 숨을 쉬는 관",
+   "section": "WORLDS GREATEST PLACES",
+   "part": "COVER STORY / WORLD",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "Tasmanian tiger",
+   "word": "Tasmanian tiger",
+   "meaning": "태즈메이니아호랑이, 멸종한 주머니늑대",
+   "section": "WORLDS GREATEST PLACES",
+   "part": "COVER STORY / WORLD",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "tomb",
+   "word": "tomb",
+   "meaning": "무덤",
+   "section": "WORLDS GREATEST PLACES",
+   "part": "COVER STORY / WORLD",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "trail",
+   "word": "trail",
+   "meaning": "도보 여행길, 자취",
+   "section": "WORLDS GREATEST PLACES",
+   "part": "COVER STORY / WORLD",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "trek",
+   "word": "trek",
+   "meaning": "도보 여행, 오랫동안 힘들게 걷는 여행",
+   "section": "WORLDS GREATEST PLACES",
+   "part": "COVER STORY / WORLD",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "underwater",
+   "word": "underwater",
+   "meaning": "물속의, 물속에서",
+   "section": "WORLDS GREATEST PLACES",
+   "part": "COVER STORY / WORLD",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "academically",
+   "word": "academically",
+   "meaning": "학교 교과 학습 면에서, 학문적으로",
+   "section": "AI SCHOOLS LOG ON",
+   "part": "TECHNOLOGY",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "announce",
+   "word": "announce",
+   "meaning": "발표하다, 알리다",
+   "section": "AI SCHOOLS LOG ON",
+   "part": "TECHNOLOGY",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "artificial intelligence",
+   "word": "artificial intelligence",
+   "meaning": "인공지능",
+   "section": "AI SCHOOLS LOG ON",
+   "part": "TECHNOLOGY",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "ban",
+   "word": "ban",
+   "meaning": "금지",
+   "section": "AI SCHOOLS LOG ON",
+   "part": "TECHNOLOGY",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "collaborate",
+   "word": "collaborate",
+   "meaning": "협력하다",
+   "section": "AI SCHOOLS LOG ON",
+   "part": "TECHNOLOGY",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "concise",
    "word": "concise",
-   "pos": "adjective",
-   "meaning": "간결한",
-   "meaningEn": "short; giving a lot of information clearly in few words",
-   "example": "You're getting what you need academically in a very concise amount of time.",
-   "exampleKo": "아주 짧은 시간 안에 학업에 필요한 것을 얻고 있는 것입니다.",
-   "page": 6,
-   "power": true
+   "meaning": "짧고 효율적인, 간결한",
+   "section": "AI SCHOOLS LOG ON",
+   "part": "TECHNOLOGY",
+   "page": "6",
+   "powerWord": true
+  },
+  {
+   "id": "district",
+   "word": "district",
+   "meaning": "구역, 지역",
+   "section": "AI SCHOOLS LOG ON",
+   "part": "TECHNOLOGY",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "elementary",
+   "word": "elementary",
+   "meaning": "초등의, 기초의",
+   "section": "AI SCHOOLS LOG ON",
+   "part": "TECHNOLOGY",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "environment",
+   "word": "environment",
+   "meaning": "환경",
+   "section": "AI SCHOOLS LOG ON",
+   "part": "TECHNOLOGY",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "expert~2",
+   "word": "expert",
+   "meaning": "전문가",
+   "section": "AI SCHOOLS LOG ON",
+   "part": "TECHNOLOGY",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "finance",
+   "word": "finance",
+   "meaning": "돈 관리, 금융",
+   "section": "AI SCHOOLS LOG ON",
+   "part": "TECHNOLOGY",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "found",
+   "word": "found",
+   "meaning": "설립하다",
+   "section": "AI SCHOOLS LOG ON",
+   "part": "TECHNOLOGY",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "guide",
+   "word": "guide",
+   "meaning": "학습을 돕는 안내자, 안내하다",
+   "section": "AI SCHOOLS LOG ON",
+   "part": "TECHNOLOGY",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "individual",
+   "word": "individual",
+   "meaning": "개별적인, 개인의",
+   "section": "AI SCHOOLS LOG ON",
+   "part": "TECHNOLOGY",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "limit",
+   "word": "limit",
+   "meaning": "제한, 한계",
+   "section": "AI SCHOOLS LOG ON",
+   "part": "TECHNOLOGY",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "model",
+   "word": "model",
+   "meaning": "학습 방식의 틀, 본보기",
+   "section": "AI SCHOOLS LOG ON",
+   "part": "TECHNOLOGY",
+   "page": "6",
+   "powerWord": true
+  },
+  {
+   "id": "network",
+   "word": "network",
+   "meaning": "서로 연결된 학교들의 조직, 연결망",
+   "section": "AI SCHOOLS LOG ON",
+   "part": "TECHNOLOGY",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "prefer",
+   "word": "prefer",
+   "meaning": "더 좋아하다, 선호하다",
+   "section": "AI SCHOOLS LOG ON",
+   "part": "TECHNOLOGY",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "private",
+   "word": "private",
+   "meaning": "사립의, 개인의",
+   "section": "AI SCHOOLS LOG ON",
+   "part": "TECHNOLOGY",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "public",
+   "word": "public",
+   "meaning": "공립의, 공공의",
+   "section": "AI SCHOOLS LOG ON",
+   "part": "TECHNOLOGY",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "session",
+   "word": "session",
+   "meaning": "함께 활동하는 시간, 모임",
+   "section": "AI SCHOOLS LOG ON",
+   "part": "TECHNOLOGY",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "software",
+   "word": "software",
+   "meaning": "컴퓨터 프로그램",
+   "section": "AI SCHOOLS LOG ON",
+   "part": "TECHNOLOGY",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "standard",
+   "word": "standard",
+   "meaning": "기본으로 정해진, 기준",
+   "section": "AI SCHOOLS LOG ON",
+   "part": "TECHNOLOGY",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "strict",
+   "word": "strict",
+   "meaning": "엄격한",
+   "section": "AI SCHOOLS LOG ON",
+   "part": "TECHNOLOGY",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "supervise",
+   "word": "supervise",
+   "meaning": "살피고 지도하다, 감독하다",
+   "section": "AI SCHOOLS LOG ON",
+   "part": "TECHNOLOGY",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "traditional",
+   "word": "traditional",
+   "meaning": "전통적인, 기존 방식의",
+   "section": "AI SCHOOLS LOG ON",
+   "part": "TECHNOLOGY",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "workshop",
+   "word": "workshop",
+   "meaning": "직접 참여하며 배우는 수업, 작업장",
+   "section": "AI SCHOOLS LOG ON",
+   "part": "TECHNOLOGY",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "amazed",
+   "word": "amazed",
+   "meaning": "매우 놀란",
+   "section": "MAGIC NUMBERS",
+   "part": "CAREERS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "appropriate",
+   "word": "appropriate",
+   "meaning": "알맞은, 적절한",
+   "section": "MAGIC NUMBERS",
+   "part": "CAREERS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "audience",
+   "word": "audience",
+   "meaning": "관객, 청중",
+   "section": "MAGIC NUMBERS",
+   "part": "CAREERS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "calculation",
+   "word": "calculation",
+   "meaning": "계산",
+   "section": "MAGIC NUMBERS",
+   "part": "CAREERS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "calculator",
+   "word": "calculator",
+   "meaning": "계산기",
+   "section": "MAGIC NUMBERS",
+   "part": "CAREERS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "career",
+   "word": "career",
+   "meaning": "직업, 경력",
+   "section": "MAGIC NUMBERS",
+   "part": "CAREERS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "cheat",
+   "word": "cheat",
+   "meaning": "속임수를 쓰다, 부정행위를 하다",
+   "section": "MAGIC NUMBERS",
+   "part": "CAREERS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "description",
+   "word": "description",
+   "meaning": "설명, 묘사",
+   "section": "MAGIC NUMBERS",
+   "part": "CAREERS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "digit",
+   "word": "digit",
+   "meaning": "수를 나타내는 숫자 한 자리",
+   "section": "MAGIC NUMBERS",
+   "part": "CAREERS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "entertain",
+   "word": "entertain",
+   "meaning": "즐겁게 해 주다",
+   "section": "MAGIC NUMBERS",
+   "part": "CAREERS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "equation",
+   "word": "equation",
+   "meaning": "방정식, 등식",
+   "section": "MAGIC NUMBERS",
+   "part": "CAREERS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "inspire",
+   "word": "inspire",
+   "meaning": "더 해 보고 싶은 마음을 주다, 영감을 주다",
+   "section": "MAGIC NUMBERS",
+   "part": "CAREERS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "involve",
+   "word": "involve",
+   "meaning": "포함하다, 관련시키다",
+   "section": "MAGIC NUMBERS",
+   "part": "CAREERS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "lecture",
+   "word": "lecture",
+   "meaning": "강의",
+   "section": "MAGIC NUMBERS",
+   "part": "CAREERS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "magician",
+   "word": "magician",
+   "meaning": "마술사",
+   "section": "MAGIC NUMBERS",
+   "part": "CAREERS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "mathemagician",
+   "word": "mathemagician",
+   "meaning": "수학 마술사, 수학과 마술을 결합한 말",
+   "section": "MAGIC NUMBERS",
+   "part": "CAREERS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "mathematician",
+   "word": "mathematician",
+   "meaning": "수학자",
+   "section": "MAGIC NUMBERS",
+   "part": "CAREERS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "multiply",
+   "word": "multiply",
+   "meaning": "곱하다, 늘어나다",
+   "section": "MAGIC NUMBERS",
+   "part": "CAREERS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "perform",
+   "word": "perform",
+   "meaning": "공연하다, 수행하다",
+   "section": "MAGIC NUMBERS",
+   "part": "CAREERS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "performance",
+   "word": "performance",
+   "meaning": "공연, 수행",
+   "section": "MAGIC NUMBERS",
+   "part": "CAREERS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "performer",
+   "word": "performer",
+   "meaning": "공연자",
+   "section": "MAGIC NUMBERS",
+   "part": "CAREERS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "present",
+   "word": "present",
+   "meaning": "보여 주다, 발표하다",
+   "section": "MAGIC NUMBERS",
+   "part": "CAREERS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "square",
+   "word": "square",
+   "meaning": "제곱하다, 정사각형",
+   "section": "MAGIC NUMBERS",
+   "part": "CAREERS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "term",
+   "word": "term",
+   "meaning": "용어, 기간",
+   "section": "MAGIC NUMBERS",
+   "part": "CAREERS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "unique",
+   "word": "unique",
+   "meaning": "독특한, 하나뿐인",
+   "section": "MAGIC NUMBERS",
+   "part": "CAREERS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "celebrate",
+   "word": "celebrate",
+   "meaning": "소중함을 기리고 드러내다, 축하하다",
+   "section": "FORGET ME NOT",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "childhood",
+   "word": "childhood",
+   "meaning": "어린 시절",
+   "section": "FORGET ME NOT",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "culture",
+   "word": "culture",
+   "meaning": "문화",
+   "section": "FORGET ME NOT",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "director",
+   "word": "director",
+   "meaning": "영화감독, 책임자",
+   "section": "FORGET ME NOT",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "Filipino",
+   "word": "Filipino",
+   "meaning": "필리핀의, 필리핀 사람",
+   "section": "FORGET ME NOT",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "Filipino American",
+   "word": "Filipino American",
+   "meaning": "필리핀계 미국인",
+   "section": "FORGET ME NOT",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "folklore",
+   "word": "folklore",
+   "meaning": "한 지역에 전해 내려오는 옛이야기와 전통",
+   "section": "FORGET ME NOT",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "friendship",
+   "word": "friendship",
+   "meaning": "우정",
+   "section": "FORGET ME NOT",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "memory",
+   "word": "memory",
+   "meaning": "기억, 추억",
+   "section": "FORGET ME NOT",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "mystical",
+   "word": "mystical",
+   "meaning": "신비로운",
+   "section": "FORGET ME NOT",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "storytelling",
+   "word": "storytelling",
+   "meaning": "이야기를 들려주는 방식, 이야기하기",
+   "section": "FORGET ME NOT",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "Tagalog",
+   "word": "Tagalog",
+   "meaning": "타갈로그어",
+   "section": "FORGET ME NOT",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "urge",
+   "word": "urge",
+   "meaning": "강하게 권하다, 촉구하다",
+   "section": "FORGET ME NOT",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "adventurous",
+   "word": "adventurous",
+   "meaning": "모험을 좋아하는, 모험심이 강한",
+   "section": "RABBIT RESCUE",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "community",
+   "word": "community",
+   "meaning": "지역 사회, 공동체",
+   "section": "RABBIT RESCUE",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "debut",
+   "word": "debut",
+   "meaning": "첫 작품, 첫 등장",
+   "section": "RABBIT RESCUE",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "dump",
+   "word": "dump",
+   "meaning": "버리다, 내다 버리다",
+   "section": "RABBIT RESCUE",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "middle-grade",
+   "word": "middle-grade",
+   "meaning": "초등 중·고학년 정도의 독자를 대상으로 한",
+   "section": "RABBIT RESCUE",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "neighborhood",
+   "word": "neighborhood",
+   "meaning": "동네, 이웃 지역",
+   "section": "RABBIT RESCUE",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "nonfiction",
+   "word": "nonfiction",
+   "meaning": "실제 사실을 바탕으로 쓴 글이나 책",
+   "section": "RABBIT RESCUE",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "rescue",
+   "word": "rescue",
+   "meaning": "구조, 구하다",
+   "section": "RABBIT RESCUE",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "urge~2",
+   "word": "urge",
+   "meaning": "강하게 권하다, 촉구하다",
+   "section": "RABBIT RESCUE",
+   "part": "TIME OFF",
+   "page": "8",
+   "powerWord": false
   }
  ]
 }

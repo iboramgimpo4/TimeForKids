@@ -234,6 +234,8 @@ body.admin-mode .main { max-width: 1120px; margin: 0 auto; }
 .seg button.on { background: var(--ink); color: #fff; }
 .chip { border: 1px solid var(--line-strong); background: #fff; border-radius: 999px; padding: 5px 12px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
 .chip.on { background: var(--red-soft); border-color: #EFBDB8; color: var(--red-dark); }
+.vocab-select { border: 1px solid var(--line-strong); background: #fff; border-radius: 999px; padding: 5px 26px 5px 12px; font-size: 12.5px; font-weight: 700; color: var(--ink); font-family: inherit; max-width: 100%; }
+.vocab-select:focus { outline: 2px solid var(--red); outline-offset: 1px; }
 .vocab-progress { font-size: 13px; color: var(--muted); margin-left: auto; font-weight: 700; }
 .vocab-progress b { color: var(--green); }
 .flashcard-wrap { max-width: 640px; margin: 0 auto; }
@@ -247,6 +249,7 @@ body.admin-mode .main { max-width: 1120px; margin: 0 auto; }
 .power-badge { background: var(--yellow-soft); color: #7A5A00; border: 1px solid #F2DA8C; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
 .fc-word { font-family: var(--serif); font-size: clamp(30px, 5vw, 42px); font-weight: 700; letter-spacing: -.01em; word-break: break-word; }
 .fc-pos { color: var(--red); font-size: 13px; font-weight: 800; margin-top: 4px; }
+.fc-meta { color: var(--muted); font-size: 12.5px; font-weight: 700; margin-top: 6px; }
 .fc-say { margin-top: 12px; }
 .fc-hint { color: var(--muted); font-size: 12.5px; margin-top: 14px; }
 .fc-back { text-align: left; width: 100%; }
@@ -262,6 +265,7 @@ body.admin-mode .main { max-width: 1120px; margin: 0 auto; }
 .word-row .w-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .word-row .w-word { font-family: var(--serif); font-size: 19px; font-weight: 700; }
 .word-row .w-pos { font-size: 12px; font-weight: 800; color: var(--red); }
+.word-row .w-meta { font-size: 12px; color: var(--muted); font-weight: 700; margin-top: 2px; }
 .word-row .w-meaning { font-size: 14.5px; font-weight: 700; margin-top: 1px; }
 .word-row .w-ex { font-size: 13px; color: var(--muted); margin-top: 3px; }
 .word-row .w-ex-ko { font-size: 12.5px; color: #8B8178; }

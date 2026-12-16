@@ -70,7 +70,7 @@ MOCK_JS = r"""
         created_at: "2026-12-16T07:30:00+00:00", updated_at: "2026-12-16T07:30:00+00:00" }
     ],
     tfk_vocab_progress: [
-      { id: 1, user_id: S1, learner: "김민지", issue_id: "2026-12-1", word_id: "equip", status: "known", updated_at: "2026-12-16T07:05:00+00:00" }
+      { id: 1, user_id: S1, learner: "김민지", issue_id: "2026-12-1", word_id: "aquarium", status: "known", updated_at: "2026-12-16T07:05:00+00:00" }
     ]
   };
   if (window.__HIDE_FIRST) window.__DB.tfk_issue_visibility.push({ issue_id: "2026-12-1", visible: false });
@@ -441,33 +441,37 @@ def test_student_desktop(browser, base, tag=""):
     check(tag + "❚❚ 다시 누르면 일시정지", page.evaluate("window.TFK.player.paused") is True)
     page.locator(".speed-btn[data-rate='0.85']").click()
 
-    # 단어 학습
+    # 단어 학습 (공식 단어 PDF 12월 1챕터: 133개 · 첫 단어 aquarium)
     page.click("#tabs button[data-tab='vocab']")
     page.wait_for_selector("#flashcard")
     fc = page.locator("#flashcard").inner_text()
-    check(tag + "단어 학습: 첫 단어 equip 카드", "equip" in fc and "명사" not in fc and "카드를 누르면" in fc, fc[:60].replace("\n", " "))
-    check(tag + "외운 단어 1 / 20 (기존 기록)", "외운 단어 1" in page.locator(".vocab-progress").inner_text(), page.locator(".vocab-progress").inner_text())
-    check(tag + "발음 버튼(Web Speech)", page.locator("#flashcard [data-say='equip']").count() == 1)
+    check(tag + "단어 학습: 첫 단어 aquarium 카드", "aquarium" in fc and "STARS IN ACTION!" in fc and "2-3쪽" in fc and "카드를 누르면" in fc, fc[:80].replace("\n", " "))
+    check(tag + "외운 단어 1 / 133 (기존 기록)", "외운 단어 1" in page.locator(".vocab-progress").inner_text() and "/ 133" in page.locator(".vocab-progress").inner_text(), page.locator(".vocab-progress").inner_text())
+    check(tag + "발음 버튼(Web Speech)", page.locator("#flashcard [data-say='aquarium']").count() == 1)
     page.click("#flashcard"); page.wait_for_timeout(200)
     back = page.locator("#flashcard").inner_text()
-    check(tag + "카드 클릭 → 뜻·예문 공개", "제공하다" in back and "first responders" in back, back[:80].replace("\n", " "))
+    check(tag + "카드 클릭 → 뜻·기사 위치 공개", "수족관, 어항" in back and "STARS IN ACTION!" in back, back[:80].replace("\n", " "))
     page.click("#fcNext"); page.wait_for_timeout(250)
-    check(tag + "다음 카드 → first responder", "first responder" in page.locator("#flashcard").inner_text())
+    check(tag + "다음 카드 → athlete", "athlete" in page.locator("#flashcard").inner_text())
     page.click("#fcKnown"); page.wait_for_timeout(500)
-    check(tag + "✓ 외웠어요 → 외운 단어 2 · 다음 단어로", "외운 단어 2" in page.locator(".vocab-progress").inner_text() and "petition" in page.locator("#flashcard").inner_text(), page.locator(".vocab-progress").inner_text())
-    pw = page.evaluate("window.__DB.tfk_vocab_progress.filter(function(x){return x.word_id==='first responder';})[0]")
+    check(tag + "✓ 외웠어요 → 외운 단어 2 · 다음 단어로", "외운 단어 2" in page.locator(".vocab-progress").inner_text() and "benefit" in page.locator("#flashcard").inner_text(), page.locator(".vocab-progress").inner_text())
+    pw = page.evaluate("window.__DB.tfk_vocab_progress.filter(function(x){return x.word_id==='athlete';})[0]")
     check(tag + "단어 진행이 서버(tfk_vocab_progress)에 저장", pw and pw["status"] == "known", pw)
     page.click("#fcLearning"); page.wait_for_timeout(500)
-    lw = page.evaluate("window.__DB.tfk_vocab_progress.filter(function(x){return x.word_id==='petition';})[0]")
+    lw = page.evaluate("window.__DB.tfk_vocab_progress.filter(function(x){return x.word_id==='benefit';})[0]")
     check(tag + "🔁 다시 볼래요 → learning 저장", lw and lw["status"] == "learning", lw)
     page.click("[data-vfilter='power']"); page.wait_for_timeout(200)
-    check(tag + "Power Words 필터 → 2개(12월 1챕터)", "1 / 2" in page.locator(".flashcard .fc-top").inner_text() and page.locator(".flashcard .power-badge").count() == 1, page.locator(".flashcard .fc-top").inner_text())
+    check(tag + "Power Words 필터 → 1개(12월 1챕터, remote)", "1 / 1" in page.locator(".flashcard .fc-top").inner_text() and page.locator(".flashcard .power-badge").count() == 1 and "remote" in page.locator("#flashcard").inner_text(), page.locator(".flashcard .fc-top").inner_text())
     page.click("[data-vfilter='all']"); page.wait_for_timeout(200)
     page.click("[data-vmode='list']"); page.wait_for_timeout(300)
-    check(tag + "단어 목록 → 20개", page.locator(".word-row").count() == 20, page.locator(".word-row").count())
+    check(tag + "단어 목록 → 133개", page.locator(".word-row").count() == 133, page.locator(".word-row").count())
     row0 = page.locator(".word-row").first.inner_text()
-    check(tag + "단어 목록: 품사·뜻·예문·예문 해설", "제공하다" in row0 and "Ledger equips" in row0 and "응급 구조 요원" in row0, row0[:80].replace("\n", " "))
-    check(tag + "단어 목록: 외웠어요 표시", page.locator(".word-row[data-word='equip'] .w-status.known").count() == 1)
+    check(tag + "단어 목록: 뜻 · 기사 섹션 · 쪽", "수족관, 어항" in row0 and "STARS IN ACTION!" in row0 and "2-3쪽" in row0, row0[:80].replace("\n", " "))
+    check(tag + "단어 목록: 외웠어요 표시", page.locator(".word-row[data-word='aquarium'] .w-status.known").count() == 1)
+    page.select_option("#vocabSection", "STARS IN ACTION!"); page.wait_for_timeout(300)
+    check(tag + "기사 섹션 필터 → STARS IN ACTION! 31개", page.locator(".word-row").count() == 31 and "/ 31" in page.locator(".vocab-progress").inner_text() and page.locator("#vocabSection option").count() == 8, page.locator(".vocab-progress").inner_text())
+    page.select_option("#vocabSection", "all"); page.wait_for_timeout(300)
+    check(tag + "전체 기사로 복귀 → 133개", page.locator(".word-row").count() == 133, page.locator(".word-row").count())
     shot(page, f"{tag}11_student_vocab_desktop.png")
     page.click("[data-vmode='card']")
 
@@ -572,7 +576,7 @@ def test_student_desktop(browser, base, tag=""):
     check(tag + "11월호: 음원 준비 중 안내 · 플레이어 없음", page.locator(".audio-pending").is_visible() and page.locator("#audioToggle").count() == 0, page.locator(".audio-pending").inner_text())
     check(tag + "11월호: 이미지 로드", img_info()["w"] == 1400 and "2026-11-1" in img_info()["src"], img_info()["src"])
     page.click("#tabs button[data-tab='vocab']"); page.wait_for_selector("#flashcard")
-    check(tag + "11월 1챕터 단어 20개 · 첫 단어 artifact", "artifact" in page.locator("#flashcard").inner_text() and "외운 단어 0" in page.locator(".vocab-progress").inner_text(), page.locator("#flashcard").inner_text()[:40].replace("\n", " "))
+    check(tag + "11월 1챕터 단어 171개 · 첫 단어 affect", "affect" in page.locator("#flashcard").inner_text() and "외운 단어 0" in page.locator(".vocab-progress").inner_text() and "/ 171" in page.locator(".vocab-progress").inner_text(), page.locator("#flashcard").inner_text()[:40].replace("\n", " "))
     page.click("#tabs button[data-tab='quiz']"); page.wait_for_selector("#quizStart")
     check(tag + "11월 1챕터 퀴즈 시작 화면", "10문항" in page.locator("#tab-quiz").inner_text())
     page.click("#tabs button[data-tab='summary']"); page.wait_for_selector("#summaryArea")
@@ -636,7 +640,7 @@ def test_mobile(browser, base, tag=""):
     # 모바일에서 단어 카드 뒤집기 · 퀴즈 진입
     page.click("#tabs button[data-tab='vocab']"); page.wait_for_selector("#flashcard")
     page.click("#flashcard"); page.wait_for_timeout(200)
-    check(tag + "모바일: 단어 카드 뒤집기", "생물학자" in page.locator("#flashcard").inner_text())
+    check(tag + "모바일: 단어 카드 뒤집기", "연구 결과를 작성한 사람" in page.locator("#flashcard").inner_text())
     page.click("#tabs button[data-tab='quiz']"); page.wait_for_selector("#quizStart")
     page.click("#quizStart"); page.wait_for_selector(".quiz-opt")
     page.locator(".quiz-opt").first.click(); page.wait_for_timeout(200)
@@ -709,9 +713,9 @@ def test_live(browser, tag="live "):
 
     # 5개 탭 라이브 전환
     page.click("#tabs button[data-tab='vocab']"); page.wait_for_selector("#flashcard")
-    check(tag + "라이브: 단어 학습 카드", "equip" in page.locator("#flashcard").inner_text())
+    check(tag + "라이브: 단어 학습 카드", "aquarium" in page.locator("#flashcard").inner_text())
     page.click("#flashcard"); page.wait_for_timeout(200)
-    check(tag + "라이브: 단어 카드 뜻 공개", "제공하다" in page.locator("#flashcard").inner_text())
+    check(tag + "라이브: 단어 카드 뜻 공개", "수족관" in page.locator("#flashcard").inner_text())
     page.click("#tabs button[data-tab='quiz']"); page.wait_for_selector("#quizStart")
     page.click("#quizStart"); page.wait_for_selector(".quiz-opt")
     page.locator(".quiz-opt").first.click(); page.wait_for_timeout(200)
@@ -722,10 +726,19 @@ def test_live(browser, tag="live "):
     page.click("#tabs button[data-tab='writing']"); page.wait_for_selector("#writingArea")
     check(tag + "라이브: 글쓰기 프롬프트 + 검사 버튼", page.locator("#ltCheckBtn").is_visible() and "Service Stars" in page.locator("#tab-writing").inner_text())
     shot(page, tag.replace(" ", "_") + "42_live_writing_desktop.png")
-    # 11월 1챕터 라이브 이미지/음원 준비 중
+    # 11월 1챕터 라이브 이미지/음원 준비 중 · 4개 챕터 공식 단어장 전체 확인
     page.click("#issueNav .issue-link[data-issue='2026-11-1']"); page.wait_for_timeout(1200)
     check(tag + "라이브: 11월 1챕터 이미지 로드", page.evaluate("document.querySelector('#readerImg').naturalWidth") == 1400)
     check(tag + "라이브: 11월호 음원 준비 중 안내", page.locator(".audio-pending").is_visible())
+    EXPECT_VOCAB = {"2026-12-1": (133, 8, "aquarium"), "2026-12-2": (244, 12, "author"),
+                    "2026-11-1": (171, 9, "affect"), "2026-11-2": (170, 12, "assume")}
+    for vid, (cnt, sec_opts, first_word) in EXPECT_VOCAB.items():
+        page.click(f"#issueNav .issue-link[data-issue='{vid}']"); page.wait_for_timeout(900)
+        page.click("#tabs button[data-tab='vocab']"); page.wait_for_selector("#flashcard"); page.wait_for_timeout(300)
+        prog = page.locator(".vocab-progress").inner_text()
+        first_txt = page.locator("#flashcard").inner_text()
+        nopt = page.locator("#vocabSection option").count()
+        check(tag + f"라이브 단어장 {vid}: {cnt}개 · 섹션 {sec_opts - 1}개 · 첫 단어 {first_word}", f"/ {cnt}" in prog and nopt == sec_opts and first_word in first_txt, f"{prog} / opts={nopt} / {first_txt[:30]!r}")
     check(tag + "라이브 데스크톱 콘솔 오류 0건", len(c.errors) == 0, "; ".join(c.errors[:3]))
     c.close()
 

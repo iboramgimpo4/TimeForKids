@@ -114,7 +114,7 @@
     quiz: null,             // 현재 챕터 퀴즈 세션
     page: 1, zoom: 1,
     audioRate: 0.85, audioUrl: null,
-    vocabMode: 'card', vocabFilter: 'all', vocabIndex: 0, vocabFlipped: false,
+    vocabMode: 'card', vocabFilter: 'all', vocabSection: 'all', vocabIndex: 0, vocabFlipped: false,
     lt: { loading: false, error: '', matches: null, checkedText: '' },
     admin: { students: [], attempts: [], summaries: [], writings: [], vocab: [], sort: 'recent', loaded: false },
     adminTab: 'students',
@@ -455,6 +455,7 @@
       State.quiz = null;
       State.vocabIndex = 0;
       State.vocabFlipped = false;
+      State.vocabSection = 'all';
       State.lt = { loading: false, error: '', matches: null, checkedText: '' };
     }
     State.tab = tab || 'read';
@@ -691,25 +692,51 @@
     var my = State.myData[State.currentId];
     return (my && my.vocab) || {};
   }
-  function filteredVocab() {
+  function wordKey(w) { return (w && (w.id || w.word)) || ''; }
+  function wordIsPower(w) { return !!(w && (w.powerWord || w.power)); }
+  function wordMeta(w) {
+    var bits = [];
+    if (w.section) bits.push(w.section);
+    if (w.page) bits.push(w.page + '쪽');
+    return bits.join(' · ');
+  }
+  function vocabSections(words) {
+    var out = [];
+    words.forEach(function (w) { if (w.section && out.indexOf(w.section) < 0) out.push(w.section); });
+    return out;
+  }
+  function sectionVocab() {
     var words = vocabWords();
+    if (!State.vocabSection || State.vocabSection === 'all') return words;
+    return words.filter(function (w) { return w.section === State.vocabSection; });
+  }
+  function filteredVocab() {
+    var words = sectionVocab();
     var st = vocabStatusMap();
-    if (State.vocabFilter === 'power') return words.filter(function (w) { return w.power; });
-    if (State.vocabFilter === 'need') return words.filter(function (w) { return st[w.word] === 'learning'; });
+    if (State.vocabFilter === 'power') return words.filter(wordIsPower);
+    if (State.vocabFilter === 'need') return words.filter(function (w) { return st[wordKey(w)] === 'learning'; });
     return words;
   }
 
   function renderVocab() {
     var panel = $('#tab-vocab');
     if (!panel) return;
-    var words = vocabWords();
+    var allWords = vocabWords();
+    var words = sectionVocab();
     var st = vocabStatusMap();
-    var known = words.filter(function (w) { return st[w.word] === 'known'; }).length;
-    var learning = words.filter(function (w) { return st[w.word] === 'learning'; }).length;
-    var powerN = words.filter(function (w) { return w.power; }).length;
+    var known = words.filter(function (w) { return st[wordKey(w)] === 'known'; }).length;
+    var learning = words.filter(function (w) { return st[wordKey(w)] === 'learning'; }).length;
+    var powerN = words.filter(wordIsPower).length;
     var list = filteredVocab();
     if (State.vocabIndex >= list.length) State.vocabIndex = Math.max(0, list.length - 1);
     if (State.vocabIndex < 0) State.vocabIndex = 0;
+
+    var secCounts = {};
+    allWords.forEach(function (w) { secCounts[w.section] = (secCounts[w.section] || 0) + 1; });
+    var options = '<option value="all">전체 기사 (' + allWords.length + ')</option>' +
+      vocabSections(allWords).map(function (sec) {
+        return '<option value="' + esc(sec) + '"' + (State.vocabSection === sec ? ' selected' : '') + '>' + esc(sec) + ' (' + secCounts[sec] + ')</option>';
+      }).join('');
 
     var html =
       '<div class="vocab-bar">' +
@@ -717,6 +744,7 @@
           '<button type="button" data-vmode="card" class="' + (State.vocabMode === 'card' ? 'on' : '') + '">📇 플래시카드</button>' +
           '<button type="button" data-vmode="list" class="' + (State.vocabMode === 'list' ? 'on' : '') + '">📋 단어 목록</button>' +
         '</div>' +
+        '<select id="vocabSection" class="vocab-select" aria-label="기사 섹션 선택">' + options + '</select>' +
         '<button type="button" class="chip' + (State.vocabFilter === 'all' ? ' on' : '') + '" data-vfilter="all">전체 ' + words.length + '</button>' +
         '<button type="button" class="chip' + (State.vocabFilter === 'power' ? ' on' : '') + '" data-vfilter="power">⭐ Power Words ' + powerN + '</button>' +
         '<button type="button" class="chip' + (State.vocabFilter === 'need' ? ' on' : '') + '" data-vfilter="need">🔁 다시 볼 단어 ' + learning + '</button>' +
@@ -731,6 +759,10 @@
     $$('[data-vfilter]', panel).forEach(function (b) {
       b.addEventListener('click', function () { State.vocabFilter = b.getAttribute('data-vfilter'); State.vocabIndex = 0; State.vocabFlipped = false; renderVocab(); });
     });
+    var secSel = $('#vocabSection', panel);
+    if (secSel) secSel.addEventListener('change', function () {
+      State.vocabSection = secSel.value || 'all'; State.vocabIndex = 0; State.vocabFlipped = false; renderVocab();
+    });
 
     var body = $('#vocabBody');
     if (!list.length) {
@@ -739,38 +771,45 @@
     }
     if (State.vocabMode === 'list') {
       body.innerHTML = '<div class="vocab-list">' + list.map(function (w) {
-        var s = st[w.word];
+        var s = st[wordKey(w)];
         var badge = s === 'known' ? '<span class="w-status known">외웠어요</span>' :
                     s === 'learning' ? '<span class="w-status learning">다시 볼래요</span>' : '';
-        return '<div class="word-row" data-word="' + esc(w.word) + '">' +
+        var pos = posKo(w.pos);
+        var meta = wordMeta(w);
+        return '<div class="word-row" data-word="' + esc(w.word) + '" data-id="' + esc(wordKey(w)) + '">' +
           '<div class="w-main"><div class="w-head"><span class="w-word">' + esc(w.word) + '</span>' +
-            '<span class="w-pos">' + esc(posKo(w.pos)) + '</span>' + (w.power ? '<span class="power-badge">⭐ Power Word</span>' : '') + '</div>' +
+            (pos ? '<span class="w-pos">' + esc(pos) + '</span>' : '') + (wordIsPower(w) ? '<span class="power-badge">⭐ Power Word</span>' : '') + '</div>' +
+            (meta ? '<div class="w-meta">' + esc(meta) + '</div>' : '') +
             '<div class="w-meaning">' + esc(w.meaning) + '</div>' +
-            '<div class="w-ex">' + esc(w.example) + '</div>' +
-            '<div class="w-ex-ko">' + esc(w.exampleKo) + '</div></div>' +
+            (w.example ? '<div class="w-ex">' + esc(w.example) + '</div>' : '') +
+            (w.exampleKo ? '<div class="w-ex-ko">' + esc(w.exampleKo) + '</div>' : '') + '</div>' +
           '<div class="w-side"><button type="button" class="speak-btn" data-say="' + esc(w.word) + '" aria-label="' + esc(w.word) + ' 발음 듣기">🔊</button>' + badge + '</div>' +
         '</div>';
       }).join('') + '</div>';
     } else {
       var w = list[State.vocabIndex];
       var flipped = State.vocabFlipped;
+      var meta = wordMeta(w);
+      var pos = posKo(w.pos);
       body.innerHTML =
         '<div class="flashcard-wrap">' +
           '<div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="카드를 눌러 뜻 보기">' +
             '<div class="fc-top"><span>' + (State.vocabIndex + 1) + ' / ' + list.length + '</span>' +
-              (w.power ? '<span class="power-badge">⭐ Power Word</span>' : '<span></span>') + '</div>' +
+              (wordIsPower(w) ? '<span class="power-badge">⭐ Power Word</span>' : '<span></span>') + '</div>' +
             (flipped
               ? '<div class="fc-back">' +
                   '<div class="fc-word" style="font-size:26px;text-align:center;margin-bottom:8px">' + esc(w.word) + '</div>' +
+                  (meta ? '<div class="fc-meta" style="text-align:center">' + esc(meta) + '</div>' : '') +
                   '<div class="fc-meaning">' + esc(w.meaning) + '</div>' +
                   (w.meaningEn ? '<div class="fc-meaning-en">' + esc(w.meaningEn) + '</div>' : '') +
-                  '<div class="fc-example">' + esc(w.example) + '<div class="fc-example-ko">' + esc(w.exampleKo) + '</div></div>' +
+                  (w.example ? '<div class="fc-example">' + esc(w.example) + (w.exampleKo ? '<div class="fc-example-ko">' + esc(w.exampleKo) + '</div>' : '') + '</div>' : '') +
                   '<div class="fc-hint" style="text-align:center">카드를 다시 누르면 앞면이 보여요</div>' +
                 '</div>'
               : '<div class="fc-word">' + esc(w.word) + '</div>' +
-                '<div class="fc-pos">' + esc(posKo(w.pos)) + '</div>' +
+                (meta ? '<div class="fc-meta">' + esc(meta) + '</div>' : '') +
+                (pos ? '<div class="fc-pos">' + esc(pos) + '</div>' : '') +
                 '<button type="button" class="speak-btn fc-say" data-say="' + esc(w.word) + '" aria-label="' + esc(w.word) + ' 발음 듣기">🔊</button>' +
-                '<div class="fc-hint">카드를 누르면 뜻과 예문이 보여요 · 🔊 발음을 들어 보세요</div>') +
+                '<div class="fc-hint">카드를 누르면 뜻이 보여요 · 🔊 발음을 들어 보세요</div>') +
           '</div>' +
           '<div class="fc-nav">' +
             '<button type="button" class="btn" id="fcPrev"' + (State.vocabIndex <= 0 ? ' disabled' : '') + '>◀ 이전</button>' +
@@ -801,7 +840,8 @@
     if (!w) return;
     var id = State.currentId;
     var my = State.myData[id] || (State.myData[id] = blankMy(id));
-    my.vocab[w.word] = status;
+    var key = wordKey(w);
+    my.vocab[key] = status;
     var list = filteredVocab();
     if (State.vocabMode === 'card' && State.vocabFilter === 'all') {
       State.vocabFlipped = false;
@@ -809,7 +849,7 @@
     }
     renderVocab();
     if (!canWrite()) return;
-    saveVocabProgress(id, w.word, status);
+    saveVocabProgress(id, key, status);
   }
 
   function saveVocabProgress(id, word, status) {
@@ -1599,7 +1639,7 @@
     var vocabHtml = (known || learning)
       ? '<div class="badge-line"><span class="stat-pill">✓ 외웠어요 ' + known + '</span><span class="stat-pill">🔁 다시 볼래요 ' + learning + '</span></div>' +
         '<p class="small muted" style="margin:0">' + vocab.map(function (v) {
-          return esc(v.word_id) + (v.status === 'known' ? ' ✓' : ' 🔁');
+          return esc(vocabWordLabel(issueId, v.word_id)) + (v.status === 'known' ? ' ✓' : ' 🔁');
         }).join(' · ') + '</p>'
       : '<p class="subempt">아직 단어 학습 기록이 없어요.</p>';
 
@@ -1623,6 +1663,13 @@
     if (vocabWordsCache[issueId]) return vocabWordsCache[issueId];
     fetchJSON(wordsKey(issueId)).then(function (d) { vocabWordsCache[issueId] = d.words || []; }).catch(function () {});
     return [];
+  }
+  function vocabWordLabel(issueId, wordId) {
+    var list = vocabWordsOf(issueId) || [];
+    for (var i = 0; i < list.length; i++) {
+      if (wordKey(list[i]) === wordId) return list[i].word;
+    }
+    return wordId;
   }
 
   function saveTeacherFeedback(writing, btn) {

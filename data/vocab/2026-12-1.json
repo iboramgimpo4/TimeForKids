@@ -1,205 +1,1203 @@
 {
  "source": "2026년 12월 타임지 1챕터 · Vol. 17, No. 5 (October 23, 2026)",
+ "vocabSource": "TIME for Kids Official Vocabulary · K36_No.5to6 Vocabularies 2단.pdf · p.1-3",
  "words": [
   {
-   "word": "equip",
-   "pos": "verb",
-   "meaning": "~에게 필요한 것을 제공하다, 장비를 갖추다",
-   "meaningEn": "to provide someone with the things they need",
-   "example": "Ledger equips first responders with helpful items.",
-   "exampleKo": "레저는 응급 구조 요원들에게 도움이 되는 물품을 제공합니다.",
-   "page": 1,
-   "power": false
+   "id": "aquarium",
+   "word": "aquarium",
+   "meaning": "수족관, 어항",
+   "section": "STARS IN ACTION!",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "2-3",
+   "powerWord": false
   },
   {
-   "word": "first responder",
-   "pos": "noun",
-   "meaning": "응급 구조 요원(경찰·소방관·구급대원 등)",
-   "meaningEn": "a person who is among the first to arrive at an emergency",
-   "example": "Ledger equips first responders with helpful items.",
-   "exampleKo": "레저는 응급 구조 요원들에게 도움이 되는 물품을 제공합니다.",
-   "page": 1,
-   "power": false
+   "id": "athlete",
+   "word": "athlete",
+   "meaning": "운동선수",
+   "section": "STARS IN ACTION!",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "2-3",
+   "powerWord": false
   },
   {
-   "word": "petition",
-   "pos": "noun",
-   "meaning": "청원(서), 진정서",
-   "meaningEn": "a written request signed by many people",
-   "example": "She collected 159 signatures on a petition and presented it at a city council budget meeting.",
-   "exampleKo": "그녀는 청원서에 159개의 서명을 받아 시의회 예산 회의에서 발표했습니다.",
-   "page": 2,
-   "power": false
+   "id": "benefit",
+   "word": "benefit",
+   "meaning": "도움을 주다, 이익",
+   "section": "STARS IN ACTION!",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "2-3",
+   "powerWord": false
   },
   {
-   "word": "budget",
-   "pos": "noun",
-   "meaning": "예산",
-   "meaningEn": "a plan for how much money is available and how it will be spent",
-   "example": "She helped save a local library that was facing budget cuts.",
-   "exampleKo": "그녀는 예산 삭감을 앞둔 지역 도서관을 구하는 데 힘을 보탰습니다.",
-   "page": 2,
-   "power": false
+   "id": "bracelet",
+   "word": "bracelet",
+   "meaning": "팔찌",
+   "section": "STARS IN ACTION!",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "2-3",
+   "powerWord": false
   },
   {
-   "word": "preparedness",
-   "pos": "noun",
-   "meaning": "대비 태세",
-   "meaningEn": "the state of being ready for something, especially a disaster",
-   "example": "After Hurricane Ian hit in 2022, they created a program called Ready Together to get kids involved in hurricane preparedness.",
-   "exampleKo": "2022년 허리케인 이언이 상륙한 뒤, 형제는 아이들이 허리케인 대비에 참여하도록 'Ready Together' 프로그램을 만들었습니다.",
-   "page": 2,
-   "power": false
+   "id": "charity",
+   "word": "charity",
+   "meaning": "자선, 자선 단체",
+   "section": "STARS IN ACTION!",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "2-3",
+   "powerWord": false
   },
   {
-   "word": "level the playing field",
-   "pos": "idiom",
-   "meaning": "공정한 기회를 만들다, 조건을 같게 하다",
-   "meaningEn": "to make a situation fair for everyone",
-   "example": "She founded Thrifty Nifty Athletics to level the playing field for girls in sports.",
-   "exampleKo": "그녀는 여자아이들이 스포츠에서 공정한 기회를 갖도록 Thrifty Nifty Athletics를 세웠습니다.",
-   "page": 2,
-   "power": false
+   "id": "city council",
+   "word": "city council",
+   "meaning": "시의회",
+   "section": "STARS IN ACTION!",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "2-3",
+   "powerWord": false
   },
   {
-   "word": "underserved",
-   "pos": "adjective",
-   "meaning": "지원이 부족한, 소외된",
-   "meaningEn": "not receiving enough help or services",
-   "example": "She wanted to level the playing field for girls in sports, especially in underserved communities.",
-   "exampleKo": "그녀는 특히 지원이 부족한 지역 사회에서 여자아이들의 스포츠 기회를 공평하게 만들고 싶었습니다.",
-   "page": 2,
-   "power": false
+   "id": "clinic",
+   "word": "clinic",
+   "meaning": "의원, 진료소",
+   "section": "STARS IN ACTION!",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "2-3",
+   "powerWord": false
   },
   {
+   "id": "donate",
+   "word": "donate",
+   "meaning": "기부하다",
+   "section": "STARS IN ACTION!",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "food pantry",
+   "word": "food pantry",
+   "meaning": "도움이 필요한 사람들에게 식료품을 나누어 주는 곳",
+   "section": "STARS IN ACTION!",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "handmade",
+   "word": "handmade",
+   "meaning": "손으로 만든",
+   "section": "STARS IN ACTION!",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "homeless",
+   "word": "homeless",
+   "meaning": "집이 없는",
+   "section": "STARS IN ACTION!",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "hurricane",
+   "word": "hurricane",
+   "meaning": "허리케인, 강한 열대성 폭풍",
+   "section": "STARS IN ACTION!",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "impact",
+   "word": "impact",
+   "meaning": "영향, 영향을 주다",
+   "section": "STARS IN ACTION!",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "necessity",
+   "word": "necessity",
+   "meaning": "꼭 필요한 물품, 필수품",
+   "section": "STARS IN ACTION!",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "nonprofit",
    "word": "nonprofit",
-   "pos": "noun",
-   "meaning": "비영리 단체",
-   "meaningEn": "an organization that uses its money to help people, not to make a profit",
-   "example": "Evan founded Ivan the Angelfish, a nonprofit that improves mental health with aquariums and terrariums.",
-   "exampleKo": "에번은 수족관과 테라리움으로 정신 건강을 돕는 비영리 단체 'Ivan the Angelfish'를 세웠습니다.",
-   "page": 2,
-   "power": false
+   "meaning": "비영리 단체, 비영리의",
+   "section": "STARS IN ACTION!",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "2-3",
+   "powerWord": false
   },
   {
-   "word": "terrarium",
-   "pos": "noun",
-   "meaning": "테라리움(식물이나 작은 동물을 키우는 유리 상자)",
-   "meaningEn": "a glass container in which plants or small animals are kept",
-   "example": "Evan founded Ivan the Angelfish, a nonprofit that improves mental health with aquariums and terrariums.",
-   "exampleKo": "에번은 수족관과 테라리움으로 정신 건강을 돕는 비영리 단체를 세웠습니다.",
-   "page": 2,
-   "power": false
+   "id": "nursing home",
+   "word": "nursing home",
+   "meaning": "요양원",
+   "section": "STARS IN ACTION!",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "2-3",
+   "powerWord": false
   },
   {
-   "word": "confidence",
-   "pos": "noun",
-   "meaning": "자신감",
-   "meaningEn": "the feeling that you are able to do things well",
-   "example": "Aarush started a Rubik's Cube club at his school to help students build confidence.",
-   "exampleKo": "아루시는 학생들이 자신감을 키우도록 학교에 루빅스 큐브 동아리를 만들었습니다.",
-   "page": 3,
-   "power": false
+   "id": "organization",
+   "word": "organization",
+   "meaning": "단체, 조직",
+   "section": "STARS IN ACTION!",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "2-3",
+   "powerWord": false
   },
   {
+   "id": "participate",
+   "word": "participate",
+   "meaning": "참여하다",
+   "section": "STARS IN ACTION!",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "petition",
+   "word": "petition",
+   "meaning": "청원서",
+   "section": "STARS IN ACTION!",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "preparedness",
+   "word": "preparedness",
+   "meaning": "미리 대비하고 준비된 상태",
+   "section": "STARS IN ACTION!",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "proceeds",
    "word": "proceeds",
-   "pos": "noun",
-   "meaning": "수익금",
-   "meaningEn": "the money that is received from selling something",
-   "example": "Harper designed, produced, and sold handmade bracelets and donated the proceeds to help homeless pets.",
-   "exampleKo": "하퍼는 손수 만든 팔찌를 디자인하고 만들어 팔아, 그 수익금을 주인 없는 반려동물을 돕는 데 기부했습니다.",
-   "page": 3,
-   "power": false
+   "meaning": "판매 수익금",
+   "section": "STARS IN ACTION!",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "2-3",
+   "powerWord": false
   },
   {
-   "word": "pantry",
-   "pos": "noun",
-   "meaning": "식품 저장고, 푸드뱅크",
-   "meaningEn": "a place where food is kept and given to people who need it",
-   "example": "Students at Jackson Avenue School created 70 summer swag bags for a local food pantry.",
-   "exampleKo": "잭슨 애비뉴 학교 학생들은 지역 푸드뱅크를 위해 여름 선물 가방 70개를 만들었습니다.",
-   "page": 3,
-   "power": false
-  },
-  {
+   "id": "rejuvenate",
    "word": "rejuvenate",
-   "pos": "verb",
-   "meaning": "다시 활기를 불어넣다, 되살리다",
-   "meaningEn": "to make something look or feel young and healthy again",
-   "example": "Five kids worked to rejuvenate River Farm Park.",
-   "exampleKo": "다섯 아이들은 리버 팜 공원에 다시 활기를 불어넣기 위해 애썼습니다.",
-   "page": 3,
-   "power": false
+   "meaning": "새 활력을 주다, 젊어지게 하다",
+   "section": "STARS IN ACTION!",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "2-3",
+   "powerWord": false
   },
   {
-   "word": "run-down",
-   "pos": "adjective",
-   "meaning": "황폐한, 낡아 빠진",
-   "meaningEn": "in bad condition because of age or lack of care",
-   "example": "Before we restored the park, it was run-down and nobody really used it.",
-   "exampleKo": "우리가 공원을 되살리기 전에는 낡아 빠져서 아무도 거의 쓰지 않았습니다.",
-   "page": 3,
-   "power": false
+   "id": "restore",
+   "word": "restore",
+   "meaning": "좋은 상태로 되돌리다, 복구하다",
+   "section": "STARS IN ACTION!",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "2-3",
+   "powerWord": false
   },
   {
-   "word": "paramedic",
-   "pos": "noun",
-   "meaning": "구급대원",
-   "meaningEn": "a person who gives emergency medical care outside a hospital",
-   "example": "The bags now go to police officers, firefighters, and paramedics.",
-   "exampleKo": "이제 이 가방들은 경찰관, 소방관, 구급대원에게 전달됩니다.",
-   "page": 5,
-   "power": false
+   "id": "shelter",
+   "word": "shelter",
+   "meaning": "머물 곳, 보호소",
+   "section": "STARS IN ACTION!",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "2-3",
+   "powerWord": false
   },
   {
-   "word": "nonverbal",
-   "pos": "adjective",
-   "meaning": "말을 하지 않는, 비언어적인",
-   "meaningEn": "not speaking, or not able to speak",
-   "example": "The bags include dry erase boards for kids who might be nonverbal.",
-   "exampleKo": "가방에는 말을 하지 못하는 아이들을 위한 지우개 보드도 들어 있습니다.",
-   "page": 5,
-   "power": false
+   "id": "sibling",
+   "word": "sibling",
+   "meaning": "형제자매",
+   "section": "STARS IN ACTION!",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "2-3",
+   "powerWord": false
   },
   {
+   "id": "signature",
+   "word": "signature",
+   "meaning": "서명",
+   "section": "STARS IN ACTION!",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "swag bag",
+   "word": "swag bag",
+   "meaning": "여러 선물이 담긴 가방",
+   "section": "STARS IN ACTION!",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "terrarium",
+   "word": "terrarium",
+   "meaning": "작은 식물이나 동물을 기르는 유리 용기, 테라리움",
+   "section": "STARS IN ACTION!",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "thrive",
+   "word": "thrive",
+   "meaning": "잘 성장하고 활약하다, 번성하다",
+   "section": "STARS IN ACTION!",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "underserved",
+   "word": "underserved",
+   "meaning": "필요한 지원이나 서비스를 충분히 받지 못하는",
+   "section": "STARS IN ACTION!",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "volunteer",
+   "word": "volunteer",
+   "meaning": "자원봉사를 하다, 자원봉사자",
+   "section": "STARS IN ACTION!",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "appreciation",
+   "word": "appreciation",
+   "meaning": "감사, 가치를 알아봄",
+   "section": "Photos",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "4-5",
+   "powerWord": false
+  },
+  {
+   "id": "attend",
+   "word": "attend",
+   "meaning": "행사에 참석하다",
+   "section": "Photos",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "4-5",
+   "powerWord": false
+  },
+  {
+   "id": "autism",
+   "word": "autism",
+   "meaning": "자폐증",
+   "section": "Photos",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "4-5",
+   "powerWord": false
+  },
+  {
+   "id": "aviation unit",
+   "word": "aviation unit",
+   "meaning": "항공대",
+   "section": "Photos",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "4-5",
+   "powerWord": false
+  },
+  {
+   "id": "awareness",
+   "word": "awareness",
+   "meaning": "어떤 사실이나 문제를 알고 이해함, 인식",
+   "section": "Photos",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "4-5",
+   "powerWord": false
+  },
+  {
+   "id": "city council~2",
+   "word": "city council",
+   "meaning": "시의회",
+   "section": "Photos",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "4-5",
+   "powerWord": false
+  },
+  {
+   "id": "county",
+   "word": "county",
+   "meaning": "미국에서 주 아래에 있는 행정 구역, 군",
+   "section": "Photos",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "4-5",
+   "powerWord": false
+  },
+  {
+   "id": "fire department",
+   "word": "fire department",
+   "meaning": "소방서, 소방 조직",
+   "section": "Photos",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "4-5",
+   "powerWord": false
+  },
+  {
+   "id": "law enforcement",
+   "word": "law enforcement",
+   "meaning": "법 집행, 경찰 등 법을 지키게 하는 활동",
+   "section": "Photos",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "4-5",
+   "powerWord": false
+  },
+  {
+   "id": "service project",
+   "word": "service project",
+   "meaning": "봉사 프로젝트",
+   "section": "Photos",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "4-5",
+   "powerWord": false
+  },
+  {
+   "id": "sheriff",
+   "word": "sheriff",
+   "meaning": "보안관",
+   "section": "Photos",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "4-5",
+   "powerWord": false
+  },
+  {
+   "id": "special needs",
+   "word": "special needs",
+   "meaning": "장애나 발달 특성 등으로 특별한 지원이 필요한 상태",
+   "section": "Photos",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "4-5",
+   "powerWord": false
+  },
+  {
+   "id": "ambulance",
+   "word": "ambulance",
+   "meaning": "구급차",
+   "section": "PACKED WITH CARE",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "4-5",
+   "powerWord": false
+  },
+  {
+   "id": "autism~2",
+   "word": "autism",
+   "meaning": "자폐, 자폐증",
+   "section": "PACKED WITH CARE",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "4-5",
+   "powerWord": false
+  },
+  {
+   "id": "autism spectrum disorder",
+   "word": "autism spectrum disorder",
+   "meaning": "자폐 스펙트럼 장애",
+   "section": "PACKED WITH CARE",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "4-5",
+   "powerWord": false
+  },
+  {
+   "id": "comforting",
+   "word": "comforting",
+   "meaning": "마음을 편안하게 해 주는, 위로가 되는",
+   "section": "PACKED WITH CARE",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "4-5",
+   "powerWord": false
+  },
+  {
+   "id": "communicate",
+   "word": "communicate",
+   "meaning": "생각이나 마음을 주고받다, 의사소통하다",
+   "section": "PACKED WITH CARE",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "4-5",
+   "powerWord": false
+  },
+  {
+   "id": "community",
+   "word": "community",
+   "meaning": "지역 사회, 공동체",
+   "section": "PACKED WITH CARE",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "4-5",
+   "powerWord": false
+  },
+  {
+   "id": "condition",
+   "word": "condition",
+   "meaning": "건강이나 발달과 관련된 상태, 조건",
+   "section": "PACKED WITH CARE",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "4-5",
+   "powerWord": false
+  },
+  {
+   "id": "diagnose",
    "word": "diagnose",
-   "pos": "verb",
    "meaning": "진단하다",
-   "meaningEn": "to identify an illness by examining someone",
-   "example": "In the United States, one in 31 children has been diagnosed with autism spectrum disorder.",
-   "exampleKo": "미국에서는 아이 31명 중 1명이 자폐 스펙트럼 장애 진단을 받았습니다.",
-   "page": 5,
-   "power": false
+   "section": "PACKED WITH CARE",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "4-5",
+   "powerWord": false
   },
   {
+   "id": "distribute",
+   "word": "distribute",
+   "meaning": "나누어 주다, 배부하다",
+   "section": "PACKED WITH CARE",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "4-5",
+   "powerWord": false
+  },
+  {
+   "id": "donate~2",
+   "word": "donate",
+   "meaning": "기부하다",
+   "section": "PACKED WITH CARE",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "4-5",
+   "powerWord": false
+  },
+  {
+   "id": "dry erase board",
+   "word": "dry erase board",
+   "meaning": "쓰고 지울 수 있는 보드",
+   "section": "PACKED WITH CARE",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "4-5",
+   "powerWord": false
+  },
+  {
+   "id": "emergency",
+   "word": "emergency",
+   "meaning": "긴급 상황, 비상사태",
+   "section": "PACKED WITH CARE",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "4-5",
+   "powerWord": false
+  },
+  {
+   "id": "executive",
+   "word": "executive",
+   "meaning": "행정 책임자, 경영 책임자",
+   "section": "PACKED WITH CARE",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "4-5",
+   "powerWord": false
+  },
+  {
+   "id": "fidget spinner",
+   "word": "fidget spinner",
+   "meaning": "손으로 돌리며 만지는 작은 회전 장난감",
+   "section": "PACKED WITH CARE",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "4-5",
+   "powerWord": false
+  },
+  {
+   "id": "first responder",
+   "word": "first responder",
+   "meaning": "사고나 긴급 상황에 먼저 출동해 돕는 사람",
+   "section": "PACKED WITH CARE",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "4-5",
+   "powerWord": false
+  },
+  {
+   "id": "individual",
+   "word": "individual",
+   "meaning": "개인, 개별적인",
+   "section": "PACKED WITH CARE",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "4-5",
+   "powerWord": false
+  },
+  {
+   "id": "inspiring",
+   "word": "inspiring",
+   "meaning": "다른 사람에게 좋은 자극과 의욕을 주는, 감동을 주는",
+   "section": "PACKED WITH CARE",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "4-5",
+   "powerWord": false
+  },
+  {
+   "id": "leadership",
+   "word": "leadership",
+   "meaning": "다른 사람을 이끄는 힘, 지도력",
+   "section": "PACKED WITH CARE",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "4-5",
+   "powerWord": false
+  },
+  {
+   "id": "motivation",
+   "word": "motivation",
+   "meaning": "행동하게 된 이유, 동기",
+   "section": "PACKED WITH CARE",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "4-5",
+   "powerWord": false
+  },
+  {
+   "id": "nonverbal",
+   "word": "nonverbal",
+   "meaning": "말을 사용하지 않거나 말로 소통하기 어려운",
+   "section": "PACKED WITH CARE",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "4-5",
+   "powerWord": false
+  },
+  {
+   "id": "official",
+   "word": "official",
+   "meaning": "공무원, 관계자",
+   "section": "PACKED WITH CARE",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "4-5",
+   "powerWord": false
+  },
+  {
+   "id": "organization~2",
+   "word": "organization",
+   "meaning": "단체, 조직",
+   "section": "PACKED WITH CARE",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "4-5",
+   "powerWord": false
+  },
+  {
+   "id": "paramedic",
+   "word": "paramedic",
+   "meaning": "응급구조사",
+   "section": "PACKED WITH CARE",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "4-5",
+   "powerWord": false
+  },
+  {
+   "id": "piggy bank",
+   "word": "piggy bank",
+   "meaning": "저금통",
+   "section": "PACKED WITH CARE",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "4-5",
+   "powerWord": false
+  },
+  {
+   "id": "sensitive",
    "word": "sensitive",
-   "pos": "adjective",
-   "meaning": "민감한",
-   "meaningEn": "easily affected by things around you",
-   "example": "Some children with autism are sensitive to loud noises, bright lights, or touch.",
-   "exampleKo": "자폐가 있는 일부 아이들은 큰 소리, 밝은 빛, 접촉에 민감합니다.",
-   "page": 5,
-   "power": false
+   "meaning": "자극에 민감한",
+   "section": "PACKED WITH CARE",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "4-5",
+   "powerWord": false
   },
   {
-   "word": "mobility",
-   "pos": "noun",
-   "meaning": "이동 능력, 이동성",
-   "meaningEn": "the ability to move from one place to another",
-   "example": "World Bicycle Relief fights mobility poverty by giving bicycles to people in remote areas.",
-   "exampleKo": "월드 바이시클 릴리프는 외진 지역 사람들에게 자전거를 줘서 '이동 빈곤'과 싸웁니다.",
-   "page": 6,
-   "power": true
+   "id": "sergeant",
+   "word": "sergeant",
+   "meaning": "경찰 조직의 계급 중 하나인 경사",
+   "section": "PACKED WITH CARE",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "4-5",
+   "powerWord": false
   },
   {
+   "id": "statement",
+   "word": "statement",
+   "meaning": "공식적으로 밝힌 말이나 글, 진술",
+   "section": "PACKED WITH CARE",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "4-5",
+   "powerWord": false
+  },
+  {
+   "id": "stressful",
+   "word": "stressful",
+   "meaning": "긴장되거나 스트레스를 주는",
+   "section": "PACKED WITH CARE",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "4-5",
+   "powerWord": false
+  },
+  {
+   "id": "supportive",
+   "word": "supportive",
+   "meaning": "도움을 주고 배려하는, 지지하는",
+   "section": "PACKED WITH CARE",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "4-5",
+   "powerWord": false
+  },
+  {
+   "id": "charity~2",
+   "word": "charity",
+   "meaning": "자선 활동, 자선 단체",
+   "section": "CYCLING FOR GOOD",
+   "part": "SPORTS",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "coach",
+   "word": "coach",
+   "meaning": "선수의 훈련을 돕는 지도자",
+   "section": "CYCLING FOR GOOD",
+   "part": "SPORTS",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "combat",
+   "word": "combat",
+   "meaning": "문제를 해결하기 위해 힘쓰다, 싸우다",
+   "section": "CYCLING FOR GOOD",
+   "part": "SPORTS",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "condition~2",
+   "word": "condition",
+   "meaning": "질환, 상태",
+   "section": "CYCLING FOR GOOD",
+   "part": "SPORTS",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "cyclist",
+   "word": "cyclist",
+   "meaning": "자전거 선수, 자전거를 타는 사람",
+   "section": "CYCLING FOR GOOD",
+   "part": "SPORTS",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "diagnose~2",
+   "word": "diagnose",
+   "meaning": "진단하다",
+   "section": "CYCLING FOR GOOD",
+   "part": "SPORTS",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "disease",
+   "word": "disease",
+   "meaning": "질병",
+   "section": "CYCLING FOR GOOD",
+   "part": "SPORTS",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "nonprofit~2",
+   "word": "nonprofit",
+   "meaning": "이익보다 공익을 목적으로 하는, 비영리의",
+   "section": "CYCLING FOR GOOD",
+   "part": "SPORTS",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "prevent",
+   "word": "prevent",
+   "meaning": "막다, 예방하다",
+   "section": "CYCLING FOR GOOD",
+   "part": "SPORTS",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "rare",
+   "word": "rare",
+   "meaning": "드문, 희귀한",
+   "section": "CYCLING FOR GOOD",
+   "part": "SPORTS",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "recovery",
+   "word": "recovery",
+   "meaning": "회복",
+   "section": "CYCLING FOR GOOD",
+   "part": "SPORTS",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "relearn",
+   "word": "relearn",
+   "meaning": "다시 배우다",
+   "section": "CYCLING FOR GOOD",
+   "part": "SPORTS",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "remote",
    "word": "remote",
-   "pos": "adjective",
-   "meaning": "외진, 멀리 떨어진",
-   "meaningEn": "far away from populated places",
-   "example": "The group gives bicycles to people in remote areas without buses or trains.",
-   "exampleKo": "이 단체는 버스나 기차가 없는 외진 지역 사람들에게 자전거를 줍니다.",
-   "page": 6,
-   "power": true
+   "meaning": "외딴, 멀리 떨어진",
+   "section": "CYCLING FOR GOOD",
+   "part": "SPORTS",
+   "page": "6",
+   "powerWord": true
+  },
+  {
+   "id": "tip",
+   "word": "tip",
+   "meaning": "땅의 맨 끝부분, 끝",
+   "section": "CYCLING FOR GOOD",
+   "part": "SPORTS",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "unable",
+   "word": "unable",
+   "meaning": "~할 수 없는",
+   "section": "CYCLING FOR GOOD",
+   "part": "SPORTS",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "academic",
+   "word": "academic",
+   "meaning": "학업의, 배움과 관련된",
+   "section": "OUR RESOLUTIONS",
+   "part": "TIME for Kids KID REPORTER",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "access",
+   "word": "access",
+   "meaning": "필요한 서비스를 이용할 수 있는 기회나 여건, 접근",
+   "section": "OUR RESOLUTIONS",
+   "part": "TIME for Kids KID REPORTER",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "affairs",
+   "word": "affairs",
+   "meaning": "사회나 세계에서 일어나는 일들, 일, 문제",
+   "section": "OUR RESOLUTIONS",
+   "part": "TIME for Kids KID REPORTER",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "background",
+   "word": "background",
+   "meaning": "개인이 자라 온 환경이나 사회적 형편, 배경",
+   "section": "OUR RESOLUTIONS",
+   "part": "TIME for Kids KID REPORTER",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "community~2",
+   "word": "community",
+   "meaning": "지역사회, 공동체",
+   "section": "OUR RESOLUTIONS",
+   "part": "TIME for Kids KID REPORTER",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "competition",
+   "word": "competition",
+   "meaning": "대회, 경쟁",
+   "section": "OUR RESOLUTIONS",
+   "part": "TIME for Kids KID REPORTER",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "global",
+   "word": "global",
+   "meaning": "전 세계의",
+   "section": "OUR RESOLUTIONS",
+   "part": "TIME for Kids KID REPORTER",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "healthcare",
+   "word": "healthcare",
+   "meaning": "건강을 지키고 병을 치료하는 의료 서비스",
+   "section": "OUR RESOLUTIONS",
+   "part": "TIME for Kids KID REPORTER",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "justice",
+   "word": "justice",
+   "meaning": "정의, 공정함",
+   "section": "OUR RESOLUTIONS",
+   "part": "TIME for Kids KID REPORTER",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "Model United Nations",
+   "word": "Model United Nations",
+   "meaning": "모의 유엔",
+   "section": "OUR RESOLUTIONS",
+   "part": "TIME for Kids KID REPORTER",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "opportunity",
+   "word": "opportunity",
+   "meaning": "기회",
+   "section": "OUR RESOLUTIONS",
+   "part": "TIME for Kids KID REPORTER",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "perspective",
+   "word": "perspective",
+   "meaning": "어떤 일을 바라보는 관점이나 생각",
+   "section": "OUR RESOLUTIONS",
+   "part": "TIME for Kids KID REPORTER",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "prompt",
+   "word": "prompt",
+   "meaning": "글을 쓰도록 제시한 문장이나 안내, 말이나 행동을 이끌어 내는 말",
+   "section": "OUR RESOLUTIONS",
+   "part": "TIME for Kids KID REPORTER",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "recycle",
+   "word": "recycle",
+   "meaning": "재활용하다",
+   "section": "OUR RESOLUTIONS",
+   "part": "TIME for Kids KID REPORTER",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "resolution",
+   "word": "resolution",
+   "meaning": "다짐, 결심, 문제의 해결",
+   "section": "OUR RESOLUTIONS",
+   "part": "TIME for Kids KID REPORTER",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "talent",
+   "word": "talent",
+   "meaning": "재능",
+   "section": "OUR RESOLUTIONS",
+   "part": "TIME for Kids KID REPORTER",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "appreciation~2",
+   "word": "appreciation",
+   "meaning": "감사, 가치를 알아봄",
+   "section": "BE A SERVICE STAR",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "condition~3",
+   "word": "condition",
+   "meaning": "질병이나 건강상의 문제, 상태, 조건",
+   "section": "BE A SERVICE STAR",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "decorate",
+   "word": "decorate",
+   "meaning": "꾸미다, 장식하다",
+   "section": "BE A SERVICE STAR",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "develop",
+   "word": "develop",
+   "meaning": "개발하다, 만들어 내다, 발달하다",
+   "section": "BE A SERVICE STAR",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "donate~3",
+   "word": "donate",
+   "meaning": "기부하다",
+   "section": "BE A SERVICE STAR",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "first-aid",
+   "word": "first-aid",
+   "meaning": "응급 처치의",
+   "section": "BE A SERVICE STAR",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "flyer",
+   "word": "flyer",
+   "meaning": "안내나 홍보를 위해 나누어 주거나 붙이는 종이",
+   "section": "BE A SERVICE STAR",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "frontline worker",
+   "word": "frontline worker",
+   "meaning": "사람들에게 필요한 서비스를 현장에서 직접 제공하는 근무자",
+   "section": "BE A SERVICE STAR",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "inconvenient",
+   "word": "inconvenient",
+   "meaning": "불편을 주는",
+   "section": "BE A SERVICE STAR",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "inspiration",
+   "word": "inspiration",
+   "meaning": "무엇을 할지 떠올리게 하는 생각이나 자극, 영감",
+   "section": "BE A SERVICE STAR",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "lifesaving",
+   "word": "lifesaving",
+   "meaning": "생명을 구하는",
+   "section": "BE A SERVICE STAR",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "material",
+   "word": "material",
+   "meaning": "물품, 재료",
+   "section": "BE A SERVICE STAR",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "medical",
+   "word": "medical",
+   "meaning": "의료의, 치료와 관련된",
+   "section": "BE A SERVICE STAR",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "mentally",
+   "word": "mentally",
+   "meaning": "마음이나 정신과 관련하여",
+   "section": "BE A SERVICE STAR",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "nursing home~2",
+   "word": "nursing home",
+   "meaning": "돌봄이 필요한 노인들이 지내는 요양원",
+   "section": "BE A SERVICE STAR",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "physically",
+   "word": "physically",
+   "meaning": "몸과 관련하여",
+   "section": "BE A SERVICE STAR",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "positive",
+   "word": "positive",
+   "meaning": "좋은 영향을 주는, 긍정적인",
+   "section": "BE A SERVICE STAR",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "promote",
+   "word": "promote",
+   "meaning": "좋아지도록 돕다, 증진하다, 홍보하다",
+   "section": "BE A SERVICE STAR",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "shelter~2",
+   "word": "shelter",
+   "meaning": "도움이 필요한 사람이 머무는 보호 시설, 피할 곳",
+   "section": "BE A SERVICE STAR",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "surgeon",
+   "word": "surgeon",
+   "meaning": "수술을 하는 외과 의사",
+   "section": "BE A SERVICE STAR",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "trusted",
+   "word": "trusted",
+   "meaning": "믿을 수 있는",
+   "section": "BE A SERVICE STAR",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "volunteer~2",
+   "word": "volunteer",
+   "meaning": "자원봉사를 하다",
+   "section": "BE A SERVICE STAR",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "wellness",
+   "word": "wellness",
+   "meaning": "몸과 마음이 건강한 상태",
+   "section": "BE A SERVICE STAR",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "community~3",
+   "word": "community",
+   "meaning": "지역사회, 공동체",
+   "section": "STARS SHINE BRIGHTER TOGETHER",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "directly",
+   "word": "directly",
+   "meaning": "직접, 곧바로",
+   "section": "STARS SHINE BRIGHTER TOGETHER",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "endless",
+   "word": "endless",
+   "meaning": "셀 수 없이 많은, 끝없는",
+   "section": "STARS SHINE BRIGHTER TOGETHER",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "express",
+   "word": "express",
+   "meaning": "마음이나 생각을 표현하다",
+   "section": "STARS SHINE BRIGHTER TOGETHER",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "gather",
+   "word": "gather",
+   "meaning": "모이다, 모으다",
+   "section": "STARS SHINE BRIGHTER TOGETHER",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "gratitude",
+   "word": "gratitude",
+   "meaning": "고마움, 감사하는 마음",
+   "section": "STARS SHINE BRIGHTER TOGETHER",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "note",
+   "word": "note",
+   "meaning": "짧은 편지나 쪽지, 메모",
+   "section": "STARS SHINE BRIGHTER TOGETHER",
+   "part": "TIME for Kids SERVICE STARS",
+   "page": "8",
+   "powerWord": false
   }
  ]
 }

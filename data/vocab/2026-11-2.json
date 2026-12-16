@@ -1,205 +1,1536 @@
 {
  "source": "2026년 11월 타임지 2챕터 · Vol. 17, No. 4 (October 9, 2026)",
+ "vocabSource": "TIME for Kids Official Vocabulary · K36_No.3to4 Vocabularies 2단.pdf · p.4-6",
  "words": [
   {
-   "word": "adaptable",
-   "pos": "adjective",
-   "meaning": "적응력이 있는",
-   "meaningEn": "able to change to suit new conditions",
-   "example": "They're super adaptable animals, Marco Wendt told TIME for Kids.",
-   "exampleKo": "마르코 웬트는 그것들이 적응력이 아주 뛰어난 동물이라고 TFK에 말했습니다.",
-   "page": 6,
-   "power": true
+   "id": "assume",
+   "word": "assume",
+   "meaning": "확인하지 않고 그렇다고 생각하다, 가정하다",
+   "section": "SMALL BUT FIERCE",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
   },
   {
-   "word": "ambassador",
-   "pos": "noun",
-   "meaning": "대사, 홍보대사",
-   "meaningEn": "a representative",
-   "example": "He met an APOPO rat ambassador.",
-   "exampleKo": "그는 APOPO의 쥐 대사를 만났습니다.",
-   "page": 6,
-   "power": true
+   "id": "cofounder",
+   "word": "cofounder",
+   "meaning": "공동 설립자",
+   "section": "SMALL BUT FIERCE",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
   },
   {
-   "word": "ecological",
-   "pos": "adjective",
-   "meaning": "생태학적, 환경의",
-   "meaningEn": "relating to the environment or ecosystems",
-   "example": "They're getting us to make terrible ecological choices to destroy our planet.",
-   "exampleKo": "그들은 우리에게 지구를 파괴하는 끔찍한 생태적 선택을 하게 만들고 있습니다.",
-   "page": 8,
-   "power": true
+   "id": "compare",
+   "word": "compare",
+   "meaning": "비교하다",
+   "section": "SMALL BUT FIERCE",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
   },
   {
-   "word": "intergalactic",
-   "pos": "adjective",
-   "meaning": "은하 간의, 은하 사이의",
-   "meaningEn": "relating to outer space; between galaxies",
-   "example": "They're actually part of an intergalactic game show.",
-   "exampleKo": "그들은 사실 은하를 넘나드는 게임 쇼의 일부입니다.",
-   "page": 8,
-   "power": true
-  },
-  {
-   "word": "species",
-   "pos": "noun",
-   "meaning": "종(생물 분류)",
-   "meaningEn": "a group of animals or plants that are similar and can have young together",
-   "example": "It says the ticaylo is the first new wild cat species found in more than 100 years.",
-   "exampleKo": "그것은 티카요가 100년 넘게 만에 발견된 첫 번째 새로운 야생 고양이 종이라고 말합니다.",
-   "page": 2,
-   "power": false
-  },
-  {
+   "id": "conservation",
    "word": "conservation",
-   "pos": "noun",
-   "meaning": "보존, 보호",
-   "meaningEn": "the protection of nature and wildlife",
-   "example": "He called Tigrino an ambassador for conservation.",
-   "exampleKo": "그는 티그리노를 보전의 대사라고 불렀습니다.",
-   "page": 2,
-   "power": false
+   "meaning": "야생동물과 자연의 보호, 보존",
+   "section": "SMALL BUT FIERCE",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
   },
   {
+   "id": "DNA",
+   "word": "DNA",
+   "meaning": "생물의 유전 정보를 담고 있는 물질",
+   "section": "SMALL BUT FIERCE",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "fierce",
+   "word": "fierce",
+   "meaning": "사나운, 맹렬한",
+   "section": "SMALL BUT FIERCE",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "identify",
+   "word": "identify",
+   "meaning": "어떤 동물인지 확인하다, 식별하다",
+   "section": "SMALL BUT FIERCE",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "journal",
+   "word": "journal",
+   "meaning": "학술지, 일지",
+   "section": "SMALL BUT FIERCE",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "keeper",
+   "word": "keeper",
+   "meaning": "사육사, 관리인",
+   "section": "SMALL BUT FIERCE",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "oncilla",
+   "word": "oncilla",
+   "meaning": "온실라, 중남아메리카에 사는 작은 야생 고양잇과 동물",
+   "section": "SMALL BUT FIERCE",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "prowl",
+   "word": "prowl",
+   "meaning": "먹이를 찾으며 조용히 돌아다니다",
+   "section": "SMALL BUT FIERCE",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "publish",
+   "word": "publish",
+   "meaning": "연구 결과를 발표하다, 출판하다",
+   "section": "SMALL BUT FIERCE",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "realize",
+   "word": "realize",
+   "meaning": "깨닫다, 알아차리다",
+   "section": "SMALL BUT FIERCE",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "sanctuary",
    "word": "sanctuary",
-   "pos": "noun",
-   "meaning": "보호구역, 보호소",
-   "meaningEn": "a place where animals are protected",
-   "example": "There's a ticaylo named Tigrino at the Senda Verde Wildlife Sanctuary.",
-   "exampleKo": "센다 베르데 야생동물 보호구역에는 티그리노라는 티카요가 있습니다.",
-   "page": 2,
-   "power": false
+   "meaning": "야생동물 보호구역, 안식처",
+   "section": "SMALL BUT FIERCE",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
   },
   {
-   "word": "torchbearer",
-   "pos": "noun",
-   "meaning": "성화 봉송 주자",
-   "meaningEn": "a person who carries a torch, especially in a relay",
-   "example": "On September 14, torchbearers in Dakar carry the Olympic flame.",
-   "exampleKo": "9월 14일, 다카르의 성화 봉송 주자들이 올림픽 성화를 나릅니다.",
-   "page": 2,
-   "power": false
+   "id": "species",
+   "word": "species",
+   "meaning": "생물의 종",
+   "section": "SMALL BUT FIERCE",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
   },
   {
+   "id": "study",
+   "word": "study",
+   "meaning": "연구, 공부",
+   "section": "SMALL BUT FIERCE",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "tigrino",
+   "word": "tigrino",
+   "meaning": "티그리노, 기사에 등장하는 틸라카요의 이름",
+   "section": "SMALL BUT FIERCE",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "unique",
+   "word": "unique",
+   "meaning": "독특한, 하나뿐인",
+   "section": "SMALL BUT FIERCE",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "athlete",
+   "word": "athlete",
+   "meaning": "운동선수",
+   "section": "YOUTH OLYMPICS PREVIEW",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "design",
+   "word": "design",
+   "meaning": "디자인하다, 설계하다",
+   "section": "YOUTH OLYMPICS PREVIEW",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "entry",
+   "word": "entry",
+   "meaning": "응모 작품, 입장",
+   "section": "YOUTH OLYMPICS PREVIEW",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "event",
+   "word": "event",
+   "meaning": "경기, 행사",
+   "section": "YOUTH OLYMPICS PREVIEW",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "gather",
+   "word": "gather",
+   "meaning": "모이다, 모으다",
+   "section": "YOUTH OLYMPICS PREVIEW",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "host",
+   "word": "host",
+   "meaning": "개최하다, 손님을 맞이하다",
+   "section": "YOUTH OLYMPICS PREVIEW",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "mascot",
    "word": "mascot",
-   "pos": "noun",
-   "meaning": "마스코트",
-   "meaningEn": "an animal or character used as a symbol of a team or event",
-   "example": "Look for the official Games mascot, Ayo the Lion.",
-   "exampleKo": "공식 대회 마스코트인 사자 아요를 찾아보세요.",
-   "page": 2,
-   "power": false
+   "meaning": "마스코트, 행사를 대표하는 상징 캐릭터",
+   "section": "YOUTH OLYMPICS PREVIEW",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
   },
   {
+   "id": "official",
+   "word": "official",
+   "meaning": "공식적인",
+   "section": "YOUTH OLYMPICS PREVIEW",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "preview",
+   "word": "preview",
+   "meaning": "미리 보기, 사전 소개",
+   "section": "YOUTH OLYMPICS PREVIEW",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "torchbearer",
+   "word": "torchbearer",
+   "meaning": "성화 봉송 주자",
+   "section": "YOUTH OLYMPICS PREVIEW",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "traditional",
+   "word": "traditional",
+   "meaning": "전통적인",
+   "section": "YOUTH OLYMPICS PREVIEW",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "youth",
+   "word": "youth",
+   "meaning": "청소년, 젊은 시절",
+   "section": "YOUTH OLYMPICS PREVIEW",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "autumn",
+   "word": "autumn",
+   "meaning": "가을",
+   "section": "HUGE HARVEST",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "competition",
+   "word": "competition",
+   "meaning": "대회, 경쟁",
+   "section": "HUGE HARVEST",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "gardener",
+   "word": "gardener",
+   "meaning": "정원사, 정원을 가꾸는 사람",
+   "section": "HUGE HARVEST",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "harvest",
+   "word": "harvest",
+   "meaning": "수확물, 수확",
+   "section": "HUGE HARVEST",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "produce",
+   "word": "produce",
+   "meaning": "농산물, 생산하다",
+   "section": "HUGE HARVEST",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "announce",
+   "word": "announce",
+   "meaning": "발표하다, 알리다",
+   "section": "LUNAR CRATER FOUND",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "constitute",
+   "word": "constitute",
+   "meaning": "~에 해당하다, 구성하다",
+   "section": "LUNAR CRATER FOUND",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "crater",
    "word": "crater",
-   "pos": "noun",
-   "meaning": "분화구, 크레이터",
-   "meaningEn": "a large hole in the ground or on the surface of the moon",
-   "example": "On September 16, scientists announced the discovery of a new moon crater.",
-   "exampleKo": "9월 16일, 과학자들은 새로운 달 분화구의 발견을 발표했습니다.",
-   "page": 3,
-   "power": false
+   "meaning": "충돌로 생긴 구덩이, 분화구",
+   "section": "LUNAR CRATER FOUND",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
   },
   {
-   "word": "meteorite",
-   "pos": "noun",
-   "meaning": "운석",
-   "meaningEn": "a piece of rock from space that lands on a planet or moon",
-   "example": "A meteorite must have crashed into the lunar surface.",
-   "exampleKo": "운석이 달 표면에 충돌했음이 분명합니다.",
-   "page": 3,
-   "power": false
+   "id": "discovery",
+   "word": "discovery",
+   "meaning": "발견",
+   "section": "LUNAR CRATER FOUND",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
   },
   {
+   "id": "effectively",
+   "word": "effectively",
+   "meaning": "사실상, 효과적으로",
+   "section": "LUNAR CRATER FOUND",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "estimate",
    "word": "estimate",
-   "pos": "verb",
    "meaning": "추정하다",
-   "meaningEn": "to roughly calculate or judge the value of something",
-   "example": "Scientists estimate that the crater was made in spring 2024.",
-   "exampleKo": "과학자들은 그 분화구가 2024년 봄에 만들어졌다고 추정합니다.",
-   "page": 3,
-   "power": false
+   "section": "LUNAR CRATER FOUND",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
   },
   {
+   "id": "extremely",
+   "word": "extremely",
+   "meaning": "매우, 극도로",
+   "section": "LUNAR CRATER FOUND",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "journal~2",
+   "word": "journal",
+   "meaning": "학술지, 일지",
+   "section": "LUNAR CRATER FOUND",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "lunar",
+   "word": "lunar",
+   "meaning": "달의",
+   "section": "LUNAR CRATER FOUND",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "measure",
+   "word": "measure",
+   "meaning": "크기나 길이가 ~이다, 측정하다",
+   "section": "LUNAR CRATER FOUND",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "meteorite",
+   "word": "meteorite",
+   "meaning": "운석",
+   "section": "LUNAR CRATER FOUND",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "surface",
+   "word": "surface",
+   "meaning": "표면",
+   "section": "LUNAR CRATER FOUND",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "artist",
+   "word": "artist",
+   "meaning": "예술가",
+   "section": "STORIES ON DISPLAY",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "celebrate",
+   "word": "celebrate",
+   "meaning": "가치와 소중함을 기리다, 축하하다",
+   "section": "STORIES ON DISPLAY",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "create",
+   "word": "create",
+   "meaning": "만들다, 창조하다",
+   "section": "STORIES ON DISPLAY",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "exhibit",
    "word": "exhibit",
-   "pos": "noun",
-   "meaning": "전시품",
-   "meaningEn": "an object or collection shown in a museum",
-   "example": "Exhibits range from prehistoric cave paintings to comics and movies.",
-   "exampleKo": "전시품은 선사 시대 동굴 벽화부터 만화와 영화까지 다양합니다.",
-   "page": 3,
-   "power": false
+   "meaning": "전시물, 전시하다",
+   "section": "STORIES ON DISPLAY",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
   },
   {
+   "id": "found",
    "word": "found",
-   "pos": "verb",
    "meaning": "설립하다",
-   "meaningEn": "to start an organization or institution",
-   "example": "The museum was founded by George Lucas.",
-   "exampleKo": "그 박물관은 조지 루커스가 설립했습니다.",
-   "page": 3,
-   "power": false
+   "section": "STORIES ON DISPLAY",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
   },
   {
+   "id": "franchise",
+   "word": "franchise",
+   "meaning": "같은 세계관이나 인물을 바탕으로 이어지는 작품 시리즈, 가맹 사업",
+   "section": "STORIES ON DISPLAY",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "honor",
+   "word": "honor",
+   "meaning": "기리다, 존경을 나타내다",
+   "section": "STORIES ON DISPLAY",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "humanity",
+   "word": "humanity",
+   "meaning": "인류, 인간다움",
+   "section": "STORIES ON DISPLAY",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "illustrate",
+   "word": "illustrate",
+   "meaning": "그림으로 표현하다, 설명하다",
+   "section": "STORIES ON DISPLAY",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "narrative",
+   "word": "narrative",
+   "meaning": "이야기를 담은, 서사의",
+   "section": "STORIES ON DISPLAY",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "prehistoric",
+   "word": "prehistoric",
+   "meaning": "선사시대의",
+   "section": "STORIES ON DISPLAY",
+   "part": "NEWS BRIEF",
+   "page": "2-3",
+   "powerWord": false
+  },
+  {
+   "id": "centennial",
    "word": "centennial",
-   "pos": "noun",
-   "meaning": "100주년",
-   "meaningEn": "the 100th anniversary of something",
-   "example": "This year marks its centennial, or 100th anniversary.",
-   "exampleKo": "올해는 이 길의 100주년을 기념하는 해입니다.",
-   "page": 5,
-   "power": false
+   "meaning": "100 주년의, 100 주년",
+   "section": "Photos",
+   "part": "COVER STORY / U.S.",
+   "page": "4",
+   "powerWord": false
   },
   {
+   "id": "classic",
+   "word": "classic",
+   "meaning": "오래되어도 가치와 멋이 있는, 고전적인",
+   "section": "Photos",
+   "part": "COVER STORY / U.S.",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "exact",
+   "word": "exact",
+   "meaning": "정확한",
+   "section": "Photos",
+   "part": "COVER STORY / U.S.",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "historic",
+   "word": "historic",
+   "meaning": "역사적으로 중요한",
+   "section": "Photos",
+   "part": "COVER STORY / U.S.",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "midway",
+   "word": "midway",
+   "meaning": "중간의, 중간에",
+   "section": "Photos",
+   "part": "COVER STORY / U.S.",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "mural",
+   "word": "mural",
+   "meaning": "벽화",
+   "section": "Photos",
+   "part": "COVER STORY / U.S.",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "souvenir",
+   "word": "souvenir",
+   "meaning": "기념품",
+   "section": "Photos",
+   "part": "COVER STORY / U.S.",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "anniversary",
+   "word": "anniversary",
+   "meaning": "기념일",
+   "section": "MILES OF HISTORY",
+   "part": "COVER STORY / U.S.",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "beloved",
+   "word": "beloved",
+   "meaning": "많은 사랑을 받는",
+   "section": "MILES OF HISTORY",
+   "part": "COVER STORY / U.S.",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "centennial~2",
+   "word": "centennial",
+   "meaning": "100 주년",
+   "section": "MILES OF HISTORY",
+   "part": "COVER STORY / U.S.",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "commission",
+   "word": "commission",
+   "meaning": "위원회",
+   "section": "MILES OF HISTORY",
+   "part": "COVER STORY / U.S.",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "community",
+   "word": "community",
+   "meaning": "지역 사회, 공동체",
+   "section": "MILES OF HISTORY",
+   "part": "COVER STORY / U.S.",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "connect",
+   "word": "connect",
+   "meaning": "연결하다",
+   "section": "MILES OF HISTORY",
+   "part": "COVER STORY / U.S.",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "consider",
+   "word": "consider",
+   "meaning": "~이라고 여기다, 고려하다",
+   "section": "MILES OF HISTORY",
+   "part": "COVER STORY / U.S.",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "destination",
+   "word": "destination",
+   "meaning": "여행 목적지, 목적지",
+   "section": "MILES OF HISTORY",
+   "part": "COVER STORY / U.S.",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "director",
+   "word": "director",
+   "meaning": "책임자, 감독",
+   "section": "MILES OF HISTORY",
+   "part": "COVER STORY / U.S.",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "entirety",
+   "word": "entirety",
+   "meaning": "전체",
+   "section": "MILES OF HISTORY",
+   "part": "COVER STORY / U.S.",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "establish",
+   "word": "establish",
+   "meaning": "만들어 세우다, 설립하다",
+   "section": "MILES OF HISTORY",
+   "part": "COVER STORY / U.S.",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "historic~2",
+   "word": "historic",
+   "meaning": "역사적으로 중요한",
+   "section": "MILES OF HISTORY",
+   "part": "COVER STORY / U.S.",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "host~2",
+   "word": "host",
+   "meaning": "행사를 열다, 손님을 맞이하다",
+   "section": "MILES OF HISTORY",
+   "part": "COVER STORY / U.S.",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "identity",
+   "word": "identity",
+   "meaning": "한 지역만의 특징, 정체성",
+   "section": "MILES OF HISTORY",
+   "part": "COVER STORY / U.S.",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "impact",
+   "word": "impact",
+   "meaning": "영향",
+   "section": "MILES OF HISTORY",
+   "part": "COVER STORY / U.S.",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "interstate",
+   "word": "interstate",
+   "meaning": "주와 주를 연결하는",
+   "section": "MILES OF HISTORY",
+   "part": "COVER STORY / U.S.",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "kickoff",
+   "word": "kickoff",
+   "meaning": "시작을 알리는 행사, 경기 시작",
+   "section": "MILES OF HISTORY",
+   "part": "COVER STORY / U.S.",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "largely",
+   "word": "largely",
+   "meaning": "대부분, 대체로",
+   "section": "MILES OF HISTORY",
+   "part": "COVER STORY / U.S.",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "motel",
+   "word": "motel",
+   "meaning": "자동차 여행자를 위한 숙박 시설",
+   "section": "MILES OF HISTORY",
+   "part": "COVER STORY / U.S.",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "Native American",
+   "word": "Native American",
+   "meaning": "아메리카 원주민의, 아메리카 원주민",
+   "section": "MILES OF HISTORY",
+   "part": "COVER STORY / U.S.",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "organization",
+   "word": "organization",
+   "meaning": "단체, 조직",
+   "section": "MILES OF HISTORY",
+   "part": "COVER STORY / U.S.",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "originally",
+   "word": "originally",
+   "meaning": "원래, 처음에는",
+   "section": "MILES OF HISTORY",
+   "part": "COVER STORY / U.S.",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "participate",
+   "word": "participate",
+   "meaning": "참여하다",
+   "section": "MILES OF HISTORY",
+   "part": "COVER STORY / U.S.",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "pave",
    "word": "pave",
-   "pos": "verb",
-   "meaning": "포장하다",
-   "meaningEn": "to cover a road with a hard surface",
-   "example": "By 1938, all of Route 66 had been paved.",
-   "exampleKo": "1938년까지 66번 국도는 모두 포장되었습니다.",
-   "page": 5,
-   "power": false
+   "meaning": "도로를 포장하다",
+   "section": "MILES OF HISTORY",
+   "part": "COVER STORY / U.S.",
+   "page": "4",
+   "powerWord": false
   },
   {
-   "word": "quirky",
-   "pos": "adjective",
-   "meaning": "별난, 기발한",
-   "meaningEn": "unusual and interesting",
-   "example": "People enjoyed checking out quirky attractions along the way.",
-   "exampleKo": "사람들은 길을 따라 이색적인 명소를 둘러보는 것을 즐겼습니다.",
-   "page": 5,
-   "power": false
-  },
-  {
+   "id": "prairie",
    "word": "prairie",
-   "pos": "noun",
-   "meaning": "대초원",
-   "meaningEn": "a wide flat area of grassland",
-   "example": "From rolling prairie to rugged desert, varied landscapes await those who drive Route 66.",
-   "exampleKo": "출렁이는 대초원에서 험한 사막까지, 66번 국도를 달리는 사람들을 다양한 풍경이 기다립니다.",
-   "page": 5,
-   "power": false
+   "meaning": "넓은 초원",
+   "section": "MILES OF HISTORY",
+   "part": "COVER STORY / U.S.",
+   "page": "4",
+   "powerWord": false
   },
   {
+   "id": "promote",
+   "word": "promote",
+   "meaning": "관광을 장려하고 알리다, 촉진하다",
+   "section": "MILES OF HISTORY",
+   "part": "COVER STORY / U.S.",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "quirky",
+   "word": "quirky",
+   "meaning": "독특하고 특이한",
+   "section": "MILES OF HISTORY",
+   "part": "COVER STORY / U.S.",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "ramble",
+   "word": "ramble",
+   "meaning": "여유롭게 돌아다니기, 두서없이 말하기",
+   "section": "MILES OF HISTORY",
+   "part": "COVER STORY / U.S.",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "rugged",
+   "word": "rugged",
+   "meaning": "거칠고 울퉁불퉁한",
+   "section": "MILES OF HISTORY",
+   "part": "COVER STORY / U.S.",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "sightseeing",
+   "word": "sightseeing",
+   "meaning": "관광, 명소 구경",
+   "section": "MILES OF HISTORY",
+   "part": "COVER STORY / U.S.",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "tourism",
+   "word": "tourism",
+   "meaning": "관광, 관광 산업",
+   "section": "MILES OF HISTORY",
+   "part": "COVER STORY / U.S.",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "trail",
+   "word": "trail",
+   "meaning": "길, 자취",
+   "section": "MILES OF HISTORY",
+   "part": "COVER STORY / U.S.",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "varied",
+   "word": "varied",
+   "meaning": "다양한",
+   "section": "MILES OF HISTORY",
+   "part": "COVER STORY / U.S.",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "attraction",
+   "word": "attraction",
+   "meaning": "관광 명소, 마음을 끄는 것",
+   "section": "PULL OVER!",
+   "part": "COVER STORY / U.S.",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "complete",
+   "word": "complete",
+   "meaning": "완성하다, 완전한",
+   "section": "PULL OVER!",
+   "part": "COVER STORY / U.S.",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "historic~3",
+   "word": "historic",
+   "meaning": "역사적으로 중요한",
+   "section": "PULL OVER!",
+   "part": "COVER STORY / U.S.",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "landmark",
+   "word": "landmark",
+   "meaning": "지역을 대표하는 명소, 눈에 띄는 건축물이나 지형",
+   "section": "PULL OVER!",
+   "part": "COVER STORY / U.S.",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "quirky~2",
+   "word": "quirky",
+   "meaning": "독특하고 특이한",
+   "section": "PULL OVER!",
+   "part": "COVER STORY / U.S.",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "surrounding",
+   "word": "surrounding",
+   "meaning": "주변의, 둘러싸고 있는",
+   "section": "PULL OVER!",
+   "part": "COVER STORY / U.S.",
+   "page": "4",
+   "powerWord": false
+  },
+  {
+   "id": "adaptable",
+   "word": "adaptable",
+   "meaning": "적응력이 뛰어난",
+   "section": "AW, RATS!",
+   "part": "ANIMALS",
+   "page": "6",
+   "powerWord": true
+  },
+  {
+   "id": "adaptation",
+   "word": "adaptation",
+   "meaning": "환경과 생활에 알맞게 발달한 특징, 적응",
+   "section": "AW, RATS!",
+   "part": "ANIMALS",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "ambassador",
+   "word": "ambassador",
+   "meaning": "홍보대사, 대사",
+   "section": "AW, RATS!",
+   "part": "ANIMALS",
+   "page": "6",
+   "powerWord": true
+  },
+  {
+   "id": "creature",
+   "word": "creature",
+   "meaning": "생물, 동물",
+   "section": "AW, RATS!",
+   "part": "ANIMALS",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "deadly",
+   "word": "deadly",
+   "meaning": "생명을 앗아갈 수 있는, 치명적인",
+   "section": "AW, RATS!",
+   "part": "ANIMALS",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "detect",
+   "word": "detect",
+   "meaning": "찾아내다, 감지하다",
+   "section": "AW, RATS!",
+   "part": "ANIMALS",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "detection",
+   "word": "detection",
+   "meaning": "발견, 탐지",
+   "section": "AW, RATS!",
+   "part": "ANIMALS",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "disease",
+   "word": "disease",
+   "meaning": "질병",
+   "section": "AW, RATS!",
+   "part": "ANIMALS",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "educate",
+   "word": "educate",
+   "meaning": "알려 주어 이해하게 하다, 교육하다",
+   "section": "AW, RATS!",
+   "part": "ANIMALS",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "facility",
+   "word": "facility",
+   "meaning": "시설",
+   "section": "AW, RATS!",
+   "part": "ANIMALS",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "filthy",
+   "word": "filthy",
+   "meaning": "몹시 더러운",
+   "section": "AW, RATS!",
+   "part": "ANIMALS",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "identify~2",
+   "word": "identify",
+   "meaning": "찾아내다, 식별하다",
+   "section": "AW, RATS!",
+   "part": "ANIMALS",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "infectious",
    "word": "infectious",
-   "pos": "adjective",
    "meaning": "전염성의",
-   "meaningEn": "able to spread from one person or animal to another",
-   "example": "This is a deadly infectious disease.",
-   "exampleKo": "이것은 치명적인 전염병입니다.",
-   "page": 6,
-   "power": false
+   "section": "AW, RATS!",
+   "part": "ANIMALS",
+   "page": "6",
+   "powerWord": false
   },
   {
+   "id": "lab",
+   "word": "lab",
+   "meaning": "실험실",
+   "section": "AW, RATS!",
+   "part": "ANIMALS",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "organization~2",
+   "word": "organization",
+   "meaning": "단체, 조직",
+   "section": "AW, RATS!",
+   "part": "ANIMALS",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "patient",
+   "word": "patient",
+   "meaning": "환자, 참을성 있는",
+   "section": "AW, RATS!",
+   "part": "ANIMALS",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "pouched rat",
+   "word": "pouched rat",
+   "meaning": "주머니쥐, 볼에 먹이를 담는 주머니가 있는 쥐",
+   "section": "AW, RATS!",
+   "part": "ANIMALS",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "sample",
+   "word": "sample",
+   "meaning": "검사 시료, 견본",
+   "section": "AW, RATS!",
+   "part": "ANIMALS",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "scent",
+   "word": "scent",
+   "meaning": "냄새, 향기",
+   "section": "AW, RATS!",
+   "part": "ANIMALS",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "target",
+   "word": "target",
+   "meaning": "목표로 삼은, 목표",
+   "section": "AW, RATS!",
+   "part": "ANIMALS",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "treat",
+   "word": "treat",
+   "meaning": "치료하다, 대하다",
+   "section": "AW, RATS!",
+   "part": "ANIMALS",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "tuberculosis",
+   "word": "tuberculosis",
+   "meaning": "결핵",
+   "section": "AW, RATS!",
+   "part": "ANIMALS",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "wildlife",
+   "word": "wildlife",
+   "meaning": "야생동물",
+   "section": "AW, RATS!",
+   "part": "ANIMALS",
+   "page": "6",
+   "powerWord": false
+  },
+  {
+   "id": "accessible",
+   "word": "accessible",
+   "meaning": "누구나 쉽게 이용하거나 즐길 수 있는, 접근하기 쉬운",
+   "section": "POKÉMON TURNS 30",
+   "part": "BUSINESS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "anniversary~2",
+   "word": "anniversary",
+   "meaning": "기념일",
+   "section": "POKÉMON TURNS 30",
+   "part": "BUSINESS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "background",
+   "word": "background",
+   "meaning": "살아온 환경이나 경험, 배경",
+   "section": "POKÉMON TURNS 30",
+   "part": "BUSINESS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "brand",
+   "word": "brand",
+   "meaning": "브랜드, 상표",
+   "section": "POKÉMON TURNS 30",
+   "part": "BUSINESS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "champion",
+   "word": "champion",
+   "meaning": "우승자, 챔피언",
+   "section": "POKÉMON TURNS 30",
+   "part": "BUSINESS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "championship",
+   "word": "championship",
+   "meaning": "우승을 가리는 대회, 선수권 대회",
+   "section": "POKÉMON TURNS 30",
+   "part": "BUSINESS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "competitive",
+   "word": "competitive",
+   "meaning": "승부를 겨루는, 경쟁적인",
+   "section": "POKÉMON TURNS 30",
+   "part": "BUSINESS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "creature~2",
+   "word": "creature",
+   "meaning": "생물, 동물",
+   "section": "POKÉMON TURNS 30",
+   "part": "BUSINESS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "debut",
    "word": "debut",
-   "pos": "verb",
-   "meaning": "처음 선보이다, 데뷔하다",
-   "meaningEn": "to appear or be shown for the first time",
-   "example": "Pokémon debuted on February 27, 1996, in Japan.",
-   "exampleKo": "포켓몬은 1996년 2월 27일 일본에서 처음 선보였습니다.",
-   "page": 7,
-   "power": false
+   "meaning": "처음 나오다, 데뷔하다",
+   "section": "POKÉMON TURNS 30",
+   "part": "BUSINESS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "development",
+   "word": "development",
+   "meaning": "개발, 발전",
+   "section": "POKÉMON TURNS 30",
+   "part": "BUSINESS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "emphasize",
+   "word": "emphasize",
+   "meaning": "강조하다",
+   "section": "POKÉMON TURNS 30",
+   "part": "BUSINESS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "engagement",
+   "word": "engagement",
+   "meaning": "참여, 관여",
+   "section": "POKÉMON TURNS 30",
+   "part": "BUSINESS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "expansion",
+   "word": "expansion",
+   "meaning": "추가 카드 세트, 확장",
+   "section": "POKÉMON TURNS 30",
+   "part": "BUSINESS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "fictional",
+   "word": "fictional",
+   "meaning": "상상으로 만들어 낸, 허구의",
+   "section": "POKÉMON TURNS 30",
+   "part": "BUSINESS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "franchise~2",
+   "word": "franchise",
+   "meaning": "같은 캐릭터와 세계관을 바탕으로 이어지는 작품·상품 사업, 가맹 사업",
+   "section": "POKÉMON TURNS 30",
+   "part": "BUSINESS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "glossy",
+   "word": "glossy",
+   "meaning": "표면에 윤기가 나는, 광택이 있는",
+   "section": "POKÉMON TURNS 30",
+   "part": "BUSINESS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "launch",
+   "word": "launch",
+   "meaning": "출시하다, 시작하다",
+   "section": "POKÉMON TURNS 30",
+   "part": "BUSINESS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "media",
+   "word": "media",
+   "meaning": "게임·영화 등 이야기를 전달하는 매체, 대중매체",
+   "section": "POKÉMON TURNS 30",
+   "part": "BUSINESS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "mega-popular",
+   "word": "mega-popular",
+   "meaning": "엄청난 인기를 끄는",
+   "section": "POKÉMON TURNS 30",
+   "part": "BUSINESS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "release",
+   "word": "release",
+   "meaning": "출시하다, 발표하다",
+   "section": "POKÉMON TURNS 30",
+   "part": "BUSINESS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "trading card game",
+   "word": "trading card game",
+   "meaning": "수집하고 교환하는 카드로 겨루는 게임",
+   "section": "POKÉMON TURNS 30",
+   "part": "BUSINESS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "valuable",
+   "word": "valuable",
+   "meaning": "가치가 높은, 귀중한",
+   "section": "POKÉMON TURNS 30",
+   "part": "BUSINESS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "vice president",
+   "word": "vice president",
+   "meaning": "부사장, 부회장",
+   "section": "POKÉMON TURNS 30",
+   "part": "BUSINESS",
+   "page": "7",
+   "powerWord": false
+  },
+  {
+   "id": "action-adventure",
+   "word": "action-adventure",
+   "meaning": "긴장감 있는 사건과 모험을 다루는 이야기",
+   "section": "8 QUESTIONS FOR AARON BLABEY",
+   "part": "INTERVIEW",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "author",
+   "word": "author",
+   "meaning": "작가, 저자",
+   "section": "8 QUESTIONS FOR AARON BLABEY",
+   "part": "INTERVIEW",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "axolotl",
+   "word": "axolotl",
+   "meaning": "아홀로틀, 물속에서 사는 도롱뇽의 한 종류",
+   "section": "8 QUESTIONS FOR AARON BLABEY",
+   "part": "INTERVIEW",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "chaotic",
+   "word": "chaotic",
+   "meaning": "혼란스럽고 정신없는",
+   "section": "8 QUESTIONS FOR AARON BLABEY",
+   "part": "INTERVIEW",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "character",
+   "word": "character",
+   "meaning": "등장인물, 성격",
+   "section": "8 QUESTIONS FOR AARON BLABEY",
+   "part": "INTERVIEW",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "dastardly",
+   "word": "dastardly",
+   "meaning": "비열하고 못된",
+   "section": "8 QUESTIONS FOR AARON BLABEY",
+   "part": "INTERVIEW",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "destroy",
+   "word": "destroy",
+   "meaning": "파괴하다",
+   "section": "8 QUESTIONS FOR AARON BLABEY",
+   "part": "INTERVIEW",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "ecological",
+   "word": "ecological",
+   "meaning": "환경과 생태계에 관련된",
+   "section": "8 QUESTIONS FOR AARON BLABEY",
+   "part": "INTERVIEW",
+   "page": "8",
+   "powerWord": true
+  },
+  {
+   "id": "environmental",
+   "word": "environmental",
+   "meaning": "환경에 관한",
+   "section": "8 QUESTIONS FOR AARON BLABEY",
+   "part": "INTERVIEW",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "frankly",
+   "word": "frankly",
+   "meaning": "솔직히 말하면",
+   "section": "8 QUESTIONS FOR AARON BLABEY",
+   "part": "INTERVIEW",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "gross",
+   "word": "gross",
+   "meaning": "역겹고 불쾌한",
+   "section": "8 QUESTIONS FOR AARON BLABEY",
+   "part": "INTERVIEW",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "humor",
+   "word": "humor",
+   "meaning": "웃음을 주는 요소, 유머",
+   "section": "8 QUESTIONS FOR AARON BLABEY",
+   "part": "INTERVIEW",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "inspire",
+   "word": "inspire",
+   "meaning": "등장인물을 만드는 데 영감을 주다, 의욕을 북돋우다",
+   "section": "8 QUESTIONS FOR AARON BLABEY",
+   "part": "INTERVIEW",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "intergalactic",
+   "word": "intergalactic",
+   "meaning": "은하 사이의, 우주 공간의",
+   "section": "8 QUESTIONS FOR AARON BLABEY",
+   "part": "INTERVIEW",
+   "page": "8",
+   "powerWord": true
+  },
+  {
+   "id": "middle-grade",
+   "word": "middle-grade",
+   "meaning": "초등 중·고학년 정도의 독자를 대상으로 한",
+   "section": "8 QUESTIONS FOR AARON BLABEY",
+   "part": "INTERVIEW",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "Pomeranian",
+   "word": "Pomeranian",
+   "meaning": "포메라니안, 털이 풍성한 작은 개의 한 종류",
+   "section": "8 QUESTIONS FOR AARON BLABEY",
+   "part": "INTERVIEW",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "pug",
+   "word": "pug",
+   "meaning": "퍼그, 주름진 얼굴과 짧은 코를 가진 개의 한 종류",
+   "section": "8 QUESTIONS FOR AARON BLABEY",
+   "part": "INTERVIEW",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "spy",
+   "word": "spy",
+   "meaning": "몰래 정보를 모으다, 스파이",
+   "section": "8 QUESTIONS FOR AARON BLABEY",
+   "part": "INTERVIEW",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "studio",
+   "word": "studio",
+   "meaning": "작업실, 촬영소",
+   "section": "8 QUESTIONS FOR AARON BLABEY",
+   "part": "INTERVIEW",
+   "page": "8",
+   "powerWord": false
+  },
+  {
+   "id": "theme",
+   "word": "theme",
+   "meaning": "작품의 중심 주제",
+   "section": "8 QUESTIONS FOR AARON BLABEY",
+   "part": "INTERVIEW",
+   "page": "8",
+   "powerWord": false
   }
  ]
 }

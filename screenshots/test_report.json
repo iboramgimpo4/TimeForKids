@@ -1,5 +1,5 @@
 {
- "pass": 118,
+ "pass": 120,
  "fail": 0,
  "results": [
   {
@@ -70,7 +70,7 @@
   {
    "name": "숨김 토글 → tfk_issue_visibility 저장",
    "ok": true,
-   "detail": "[{'issue_id': '2026-11-2', 'visible': False, 'updated_at': '2026-12-16T07:13:55.719Z', 'id': 101, 'created_at': '2026-12-16T07:13:55.723Z'}]"
+   "detail": "[{'issue_id': '2026-11-2', 'visible': False, 'updated_at': '2026-12-16T08:25:49.803Z', 'id': 101, 'created_at': '2026-12-16T08:25:49.806Z'}]"
   },
   {
    "name": "숨김 상태 표시",
@@ -80,7 +80,7 @@
   {
    "name": "다시 공개로 되돌리기",
    "ok": true,
-   "detail": "[{'issue_id': '2026-11-2', 'visible': True, 'updated_at': '2026-12-16T07:13:56.667Z', 'id': 101, 'created_at': '2026-12-16T07:13:55.723Z'}]"
+   "detail": "[{'issue_id': '2026-11-2', 'visible': True, 'updated_at': '2026-12-16T08:25:50.735Z', 'id': 101, 'created_at': '2026-12-16T08:25:49.806Z'}]"
   },
   {
    "name": "제출물: 퀴즈 기록(8 / 10)",
@@ -230,7 +230,7 @@
   {
    "name": "▶ 재생 → 재생 중 · 시간 진행",
    "ok": true,
-   "detail": "{'paused': False, 't': 0.682609}"
+   "detail": "{'paused': False, 't': 0.673316}"
   },
   {
    "name": "1.0× 버튼 → playbackRate 1",
@@ -248,14 +248,14 @@
    "detail": ""
   },
   {
-   "name": "단어 학습: 첫 단어 equip 카드",
+   "name": "단어 학습: 첫 단어 aquarium 카드",
    "ok": true,
-   "detail": "1 / 20 equip 동사 🔊 카드를 누르면 뜻과 예문이 보여요 · 🔊 발음을 들어 보세요"
+   "detail": "1 / 133 aquarium STARS IN ACTION! · 2-3쪽 🔊 카드를 누르면 뜻이 보여요 · 🔊 발음을 들어 보세요"
   },
   {
-   "name": "외운 단어 1 / 20 (기존 기록)",
+   "name": "외운 단어 1 / 133 (기존 기록)",
    "ok": true,
-   "detail": "외운 단어 1 / 20"
+   "detail": "외운 단어 1 / 133"
   },
   {
    "name": "발음 버튼(Web Speech)",
@@ -263,49 +263,59 @@
    "detail": ""
   },
   {
-   "name": "카드 클릭 → 뜻·예문 공개",
+   "name": "카드 클릭 → 뜻·기사 위치 공개",
    "ok": true,
-   "detail": "1 / 20 equip ~에게 필요한 것을 제공하다, 장비를 갖추다 to provide someone with the things they ne"
+   "detail": "1 / 133 aquarium STARS IN ACTION! · 2-3쪽 수족관, 어항 카드를 다시 누르면 앞면이 보여요"
   },
   {
-   "name": "다음 카드 → first responder",
+   "name": "다음 카드 → athlete",
    "ok": true,
    "detail": ""
   },
   {
    "name": "✓ 외웠어요 → 외운 단어 2 · 다음 단어로",
    "ok": true,
-   "detail": "외운 단어 2 / 20"
+   "detail": "외운 단어 2 / 133"
   },
   {
    "name": "단어 진행이 서버(tfk_vocab_progress)에 저장",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'first responder', 'status': 'known', 'id': 101, 'created_at': '2026-12-16T07:14:08.194Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'known', 'id': 101, 'created_at': '2026-12-16T08:26:02.167Z'}"
   },
   {
    "name": "🔁 다시 볼래요 → learning 저장",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'petition', 'status': 'learning', 'id': 102, 'created_at': '2026-12-16T07:14:08.735Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'benefit', 'status': 'learning', 'id': 102, 'created_at': '2026-12-16T08:26:02.701Z'}"
   },
   {
-   "name": "Power Words 필터 → 2개(12월 1챕터)",
+   "name": "Power Words 필터 → 1개(12월 1챕터, remote)",
    "ok": true,
-   "detail": "1 / 2\n⭐ Power Word"
+   "detail": "1 / 1\n⭐ Power Word"
   },
   {
-   "name": "단어 목록 → 20개",
+   "name": "단어 목록 → 133개",
    "ok": true,
-   "detail": "20"
+   "detail": "133"
   },
   {
-   "name": "단어 목록: 품사·뜻·예문·예문 해설",
+   "name": "단어 목록: 뜻 · 기사 섹션 · 쪽",
    "ok": true,
-   "detail": "equip 동사 ~에게 필요한 것을 제공하다, 장비를 갖추다 Ledger equips first responders with helpful it"
+   "detail": "aquarium STARS IN ACTION! · 2-3쪽 수족관, 어항 🔊 외웠어요"
   },
   {
    "name": "단어 목록: 외웠어요 표시",
    "ok": true,
    "detail": ""
+  },
+  {
+   "name": "기사 섹션 필터 → STARS IN ACTION! 31개",
+   "ok": true,
+   "detail": "외운 단어 2 / 31"
+  },
+  {
+   "name": "전체 기사로 복귀 → 133개",
+   "ok": true,
+   "detail": "133"
   },
   {
    "name": "퀴즈 시작 화면: 10문항 · 최고 점수 8 / 10",
@@ -468,9 +478,9 @@
    "detail": "assets/pages/2026-11-1/page-01.jpg"
   },
   {
-   "name": "11월 1챕터 단어 20개 · 첫 단어 artifact",
+   "name": "11월 1챕터 단어 171개 · 첫 단어 affect",
    "ok": true,
-   "detail": "1 / 20 ⭐ Power Word artifact 명사 🔊 카드를 누르"
+   "detail": "1 / 171 affect EL NIÑO · 2-3쪽 🔊 카드를 누르면 "
   },
   {
    "name": "11월 1챕터 퀴즈 시작 화면",
