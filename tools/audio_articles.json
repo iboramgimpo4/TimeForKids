@@ -1,9 +1,8 @@
 {
- "_note": "기사별 음원 원본(네이버 MYBOX K34 공유 폴더) → 앱 자산 매핑. build_audio.py가 읽어 assets/audio/{호수}/ 에 96kbps mp3로 넣고, 통음원 안에서 각 기사/쪽이 시작하는 초를 계산해 data/issues.json 에 쓴다.",
+ "_note": "기사별 음원 원본(네이버 MYBOX K34 공유 폴더) → 앱 자산 매핑. build_audio.py가 원본을 96kbps mp3로 assets/audio/{호수}/ 에 넣는다. 한 파일이 두 쪽을 함께 읽는 경우(11월 1챕터 4·5쪽, 12월 1챕터 2·3쪽)는 cutFrom/cutTo(초)로 페이지별 파일로 잘라 저장한다. 통음원(total) 파일은 쓰지 않는다.",
  "issues": {
   "2026-11-1": {
    "rawDir": "K34_No3",
-   "rawTotal": "K34_No3_Total.mp3",
    "articles": [
     {
      "file": "K34_No3_Page01cover.mp3",
@@ -44,17 +43,17 @@
      "file": "K34_No3_Page04.mp3",
      "out": "p04.mp3",
      "page": 4,
-     "until": 0.5484,
      "title": "WORLD'S GREATEST PLACES ①",
-     "titleKo": "세계 최고의 장소들 ①"
+     "titleKo": "세계 최고의 장소들 ①",
+     "cutTo": 102.44
     },
     {
      "file": "K34_No3_Page04.mp3",
-     "out": "p04.mp3",
+     "out": "p05.mp3",
      "page": 5,
-     "from": 0.5484,
      "title": "WORLD'S GREATEST PLACES ②",
-     "titleKo": "세계 최고의 장소들 ②"
+     "titleKo": "세계 최고의 장소들 ②",
+     "cutFrom": 102.44
     },
     {
      "file": "K34_No3_Page06.mp3",
@@ -88,7 +87,6 @@
   },
   "2026-11-2": {
    "rawDir": "K34_No4",
-   "rawTotal": "K34_No4_Total.mp3",
    "articles": [
     {
      "file": "K34_No4_Page01cover.mp3",
@@ -178,7 +176,6 @@
   },
   "2026-12-1": {
    "rawDir": "K34_No5",
-   "rawTotal": "K34_No5_Total.mp3",
    "articles": [
     {
      "file": "K34_No5_Page01cover.mp3",
@@ -198,17 +195,17 @@
      "file": "K34_No5_Page02_02.mp3",
      "out": "p02-02.mp3",
      "page": 2,
-     "until": 0.4519,
      "title": "STARS IN ACTION ①",
-     "titleKo": "봉사하는 별들 ①"
+     "titleKo": "봉사하는 별들 ①",
+     "cutTo": 124.97
     },
     {
      "file": "K34_No5_Page02_02.mp3",
-     "out": "p02-02.mp3",
+     "out": "p03.mp3",
      "page": 3,
-     "from": 0.4519,
      "title": "STARS IN ACTION ②",
-     "titleKo": "봉사하는 별들 ②"
+     "titleKo": "봉사하는 별들 ②",
+     "cutFrom": 124.97
     },
     {
      "file": "K34_No5_Page04.mp3",
@@ -249,7 +246,6 @@
   },
   "2026-12-2": {
    "rawDir": "K34_No6",
-   "rawTotal": "K34_No6_Total.mp3",
    "articles": [
     {
      "file": "K34_No6_Page01cover.mp3",

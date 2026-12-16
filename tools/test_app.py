@@ -593,24 +593,28 @@ def test_student_desktop(browser, base, tag=""):
     page.keyboard.press("ArrowLeft"); page.wait_for_timeout(400)
     check(tag + "키보드 ← 이전 쪽(5쪽)", page.locator("#pageIndicator").inner_text() == "5 / 8")
 
-    # 오디오 플레이어(전체 통음원)
-    page.wait_for_function("window.TFK && window.TFK.player && isFinite(window.TFK.player.duration) && window.TFK.player.duration > 600", timeout=20000)
-    a = page.evaluate("({src: window.TFK.player.src, dur: window.TFK.player.duration, rate: window.TFK.player.playbackRate, paused: window.TFK.player.paused})")
-    check(tag + "12월 1챕터 통음원 로드(10분 이상)", "2026-12-1/total.mp3" in a["src"] and a["dur"] > 600, f"dur={a['dur']:.1f}s")
-    check(tag + "기본 배속 1.0× 고정", abs(a["rate"] - 1) < 0.01, a["rate"])
+    # 상단 이어 듣기 플레이어 (쪽별로 자른 기사 음원을 순서대로 이어 재생)
+    check(tag + "상단 플레이어: ▶ 버튼 · 쪽 자동 넘김 스위치 · 통음원 없음",
+          page.locator("#audioToggle").is_visible() and page.locator("#autoTurn").is_checked()
+          and page.locator("#totalPlay").count() == 0 and page.locator("#audioModeLabel").inner_text() == "이어 듣기",
+          page.locator(".audio-player").inner_text().replace("\n", " "))
+    ch12 = issue_json("2026-12-1")
+    total12 = sum(x["duration"] for x in ch12["articles"])
+    exp_dur = "%d:%02d" % (int(total12 // 60), int(total12 % 60))
+    check(tag + "진행 막대 전체 길이 = 기사 길이 합", page.locator("#audioDur").inner_text() == exp_dur, f"{page.locator('#audioDur').inner_text()} vs {exp_dur}")
     player_txt = page.locator(".audio-player").inner_text()
     check(tag + "배속 버튼 없음(0.85× 제거)", page.locator(".speed-btn").count() == 0 and page.locator(".speed-group").count() == 0 and "0.85" not in player_txt and "1.0×" not in player_txt, player_txt.replace("\n", " "))
-    check(tag + "플레이어: 전체 통음원 · 쪽 자동 넘김 스위치", "전체 통음원" in player_txt and page.locator("#autoTurn").is_checked() and page.locator("#totalPlay").is_visible(), player_txt.replace("\n", " "))
-    page.click("#audioToggle"); page.wait_for_timeout(900)
-    a2 = page.evaluate("({paused: window.TFK.player.paused, t: window.TFK.player.currentTime, rate: window.TFK.player.playbackRate})")
-    check(tag + "▶ 재생 → 재생 중 · 시간 진행", (not a2["paused"]) and a2["t"] > 0.1, a2)
+    page.click("#audioToggle"); page.wait_for_timeout(1000)
+    a2 = page.evaluate("({src: window.TFK.player.src, paused: window.TFK.player.paused, t: window.TFK.player.currentTime, rate: window.TFK.player.playbackRate, mode: window.TFK.state().audioMode})")
+    p5_first = article_for("2026-12-1", 5)[0]
+    check(tag + "▶ 재생 → 지금 쪽(5쪽) 첫 기사 음원 0초부터 재생", p5_first["file"] in a2["src"] and (not a2["paused"]) and 0.1 < a2["t"] < 5 and a2["mode"] == "chain", a2)
     check(tag + "재생 중에도 배속 1.0× 유지", abs(a2["rate"] - 1) < 0.01, a2["rate"])
     try:
         page.wait_for_function("document.querySelector('#audioCur').textContent !== '0:00'", timeout=4000)
         shown = True
     except Exception:
         shown = False
-    check(tag + "재생 시간 표시", shown, page.locator("#audioCur").inner_text())
+    check(tag + "재생 시간 표시(전체 챕터 기준)", shown, page.locator("#audioCur").inner_text())
     page.click("#audioToggle"); page.wait_for_timeout(200)
     check(tag + "❚❚ 다시 누르면 일시정지", page.evaluate("window.TFK.player.paused") is True)
 
@@ -957,16 +961,17 @@ def test_student_desktop(browser, base, tag=""):
     h2 = page.locator("#issueHeader").inner_text()
     check(tag + "사이드바 → 12월 2챕터 열기", "Wildlife Crossing" in h2 and page.locator("#issueNav .issue-link.active").get_attribute("data-issue") == "2026-12-2", h2[:60].replace("\n", " "))
     check(tag + "호수 바꾸면 타임지 보기 탭 · 1쪽", page.locator("#tab-read").is_visible() and page.locator("#pageIndicator").inner_text() == "1 / 8")
-    page.wait_for_function("window.TFK.player && window.TFK.player.src.indexOf('2026-12-2/total.mp3') >= 0 && isFinite(window.TFK.player.duration) && window.TFK.player.duration > 600", timeout=20000)
-    page.wait_for_timeout(400)
-    check(tag + "12월 2챕터 통음원으로 교체", "2026-12-2/total.mp3" in page.evaluate("window.TFK.player.src") and page.evaluate("window.TFK.player.paused") is True)
+    page.wait_for_timeout(500)
+    st_iss = page.evaluate("({srcAttr: window.TFK.player.getAttribute('src'), paused: window.TFK.player.paused, idx: window.TFK.state().artIdx, cur: document.querySelector('#audioCur').textContent})")
+    check(tag + "12월 2챕터로 바꾸면 이전 호 음원 정리 · 새 호 기사 버튼", st_iss["paused"] is True and st_iss["idx"] is None and not st_iss["srcAttr"]
+          and page.locator("#pageArticles .art-chip").count() == len(article_for("2026-12-2", 1)), st_iss)
 
     page.click("#issueNav .issue-link[data-issue='2026-11-1']")
     page.wait_for_timeout(900)
     h3 = page.locator("#issueHeader").inner_text()
     check(tag + "사이드바 → 11월 1챕터 열기", "World's Greatest Places" in h3, h3[:60].replace("\n", " "))
-    page.wait_for_function("window.TFK.player && window.TFK.player.src.indexOf('2026-11-1/total.mp3') >= 0 && isFinite(window.TFK.player.duration) && window.TFK.player.duration > 600", timeout=20000)
-    check(tag + "11월호: 이제 음원 있음 · 통음원 플레이어", page.locator(".audio-pending").count() == 0 and page.locator("#audioToggle").count() == 1 and page.evaluate("window.TFK.player.duration") > 600)
+    check(tag + "11월호: 음원 있음 · 상단 이어 듣기 플레이어", page.locator(".audio-pending").count() == 0 and page.locator("#audioToggle").count() == 1
+          and page.locator("#pageArticles .art-chip").count() == len(article_for("2026-11-1", 1)))
     check(tag + "11월호: 이미지 로드", img_info()["w"] == 1400 and "2026-11-1" in img_info()["src"], img_info()["src"])
     page.click("#tabs button[data-tab='vocab']"); page.wait_for_selector("#vocabBody .word-row")
     page.wait_for_timeout(300)
@@ -1477,7 +1482,7 @@ def test_missing_tables(browser, base, tag=""):
 
 
 # ══════════════════════════════════════════════════════════════
-# 5-b. 기사별 음원 · 통음원 쪽 동기화
+# 5-b. 기사별 음원 · 쪽별 이어 듣기(쪽 자동 넘김)
 # ══════════════════════════════════════════════════════════════
 def issue_json(iid):
     for y in ISSUES["years"]:
@@ -1520,13 +1525,12 @@ def test_audio_articles(browser, base, tag=""):
                 detail.append(f"{iid} {p}쪽 {n}/{exp}")
     check(tag + "기사별 음원: 4챕터 32쪽 모두 그 쪽 기사 수만큼 🔊 버튼", all_ok, "; ".join(detail))
 
-    # ── 2) 기사 버튼을 누르면 그 기사 음원만 재생 ──
+    # ── 2) 기사 버튼을 누르면 그 기사 음원만 재생 · 끝나면 정지 ──
     page.click("#issueNav .issue-link[data-issue='2026-12-1']")
     page.wait_for_timeout(700)
     page.evaluate("window.TFK.setPage(1)")
     page.wait_for_timeout(250)
     chips = page.locator("#pageArticles .art-chip")
-    first = article_for("2026-12-1", 1)[0]
     check(tag + "1쪽: 기사 버튼 1개 · 제목·한글 제목·길이", chips.count() == 1 and "COMFORT KITS" in chips.first.inner_text()
           and "표지" in chips.first.inner_text() and "0:39" in chips.first.inner_text(), chips.first.inner_text().replace("\n", " ")[:70])
     check(tag + "이 호 기사 전체 보기 버튼(9개)", "9" in page.locator("#toggleAllArticles").inner_text(), page.locator("#toggleAllArticles").inner_text())
@@ -1556,6 +1560,14 @@ def test_audio_articles(browser, base, tag=""):
     check(tag + "플레이어 모드 표시가 '기사별 음원' 으로", "기사별 음원" in page.locator("#audioModeLabel").inner_text())
     check(tag + "기사 모드에서도 배속은 1.0× 고정", abs(page.evaluate("window.TFK.player.playbackRate") - 1) < 0.01)
     shot(page, f"{tag}16_article_audio_p1.png")
+    page.evaluate("(() => { var a = window.TFK.articles()[window.TFK.state().artIdx]; window.TFK.player.currentTime = a.offset + a.duration - 0.6; })()")
+    page.wait_for_timeout(1600)
+    st_e = player_state(page)
+    check(tag + "기사 스피커 단독 재생: 기사가 끝나면 그 자리에서 멈춤", st_e["paused"] is True and st_e["ended"] is True and st_e["page"] == 1, st_e)
+    chips.first.click()
+    page.wait_for_timeout(1000)
+    st_r = player_state(page)
+    check(tag + "끝난 기사 스피커를 다시 누르면 처음부터 다시 재생", not st_r["paused"] and st_r["t"] < 5, st_r)
     chips.first.click()
     page.wait_for_timeout(300)
     check(tag + "같은 스피커를 다시 누르면 일시정지", page.evaluate("window.TFK.player.paused") is True)
@@ -1567,99 +1579,159 @@ def test_audio_articles(browser, base, tag=""):
     check(tag + "쪽을 넘기면 그 쪽 기사 버튼으로 교체(2쪽 2개)", page.locator("#pageArticles .art-chip").count() == 2
           and "DEAR READERS" in p2_title and "2쪽 기사" in page.locator("#pageArticles .pa-head").inner_text(), p2_title)
 
-    # ── 4) 한 파일이 두 쪽을 읽는 기사(12월 1챕터 2·3쪽) ──
-    page.locator("#pageArticles .art-chip").nth(1).click()   # STARS IN ACTION ①
+    # ── 4) 12월 1챕터 2·3쪽: 한 파일이던 음원을 페이지별 파일로 분할 ──
+    a2p = article_for("2026-12-1", 2)[1]
+    a3 = article_for("2026-12-1", 3)[0]
+    check(tag + "12월 2·3쪽 음원이 페이지별 파일로 분리(p02-02.mp3·p03.mp3)", a2p["file"] == "2026-12-1/p02-02.mp3"
+          and a3["file"] == "2026-12-1/p03.mp3" and 123 < a2p["duration"] < 127 and 133 < a3["duration"] < 138
+          and a2p["offset"] == 0 and a3["offset"] == 0, f"{a2p['duration']} / {a3['duration']}")
+    page.locator("#pageArticles .art-chip").nth(1).click()   # STARS IN ACTION ① (2쪽)
     page.wait_for_timeout(900)
     st_a = player_state(page)
-    check(tag + "2쪽 STARS IN ACTION ① 은 p02-02.mp3 처음부터", "2026-12-1/p02-02.mp3" in st_a["src"] and st_a["t"] < 6, st_a)
+    check(tag + "2쪽 STARS IN ACTION ① 은 p02-02.mp3 처음부터", "2026-12-1/p02-02.mp3" in st_a["src"] and st_a["t"] < 5
+          and st_a["mode"] == "article", st_a)
     page.click("#nextPage")
     page.wait_for_timeout(1500)
     st_b = player_state(page)
-    a3 = article_for("2026-12-1", 3)[0]
-    check(tag + "기사 듣던 중 쪽을 넘기면 새 쪽 기사로 이어 듣기", (not st_b["paused"]) and "2026-12-1/p02-02.mp3" in st_b["src"]
-          and abs(st_b["t"] - a3["offset"]) < 8, f"{st_b} / offset={a3['offset']}")
-    check(tag + "3쪽 기사(STARS IN ACTION ②)도 같은 파일의 뒷부분", "STARS IN ACTION" in page.locator("#pageArticles .art-chip").first.inner_text()
-          and "②" in page.locator("#pageArticles .art-chip").first.inner_text(), page.locator("#pageArticles .art-chip").first.inner_text().replace("\n", " "))
+    check(tag + "기사 듣던 중 쪽을 넘기면 3쪽 기사(p03.mp3)로 이어 듣기", (not st_b["paused"]) and "2026-12-1/p03.mp3" in st_b["src"]
+          and st_b["page"] == 3 and st_b["t"] < 4, f"{st_b} / file={a3['file']}")
+    check(tag + "3쪽 기사(STARS IN ACTION ②)도 0초부터 — 2쪽 마지막 문장이 섞이지 않음", "STARS IN ACTION" in page.locator("#pageArticles .art-chip").first.inner_text()
+          and "②" in page.locator("#pageArticles .art-chip").first.inner_text() and abs(st_b["t"] - a3["offset"]) < 4,
+          page.locator("#pageArticles .art-chip").first.inner_text().replace("\n", " "))
+    page.evaluate("window.TFK.player.pause()")
+    page.wait_for_timeout(150)
 
-    # ── 5) 기사 음원이 끝나면 정지 ──
-    page.evaluate("(() => { var a = window.TFK.articles()[window.TFK.state().artIdx]; window.TFK.player.currentTime = a.offset + a.duration - 0.6; })()")
-    page.wait_for_timeout(1800)
-    st_e = player_state(page)
-    check(tag + "기사 음원이 끝나면 그 자리에서 멈춤", st_e["paused"] is True and st_e["ended"] is True, st_e)
-
-    # ── 6) 전체 통음원으로 넘어가면 화면 쪽 위치에서 시작 ──
-    ps = issue_json("2026-12-1")["pageStarts"]
-    page.click("#totalPlay")
-    page.wait_for_timeout(1200)
-    st_t = player_state(page)
-    check(tag + "전체 통음원 듣기 → 통음원 · 지금 쪽 위치에서 시작", "2026-12-1/total.mp3" in st_t["src"] and (not st_t["paused"])
-          and abs(st_t["t"] - ps[2]) < 3, f"{st_t} / pageStart={ps[2]}")
-    check(tag + "플레이어 모드 표시가 '전체 통음원' 으로", "전체 통음원" in page.locator("#audioModeLabel").inner_text())
-
-    # ── 7) 통음원 듣다가 손으로 쪽을 넘기면 그 쪽 음원으로 이동(양방향) ──
-    page.click("#nextPage")
+    # ── 5) 상단 ▶ = 지금 쪽의 자른 음원을 순서대로 이어 듣기 ──
+    page.click("#issueNav .issue-link[data-issue='2026-12-1']")
     page.wait_for_timeout(800)
-    st_m = player_state(page)
-    check(tag + "통음원 듣던 중 쪽을 넘기면 그 쪽 시작으로 이동", "2026-12-1/total.mp3" in st_m["src"] and abs(st_m["t"] - ps[3]) < 3
-          and st_m["page"] == 4 and not st_m["paused"], f"{st_m} / pageStart={ps[3]}")
-    page.wait_for_timeout(1600)
-    st_m2 = player_state(page)
-    check(tag + "손으로 넘긴 뒤 쪽이 되돌아가지 않음(자동 넘김과 충돌 없음)", st_m2["page"] == 4 and st_m2["t"] > ps[3] - 1, st_m2)
-
-    # ── 8) 통음원 재생 중 자동 쪽 넘김 ──
-    page.evaluate("window.TFK.setPage(4)")
+    page.evaluate("window.TFK.setPage(2)")
     page.wait_for_timeout(300)
-    page.evaluate("window.TFK.player.currentTime = %f" % (ps[4] - 0.9))
-    page.wait_for_timeout(2600)
-    st_auto = player_state(page)
-    check(tag + "통음원 재생 중 다음 쪽 시작 → 화면 자동 넘김(5쪽)", st_auto["page"] == 5 and st_auto["t"] >= ps[4],
-          f"page={st_auto['page']} t={st_auto['t']:.1f} start={ps[4]}")
-    check(tag + "자동 넘김 중에도 재생은 끊기지 않음", st_auto["paused"] is False)
+    check(tag + "상단 플레이어: 이어 듣기 · 쪽 자동 넘김 켜짐 · 통음원 버튼 없음",
+          page.locator("#audioModeLabel").inner_text() == "이어 듣기" and page.locator("#autoTurn").is_checked()
+          and page.locator("#totalPlay").count() == 0 and "통음원" not in page.locator(".audio-player").inner_text(),
+          page.locator(".audio-player").inner_text().replace("\n", " "))
+    page.click("#audioToggle")
+    page.wait_for_timeout(1100)
+    st_c1 = player_state(page)
+    check(tag + "상단 ▶ → 지금 쪽(2쪽) 첫 기사 p02-01.mp3 를 0초부터 재생",
+          "2026-12-1/p02-01.mp3" in st_c1["src"] and (not st_c1["paused"]) and st_c1["t"] < 5 and st_c1["mode"] == "chain", st_c1)
+    check(tag + "상단 모드 표시 '이어 듣기'", page.locator("#audioModeLabel").inner_text() == "이어 듣기")
+    page.evaluate("(() => { var a = window.TFK.articles()[window.TFK.state().artIdx]; window.TFK.player.currentTime = a.offset + a.duration - 0.6; })()")
+    page.wait_for_timeout(1700)
+    st_c2 = player_state(page)
+    check(tag + "한 쪽에 기사 2개: 1번 기사가 끝나면 2번 기사(p02-02.mp3)를 0초부터 이어 재생",
+          st_c2["page"] == 2 and "2026-12-1/p02-02.mp3" in st_c2["src"] and (not st_c2["paused"]) and st_c2["t"] < 5
+          and st_c2["mode"] == "chain", st_c2)
+    page.evaluate("(() => { var a = window.TFK.articles()[window.TFK.state().artIdx]; window.TFK.player.currentTime = a.offset + a.duration - 0.6; })()")
+    page.wait_for_timeout(1700)
+    st_c3 = player_state(page)
+    check(tag + "2쪽 마지막 기사가 끝나면 3쪽으로 자동 넘김 + 3쪽 첫 기사 0초부터 재생",
+          st_c3["page"] == 3 and "2026-12-1/p03.mp3" in st_c3["src"] and (not st_c3["paused"]) and st_c3["t"] < 5
+          and st_c3["mode"] == "chain", f"{st_c3} / expected={a3['file']}")
+    check(tag + "자동 넘김 뒤 화면 이미지·기사 버튼도 3쪽", "page-03.jpg" in (page.locator("#readerImg").get_attribute("src") or "")
+          and page.locator("#pageIndicator").inner_text() == "3 / 8"
+          and "STARS IN ACTION" in page.locator("#pageArticles .art-chip").first.inner_text(),
+          page.locator("#pageIndicator").inner_text())
+    shot(page, f"{tag}17a_chain_auto_page3.png")
 
-    # ── 9) 자동 넘김 끄기 ──
+    # ── 6) 이어 듣기 중 손으로 쪽을 넘기면 그 쪽 첫 기사 0초부터 ──
+    page.click("#prevPage")
+    page.wait_for_timeout(1000)
+    st_m = player_state(page)
+    check(tag + "이어 듣기 중 손으로 쪽을 넘기면 그 쪽 첫 기사(p02-01.mp3) 0초부터 재생",
+          st_m["page"] == 2 and "2026-12-1/p02-01.mp3" in st_m["src"] and (not st_m["paused"]) and st_m["t"] < 4, st_m)
+
+    # ── 7) 쪽 자동 넘김 끄기: 쪽의 마지막 기사가 끝나도 다음 쪽으로 넘어가지 않음 ──
     page.uncheck("#autoTurn")
     page.wait_for_timeout(200)
-    page.evaluate("window.TFK.setPage(5)")
-    page.wait_for_timeout(300)
-    page.evaluate("window.TFK.player.currentTime = %f" % (ps[5] - 0.9))
-    page.wait_for_timeout(2600)
+    check(tag + "쪽 자동 넘김 끄기 → 해제", page.locator("#autoTurn").is_checked() is False)
+    page.evaluate("window.TFK.setPage(4)")
+    page.wait_for_timeout(1000)
+    st_p4 = player_state(page)
+    check(tag + "자동 넘김이 꺼져도 수동으로 넘긴 쪽 기사(p04.mp3)는 0초부터 재생",
+          st_p4["page"] == 4 and "2026-12-1/p04.mp3" in st_p4["src"] and (not st_p4["paused"]) and st_p4["t"] < 4, st_p4)
+    page.evaluate("(() => { var a = window.TFK.articles()[window.TFK.state().artIdx]; window.TFK.player.currentTime = a.offset + a.duration - 0.6; })()")
+    page.wait_for_timeout(1700)
     st_off = player_state(page)
-    check(tag + "쪽 자동 넘김을 끄면 쪽이 따라가지 않음", st_off["page"] == 5 and st_off["t"] > ps[5], f"page={st_off['page']} t={st_off['t']:.1f}")
+    check(tag + "쪽 자동 넘김을 끄면 쪽의 마지막 기사가 끝나도 다음 쪽으로 넘어가지 않고 정지",
+          st_off["page"] == 4 and st_off["paused"] is True and st_off["ended"] is True, st_off)
     page.check("#autoTurn")
     page.wait_for_timeout(200)
 
-    # ── 10) 11월 1챕터: 4·5쪽을 한 파일로 읽는 구간 ──
+    # ── 8) 8쪽(마지막 쪽) 끝 → 더 넘어가지 않고 정지 ──
+    page.evaluate("window.TFK.setPage(8)")
+    page.wait_for_timeout(300)
+    page.click("#audioToggle")
+    page.wait_for_timeout(1000)
+    st_p8 = player_state(page)
+    check(tag + "8쪽에서 상단 ▶ → 8쪽 첫 기사(p08.mp3) 재생", st_p8["page"] == 8 and "2026-12-1/p08.mp3" in st_p8["src"]
+          and not st_p8["paused"], st_p8)
+    page.evaluate("(() => { var a = window.TFK.articles()[window.TFK.state().artIdx]; window.TFK.player.currentTime = a.offset + a.duration - 0.6; })()")
+    page.wait_for_timeout(1700)
+    st_end = player_state(page)
+    check(tag + "8쪽 마지막 기사가 끝나면 더 넘어가지 않고 정지", st_end["page"] == 8 and st_end["paused"] is True
+          and st_end["ended"] is True, st_end)
+
+    # ── 9) 전체 챕터 진행 막대 · 시크로 다른 쪽 기사 위치로 이동 ──
+    total12 = sum(x["duration"] for x in issue_json("2026-12-1")["articles"])
+    exp_dur12 = "%d:%02d" % (int(total12 // 60), int(total12 % 60))
+    check(tag + "진행 막대: 끝까지 들으면 현재 시간 = 전체 길이", page.locator("#audioCur").inner_text() == exp_dur12
+          and page.locator("#audioDur").inner_text() == exp_dur12, f"{page.locator('#audioCur').inner_text()} / {page.locator('#audioDur').inner_text()}")
+    before3 = sum(x["duration"] for x in issue_json("2026-12-1")["articles"] if x["page"] < 3)
+    frac = (before3 + 5) / total12
+    page.evaluate("(v) => { var s = document.querySelector('#audioSeek'); s.value = String(v); s.dispatchEvent(new Event('input', { bubbles: true })); }", round(frac * 1000))
+    page.wait_for_timeout(1000)
+    st_sk = player_state(page)
+    check(tag + "진행 막대 시크 → 3쪽 기사(p03.mp3) 5초 지점으로 이동 · 화면도 3쪽",
+          st_sk["page"] == 3 and "2026-12-1/p03.mp3" in st_sk["src"] and abs(st_sk["t"] - 5) < 2.5, st_sk)
+
+    # ── 10) 11월 1챕터: 4·5쪽을 페이지별 파일로 분할 ──
     page.click("#issueNav .issue-link[data-issue='2026-11-1']")
     page.wait_for_timeout(900)
     page.evaluate("window.TFK.setPage(4)")
     page.wait_for_timeout(250)
     c4 = page.locator("#pageArticles .art-chip")
+    a4 = article_for("2026-11-1", 4)[0]
     check(tag + "11월 1챕터 4쪽: WORLD'S GREATEST PLACES ①", c4.count() == 1 and "①" in c4.first.inner_text(), c4.first.inner_text().replace("\n", " ")[:60])
+    check(tag + "11월 4쪽 기사는 p04.mp3 (앞 페이지 부분만 · 102초대)", a4["file"] == "2026-11-1/p04.mp3" and 100 < a4["duration"] < 104, f"{a4['file']} {a4['duration']}")
+    c4.first.click()
+    page.wait_for_timeout(1100)
+    st_4 = player_state(page)
+    check(tag + "4쪽 스피커 → p04.mp3 처음부터 재생", "2026-11-1/p04.mp3" in st_4["src"] and st_4["t"] < 5 and not st_4["paused"], st_4)
+    page.evaluate("window.TFK.player.pause()")
     page.evaluate("window.TFK.setPage(5)")
     page.wait_for_timeout(250)
     c5 = page.locator("#pageArticles .art-chip")
-    check(tag + "11월 1챕터 5쪽: 같은 파일의 뒷부분 ②", c5.count() == 1 and "②" in c5.first.inner_text(), c5.first.inner_text().replace("\n", " ")[:60])
+    a5 = article_for("2026-11-1", 5)[0]
+    check(tag + "11월 1챕터 5쪽: ② 기사가 별도 파일 p05.mp3", c5.count() == 1 and "②" in c5.first.inner_text()
+          and a5["file"] == "2026-11-1/p05.mp3", c5.first.inner_text().replace("\n", " ")[:60])
+    check(tag + "5쪽 파일은 80초대 — 4쪽 마지막 문장이 섞이지 않게 실제로 분할", 78 < a5["duration"] < 82, a5["duration"])
     c5.first.click()
     page.wait_for_timeout(1200)
     st_5 = player_state(page)
-    a5 = article_for("2026-11-1", 5)[0]
-    check(tag + "5쪽 기사는 p04.mp3 의 98초 지점부터 재생", "2026-11-1/p04.mp3" in st_5["src"] and abs(st_5["t"] - a5["offset"]) < 6,
-          f"t={st_5['t']:.1f} offset={a5['offset']}")
+    check(tag + "5쪽 스피커 → p05.mp3 를 0초부터 재생", "2026-11-1/p05.mp3" in st_5["src"] and st_5["t"] < 5 and not st_5["paused"],
+          f"t={st_5['t']:.2f} src={st_5['src']}")
     shot(page, f"{tag}17_article_audio_p5.png")
+    page.evaluate("window.TFK.player.pause()")
+    page.wait_for_timeout(150)
 
-    # ── 11) 기사별 음원 파일이 실제로 모두 있는지 ──
+    # ── 11) 파일·데이터 점검 ──
     missing = []
     for iid in ("2026-12-1", "2026-12-2", "2026-11-1", "2026-11-2"):
         it = issue_json(iid)
-        files = {a["file"] for a in it["articles"]}
-        for rel in list(files) + [it["audio"].replace("assets/audio/", "")]:
-            if not os.path.exists(os.path.join(ROOT, "assets", "audio", rel)):
-                missing.append(rel)
-    check(tag + "기사별·통음원 파일이 모두 assets/audio 에 있음", not missing, missing)
-    check(tag + "식별된 pageStarts 8개 · 오름차순", all(
-        len((issue_json(i)["pageStarts"] or [])) == 8 and all(issue_json(i)["pageStarts"][k] < issue_json(i)["pageStarts"][k + 1]
-                                                             for k in range(7))
-        for i in ("2026-12-1", "2026-12-2", "2026-11-1", "2026-11-2")))
+        for a in it["articles"]:
+            if not os.path.exists(os.path.join(ROOT, "assets", "audio", a["file"])):
+                missing.append(a["file"])
+        if os.path.exists(os.path.join(ROOT, "assets", "audio", iid, "total.mp3")):
+            missing.append(iid + "/total.mp3 (남아 있음)")
+    check(tag + "기사별 음원 파일이 모두 assets/audio 에 있고 total.mp3 는 없음", not missing, missing)
+    check(tag + "issues.json 정리: total·pageStarts 없음 · 모든 기사가 제 파일(offset 0)",
+          all("total" not in json.dumps(it, ensure_ascii=False) and "pageStarts" not in it and "audio" not in it
+              and all(a.get("offset") == 0 for a in it["articles"])
+              for it in [issue_json(x) for x in ("2026-12-1", "2026-12-2", "2026-11-1", "2026-11-2")]))
+    app_src = open(os.path.join(ROOT, "js", "app.js"), encoding="utf-8").read()
+    check(tag + "앱 코드에 통음원(total.mp3·playTotal) 참조 없음", "total.mp3" not in app_src and "playTotal" not in app_src
+          and "totalPlay" not in app_src and "쪽 자동 넘김" in app_src)
 
     check(tag + "기사 음원 콘솔 오류 0건", len(c.errors) == 0, "; ".join(c.errors[:3]))
     c.close()
@@ -1699,12 +1771,11 @@ def test_live(browser, tag="live "):
     check(tag + "라이브: 사이드바 4개 호수", page.locator("#issueNav .issue-link").count() == 4)
     img = page.evaluate("(() => { var i = document.querySelector('#readerImg'); return {w: i.naturalWidth, h: i.naturalHeight, src: i.getAttribute('src')}; })()")
     check(tag + "라이브: 1쪽 이미지 로드(1400px 스캔 여백 크롭)", img["w"] == 1400 and 1800 <= img["h"] <= 1920 and "assets/pages/2026-12-1/page-01.jpg" in img["src"], img)
-    page.wait_for_function("window.TFK && window.TFK.player && isFinite(window.TFK.player.duration) && window.TFK.player.duration > 600", timeout=20000)
-    dur = page.evaluate("window.TFK.player.duration")
-    check(tag + "라이브: 12월 1챕터 통음원 로드", dur > 600 and "2026-12-1/total.mp3" in page.evaluate("window.TFK.player.src"), f"{dur:.1f}s")
-    page.click("#audioToggle"); page.wait_for_timeout(900)
-    t = page.evaluate("({t: window.TFK.player.currentTime, paused: window.TFK.player.paused, rate: window.TFK.player.playbackRate})")
-    check(tag + "라이브: 음원 재생 시작", (not t["paused"]) and t["t"] > 0.1, t)
+    live_ui = page.evaluate("({dur: document.querySelector('#audioDur').textContent, mode: document.querySelector('#audioModeLabel').textContent, auto: document.querySelector('#autoTurn').checked, totalBtn: document.querySelectorAll('#totalPlay').length, txt: document.querySelector('.audio-player').innerText})")
+    check(tag + "라이브: 상단 이어 듣기 플레이어 · 통음원 버튼 없음", live_ui["mode"] == "이어 듣기" and live_ui["auto"] and live_ui["totalBtn"] == 0 and "통음원" not in live_ui["txt"] and live_ui["dur"] != "0:00", live_ui)
+    page.click("#audioToggle"); page.wait_for_timeout(1100)
+    t = page.evaluate("({src: window.TFK.player.src, t: window.TFK.player.currentTime, paused: window.TFK.player.paused, rate: window.TFK.player.playbackRate, mode: window.TFK.state().audioMode})")
+    check(tag + "라이브: 상단 ▶ → 1쪽 첫 기사(p01-cover.mp3) 재생 시작", "2026-12-1/p01-cover.mp3" in t["src"] and (not t["paused"]) and 0.1 < t["t"] < 5 and t["mode"] == "chain", t)
     live_speed = page.evaluate("({rate: window.TFK.player.playbackRate, btns: document.querySelectorAll('.speed-btn, .speed-group').length})")
     check(tag + "라이브: 배속 1.0× 고정 · 배속 버튼 없음", abs(live_speed["rate"] - 1) < 0.01 and live_speed["btns"] == 0, live_speed)
     page.click("#audioToggle")
@@ -1773,9 +1844,10 @@ def test_live(browser, tag="live "):
     # 11월 1챕터 라이브 이미지/음원 준비 중 · 4개 챕터 공식 단어장 전체 확인
     page.click("#issueNav .issue-link[data-issue='2026-11-1']"); page.wait_for_timeout(1200)
     check(tag + "라이브: 11월 1챕터 이미지 로드", page.evaluate("document.querySelector('#readerImg').naturalWidth") == 1400)
-    page.wait_for_function("window.TFK.player && window.TFK.player.src.indexOf('2026-11-1/total.mp3') >= 0", timeout=20000)
-    check(tag + "라이브: 11월호도 통음원·기사별 버튼 표시", page.locator(".audio-pending").count() == 0 and page.locator("#audioToggle").count() == 1
-          and page.locator("#pageArticles .art-chip").count() == len(article_for("2026-11-1", 1)))
+    page.wait_for_function("document.querySelector('#readerImg') && (document.querySelector('#readerImg').getAttribute('src') || '').indexOf('2026-11-1/page-01.jpg') >= 0", timeout=20000)
+    page.wait_for_timeout(700)
+    check(tag + "라이브: 11월호도 이어 듣기 플레이어·기사별 버튼 표시", page.locator(".audio-pending").count() == 0 and page.locator("#audioToggle").count() == 1
+          and page.locator("#totalPlay").count() == 0 and page.locator("#pageArticles .art-chip").count() == len(article_for("2026-11-1", 1)))
     page.locator("#pageArticles .art-chip").first.click(); page.wait_for_timeout(1500)
     live_art = player_state(page)
     check(tag + "라이브: 11월호 기사 버튼 → 기사 음원 재생", "2026-11-1/p01-cover.mp3" in live_art["src"] and not live_art["paused"] and live_art["mode"] == "article", live_art)

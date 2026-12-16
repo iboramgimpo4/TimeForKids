@@ -1,17 +1,5 @@
 {
  "2026-11-1": {
-  "audio": "assets/audio/2026-11-1/total.mp3",
-  "audioDuration": 968.1,
-  "pageStarts": [
-   0.0,
-   35.01,
-   203.9,
-   323.87,
-   423.92,
-   506.3,
-   655.11,
-   820.56
-  ],
   "articles": [
    {
     "page": 1,
@@ -19,10 +7,7 @@
     "titleKo": "표지 · 세계를 보다",
     "file": "2026-11-1/p01-cover.mp3",
     "offset": 0.0,
-    "duration": 35.0,
-    "start": 0.02,
-    "end": 35.02,
-    "partial": false
+    "duration": 35.0
    },
    {
     "page": 2,
@@ -30,10 +15,7 @@
     "titleKo": "엘니뇨, 무엇일까요?",
     "file": "2026-11-1/p02.mp3",
     "offset": 0.0,
-    "duration": 168.91,
-    "start": 35.01,
-    "end": 203.92,
-    "partial": false
+    "duration": 168.91
    },
    {
     "page": 3,
@@ -41,10 +23,7 @@
     "titleKo": "사진 · 물가의 새",
     "file": "2026-11-1/p03-01.mp3",
     "offset": 0.0,
-    "duration": 29.31,
-    "start": 203.9,
-    "end": 233.21,
-    "partial": false
+    "duration": 29.31
    },
    {
     "page": 3,
@@ -52,10 +31,7 @@
     "titleKo": "로만 우주 망원경 발사",
     "file": "2026-11-1/p03-02.mp3",
     "offset": 0.0,
-    "duration": 44.98,
-    "start": 233.2,
-    "end": 278.18,
-    "partial": false
+    "duration": 44.98
    },
    {
     "page": 3,
@@ -63,10 +39,7 @@
     "titleKo": "수마트라 호랑이 새끼들",
     "file": "2026-11-1/p03-03.mp3",
     "offset": 0.0,
-    "duration": 45.71,
-    "start": 278.17,
-    "end": 323.89,
-    "partial": false
+    "duration": 45.71
    },
    {
     "page": 4,
@@ -74,21 +47,15 @@
     "titleKo": "세계 최고의 장소들 ①",
     "file": "2026-11-1/p04.mp3",
     "offset": 0.0,
-    "duration": 100.05,
-    "start": 323.87,
-    "end": 423.92,
-    "partial": true
+    "duration": 102.44
    },
    {
     "page": 5,
     "title": "WORLD'S GREATEST PLACES ②",
     "titleKo": "세계 최고의 장소들 ②",
-    "file": "2026-11-1/p04.mp3",
-    "offset": 100.05,
-    "duration": 82.39,
-    "start": 423.92,
-    "end": 506.31,
-    "partial": true
+    "file": "2026-11-1/p05.mp3",
+    "offset": 0.0,
+    "duration": 80.0
    },
    {
     "page": 6,
@@ -96,10 +63,7 @@
     "titleKo": "AI가 가르치는 학교",
     "file": "2026-11-1/p06.mp3",
     "offset": 0.0,
-    "duration": 148.82,
-    "start": 506.3,
-    "end": 655.12,
-    "partial": false
+    "duration": 148.82
    },
    {
     "page": 7,
@@ -107,10 +71,7 @@
     "titleKo": "수학을 마술로 보여 주는 사람",
     "file": "2026-11-1/p07.mp3",
     "offset": 0.0,
-    "duration": 165.46,
-    "start": 655.11,
-    "end": 820.57,
-    "partial": false
+    "duration": 165.46
    },
    {
     "page": 8,
@@ -118,10 +79,7 @@
     "titleKo": "영화 《포가튼 아일랜드》",
     "file": "2026-11-1/p08-01.mp3",
     "offset": 0.0,
-    "duration": 78.68,
-    "start": 820.56,
-    "end": 899.24,
-    "partial": false
+    "duration": 78.68
    },
    {
     "page": 8,
@@ -129,26 +87,11 @@
     "titleKo": "책 《더 와일드 시즌》",
     "file": "2026-11-1/p08-02.mp3",
     "offset": 0.0,
-    "duration": 68.86,
-    "start": 899.23,
-    "end": 968.08,
-    "partial": false
+    "duration": 68.86
    }
   ]
  },
  "2026-11-2": {
-  "audio": "assets/audio/2026-11-2/total.mp3",
-  "audioDuration": 1169.19,
-  "pageStarts": [
-   0.0,
-   35.06,
-   194.3,
-   309.39,
-   363.56,
-   658.06,
-   796.55,
-   945.65
-  ],
   "articles": [
    {
     "page": 1,
@@ -156,10 +99,7 @@
     "titleKo": "표지 · 길 위로",
     "file": "2026-11-2/p01-cover.mp3",
     "offset": 0.0,
-    "duration": 35.06,
-    "start": 0.02,
-    "end": 35.07,
-    "partial": false
+    "duration": 35.06
    },
    {
     "page": 2,
@@ -167,10 +107,7 @@
     "titleKo": "새로 밝혀진 작은 고양이과, 틀리카요",
     "file": "2026-11-2/p02-01.mp3",
     "offset": 0.0,
-    "duration": 90.1,
-    "start": 35.06,
-    "end": 125.16,
-    "partial": false
+    "duration": 90.1
    },
    {
     "page": 2,
@@ -178,10 +115,7 @@
     "titleKo": "유스 올림픽 미리 보기",
     "file": "2026-11-2/p02-02.mp3",
     "offset": 0.0,
-    "duration": 69.17,
-    "start": 125.14,
-    "end": 194.32,
-    "partial": false
+    "duration": 69.17
    },
    {
     "page": 3,
@@ -189,10 +123,7 @@
     "titleKo": "사진 · 거대 채소 대회",
     "file": "2026-11-2/p03-01.mp3",
     "offset": 0.0,
-    "duration": 25.52,
-    "start": 194.3,
-    "end": 219.83,
-    "partial": false
+    "duration": 25.52
    },
    {
     "page": 3,
@@ -200,10 +131,7 @@
     "titleKo": "달에 새로 생긴 크레이터",
     "file": "2026-11-2/p03-02.mp3",
     "offset": 0.0,
-    "duration": 44.56,
-    "start": 219.81,
-    "end": 264.38,
-    "partial": false
+    "duration": 44.56
    },
    {
     "page": 3,
@@ -211,10 +139,7 @@
     "titleKo": "루카스 이야기 박물관 개관",
     "file": "2026-11-2/p03-03.mp3",
     "offset": 0.0,
-    "duration": 45.04,
-    "start": 264.37,
-    "end": 309.4,
-    "partial": false
+    "duration": 45.04
    },
    {
     "page": 4,
@@ -222,10 +147,7 @@
     "titleKo": "사진으로 보는 66번 국도",
     "file": "2026-11-2/p04.mp3",
     "offset": 0.0,
-    "duration": 54.18,
-    "start": 309.39,
-    "end": 363.57,
-    "partial": false
+    "duration": 54.18
    },
    {
     "page": 5,
@@ -233,10 +155,7 @@
     "titleKo": "100살이 된 66번 국도",
     "file": "2026-11-2/p05-01.mp3",
     "offset": 0.0,
-    "duration": 241.89,
-    "start": 363.56,
-    "end": 605.45,
-    "partial": false
+    "duration": 241.89
    },
    {
     "page": 5,
@@ -244,10 +163,7 @@
     "titleKo": "길가의 별난 볼거리",
     "file": "2026-11-2/p05-02.mp3",
     "offset": 0.0,
-    "duration": 52.64,
-    "start": 605.44,
-    "end": 658.07,
-    "partial": false
+    "duration": 52.64
    },
    {
     "page": 6,
@@ -255,10 +171,7 @@
     "titleKo": "영웅 쥐들",
     "file": "2026-11-2/p06.mp3",
     "offset": 0.0,
-    "duration": 138.5,
-    "start": 658.06,
-    "end": 796.56,
-    "partial": false
+    "duration": 138.5
    },
    {
     "page": 7,
@@ -266,10 +179,7 @@
     "titleKo": "포켓몬, 30살이 되다",
     "file": "2026-11-2/p07.mp3",
     "offset": 0.0,
-    "duration": 149.11,
-    "start": 796.55,
-    "end": 945.66,
-    "partial": false
+    "duration": 149.11
    },
    {
     "page": 8,
@@ -277,26 +187,11 @@
     "titleKo": "작가 에런 블레이비 인터뷰",
     "file": "2026-11-2/p08.mp3",
     "offset": 0.0,
-    "duration": 223.5,
-    "start": 945.65,
-    "end": 1169.15,
-    "partial": false
+    "duration": 223.5
    }
   ]
  },
  "2026-12-1": {
-  "audio": "assets/audio/2026-12-1/total.mp3",
-  "audioDuration": 1063.81,
-  "pageStarts": [
-   0.0,
-   39.27,
-   204.01,
-   346.7,
-   420.62,
-   673.89,
-   793.13,
-   899.95
-  ],
   "articles": [
    {
     "page": 1,
@@ -304,10 +199,7 @@
     "titleKo": "표지 · 마음 챙김 가방",
     "file": "2026-12-1/p01-cover.mp3",
     "offset": 0.0,
-    "duration": 39.26,
-    "start": 0.02,
-    "end": 39.28,
-    "partial": false
+    "duration": 39.26
    },
    {
     "page": 2,
@@ -315,10 +207,7 @@
     "titleKo": "편집장이 보내는 편지",
     "file": "2026-12-1/p02-01.mp3",
     "offset": 0.0,
-    "duration": 47.1,
-    "start": 39.27,
-    "end": 86.36,
-    "partial": false
+    "duration": 47.1
    },
    {
     "page": 2,
@@ -326,21 +215,15 @@
     "titleKo": "봉사하는 별들 ①",
     "file": "2026-12-1/p02-02.mp3",
     "offset": 0.0,
-    "duration": 117.66,
-    "start": 86.35,
-    "end": 204.01,
-    "partial": true
+    "duration": 124.97
    },
    {
     "page": 3,
     "title": "STARS IN ACTION ②",
     "titleKo": "봉사하는 별들 ②",
-    "file": "2026-12-1/p02-02.mp3",
-    "offset": 117.66,
-    "duration": 142.7,
-    "start": 204.01,
-    "end": 346.71,
-    "partial": true
+    "file": "2026-12-1/p03.mp3",
+    "offset": 0.0,
+    "duration": 135.39
    },
    {
     "page": 4,
@@ -348,10 +231,7 @@
     "titleKo": "사진으로 보는 마음 챙김 가방",
     "file": "2026-12-1/p04.mp3",
     "offset": 0.0,
-    "duration": 73.93,
-    "start": 346.7,
-    "end": 420.63,
-    "partial": false
+    "duration": 73.93
    },
    {
     "page": 5,
@@ -359,10 +239,7 @@
     "titleKo": "이달의 샤이닝 스타, 레저",
     "file": "2026-12-1/p05.mp3",
     "offset": 0.0,
-    "duration": 253.28,
-    "start": 420.62,
-    "end": 673.9,
-    "partial": false
+    "duration": 253.28
    },
    {
     "page": 6,
@@ -370,10 +247,7 @@
     "titleKo": "자전거로 세상을 바꾸다",
     "file": "2026-12-1/p06.mp3",
     "offset": 0.0,
-    "duration": 119.25,
-    "start": 673.89,
-    "end": 793.14,
-    "partial": false
+    "duration": 119.25
    },
    {
     "page": 7,
@@ -381,10 +255,7 @@
     "titleKo": "우리의 다짐",
     "file": "2026-12-1/p07.mp3",
     "offset": 0.0,
-    "duration": 106.84,
-    "start": 793.13,
-    "end": 899.97,
-    "partial": false
+    "duration": 106.84
    },
    {
     "page": 8,
@@ -392,26 +263,11 @@
     "titleKo": "봉사하는 별이 되어 보세요",
     "file": "2026-12-1/p08.mp3",
     "offset": 0.0,
-    "duration": 163.84,
-    "start": 899.95,
-    "end": 1063.79,
-    "partial": false
+    "duration": 163.84
    }
   ]
  },
  "2026-12-2": {
-  "audio": "assets/audio/2026-12-2/total.mp3",
-  "audioDuration": 1194.4,
-  "pageStarts": [
-   0.0,
-   38.56,
-   211.32,
-   334.09,
-   412.63,
-   689.34,
-   843.74,
-   1052.5
-  ],
   "articles": [
    {
     "page": 1,
@@ -419,10 +275,7 @@
     "titleKo": "표지 · 동물을 위한 노력",
     "file": "2026-12-2/p01-cover.mp3",
     "offset": 0.0,
-    "duration": 38.56,
-    "start": 0.02,
-    "end": 38.57,
-    "partial": false
+    "duration": 38.56
    },
    {
     "page": 2,
@@ -430,10 +283,7 @@
     "titleKo": "미국 중간선거 설명",
     "file": "2026-12-2/p02.mp3",
     "offset": 0.0,
-    "duration": 172.77,
-    "start": 38.56,
-    "end": 211.33,
-    "partial": false
+    "duration": 172.77
    },
    {
     "page": 3,
@@ -441,10 +291,7 @@
     "titleKo": "사진 · 새로 발견된 공룡",
     "file": "2026-12-2/p03-01.mp3",
     "offset": 0.0,
-    "duration": 31.48,
-    "start": 211.32,
-    "end": 242.8,
-    "partial": false
+    "duration": 31.48
    },
    {
     "page": 3,
@@ -452,10 +299,7 @@
     "titleKo": "2026 노벨상 발표",
     "file": "2026-12-2/p03-02.mp3",
     "offset": 0.0,
-    "duration": 44.17,
-    "start": 242.79,
-    "end": 286.96,
-    "partial": false
+    "duration": 44.17
    },
    {
     "page": 3,
@@ -463,10 +307,7 @@
     "titleKo": "스타십, 궤도에 오르다",
     "file": "2026-12-2/p03-03.mp3",
     "offset": 0.0,
-    "duration": 47.15,
-    "start": 286.95,
-    "end": 334.1,
-    "partial": false
+    "duration": 47.15
    },
    {
     "page": 4,
@@ -474,10 +315,7 @@
     "titleKo": "사진으로 보는 야생동물 생태 다리",
     "file": "2026-12-2/p04.mp3",
     "offset": 0.0,
-    "duration": 78.55,
-    "start": 334.09,
-    "end": 412.64,
-    "partial": false
+    "duration": 78.55
    },
    {
     "page": 5,
@@ -485,10 +323,7 @@
     "titleKo": "야생동물 생태 다리",
     "file": "2026-12-2/p05-01.mp3",
     "offset": 0.0,
-    "duration": 225.75,
-    "start": 412.63,
-    "end": 638.38,
-    "partial": false
+    "duration": 225.75
    },
    {
     "page": 5,
@@ -496,10 +331,7 @@
     "titleKo": "모든 동물을 위해",
     "file": "2026-12-2/p05-02.mp3",
     "offset": 0.0,
-    "duration": 50.99,
-    "start": 638.36,
-    "end": 689.36,
-    "partial": false
+    "duration": 50.99
    },
    {
     "page": 6,
@@ -507,10 +339,7 @@
     "titleKo": "지구에서 하는 화성 연습",
     "file": "2026-12-2/p06.mp3",
     "offset": 0.0,
-    "duration": 154.41,
-    "start": 689.34,
-    "end": 843.75,
-    "partial": false
+    "duration": 154.41
    },
    {
     "page": 7,
@@ -518,10 +347,7 @@
     "titleKo": "앤절라에게 물어보세요",
     "file": "2026-12-2/p07.mp3",
     "offset": 0.0,
-    "duration": 208.77,
-    "start": 843.74,
-    "end": 1052.51,
-    "partial": false
+    "duration": 208.77
    },
    {
     "page": 8,
@@ -529,10 +355,7 @@
     "titleKo": "영화 《고양이와 모자》",
     "file": "2026-12-2/p08-01.mp3",
     "offset": 0.0,
-    "duration": 77.22,
-    "start": 1052.5,
-    "end": 1129.72,
-    "partial": false
+    "duration": 77.22
    },
    {
     "page": 8,
@@ -540,10 +363,7 @@
     "titleKo": "책 《시스터즈 얼론》",
     "file": "2026-12-2/p08-02.mp3",
     "offset": 0.0,
-    "duration": 64.65,
-    "start": 1129.71,
-    "end": 1194.36,
-    "partial": false
+    "duration": 64.65
    }
   ]
  }
