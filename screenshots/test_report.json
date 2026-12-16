@@ -1,5 +1,5 @@
 {
- "pass": 159,
+ "pass": 181,
  "fail": 0,
  "results": [
   {
@@ -70,7 +70,7 @@
   {
    "name": "숨김 토글 → tfk_issue_visibility 저장",
    "ok": true,
-   "detail": "[{'issue_id': '2026-11-2', 'visible': False, 'updated_at': '2026-12-16T09:28:36.119Z', 'id': 101, 'created_at': '2026-12-16T09:28:36.124Z'}]"
+   "detail": "[{'issue_id': '2026-11-2', 'visible': False, 'updated_at': '2026-12-16T09:38:58.485Z', 'id': 101, 'created_at': '2026-12-16T09:38:58.489Z'}]"
   },
   {
    "name": "숨김 상태 표시",
@@ -80,7 +80,7 @@
   {
    "name": "다시 공개로 되돌리기",
    "ok": true,
-   "detail": "[{'issue_id': '2026-11-2', 'visible': True, 'updated_at': '2026-12-16T09:28:37.087Z', 'id': 101, 'created_at': '2026-12-16T09:28:36.124Z'}]"
+   "detail": "[{'issue_id': '2026-11-2', 'visible': True, 'updated_at': '2026-12-16T09:38:59.417Z', 'id': 101, 'created_at': '2026-12-16T09:38:58.489Z'}]"
   },
   {
    "name": "제출물: 퀴즈 기록(8 / 10)",
@@ -146,6 +146,111 @@
    "name": "관리자 흐름: 콘솔 오류 0건",
    "ok": true,
    "detail": ""
+  },
+  {
+   "name": "관리자 학생 목록: 관리 열 · 재학생 탈퇴 버튼",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "탈퇴 confirm 문구",
+   "ok": true,
+   "detail": "['박준호 학생을 탈퇴 처리할까요? 기존 학습 기록은 남고 로그인만 막히며, 나중에 재가입할 수 있어요.']"
+  },
+  {
+   "name": "admin_set_student_active(p_active=false) 호출",
+   "ok": true,
+   "detail": "{'name': 'admin_set_student_active', 'params': {'p_user_id': '33333333-3333-4333-8333-333333333333', 'p_active': False}}"
+  },
+  {
+   "name": "프로필 is_active=false · withdrawn_at 기록",
+   "ok": true,
+   "detail": "{'id': '33333333-3333-4333-8333-333333333333', 'username': 'junho2', 'display_name': '박준호', 'name': '박준호', 'is_admin': False, 'is_active': False, 'withdrawn_at': '2026-12-16T09:39:05.240Z'}"
+  },
+  {
+   "name": "목록에 흐린 탈퇴 표시 · 탈퇴 배지 · 재가입 버튼",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "탈퇴해도 버튼 클릭은 제출물 탭으로 안 넘어감",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "탈퇴 안내 메시지",
+   "ok": true,
+   "detail": "박준호 학생을 탈퇴 처리했어요. 기존 학습 기록은 그대로 남아 있어요."
+  },
+  {
+   "name": "기존 기록 보존(준호 퀴즈 1회 그대로)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "탈퇴 처리: 콘솔 오류 0건",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "탈퇴 학생 로그인 차단 안내",
+   "ok": true,
+   "detail": "탈퇴 처리된 계정이에요. 선생님께 재가입을 요청해 주세요."
+  },
+  {
+   "name": "탈퇴 학생은 즉시 로그아웃 · 앱 화면 감춤",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "탈퇴 학생은 목록에 남아 있고 재가입 버튼 표시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "재가입 confirm 문구",
+   "ok": true,
+   "detail": "['박준호 학생을 다시 가입시킬까요? 전에 하던 학습 기록이 그대로 남아 있어요.']"
+  },
+  {
+   "name": "admin_set_student_active(p_active=true) 호출",
+   "ok": true,
+   "detail": "{'name': 'admin_set_student_active', 'params': {'p_user_id': '33333333-3333-4333-8333-333333333333', 'p_active': True}}"
+  },
+  {
+   "name": "재가입 → is_active=true · withdrawn_at null",
+   "ok": true,
+   "detail": "{'id': '33333333-3333-4333-8333-333333333333', 'username': 'junho2', 'display_name': '박준호', 'name': '박준호', 'is_admin': False, 'is_active': True, 'withdrawn_at': None}"
+  },
+  {
+   "name": "재가입 후 목록에 탈퇴 버튼 복귀",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "재가입 안내 메시지",
+   "ok": true,
+   "detail": "박준호 학생을 재가입 처리했어요. 이제 다시 로그인할 수 있어요."
+  },
+  {
+   "name": "재가입 처리: 콘솔 오류 0건",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "재가입 후 로그인 성공(박준호)",
+   "ok": true,
+   "detail": "박준호"
+  },
+  {
+   "name": "함수 없음 → admin_set_student_active SQL 안내",
+   "ok": true,
+   "detail": "학생 상태 변경 함수(admin_set_student_active)가 아직 없어요. Supabase SQL 편집기에서 setup_tfk_tables.sql(또는 추가 SQL)을 실행한 뒤 다시 시도해 주세요."
+  },
+  {
+   "name": "함수가 없으면 탈퇴 처리되지 않고 원래 상태 유지",
+   "ok": true,
+   "detail": "{'id': '33333333-3333-4333-8333-333333333333', 'username': 'junho2', 'display_name': '박준호', 'name': '박준호', 'is_admin': False}"
   },
   {
    "name": "로그인 시 최신 공개 호수(12월 1챕터) 자동 오픈",
@@ -228,19 +333,24 @@
    "detail": "dur=1063.8s"
   },
   {
-   "name": "기본 배속 0.85×",
+   "name": "기본 배속 1.0× 고정",
    "ok": true,
-   "detail": "0.85"
+   "detail": "1"
+  },
+  {
+   "name": "배속 버튼 없음(0.85× 제거)",
+   "ok": true,
+   "detail": "▶ 0:00 17:43"
   },
   {
    "name": "▶ 재생 → 재생 중 · 시간 진행",
    "ok": true,
-   "detail": "{'paused': False, 't': 0.682943}"
+   "detail": "{'paused': False, 't': 0.815085, 'rate': 1}"
   },
   {
-   "name": "1.0× 버튼 → playbackRate 1",
+   "name": "재생 중에도 배속 1.0× 유지",
    "ok": true,
-   "detail": ""
+   "detail": "1"
   },
   {
    "name": "재생 시간 표시",
@@ -290,7 +400,7 @@
   {
    "name": "체크가 tfk_vocab_progress 'learning'으로 저장",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T09:28:49.319Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T09:39:16.851Z'}"
   },
   {
    "name": "두 번째 체크 → (2개)",
@@ -350,7 +460,7 @@
   {
    "name": "끝까지 내리면 '아는 단어'로 인식·저장(✓ 아는 단어 배지)",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'known', 'id': 101, 'created_at': '2026-12-16T09:28:49.319Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'known', 'id': 101, 'created_at': '2026-12-16T09:39:16.851Z'}"
   },
   {
    "name": "아직 모르는 단어가 남아 0개 안내는 숨김",
@@ -360,7 +470,7 @@
   {
    "name": "다시 위로 덮으면 '모르는 단어'로 되돌림(🔁 모르는 단어)",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T09:28:49.319Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T09:39:16.851Z'}"
   },
   {
    "name": "다시 덮으면 뜻이 가려짐",
@@ -405,7 +515,7 @@
   {
    "name": "퀴즈 1번 단어는 체크한 단어(athlete/benefit)",
    "ok": true,
-   "detail": "benefit"
+   "detail": "athlete"
   },
   {
    "name": "퀴즈 선택지 4개(같은 챕터 뜻으로 채움)",
@@ -415,7 +525,7 @@
   {
    "name": "퀴즈 문항 자동 발음",
    "ok": true,
-   "detail": "['aquarium', 'athlete', 'benefit', 'benefit']"
+   "detail": "['aquarium', 'athlete', 'benefit', 'athlete']"
   },
   {
    "name": "퀴즈 🔊 버튼",
@@ -430,7 +540,7 @@
   {
    "name": "2번 단어도 체크한 단어",
    "ok": true,
-   "detail": "athlete"
+   "detail": "benefit"
   },
   {
    "name": "맞힌 답 → 정답 피드백",
@@ -445,7 +555,7 @@
   {
    "name": "틀린 단어 다시 모르는 단어로 체크 → 목록 1개",
    "ok": true,
-   "detail": "['benefit']"
+   "detail": "['athlete']"
   },
   {
    "name": "22개 더 체크 → 학습 버튼 개수 증가",

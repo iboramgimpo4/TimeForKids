@@ -229,6 +229,55 @@ revoke all on public.tfk_summaries         from anon;
 revoke all on public.tfk_writings          from anon;
 revoke all on public.tfk_vocab_progress    from anon;
 
+-- ── 11. 학생 탈퇴 / 재가입 ─────────────────────────────────────
+--      profiles 에 재학 상태를 추가한다. 탈퇴해도 기존 학습 기록은 지우지 않는다.
+alter table public.profiles add column if not exists is_active boolean not null default true;
+alter table public.profiles add column if not exists withdrawn_at timestamptz;
+
+-- 관리자만 학생의 재학 상태를 바꿀 수 있다. 본인은 탈퇴 처리할 수 없다.
+create or replace function public.admin_set_student_active(p_user_id uuid, p_active boolean)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_prof public.profiles;
+begin
+  if not public.tfk_is_admin() then
+    raise exception '관리자만 학생의 재학 상태를 바꿀 수 있습니다.' using errcode = '42501';
+  end if;
+  if p_user_id = auth.uid() then
+    raise exception '본인 계정은 탈퇴 처리할 수 없습니다.' using errcode = '22023';
+  end if;
+
+  update public.profiles
+     set is_active = coalesce(p_active, true),
+         withdrawn_at = case when coalesce(p_active, true) then null else now() end
+   where id = p_user_id
+     and is_admin = false
+  returning * into v_prof;
+
+  if v_prof.id is null then
+    raise exception '학생 계정을 찾을 수 없습니다.';
+  end if;
+
+  -- 가능하면 Supabase 로그인 자체도 함께 막는다. 권한이 없으면 조용히 넘어간다.
+  begin
+    update auth.users
+       set banned_until = case when coalesce(p_active, true) then null else 'infinity'::timestamptz end
+     where id = p_user_id;
+  exception when others then
+    null;
+  end;
+
+  return to_jsonb(v_prof);
+end;
+$$;
+
+grant execute on function public.admin_set_student_active(uuid, boolean) to authenticated;
+revoke all on function public.admin_set_student_active(uuid, boolean) from anon;
+
 commit;
 
 -- ============================================================

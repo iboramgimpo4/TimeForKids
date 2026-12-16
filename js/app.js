@@ -113,7 +113,7 @@
     drafts: { summary: {}, writing: {} },
     quiz: null,             // 현재 챕터 퀴즈 세션
     page: 1, zoom: 1,
-    audioRate: 0.85, audioUrl: null,
+    audioUrl: null,
     vocabMode: 'list', vocabFilter: 'all', vocabSection: 'all', vocabIndex: 0, vocabFlipped: false,
     vocabSpeakNext: false, vocabStudyDone: 0, vocabQueue: [], vocabFocus: [], vocabQuiz: null,
     lt: { loading: false, error: '', matches: null, checkedText: '' },
@@ -157,12 +157,10 @@
     if (seek && isFinite(player.duration) && player.duration > 0) {
       if (document.activeElement !== seek) seek.value = String(Math.round(player.currentTime / player.duration * 1000));
     }
-    $$('.speed-btn').forEach(function (b) {
-      b.classList.toggle('on', Math.abs(Number(b.getAttribute('data-rate')) - State.audioRate) < 1e-6);
-    });
   }
+  /* 배속 기능은 빼고 항상 기본 1.0×로 재생한다 */
   function applyRate() {
-    try { player.playbackRate = State.audioRate; player.preservesPitch = true; } catch (e) { /* 무시 */ }
+    try { player.playbackRate = 1; } catch (e) { /* 무시 */ }
   }
   function stopAudio() {
     try { player.pause(); } catch (e) { /* 무시 */ }
@@ -330,6 +328,7 @@
       if (res && res.error) {
         var m = res.error.message || '';
         if (/invalid login credentials/i.test(m)) loginMsg('아이디 또는 비밀번호가 맞지 않아요.');
+        else if (/banned/i.test(m)) loginMsg('탈퇴 처리된 계정이에요. 선생님께 재가입을 요청해 주세요.');
         else if (/email not confirmed/i.test(m)) loginMsg('아직 사용할 수 없는 계정이에요. 선생님께 문의해 주세요.');
         else loginMsg('로그인하지 못했어요: ' + m);
         return;
@@ -358,12 +357,20 @@
   function enter() {
     var c = sb();
     if (!c) { showLogin('서버에 연결하지 못했어요.'); return; }
+    var blocked = false;
     c.auth.getUser().then(function (uRes) {
       var u = uRes && uRes.data ? uRes.data.user : null;
-      if (!u) { showLogin(); return Promise.resolve(); }
+      if (!u) { ME = null; showLogin(); return Promise.resolve(); }
       return c.from('profiles').select('*').eq('id', u.id).single().then(function (pRes) {
         var prof = pRes && pRes.data ? pRes.data : null;
         if (pRes && pRes.error) console.info('[tfk] 프로필을 읽지 못했습니다:', pRes.error.message);
+        /* 탈퇴 처리된 학생은 로그인 직후 다시 로그아웃시킨다 */
+        if (prof && prof.is_active === false) {
+          blocked = true;
+          ME = null;
+          var done = function () { showLogin('탈퇴 처리된 계정이에요. 선생님께 재가입을 요청해 주세요.'); };
+          return c.auth.signOut().then(done, done);
+        }
         var fallback = String(u.email || '').split('@')[0];
         ME = {
           id: u.id,
@@ -375,6 +382,7 @@
         State.serverTablesOk = true;
         return Promise.all([loadIssues(), loadVisibility()]);
       }).then(function () {
+        if (blocked || !ME) return;
         showAppShell();
         paintHeader();
         if (ME.is_admin) { openAdmin(); }
@@ -532,10 +540,6 @@
           '<span class="audio-time" id="audioCur">' + fmtClock(player.currentTime) + '</span>' +
           '<input type="range" class="audio-seek" id="audioSeek" min="0" max="1000" value="0" aria-label="재생 위치">' +
           '<span class="audio-time" id="audioDur">' + (isFinite(player.duration) ? fmtClock(player.duration) : '0:00') + '</span>' +
-          '<div class="speed-group" role="group" aria-label="재생 속도">' +
-            '<button type="button" class="speed-btn' + (State.audioRate === 0.85 ? ' on' : '') + '" data-rate="0.85">0.85×</button>' +
-            '<button type="button" class="speed-btn' + (State.audioRate === 1 ? ' on' : '') + '" data-rate="1">1.0×</button>' +
-          '</div>' +
         '</div>';
     } else {
       audioHtml = '<div class="audio-pending"><span class="tag">음원 준비 중</span> 이번 호의 음원은 아직 준비 중이에요. 먼저 눈으로 읽어 보세요!</div>';
@@ -579,14 +583,6 @@
     var seek = $('#audioSeek');
     if (seek) seek.addEventListener('input', function () {
       if (isFinite(player.duration) && player.duration > 0) player.currentTime = Number(seek.value) / 1000 * player.duration;
-    });
-    $$('.speed-btn', $('#tab-read')).forEach(function (b) {
-      b.addEventListener('click', function () {
-        State.audioRate = Number(b.getAttribute('data-rate')) === 1 ? 1 : 0.85;
-        try { localStorage.setItem('tfk_rate', String(State.audioRate)); } catch (e) { /* 무시 */ }
-        applyRate();
-        syncAudioUI();
-      });
     });
     if ($('#zoomIn')) $('#zoomIn').addEventListener('click', function () { setZoom(State.zoom + 0.5, true); });
     if ($('#zoomOut')) $('#zoomOut').addEventListener('click', function () { setZoom(State.zoom - 0.5, true); });
@@ -1859,7 +1855,7 @@
     var c = sb();
     if (!c) { adminMsg('서버에 연결하지 못했어요.', 'bad'); return; }
     adminMsg('불러오는 중…');
-    if ($('#adminRows')) $('#adminRows').innerHTML = '<tr><td colspan="5" class="admin-loading">불러오는 중…</td></tr>';
+    if ($('#adminRows')) $('#adminRows').innerHTML = '<tr><td colspan="6" class="admin-loading">불러오는 중…</td></tr>';
     Promise.all([
       c.from('profiles').select('*').eq('is_admin', false),
       c.from('tfk_quiz_attempts').select('*').order('created_at', { ascending: false }),
@@ -1927,14 +1923,61 @@
     if ($('#adminEmpty')) $('#adminEmpty').hidden = list.length > 0;
     if (!list.length) { tbody.innerHTML = ''; return; }
     tbody.innerHTML = list.map(function (s) {
-      return '<tr class="admin-row" data-uid="' + esc(s.id) + '">' +
-        '<td><b>' + esc(s.name) + '</b><br><small>' + esc(s.username) + '</small></td>' +
+      var active = s.p.is_active !== false;
+      var action = active
+        ? '<button type="button" class="btn small ghost danger act-withdraw" data-act="withdraw" data-uid="' + esc(s.id) + '">탈퇴</button>'
+        : '<button type="button" class="btn small primary act-rejoin" data-act="rejoin" data-uid="' + esc(s.id) + '">재가입</button>';
+      return '<tr class="admin-row' + (active ? '' : ' withdrawn') + '" data-uid="' + esc(s.id) + '">' +
+        '<td><b>' + esc(s.name) + '</b>' + (active ? '' : ' <span class="withdrawn-badge">탈퇴</span>') + '<br><small>' + esc(s.username) + '</small></td>' +
         '<td>' + s.attempts.length + '회' + (s.best != null ? '<br><small>최고 ' + Math.round(s.best * 100) + '%</small>' : '') + '</td>' +
         '<td>' + (s.summaries.length ? '<span class="w-status known">제출</span>' : '<span class="w-status none">없음</span>') + '</td>' +
         '<td>' + (s.writings.length ? (s.writings[0].teacher_comment || s.writings[0].teacher_corrected ? '<span class="w-status known">첨삭됨</span>' : '<span class="w-status learning">제출</span>') : '<span class="w-status none">없음</span>') + '</td>' +
         '<td>' + fmtWhen(s.last) + '</td>' +
+        '<td class="row-actions">' + action + '</td>' +
       '</tr>';
     }).join('');
+  }
+
+  /* ── 학생 탈퇴 / 재가입 ─────────────────────────────── */
+  function handleStudentActive(btn) {
+    var uid = btn.getAttribute('data-uid');
+    var active = btn.getAttribute('data-act') === 'rejoin';
+    var s = null;
+    for (var i = 0; i < State.admin.students.length; i++) {
+      if (State.admin.students[i].id === uid) s = State.admin.students[i];
+    }
+    if (!s) return;
+    var name = s.display_name || s.name || s.username || '학생';
+    var c = sb();
+    if (!c) { adminMsg('서버에 연결하지 못했어요.', 'bad'); return; }
+    if (!active) {
+      if (!window.confirm(name + ' 학생을 탈퇴 처리할까요? 기존 학습 기록은 남고 로그인만 막히며, 나중에 재가입할 수 있어요.')) return;
+    } else {
+      if (!window.confirm(name + ' 학생을 다시 가입시킬까요? 전에 하던 학습 기록이 그대로 남아 있어요.')) return;
+    }
+    btn.disabled = true;
+    adminMsg('처리 중…');
+    c.rpc('admin_set_student_active', { p_user_id: uid, p_active: !!active }).then(function (res) {
+      if (res && res.error) {
+        var msg = res.error.message || '';
+        if (/function .* does not exist|schema cache|Could not find the function/i.test(msg)) {
+          adminMsg('학생 상태 변경 함수(admin_set_student_active)가 아직 없어요. Supabase SQL 편집기에서 setup_tfk_tables.sql(또는 추가 SQL)을 실행한 뒤 다시 시도해 주세요.', 'bad');
+        } else {
+          adminMsg((active ? '재가입' : '탈퇴') + ' 처리하지 못했어요: ' + msg, 'bad');
+        }
+        btn.disabled = false;
+        return;
+      }
+      s.is_active = !!active;
+      s.withdrawn_at = active ? null : new Date().toISOString();
+      adminMsg(name + ' 학생을 ' + (active ? '재가입 처리했어요. 이제 다시 로그인할 수 있어요.' : '탈퇴 처리했어요. 기존 학습 기록은 그대로 남아 있어요.'), 'ok');
+      renderAdminRows();
+      fillSubmissionSelects();
+      if (State.adminTab === 'submissions') renderSubmissions();
+    }).catch(function () {
+      btn.disabled = false;
+      adminMsg('서버에 연결하지 못해 처리하지 못했어요.', 'bad');
+    });
   }
 
   function createStudent() {
@@ -2199,6 +2242,8 @@
       State.admin.sort = 'name'; $('#sortName').classList.add('on'); $('#sortRecent').classList.remove('on'); renderAdminRows();
     });
     if ($('#adminRows')) $('#adminRows').addEventListener('click', function (e) {
+      var actBtn = e.target.closest('button[data-act]');
+      if (actBtn) { e.preventDefault(); handleStudentActive(actBtn); return; }
       var tr = e.target.closest('tr.admin-row');
       if (!tr) return;
       var uid = tr.getAttribute('data-uid');
@@ -2217,11 +2262,6 @@
       if (e.key === 'ArrowLeft') { setPage(State.page - 1); }
       else if (e.key === 'ArrowRight') { setPage(State.page + 1); }
     });
-
-    try {
-      var savedRate = Number(localStorage.getItem('tfk_rate'));
-      if (savedRate === 1 || savedRate === 0.85) State.audioRate = savedRate;
-    } catch (e) { /* 무시 */ }
 
     /* 서비스 워커(PWA) */
     if ('serviceWorker' in navigator) {

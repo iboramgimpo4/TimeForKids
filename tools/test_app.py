@@ -79,6 +79,11 @@ MOCK_JS = r"""
   };
   if (window.__HIDE_FIRST) window.__DB.tfk_issue_visibility.push({ issue_id: "2026-12-1", visible: false });
   if (window.__HIDE_NOV2) window.__DB.tfk_issue_visibility.push({ issue_id: "2026-11-2", visible: false });
+  (window.__INACTIVE_IDS || []).forEach(function (id) {
+    window.__DB.profiles.forEach(function (p) {
+      if (p.id === id) { p.is_active = false; p.withdrawn_at = "2026-12-16T08:00:00+00:00"; }
+    });
+  });
 
   window.__CALLS = { signIn: [], rpc: [], writes: [] };
   var S = window.__SESSION || null;
@@ -168,8 +173,18 @@ MOCK_JS = r"""
             var dup = (window.__DB.profiles || []).some(function (p) { return p.username === u; });
             if (dup) return Promise.resolve({ data: null, error: { message: "duplicate key value violates unique constraint" } });
             var cnt = (window.__DB.profiles || []).length + 1;
-            window.__DB.profiles.push({ id: "99999999-9999-4999-8999-" + String(cnt).padStart(12, "0"), username: u, display_name: params.p_name, name: params.p_name, is_admin: false });
+            window.__DB.profiles.push({ id: "99999999-9999-4999-8999-" + String(cnt).padStart(12, "0"), username: u, display_name: params.p_name, name: params.p_name, is_admin: false, is_active: true });
             return Promise.resolve({ data: { username: u }, error: null });
+          }
+          if (name === "admin_set_student_active") {
+            if (window.__NO_ACTIVE_RPC) return Promise.resolve({ data: null, error: { message: "Could not find the function public.admin_set_student_active(p_active, p_user_id) in the schema cache" } });
+            var uid = params.p_user_id;
+            if (window.__AUTH.user && window.__AUTH.user.id === uid) return Promise.resolve({ data: null, error: { message: "본인 계정은 탈퇴 처리할 수 없습니다." } });
+            var prof = (window.__DB.profiles || []).filter(function (x) { return x.id === uid && !x.is_admin; })[0];
+            if (!prof) return Promise.resolve({ data: null, error: { message: "학생 계정을 찾을 수 없습니다." } });
+            prof.is_active = !!params.p_active;
+            prof.withdrawn_at = params.p_active ? null : new Date().toISOString();
+            return Promise.resolve({ data: JSON.parse(JSON.stringify(prof)), error: null });
           }
           return Promise.resolve({ data: null, error: { message: "function " + name + " does not exist" } });
         }
@@ -391,6 +406,94 @@ def test_admin_features(browser, base, tag=""):
 
 
 # ══════════════════════════════════════════════════════════════
+# 1b. 학생 탈퇴 · 재가입
+# ══════════════════════════════════════════════════════════════
+def test_withdraw_rejoin(browser, base, tag=""):
+    row_sel = "#adminRows .admin-row[data-uid='%s']" % S2["id"]
+
+    # 1) 관리자: 박준호 학생 탈퇴
+    c = Ctx(browser, base, ADMIN)
+    page = c.goto()
+    page.wait_for_selector("#adminView:not([hidden])", timeout=8000)
+    page.wait_for_selector("#adminRows .admin-row")
+    check(tag + "관리자 학생 목록: 관리 열 · 재학생 탈퇴 버튼", "관리" in page.locator(".admin-table thead").inner_text() and page.locator(row_sel + " button[data-act='withdraw']").count() == 1 and "탈퇴" in page.locator(row_sel + " button[data-act='withdraw']").inner_text())
+    msgs = []
+    page.on("dialog", lambda d: (msgs.append(d.message), d.accept()))
+    page.click(row_sel + " button[data-act='withdraw']")
+    page.wait_for_timeout(600)
+    check(tag + "탈퇴 confirm 문구", len(msgs) == 1 and "박준호 학생을 탈퇴 처리할까요?" in msgs[0] and "기존 학습 기록은 남고 로그인만 막히며" in msgs[0] and "재가입" in msgs[0], msgs)
+    rpc = [r for r in page.evaluate("window.__CALLS.rpc") if r["name"] == "admin_set_student_active"]
+    check(tag + "admin_set_student_active(p_active=false) 호출", bool(rpc) and rpc[-1]["params"] == {"p_user_id": S2["id"], "p_active": False}, rpc[-1] if rpc else None)
+    prof = page.evaluate("window.__DB.profiles.filter(function(p){return p.id==='%s';})[0]" % S2["id"])
+    check(tag + "프로필 is_active=false · withdrawn_at 기록", prof.get("is_active") is False and bool(prof.get("withdrawn_at")), prof)
+    check(tag + "목록에 흐린 탈퇴 표시 · 탈퇴 배지 · 재가입 버튼", page.locator(row_sel + ".withdrawn").count() == 1 and page.locator(row_sel + " .withdrawn-badge").count() == 1 and page.locator(row_sel + " button[data-act='rejoin']").count() == 1 and page.locator(row_sel + " button[data-act='withdraw']").count() == 0)
+    check(tag + "탈퇴해도 버튼 클릭은 제출물 탭으로 안 넘어감", page.locator("#admin-students").is_visible())
+    check(tag + "탈퇴 안내 메시지", "탈퇴 처리했어요" in page.locator("#adminMsg").inner_text(), page.locator("#adminMsg").inner_text())
+    check(tag + "기존 기록 보존(준호 퀴즈 1회 그대로)", page.evaluate("window.__DB.tfk_quiz_attempts.filter(function(x){return x.user_id==='%s';}).length" % S2["id"]) == 1)
+    shot(page, f"{tag}24_admin_withdrawn.png")
+    console_clean(page, tag + "탈퇴 처리")
+    c.close()
+
+    # 2) 탈퇴한 학생 로그인 → 차단
+    c2 = Ctx(browser, base, None, init='window.__INACTIVE_IDS = ["%s"];' % S2["id"])
+    p2 = c2.goto()
+    p2.wait_for_selector("#loginScreen:not([hidden])")
+    p2.fill("#loginId", "junho2"); p2.fill("#loginPw", "pw1234"); p2.click("#loginBtn")
+    p2.wait_for_timeout(1000)
+    lm = p2.locator("#loginMsg").inner_text()
+    check(tag + "탈퇴 학생 로그인 차단 안내", "탈퇴 처리된 계정이에요. 선생님께 재가입을 요청해 주세요." in lm, lm)
+    check(tag + "탈퇴 학생은 즉시 로그아웃 · 앱 화면 감춤", p2.locator("#loginScreen").is_visible() and p2.locator("#app").is_hidden() and p2.evaluate("window.__AUTH.signedIn") is False)
+    shot(p2, f"{tag}25_withdrawn_login_blocked.png")
+    c2.close()
+
+    # 3) 관리자: 재가입 처리
+    c3 = Ctx(browser, base, ADMIN, init='window.__INACTIVE_IDS = ["%s"];' % S2["id"])
+    p3 = c3.goto()
+    p3.wait_for_selector("#adminView:not([hidden])", timeout=8000)
+    p3.wait_for_selector("#adminRows .admin-row")
+    check(tag + "탈퇴 학생은 목록에 남아 있고 재가입 버튼 표시", p3.locator(row_sel + ".withdrawn").count() == 1 and p3.locator(row_sel + " button[data-act='rejoin']").count() == 1)
+    m3 = []
+    p3.on("dialog", lambda d: (m3.append(d.message), d.accept()))
+    p3.click(row_sel + " button[data-act='rejoin']")
+    p3.wait_for_timeout(600)
+    check(tag + "재가입 confirm 문구", len(m3) == 1 and "박준호 학생을 다시 가입" in m3[0], m3)
+    rpc3 = [r for r in p3.evaluate("window.__CALLS.rpc") if r["name"] == "admin_set_student_active"]
+    check(tag + "admin_set_student_active(p_active=true) 호출", bool(rpc3) and rpc3[-1]["params"] == {"p_user_id": S2["id"], "p_active": True}, rpc3[-1] if rpc3 else None)
+    prof3 = p3.evaluate("window.__DB.profiles.filter(function(p){return p.id==='%s';})[0]" % S2["id"])
+    check(tag + "재가입 → is_active=true · withdrawn_at null", prof3.get("is_active") is True and prof3.get("withdrawn_at") is None, prof3)
+    check(tag + "재가입 후 목록에 탈퇴 버튼 복귀", p3.locator(row_sel + " button[data-act='withdraw']").count() == 1 and p3.locator(row_sel + " .withdrawn-badge").count() == 0)
+    check(tag + "재가입 안내 메시지", "재가입 처리했어요" in p3.locator("#adminMsg").inner_text(), p3.locator("#adminMsg").inner_text())
+    shot(p3, f"{tag}26_admin_rejoined.png")
+    console_clean(p3, tag + "재가입 처리")
+    c3.close()
+
+    # 4) 재가입 후 다시 로그인 가능
+    c4 = Ctx(browser, base, None)
+    p4 = c4.goto()
+    p4.wait_for_selector("#loginScreen:not([hidden])")
+    p4.fill("#loginId", "junho2"); p4.fill("#loginPw", "pw1234"); p4.click("#loginBtn")
+    p4.wait_for_selector("#studentView:not([hidden])", timeout=8000)
+    p4.wait_for_selector("#readerImg")
+    p4.wait_for_timeout(500)
+    check(tag + "재가입 후 로그인 성공(박준호)", p4.locator("#studentView").is_visible() and p4.locator("#userName").inner_text() == "박준호" and p4.evaluate("window.__AUTH.signedIn") is True, p4.locator("#userName").inner_text())
+    c4.close()
+
+    # 5) SQL 미적용(함수 없음) 안내
+    c5 = Ctx(browser, base, ADMIN, init="window.__NO_ACTIVE_RPC = true;")
+    p5 = c5.goto()
+    p5.wait_for_selector("#adminView:not([hidden])", timeout=8000)
+    p5.wait_for_selector("#adminRows .admin-row")
+    p5.on("dialog", lambda d: d.accept())
+    p5.click(row_sel + " button[data-act='withdraw']")
+    p5.wait_for_timeout(600)
+    am5 = p5.locator("#adminMsg").inner_text()
+    check(tag + "함수 없음 → admin_set_student_active SQL 안내", "admin_set_student_active" in am5 and "SQL" in am5, am5)
+    prof5 = p5.evaluate("window.__DB.profiles.filter(function(p){return p.id==='%s';})[0]" % S2["id"])
+    check(tag + "함수가 없으면 탈퇴 처리되지 않고 원래 상태 유지", prof5.get("is_active") is not False, prof5)
+    c5.close()
+
+
+# ══════════════════════════════════════════════════════════════
 # 2. 학생 — 데스크톱 전체 학습 흐름
 # ══════════════════════════════════════════════════════════════
 def opt_disp_index(page, answer_text):
@@ -451,12 +554,13 @@ def test_student_desktop(browser, base, tag=""):
     page.wait_for_function("window.TFK && window.TFK.player && isFinite(window.TFK.player.duration) && window.TFK.player.duration > 600", timeout=15000)
     a = page.evaluate("({src: window.TFK.player.src, dur: window.TFK.player.duration, rate: window.TFK.player.playbackRate, paused: window.TFK.player.paused})")
     check(tag + "12월 1챕터 음원 로드(10분 이상)", "2026-12-1.mp3" in a["src"] and a["dur"] > 600, f"dur={a['dur']:.1f}s")
-    check(tag + "기본 배속 0.85×", abs(a["rate"] - 0.85) < 0.01, a["rate"])
+    check(tag + "기본 배속 1.0× 고정", abs(a["rate"] - 1) < 0.01, a["rate"])
+    player_txt = page.locator(".audio-player").inner_text()
+    check(tag + "배속 버튼 없음(0.85× 제거)", page.locator(".speed-btn").count() == 0 and page.locator(".speed-group").count() == 0 and "0.85" not in player_txt and "1.0×" not in player_txt, player_txt.replace("\n", " "))
     page.click("#audioToggle"); page.wait_for_timeout(900)
-    a2 = page.evaluate("({paused: window.TFK.player.paused, t: window.TFK.player.currentTime})")
+    a2 = page.evaluate("({paused: window.TFK.player.paused, t: window.TFK.player.currentTime, rate: window.TFK.player.playbackRate})")
     check(tag + "▶ 재생 → 재생 중 · 시간 진행", (not a2["paused"]) and a2["t"] > 0.1, a2)
-    page.locator(".speed-btn[data-rate='1']").click(); page.wait_for_timeout(250)
-    check(tag + "1.0× 버튼 → playbackRate 1", abs(page.evaluate("window.TFK.player.playbackRate") - 1) < 0.01 and "on" in page.locator(".speed-btn[data-rate='1']").get_attribute("class"))
+    check(tag + "재생 중에도 배속 1.0× 유지", abs(a2["rate"] - 1) < 0.01, a2["rate"])
     try:
         page.wait_for_function("document.querySelector('#audioCur').textContent !== '0:00'", timeout=4000)
         shown = True
@@ -465,7 +569,6 @@ def test_student_desktop(browser, base, tag=""):
     check(tag + "재생 시간 표시", shown, page.locator("#audioCur").inner_text())
     page.click("#audioToggle"); page.wait_for_timeout(200)
     check(tag + "❚❚ 다시 누르면 일시정지", page.evaluate("window.TFK.player.paused") is True)
-    page.locator(".speed-btn[data-rate='0.85']").click()
 
     # ── 단어 학습 1단계: 목록에서 모르는 단어 체크 ──
     page.click("#tabs button[data-tab='vocab']")
@@ -893,8 +996,10 @@ def test_live(browser, tag="live "):
     dur = page.evaluate("window.TFK.player.duration")
     check(tag + "라이브: 12월 1챕터 음원 로드", dur > 600, f"{dur:.1f}s")
     page.click("#audioToggle"); page.wait_for_timeout(900)
-    t = page.evaluate("({t: window.TFK.player.currentTime, paused: window.TFK.player.paused})")
+    t = page.evaluate("({t: window.TFK.player.currentTime, paused: window.TFK.player.paused, rate: window.TFK.player.playbackRate})")
     check(tag + "라이브: 음원 재생 시작", (not t["paused"]) and t["t"] > 0.1, t)
+    live_speed = page.evaluate("({rate: window.TFK.player.playbackRate, btns: document.querySelectorAll('.speed-btn, .speed-group').length})")
+    check(tag + "라이브: 배속 1.0× 고정 · 배속 버튼 없음", abs(live_speed["rate"] - 1) < 0.01 and live_speed["btns"] == 0, live_speed)
     page.click("#audioToggle")
     shot(page, tag.replace(" ", "_") + "40_live_read_desktop.png")
 
@@ -1000,6 +1105,7 @@ def main():
             if not live_only:
                 test_login_admin(browser, BASE)
                 test_admin_features(browser, BASE)
+                test_withdraw_rejoin(browser, BASE)
                 test_student_desktop(browser, BASE)
                 test_hidden_issue(browser, BASE)
                 test_mobile(browser, BASE)

@@ -21,7 +21,7 @@ TIME for Kids 타임지(2026년 11월·12월, 총 4챕터)를 읽고 **단어 �
 
 ## 학생 화면 — 챕터마다 5개 탭
 
-1. **📰 타임지 보기** — 8쪽 고해상도 웹 이미지(가로 1400px JPEG). 확대(＋/− · 이미지 클릭 200% · 100~300%), 쪽 넘기기(버튼·번호·키보드 ←/→·모바일 스와이프), 상단 오디오 플레이어(재생/일시정지·위치 이동·**0.85× / 1.0×** 배속). 11월호는 "음원 준비 중" 안내.
+1. **📰 타임지 보기** — 8쪽 고해상도 웹 이미지(가로 1400px JPEG). 확대(＋/− · 이미지 클릭 200% · 100~300%), 쪽 넘기기(버튼·번호·키보드 ←/→·모바일 스와이프), 상단 오디오 플레이어(재생/일시정지·위치 이동 · 기본 1.0× 재생). 11월호는 "음원 준비 중" 안내.
 2. **📖 단어 학습** — TIME for Kids **공식 단어 PDF**의 전체 단어(12월 1챕터 133 · 12월 2챕터 244 · 11월 1챕터 171 · 11월 2챕터 170개, 총 718개). 플래시카드/단어 목록 전환, **기사 섹션별 보기**(`[EL NIÑO]`, `[STARS IN ACTION!]` 등) + 전체·Power Words·다시 볼 단어 필터, 단어 뜻·기사 섹션·쪽 표시, 🔊 Web Speech 발음 듣기, `✓ 외웠어요 / 🔁 다시 볼래요` 진행 저장. 단어 데이터는 `data/vocab/{호수}.json` 하나만 바꾸면 화면이 그대로 바뀝니다.
 3. **❓ 내용 퀴즈** — 챕터마다 10문항 객관식(지면 내용 기반, 선지 순서는 매번 섞임). 답을 고르면 즉시 채점·해설 표시, 결과·문항별 확인, 점수는 `tfk_quiz_attempts`에 저장.
 4. **📝 내용 요약** — 챕터별 작성 가이드(단락별 안내·핵심 단어·최소 단어 수) + 학생 요약 입력 + 제출 후 **모범 요약(영어·한국어)** 확인 + `tfk_summaries`에 저장(수정 가능).
@@ -31,7 +31,7 @@ TIME for Kids 타임지(2026년 11월·12월, 총 4챕터)를 읽고 **단어 �
 
 로그인하면 바로 관리자 화면이 열립니다. (헤더의 `관리자` 버튼으로 오감)
 
-- **👥 학생 관리** — 새 학생 계정 만들기(`admin_create_student` RPC, 기존 단어장·말하기 영어와 같은 함수), 학생 목록(퀴즈 횟수·최고 점수, 요약/글쓰기 제출·첨삭 여부, 마지막 활동).
+- **👥 학생 관리** — 새 학생 계정 만들기(`admin_create_student` RPC, 기존 단어장·말하기 영어와 같은 함수), 학생 목록(퀴즈 횟수·최고 점수, 요약/글쓰기 제출·첨삭 여부, 마지막 활동). 각 학생 옆 **`탈퇴`** 버튼으로 로그인을 막고(학습 기록은 보존), 탈퇴한 학생은 흐린 **`탈퇴`** 배지와 **`재가입`** 버튼으로 다시 활성화할 수 있습니다(`admin_set_student_active` RPC, `profiles.is_active`·`withdrawn_at`). 탈퇴 계정으로 로그인하면 즉시 로그아웃되며 "탈퇴 처리된 계정이에요. 선생님께 재가입을 요청해 주세요." 안내가 뜹니다.
 - **📚 호수 공개/숨김** — 호수별 스위치. `tfk_issue_visibility`에 저장하며, 끄면 학생 화면에서 즉시 빠집니다(9개월 단위 정리용).
 - **📝 제출물 · 첨삭** — 학생·호수를 고르면 퀴즈 기록, 요약 내용, 글쓰기 원문, 단어 학습 현황을 보고 **선생님 교정문·첨삭 코멘트를 입력해 저장**할 수 있습니다. 학생은 글쓰기 탭에서 첨삭을 봅니다.
 - **학생 화면 보기** — 관리자가 학생 화면을 미리 볼 수 있고, 이때는 어떤 기록도 저장하지 않습니다.
@@ -43,7 +43,8 @@ TIME for Kids 타임지(2026년 11월·12월, 총 4챕터)를 읽고 **단어 �
    - 만드는 표: `tfk_issue_visibility`, `tfk_quiz_attempts`, `tfk_summaries`, `tfk_writings`, `tfk_vocab_progress` (모두 `tfk_` 접두사)
    - RLS: 학생은 자기 기록만, `admin`(profiles.is_admin)은 전체 조회 + 글쓰기 첨삭 수정 + 공개 여부 수정.
    - 학생이 글쓰기 첨삭 칸을 바꾸지 못하도록 트리거(`tfk_writings_guard`)로 보호합니다.
-   - 쓰는 함수: `tfk_is_admin()`, `tfk_touch_updated_at()`, `tfk_guard_writing_teacher_fields()`.
+   - 쓰는 함수: `tfk_is_admin()`, `tfk_touch_updated_at()`, `tfk_guard_writing_teacher_fields()`, `admin_set_student_active(uuid, boolean)`(학생 탈퇴·재가입).
+   - 학생 탈퇴·재가입용으로 공유 `profiles` 표에 `is_active boolean not null default true`, `withdrawn_at timestamptz` 컬럼을 추가합니다(`add column if not exists`).
 3. **SQL을 실행하기 전에도** 앱은 열리고, 기록은 그 기기(localStorage)에 임시 저장되며 안내 문구가 뜹니다. 관리자 화면에는 `setup_tfk_tables.sql`을 실행하라는 안내가 표시됩니다.
 
 ## 새 호수 추가하기
@@ -83,14 +84,14 @@ assets/audio/2026-12-1.mp3, 2026-12-2.mp3 (96kbps로 재인코딩)
 setup_tfk_tables.sql     Supabase 테이블·RLS·트리거·권한
 tools/build_pages.py     PDF → 쪽 이미지
 tools/build_data.py      이번 4챕터 데이터 생성 스크립트
-tools/test_app.py        Playwright 점검 (로컬 118개 항목 + --live 라이브 점검)
+tools/test_app.py        Playwright 점검 (로컬 181개 항목 + --live 라이브 점검)
 screenshots/             점검 스크린샷 · test_report.json
 ```
 
 ## 점검
 
 ```bash
-python3 tools/test_app.py          # 로컬 서버 + 가짜 Supabase로 전체 흐름 118개 항목
+python3 tools/test_app.py          # 로컬 서버 + 가짜 Supabase로 전체 흐름 181개 항목
 python3 tools/test_app.py --live   # 배포된 GitHub Pages 라이브 화면 (데스크톱·모바일)
 ```
 
