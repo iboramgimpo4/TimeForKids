@@ -1,5 +1,5 @@
 {
- "pass": 33,
+ "pass": 36,
  "fail": 0,
  "results": [
   {
@@ -13,9 +13,9 @@
    "detail": ""
   },
   {
-   "name": "live 라이브: 1쪽 이미지 로드(1400px)",
+   "name": "live 라이브: 1쪽 이미지 로드(1400px 스캔 여백 크롭)",
    "ok": true,
-   "detail": "{'w': 1400, 'h': 1985, 'src': 'assets/pages/2026-12-1/page-01.jpg'}"
+   "detail": "{'w': 1400, 'h': 1871, 'src': 'assets/pages/2026-12-1/page-01.jpg'}"
   },
   {
    "name": "live 라이브: 12월 1챕터 음원 로드",
@@ -25,7 +25,7 @@
   {
    "name": "live 라이브: 음원 재생 시작",
    "ok": true,
-   "detail": "{'t': 0.821058, 'paused': False, 'rate': 1}"
+   "detail": "{'t': 0.816448, 'paused': False, 'rate': 1}"
   },
   {
    "name": "live 라이브: 배속 1.0× 고정 · 배속 버튼 없음",
@@ -159,6 +159,21 @@
   },
   {
    "name": "live 라이브 로그인 화면 콘솔 오류 0건",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "live 라이브 모바일 미리보기: 배지 한 줄 · '관리자 화면' 버튼 · 제목 한 줄 · 넘침 없음",
+   "ok": true,
+   "detail": "{'badge': {'w': 275, 'h': 26.59375, 'right': 285, 'x': 10, 'y': 48.203125, 'bottom': 74.796875}, 'badgeRects': 1, 'badgeText': '미리보기', 'adminText': '관리자 화면', 'adminRects': 1, 'adminBtn': {'w': 89, 'h': 27, 'right': 380, 'x': 291, 'y': 48, 'bottom': 75}, 'brandRects': 1, 'brandStrong': {'w': 88.0625, 'h': 17.25, 'right': 180.0625, 'x': 92, 'y': 16.375, 'bottom': 33.625}, 'overflow': 0, 'imgH': 1871"
+  },
+  {
+   "name": "live 라이브: 크롭된 쪽 이미지 높이(1400×약 1871)",
+   "ok": true,
+   "detail": "(1400, 1871)"
+  },
+  {
+   "name": "live 라이브 모바일 미리보기 콘솔 오류 0건",
    "ok": true,
    "detail": ""
   },
