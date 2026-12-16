@@ -70,7 +70,7 @@
   {
    "name": "숨김 토글 → tfk_issue_visibility 저장",
    "ok": true,
-   "detail": "[{'issue_id': '2026-11-2', 'visible': False, 'updated_at': '2026-12-16T12:05:19.240Z', 'id': 101, 'created_at': '2026-12-16T12:05:19.244Z'}]"
+   "detail": "[{'issue_id': '2026-11-2', 'visible': False, 'updated_at': '2026-12-16T12:12:11.304Z', 'id': 101, 'created_at': '2026-12-16T12:12:11.308Z'}]"
   },
   {
    "name": "숨김 상태 표시",
@@ -80,7 +80,7 @@
   {
    "name": "다시 공개로 되돌리기",
    "ok": true,
-   "detail": "[{'issue_id': '2026-11-2', 'visible': True, 'updated_at': '2026-12-16T12:05:20.172Z', 'id': 101, 'created_at': '2026-12-16T12:05:19.244Z'}]"
+   "detail": "[{'issue_id': '2026-11-2', 'visible': True, 'updated_at': '2026-12-16T12:12:12.239Z', 'id': 101, 'created_at': '2026-12-16T12:12:11.308Z'}]"
   },
   {
    "name": "제출물: 퀴즈 기록(8 / 10)",
@@ -165,7 +165,7 @@
   {
    "name": "프로필 is_active=false · withdrawn_at 기록",
    "ok": true,
-   "detail": "{'id': '33333333-3333-4333-8333-333333333333', 'username': 'junho2', 'display_name': '박준호', 'name': '박준호', 'is_admin': False, 'is_active': False, 'withdrawn_at': '2026-12-16T12:05:25.372Z'}"
+   "detail": "{'id': '33333333-3333-4333-8333-333333333333', 'username': 'junho2', 'display_name': '박준호', 'name': '박준호', 'is_admin': False, 'is_active': False, 'withdrawn_at': '2026-12-16T12:12:17.381Z'}"
   },
   {
    "name": "목록에 흐린 탈퇴 표시 · 탈퇴 배지 · 재가입 버튼",
@@ -350,7 +350,7 @@
   {
    "name": "▶ 재생 → 재생 중 · 시간 진행",
    "ok": true,
-   "detail": "{'paused': False, 't': 421.443764, 'rate': 1}"
+   "detail": "{'paused': False, 't': 421.45268, 'rate': 1}"
   },
   {
    "name": "재생 중에도 배속 1.0× 유지",
@@ -420,7 +420,7 @@
   {
    "name": "체크가 tfk_vocab_progress 'learning'으로 저장",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T12:05:36.387Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T12:12:28.521Z'}"
   },
   {
    "name": "두 번째 체크 → (2개)",
@@ -530,7 +530,7 @@
   {
    "name": "끝까지 내리면 '아는 단어'로 인식·저장(✓ 아는 단어 배지)",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'known', 'id': 101, 'created_at': '2026-12-16T12:05:36.387Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'known', 'id': 101, 'created_at': '2026-12-16T12:12:28.521Z'}"
   },
   {
    "name": "아직 모르는 단어가 남아 0개 안내는 숨김",
@@ -540,7 +540,7 @@
   {
    "name": "다시 위로 덮으면 '모르는 단어'로 되돌림(🔁 모르는 단어)",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T12:05:36.387Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T12:12:28.521Z'}"
   },
   {
    "name": "다시 덮으면 뜻이 가려짐",
@@ -560,7 +560,7 @@
   {
    "name": "뜻 영역에서 위로 드래그 → 다시 덮임 + 모르는 단어로 저장",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T12:05:36.387Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T12:12:28.521Z'}"
   },
   {
    "name": "뜻 영역에서 빠른 위로 플릭 → 덮임",
@@ -895,12 +895,12 @@
   {
    "name": "목차에서 기사를 누르면 그 쪽으로 가서 재생(6쪽 CYCLING FOR GOOD)",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p06.mp3', 't': 1.308972, 'paused': False, 'dur': 119.24898, 'mode': 'article', 'idx': 6, 'page': 6, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p06.mp3', 't': 1.337371, 'paused': False, 'dur': 119.24898, 'mode': 'article', 'idx': 6, 'page': 6, 'ended': False}"
   },
   {
    "name": "🔊 누르면 그 기사 음원(p01-cover.mp3)이 바로 재생",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p01-cover.mp3', 't': 1.312642, 'paused': False, 'dur': 39.262041, 'mode': 'article', 'idx': 0, 'page': 1, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p01-cover.mp3', 't': 1.290409, 'paused': False, 'dur': 39.262041, 'mode': 'article', 'idx': 0, 'page': 1, 'ended': False}"
   },
   {
    "name": "재생 중인 기사 칩 강조 + 진행 막대",
@@ -930,17 +930,17 @@
   {
    "name": "2쪽 STARS IN ACTION ① 은 p02-02.mp3 처음부터",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p02-02.mp3', 't': 0.83098, 'paused': False, 'dur': 260.362449, 'mode': 'article', 'idx': 2, 'page': 2, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p02-02.mp3', 't': 0.83405, 'paused': False, 'dur': 260.362449, 'mode': 'article', 'idx': 2, 'page': 2, 'ended': False}"
   },
   {
    "name": "기사 듣던 중 쪽을 넘기면 새 쪽 기사로 이어 듣기",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p02-02.mp3', 't': 120.144669, 'paused': False, 'dur': 260.362449, 'mode': 'article', 'idx': 3, 'page': 3, 'ended': False} / offset=118.73"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p02-02.mp3', 't': 119.076705, 'paused': False, 'dur': 260.362449, 'mode': 'article', 'idx': 3, 'page': 3, 'ended': False} / offset=117.66"
   },
   {
    "name": "3쪽 기사(STARS IN ACTION ②)도 같은 파일의 뒷부분",
    "ok": true,
-   "detail": "❚❚ STARS IN ACTION ② 봉사하는 별들 ② · 2:21"
+   "detail": "❚❚ STARS IN ACTION ② 봉사하는 별들 ② · 2:22"
   },
   {
    "name": "기사 음원이 끝나면 그 자리에서 멈춤",
@@ -950,7 +950,7 @@
   {
    "name": "전체 통음원 듣기 → 통음원 · 지금 쪽 위치에서 시작",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/total.mp3', 't': 206.172185, 'paused': False, 'dur': 1063.810612, 'mode': 'total', 'idx': None, 'page': 3, 'ended': False} / pageStart=205.08"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/total.mp3', 't': 205.098933, 'paused': False, 'dur': 1063.810612, 'mode': 'total', 'idx': None, 'page': 3, 'ended': False} / pageStart=204.01"
   },
   {
    "name": "플레이어 모드 표시가 '전체 통음원' 으로",
@@ -960,17 +960,17 @@
   {
    "name": "통음원 듣던 중 쪽을 넘기면 그 쪽 시작으로 이동",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/total.mp3', 't': 347.416524, 'paused': False, 'dur': 1063.810612, 'mode': 'total', 'idx': None, 'page': 4, 'ended': False} / pageStart=346.7"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/total.mp3', 't': 347.432463, 'paused': False, 'dur': 1063.810612, 'mode': 'total', 'idx': None, 'page': 4, 'ended': False} / pageStart=346.7"
   },
   {
    "name": "손으로 넘긴 뒤 쪽이 되돌아가지 않음(자동 넘김과 충돌 없음)",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/total.mp3', 't': 349.021101, 'paused': False, 'dur': 1063.810612, 'mode': 'total', 'idx': None, 'page': 4, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/total.mp3', 't': 349.038469, 'paused': False, 'dur': 1063.810612, 'mode': 'total', 'idx': None, 'page': 4, 'ended': False}"
   },
   {
    "name": "통음원 재생 중 다음 쪽 시작 → 화면 자동 넘김(5쪽)",
    "ok": true,
-   "detail": "page=5 t=422.2 start=420.62"
+   "detail": "page=5 t=422.3 start=420.62"
   },
   {
    "name": "자동 넘김 중에도 재생은 끊기지 않음",
@@ -985,17 +985,17 @@
   {
    "name": "11월 1챕터 4쪽: WORLD'S GREATEST PLACES ①",
    "ok": true,
-   "detail": "🔊 WORLD'S GREATEST PLACES ① 세계 최고의 장소들 ① · 1:38"
+   "detail": "🔊 WORLD'S GREATEST PLACES ① 세계 최고의 장소들 ① · 1:40"
   },
   {
    "name": "11월 1챕터 5쪽: 같은 파일의 뒷부분 ②",
    "ok": true,
-   "detail": "🔊 WORLD'S GREATEST PLACES ② 세계 최고의 장소들 ② · 1:24"
+   "detail": "🔊 WORLD'S GREATEST PLACES ② 세계 최고의 장소들 ② · 1:22"
   },
   {
    "name": "5쪽 기사는 p04.mp3 의 98초 지점부터 재생",
    "ok": true,
-   "detail": "t=99.4 offset=98.33"
+   "detail": "t=101.1 offset=100.05"
   },
   {
    "name": "기사별·통음원 파일이 모두 assets/audio 에 있음",
@@ -1020,7 +1020,7 @@
   {
    "name": "모바일: 기사 버튼 탭 → 그 기사 음원 재생",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p02-01.mp3', 't': 1.102367, 'paused': False, 'dur': 47.098776, 'mode': 'article', 'idx': 1, 'page': 2, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p02-01.mp3', 't': 1.149633, 'paused': False, 'dur': 47.098776, 'mode': 'article', 'idx': 1, 'page': 2, 'ended': False}"
   },
   {
    "name": "기사 음원 모바일 콘솔 오류 0건",
@@ -1330,7 +1330,7 @@
   {
    "name": "모바일: 위로 스와이프 → 'learning'으로 저장",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-2', 'word_id': 'author', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T12:07:19.901Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-2', 'word_id': 'author', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T12:14:12.000Z'}"
   },
   {
    "name": "모바일: 다시 손가락으로 내려 열기(아는 단어)",
@@ -1340,7 +1340,7 @@
   {
    "name": "모바일: 카드 하단 여백에서 위로 스와이프해도 덮임",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-2', 'word_id': 'author', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T12:07:19.901Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-2', 'word_id': 'author', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T12:14:12.000Z'}"
   },
   {
    "name": "모바일: 퀴즈 즉시 채점",

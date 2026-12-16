@@ -7,7 +7,7 @@
    35.01,
    203.9,
    323.87,
-   422.21,
+   423.92,
    506.3,
    655.11,
    820.56
@@ -74,9 +74,9 @@
     "titleKo": "세계 최고의 장소들 ①",
     "file": "2026-11-1/p04.mp3",
     "offset": 0.0,
-    "duration": 98.33,
+    "duration": 100.05,
     "start": 323.87,
-    "end": 422.21,
+    "end": 423.92,
     "partial": true
    },
    {
@@ -84,9 +84,9 @@
     "title": "WORLD'S GREATEST PLACES ②",
     "titleKo": "세계 최고의 장소들 ②",
     "file": "2026-11-1/p04.mp3",
-    "offset": 98.33,
-    "duration": 84.1,
-    "start": 422.21,
+    "offset": 100.05,
+    "duration": 82.39,
+    "start": 423.92,
     "end": 506.31,
     "partial": true
    },
@@ -290,7 +290,7 @@
   "pageStarts": [
    0.0,
    39.27,
-   205.08,
+   204.01,
    346.7,
    420.62,
    673.89,
@@ -326,9 +326,9 @@
     "titleKo": "봉사하는 별들 ①",
     "file": "2026-12-1/p02-02.mp3",
     "offset": 0.0,
-    "duration": 118.73,
+    "duration": 117.66,
     "start": 86.35,
-    "end": 205.08,
+    "end": 204.01,
     "partial": true
    },
    {
@@ -336,9 +336,9 @@
     "title": "STARS IN ACTION ②",
     "titleKo": "봉사하는 별들 ②",
     "file": "2026-12-1/p02-02.mp3",
-    "offset": 118.73,
-    "duration": 141.64,
-    "start": 205.08,
+    "offset": 117.66,
+    "duration": 142.7,
+    "start": 204.01,
     "end": 346.71,
     "partial": true
    },
