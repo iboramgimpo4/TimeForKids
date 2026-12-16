@@ -1,5 +1,5 @@
 {
- "pass": 23,
+ "pass": 30,
  "fail": 0,
  "results": [
   {
@@ -25,17 +25,52 @@
   {
    "name": "live 라이브: 음원 재생 시작",
    "ok": true,
-   "detail": "{'t': 0.674475, 'paused': False}"
+   "detail": "{'t': 0.663882, 'paused': False}"
   },
   {
-   "name": "live 라이브: 단어 학습 카드",
+   "name": "live 라이브: 단어장이 목록으로 열림(aquarium 첫 줄)",
+   "ok": true,
+   "detail": "133"
+  },
+  {
+   "name": "live 라이브: 모르는 단어 체크 → 학습 버튼 (1개)",
    "ok": true,
    "detail": ""
   },
   {
-   "name": "live 라이브: 단어 카드 뜻 공개",
+   "name": "live 라이브: 체크한 단어만 학습 · 카드 자동 발음(athlete)",
+   "ok": true,
+   "detail": "['athlete']"
+  },
+  {
+   "name": "live 라이브: 가림막이 덮인 채 시작",
    "ok": true,
    "detail": ""
+  },
+  {
+   "name": "live 라이브: 가림막을 끝까지 내리면 뜻 공개 + 아는 단어",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "live 라이브: 모르는 단어 0개 → 단어 퀴즈 버튼",
+   "ok": true,
+   "detail": "🎉 모르는 단어 0개! 🎯 단어 퀴즈 1문제 풀기"
+  },
+  {
+   "name": "live 라이브: 단어 퀴즈 1문항 · 체크한 단어(athlete)",
+   "ok": true,
+   "detail": "문제 1 / 1\n0개 맞힘"
+  },
+  {
+   "name": "live 라이브: 정답 선택 시 즉시 채점",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "live 라이브: 퀴즈 결과 1 / 1",
+   "ok": true,
+   "detail": "1 / 1"
   },
   {
    "name": "live 라이브: 퀴즈 즉시 채점",
@@ -65,22 +100,22 @@
   {
    "name": "live 라이브 단어장 2026-12-1: 133개 · 섹션 7개 · 첫 단어 aquarium",
    "ok": true,
-   "detail": "외운 단어 1 / 133 / opts=8 / '1 / 133\\naquarium\\nSTARS IN ACTI'"
+   "detail": "외운 단어 2 / 133 / opts=8 / '✓\\naquarium\\n수족관, 어항\\nSTARS IN AC'"
   },
   {
    "name": "live 라이브 단어장 2026-12-2: 244개 · 섹션 11개 · 첫 단어 author",
    "ok": true,
-   "detail": "외운 단어 0 / 244 / opts=12 / '1 / 244\\nauthor\\nMIDTERM ELECTIO'"
+   "detail": "외운 단어 0 / 244 / opts=12 / '✓\\nauthor\\n연구 결과를 작성한 사람, 작가\\nMID'"
   },
   {
    "name": "live 라이브 단어장 2026-11-1: 171개 · 섹션 8개 · 첫 단어 affect",
    "ok": true,
-   "detail": "외운 단어 0 / 171 / opts=9 / '1 / 171\\naffect\\nEL NIÑO · 2-3쪽\\n'"
+   "detail": "외운 단어 0 / 171 / opts=9 / '✓\\naffect\\n영향을 주다\\nEL NIÑO · 2-3쪽'"
   },
   {
    "name": "live 라이브 단어장 2026-11-2: 170개 · 섹션 11개 · 첫 단어 assume",
    "ok": true,
-   "detail": "외운 단어 0 / 170 / opts=12 / '1 / 170\\nassume\\nSMALL BUT FIERC'"
+   "detail": "외운 단어 0 / 170 / opts=12 / '✓\\nassume\\n확인하지 않고 그렇다고 생각하다, 가정'"
   },
   {
    "name": "live 라이브 데스크톱 콘솔 오류 0건",
