@@ -25,7 +25,7 @@
   {
    "name": "live 라이브: 음원 재생 시작",
    "ok": true,
-   "detail": "{'t': 0.821988, 'paused': False, 'rate': 1}"
+   "detail": "{'t': 0.749378, 'paused': False, 'rate': 1}"
   },
   {
    "name": "live 라이브: 배속 1.0× 고정 · 배속 버튼 없음",
@@ -135,7 +135,7 @@
   {
    "name": "live 라이브: 11월호 기사 버튼 → 기사 음원 재생",
    "ok": true,
-   "detail": "{'src': 'https://iboramgimpo4.github.io/TimeForKids/assets/audio/2026-11-1/p01-cover.mp3', 't': 1.431504, 'paused': False, 'dur': 35.004082, 'mode': 'article', 'idx': 0, 'page': 1, 'ended': False}"
+   "detail": "{'src': 'https://iboramgimpo4.github.io/TimeForKids/assets/audio/2026-11-1/p01-cover.mp3', 't': 1.314145, 'paused': False, 'dur': 35.004082, 'mode': 'article', 'idx': 0, 'page': 1, 'ended': False}"
   },
   {
    "name": "live 라이브 단어장 2026-12-1: 133개 · 섹션 7개 · 첫 단어 aquarium",
