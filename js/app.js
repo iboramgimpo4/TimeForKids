@@ -840,6 +840,8 @@
     var powerN = words.filter(wordIsPower).length;
     var list = filteredVocab();
     var poolN = quizPoolWords().length;
+    /* 단어 퀴즈는 기사의 모르는 단어를 모두 내려야 나온다(섹션 필터 밖 단어 포함) */
+    var quizOk = !learning && !learningVocabAll().length;
 
     var secCounts = {};
     allWords.forEach(function (w) { secCounts[w.section] = (secCounts[w.section] || 0) + 1; });
@@ -852,7 +854,7 @@
       '<div class="vocab-study-bar">' +
         '<button type="button" class="btn primary vocab-cta" id="vocabStartStudy"' + (learning ? '' : ' disabled') + '>' +
           '📖 모르는 단어 학습하기 <span class="cta-n">(' + learning + '개)</span></button>' +
-        (!learning && poolN
+        (quizOk && poolN
           ? '<button type="button" class="btn vocab-cta-2nd" id="vocabQuizStart">🎯 단어 퀴즈 ' + quizTotal() + '문제 풀기</button>'
           : '') +
         '<span class="vocab-progress"><b>외운 단어 ' + known + '</b> / ' + words.length + '</span>' +
@@ -871,7 +873,7 @@
       '<div class="vocab-study-bar vocab-study-bar-bottom" id="vocabBottomBar">' +
         '<button type="button" class="btn primary vocab-cta" id="vocabStartStudyBottom"' + (learning ? '' : ' disabled') + '>' +
           '📖 모르는 단어 학습하기 <span class="cta-n">(' + learning + '개)</span></button>' +
-        (!learning && poolN
+        (quizOk && poolN
           ? '<button type="button" class="btn vocab-cta-2nd" id="vocabQuizStartBottom">🎯 단어 퀴즈 ' + quizTotal() + '문제 풀기</button>'
           : '') +
         (learning

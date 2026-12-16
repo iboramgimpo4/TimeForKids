@@ -1127,6 +1127,12 @@ def test_vocab_swipe(browser, base, tag=""):
     shot(page, f"{tag}12e_vocab_quiz_hidden_again_desktop.png")
 
     # 다시 끝까지 내리면 퀴즈가 다시 나온다
+    # 목록 화면에서도 남은 모르는 단어가 있으면 퀴즈 버튼이 없다
+    page.click("#vocabBack"); page.wait_for_selector("#vocabBody .word-row"); page.wait_for_timeout(400)
+    check(tag + "목록 화면에서도 남은 단어(1개)가 있으면 퀴즈 버튼 없음", page.locator("#vocabQuizStart").count() == 0 and page.locator("#vocabQuizStartBottom").count() == 0 and page.locator("#vocabStartStudy").is_enabled(), page.locator(".vocab-study-bar").first.inner_text().replace("\n", " ")[:70])
+    page.click("#vocabStartStudy"); page.wait_for_selector("#flashcard"); page.wait_for_timeout(400)
+    check(tag + "다시 학습 → 남은 1개만 카드로", state()["top"] == "1 / 1" and state()["cover"] == "false" and not page.locator("#vocabDoneCallout").is_visible(), state()["top"])
+
     lower_cover()
     st = state()
     check(tag + "다시 끝까지 내리면 퀴즈 버튼이 다시 나옴", st["cover"] == "true" and page.locator("#vocabDoneCallout").is_visible() and page.locator("#vocabQuizStart").is_visible(), page.locator("#vocabDoneCallout").inner_text().replace("\n", " ")[:60])
