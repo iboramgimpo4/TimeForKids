@@ -1,5 +1,5 @@
 {
- "pass": 36,
+ "pass": 38,
  "fail": 0,
  "results": [
   {
@@ -25,7 +25,7 @@
   {
    "name": "live 라이브: 음원 재생 시작",
    "ok": true,
-   "detail": "{'t': 0.816448, 'paused': False, 'rate': 1}"
+   "detail": "{'t': 0.744109, 'paused': False, 'rate': 1}"
   },
   {
    "name": "live 라이브: 배속 1.0× 고정 · 배속 버튼 없음",
@@ -56,6 +56,16 @@
    "name": "live 라이브: 체크한 단어만 학습 · 카드 자동 발음(athlete)",
    "ok": true,
    "detail": "['athlete']"
+  },
+  {
+   "name": "live 라이브: 단어 아래 본문 예문 + 강조",
+   "ok": true,
+   "detail": "\"I love seeing the smiles on the girls' faces, and I really "
+  },
+  {
+   "name": "live 라이브: 예문 탭 → 문장 읽기",
+   "ok": true,
+   "detail": "\"I love seeing the smiles on the girls' faces, and I really enjoy helping other athletes get what they need to thrive,\" Alani says."
   },
   {
    "name": "live 라이브: 가림막이 덮인 채 시작",
@@ -115,17 +125,17 @@
   {
    "name": "live 라이브 단어장 2026-12-1: 133개 · 섹션 7개 · 첫 단어 aquarium",
    "ok": true,
-   "detail": "외운 단어 2 / 133 / opts=8 / '✓\\naquarium\\n수족관, 어항\\nSTARS IN AC'"
+   "detail": "외운 단어 2 / 133 / opts=8 / '✓\\naquarium\\n수족관, 어항\\nI founded I'"
   },
   {
    "name": "live 라이브 단어장 2026-12-2: 244개 · 섹션 11개 · 첫 단어 author",
    "ok": true,
-   "detail": "외운 단어 0 / 244 / opts=12 / '✓\\nauthor\\n연구 결과를 작성한 사람, 작가\\nMID'"
+   "detail": "외운 단어 0 / 244 / opts=12 / '✓\\nauthor\\n연구 결과를 작성한 사람, 작가\\n\"It'"
   },
   {
    "name": "live 라이브 단어장 2026-11-1: 171개 · 섹션 8개 · 첫 단어 affect",
    "ok": true,
-   "detail": "외운 단어 0 / 171 / opts=9 / '✓\\naffect\\n영향을 주다\\nEL NIÑO · 2-3쪽'"
+   "detail": "외운 단어 0 / 171 / opts=9 / '✓\\naffect\\n영향을 주다\\nBut it affects'"
   },
   {
    "name": "live 라이브 단어장 2026-11-2: 170개 · 섹션 11개 · 첫 단어 assume",
