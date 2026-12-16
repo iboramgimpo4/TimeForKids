@@ -1,5 +1,5 @@
 {
- "pass": 46,
+ "pass": 49,
  "fail": 0,
  "results": [
   {
@@ -25,7 +25,7 @@
   {
    "name": "live 라이브: 상단 ▶ → 1쪽 첫 기사(p01-cover.mp3) 재생 시작",
    "ok": true,
-   "detail": "{'src': 'https://iboramgimpo4.github.io/TimeForKids/assets/audio/2026-12-1/p01-cover.mp3', 't': 0.977035, 'paused': False, 'rate': 1, 'mode': 'chain'}"
+   "detail": "{'src': 'https://iboramgimpo4.github.io/TimeForKids/assets/audio/2026-12-1/p01-cover.mp3', 't': 0.872506, 'paused': False, 'rate': 1, 'mode': 'chain'}"
   },
   {
    "name": "live 라이브: 배속 1.0× 고정 · 배속 버튼 없음",
@@ -128,6 +128,16 @@
    "detail": ""
   },
   {
+   "name": "live 라이브: 요약할 기사 한 편(5쪽 PACKED WITH CARE) · 핵심 단어 6개",
+   "ok": true,
+   "detail": "요약할 기사 · 5쪽 PACKED WITH CARE"
+  },
+  {
+   "name": "live 라이브: 요약 탭 문법 검사 버튼",
+   "ok": true,
+   "detail": ""
+  },
+  {
    "name": "live 라이브: 요약 가이드",
    "ok": true,
    "detail": ""
@@ -150,7 +160,7 @@
   {
    "name": "live 라이브: 11월호 기사 버튼 → 기사 음원 재생",
    "ok": true,
-   "detail": "{'src': 'https://iboramgimpo4.github.io/TimeForKids/assets/audio/2026-11-1/p01-cover.mp3', 't': 1.382187, 'paused': False, 'dur': 35.004082, 'mode': 'article', 'idx': 0, 'page': 1, 'ended': False}"
+   "detail": "{'src': 'https://iboramgimpo4.github.io/TimeForKids/assets/audio/2026-11-1/p01-cover.mp3', 't': 1.28929, 'paused': False, 'dur': 35.004082, 'mode': 'article', 'idx': 0, 'page': 1, 'ended': False}"
   },
   {
    "name": "live 라이브 단어장 2026-12-1: 133개 · 섹션 7개 · 첫 단어 aquarium",
@@ -211,6 +221,11 @@
    "name": "live 라이브 로그인 화면 콘솔 오류 0건",
    "ok": true,
    "detail": ""
+  },
+  {
+   "name": "live 라이브 모바일 관리자: 새 제출 글 모아보기 1건 · 화면 폭 안",
+   "ok": true,
+   "detail": "{'hidden': False, 'count': '1건', 'items': 1, 'right': 361, 'vw': 390}"
   },
   {
    "name": "live 라이브 모바일 미리보기: 배지 한 줄 · '관리자 화면' 버튼 · 제목 한 줄 · 넘침 없음",
