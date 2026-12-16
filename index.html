@@ -108,6 +108,15 @@
         </nav>
         <p id="adminMsg" class="admin-msg"></p>
 
+        <div id="adminNewWritings" class="card new-writings" hidden>
+          <div class="card-head">
+            <h3>📝 새 제출 글 모아보기 <span id="newWritingsCount" class="count-pill">0건</span></h3>
+            <span class="muted small">아직 첨삭하지 않은 글을 누르면 바로 첨삭 화면으로 가요.</span>
+          </div>
+          <div id="newWritingsList" class="nw-list"></div>
+          <p id="newWritingsEmpty" class="empty" hidden>모든 제출 글 첨삭을 완료했어요!</p>
+        </div>
+
         <div id="admin-students" class="admin-panel">
           <div class="card">
             <h3>새 학생 계정 만들기</h3>

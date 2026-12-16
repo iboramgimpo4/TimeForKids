@@ -117,7 +117,10 @@
     audioSrcAbs: null, audioMode: null, artIdx: null, autoTurn: true, artEnded: false, showAllArticles: false,
     vocabMode: 'list', vocabFilter: 'all', vocabSection: 'all', vocabIndex: 0, vocabFlipped: false,
     vocabSpeakNext: false, vocabStudyDone: 0, vocabQueue: [], vocabFocus: [], vocabQuiz: null,
-    lt: { loading: false, error: '', matches: null, checkedText: '' },
+    lt: {                   // 탭별 문법 검사 상태(내용 요약 · 자기 글쓰기)
+      summary: { loading: false, error: '', matches: null, checkedText: '' },
+      writing: { loading: false, error: '', matches: null, checkedText: '' }
+    },
     admin: { students: [], attempts: [], summaries: [], writings: [], vocab: [], sort: 'recent', loaded: false },
     adminTab: 'students',
     serverTablesOk: true,
@@ -730,7 +733,10 @@
       State.vocabFocus = [];
       State.vocabQuiz = null;
       State.vocabSection = 'all';
-      State.lt = { loading: false, error: '', matches: null, checkedText: '' };
+      State.lt = {
+        summary: { loading: false, error: '', matches: null, checkedText: '' },
+        writing: { loading: false, error: '', matches: null, checkedText: '' }
+      };
     }
     State.tab = tab || 'read';
     closeDrawer();
@@ -2101,7 +2107,32 @@
     $('#quizGoRead').addEventListener('click', function () { switchTab('read'); });
   }
 
-  /* ── 📝 내용 요약 ───────────────────────────────────── */
+  /* ── 📝 내용 요약 — 챕터마다 기사 한 편만 요약한다 ────────── */
+  /* 핵심 단어가 글에 들어갔는지 확인(복수형 -s / -es 까지 같은 말로 본다) */
+  function keyWordUsed(text, kw) {
+    var hay = String(text || '').toLowerCase();
+    var k = String(kw || '').toLowerCase();
+    if (!k) return false;
+    if (hay.indexOf(k) >= 0) return true;
+    return hay.indexOf(k + 's') >= 0 || hay.indexOf(k + 'es') >= 0;
+  }
+
+  function paintSummaryKeywords(text) {
+    var box = $('#summaryKeyWords');
+    if (!box) return;
+    var chips = $$('.kw', box), used = 0;
+    chips.forEach(function (c) {
+      var on = keyWordUsed(text, c.getAttribute('data-kw'));
+      c.classList.toggle('used', on);
+      if (on) used++;
+    });
+    var use = $('#kwUsage');
+    if (use) {
+      use.textContent = '핵심 단어 ' + used + ' / ' + chips.length + ' 사용';
+      use.className = 'ab-kw-use' + (chips.length && used === chips.length ? ' all' : '');
+    }
+  }
+
   function renderSummary() {
     var panel = $('#tab-summary');
     if (!panel) return;
@@ -2111,17 +2142,28 @@
     var saved = my.summary;
     var draft = State.drafts.summary[State.currentId];
     var text = draft != null ? draft : (saved && saved.content ? saved.content : '');
-    var minWords = guide.minWords || 60;
+    var minWords = guide.minWords || 50;
     var wc = countWords(text);
     var submitted = !!(saved && String(saved.content || '').trim());
+    var artLabel = (guide.articlePage ? guide.articlePage + '쪽 ' : '') + (guide.articleTitle || guide.title || '');
 
     var html =
       '<div class="stack-narrow">' +
+        '<div class="article-brief">' +
+          '<div class="ab-kicker">요약할 기사 · <b>' + esc(artLabel) + '</b></div>' +
+          (guide.articleTitleKo ? '<h3 class="ab-title">' + esc(guide.articleTitleKo) + '</h3>' : '') +
+          (guide.oneLine ? '<p class="ab-oneline">' + esc(guide.oneLine) + '</p>' : '') +
+          '<div class="ab-kw">' +
+            '<span class="ab-kw-label">꼭 넣어야 할 핵심 단어</span>' +
+            '<div class="keywords" id="summaryKeyWords">' +
+              (guide.keyWords || []).map(function (k) { return '<span class="kw" data-kw="' + esc(k) + '">' + esc(k) + '</span>'; }).join('') +
+            '</div>' +
+            '<span class="ab-kw-use" id="kwUsage"></span>' +
+          '</div>' +
+        '</div>' +
         '<div class="guide-box">' +
-          '<h3>📝 ' + esc(guide.title) + '</h3>' +
-          '<p class="muted" style="margin:0;font-size:14px">' + esc(guide.oneLine || '') + '</p>' +
+          '<h3>📝 이렇게 써 보세요</h3>' +
           '<ol>' + (guide.guide || []).map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ol>' +
-          '<div class="keywords">' + (guide.keyWords || []).map(function (k) { return '<span>' + esc(k) + '</span>'; }).join('') + '</div>' +
         '</div>' +
         '<div class="card">' +
           '<h3>내 요약 쓰기</h3>' +
@@ -2129,10 +2171,12 @@
           '<div class="area-foot">' +
             '<span class="word-count ' + (wc >= minWords ? 'ok' : 'short') + '" id="summaryCount">' + wc + ' words · ' + (wc >= minWords ? '충분해요!' : minWords + '단어 이상 써 보세요') + '</span>' +
             '<div class="btn-row">' +
+              '<button type="button" class="btn" id="ltCheckBtnSummary">🔍 문법·철자 검사</button>' +
               (submitted ? '<span class="saved-note">✓ 제출됨 · ' + fmtWhen(saved.updated_at || saved.created_at) + '</span>' : '') +
               '<button type="button" class="btn primary" id="summarySaveBtn">' + (submitted ? '수정 저장' : '요약 제출하기') + '</button>' +
             '</div>' +
           '</div>' +
+          '<div id="ltPanel-summary"></div>' +
         '</div>' +
         (submitted
           ? '<div class="model-box">' +
@@ -2143,6 +2187,7 @@
           : '<div class="model-locked">🔒 요약을 제출하면 <b>모범 요약</b>을 보며 내 글과 비교할 수 있어요.</div>') +
       '</div>';
     panel.innerHTML = html;
+    paintSummaryKeywords(text);
 
     var ta = $('#summaryArea');
     ta.addEventListener('input', function () {
@@ -2151,12 +2196,17 @@
       var c = $('#summaryCount');
       c.textContent = n + ' words · ' + (n >= minWords ? '충분해요!' : minWords + '단어 이상 써 보세요');
       c.className = 'word-count ' + (n >= minWords ? 'ok' : 'short');
+      paintSummaryKeywords(ta.value);
+      var st = State.lt.summary;
+      if (st && (st.matches || st.error)) { State.lt.summary = ltBlank(); renderLT('summary'); }
     });
+    $('#ltCheckBtnSummary').addEventListener('click', function () { runLanguageCheck('summary'); });
     $('#summarySaveBtn').addEventListener('click', function () {
       var val = ta.value.trim();
       if (val.length < 10) { toast('요약을 먼저 써 주세요.', ''); ta.focus(); return; }
       saveSummary(val, this);
     });
+    renderLT('summary');
   }
 
   function saveSummary(val, btn) {
@@ -2230,7 +2280,7 @@
             '</div>' +
           '</div>' +
           (submitted ? '<p class="saved-note" style="margin-top:8px">✓ 제출됨 · ' + fmtWhen(saved.updated_at || saved.created_at) + '</p>' : '') +
-          '<div id="ltPanel"></div>' +
+          '<div id="ltPanel-writing"></div>' +
         '</div>' +
         (hasFeedback
           ? '<div class="feedback-box">' +
@@ -2249,7 +2299,7 @@
       var c = $('#writingCount');
       c.textContent = n + ' words · ' + (n >= minWords ? '충분해요!' : minWords + '단어 이상 써 보세요');
       c.className = 'word-count ' + (n >= minWords ? 'ok' : 'short');
-      if (State.lt.matches || State.lt.error) { State.lt = { loading: false, error: '', matches: null, checkedText: '' }; renderLT(); }
+      if (State.lt.writing.matches || State.lt.writing.error) { State.lt.writing = ltBlank(); renderLT('writing'); }
     });
     $$('[data-starter]', panel).forEach(function (b) {
       b.addEventListener('click', function () {
@@ -2260,13 +2310,13 @@
         ta.focus();
       });
     });
-    $('#ltCheckBtn').addEventListener('click', runLanguageCheck);
+    $('#ltCheckBtn').addEventListener('click', function () { runLanguageCheck('writing'); });
     $('#writingSaveBtn').addEventListener('click', function () {
       var val = ta.value.trim();
       if (val.length < 10) { toast('글을 먼저 써 주세요.', ''); ta.focus(); return; }
       saveWriting(val, this);
     });
-    renderLT();
+    renderLT('writing');
   }
 
   function saveWriting(val, btn) {
@@ -2307,16 +2357,26 @@
     }).catch(function () { doLocal('서버에 저장하지 못해 이 기기에 저장했어요.'); });
   }
 
-  /* ── 문법·철자 검사 (LanguageTool) ───────────────────── */
+  /* ── 문법·철자 검사 (LanguageTool) — 내용 요약 · 자기 글쓰기 공용 ──
+     탭마다 검사 상태를 따로 둔다(State.lt.summary / State.lt.writing).
+     결과 패널도 #ltPanel-summary · #ltPanel-writing 으로 나뉘어 서로 겹치지 않는다. */
   var LT_URL = 'https://api.languagetool.org/v2/check';
 
-  function runLanguageCheck() {
-    var ta = $('#writingArea');
+  function ltBlank() { return { loading: false, error: '', matches: null, checkedText: '' }; }
+  function ltOf(ctx) {
+    if (!State.lt[ctx]) State.lt[ctx] = ltBlank();
+    return State.lt[ctx];
+  }
+  function ltArea(ctx) { return $(ctx === 'summary' ? '#summaryArea' : '#writingArea'); }
+
+  function runLanguageCheck(ctx) {
+    ctx = ctx === 'summary' ? 'summary' : 'writing';
+    var ta = ltArea(ctx);
     if (!ta) return;
     var text = ta.value;
     if (!text.trim()) { toast('검사할 글을 먼저 써 주세요.', ''); ta.focus(); return; }
-    State.lt = { loading: true, error: '', matches: null, checkedText: text };
-    renderLT();
+    State.lt[ctx] = { loading: true, error: '', matches: null, checkedText: text };
+    renderLT(ctx);
     var body = new URLSearchParams();
     body.append('text', text);
     body.append('language', 'en-US');
@@ -2328,19 +2388,20 @@
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return res.json();
     }).then(function (data) {
-      State.lt = { loading: false, error: '', matches: data.matches || [], checkedText: text };
-      renderLT();
+      State.lt[ctx] = { loading: false, error: '', matches: data.matches || [], checkedText: text };
+      renderLT(ctx);
     }).catch(function (err) {
       console.info('[tfk] LanguageTool 오류:', err && err.message);
-      State.lt = { loading: false, error: '검사 서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.', matches: null, checkedText: '' };
-      renderLT();
+      State.lt[ctx] = { loading: false, error: '검사 서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.', matches: null, checkedText: '' };
+      renderLT(ctx);
     });
   }
 
-  function renderLT() {
-    var box = $('#ltPanel');
+  function renderLT(ctx) {
+    ctx = ctx === 'summary' ? 'summary' : 'writing';
+    var box = $('#ltPanel-' + ctx);
     if (!box) return;
-    var lt = State.lt;
+    var lt = ltOf(ctx);
     if (lt.loading) {
       box.innerHTML = '<div class="lt-panel"><div class="lt-head"><h3>🔍 문법·철자 검사</h3><span class="lt-summary">검사 중…</span></div><p class="muted small" style="margin:0">LanguageTool이 글을 살펴보고 있어요.</p></div>';
       return;
@@ -2352,12 +2413,13 @@
     if (!lt.matches) { box.innerHTML = ''; return; }
     var text = lt.checkedText;
     var matches = lt.matches;
-    var ta = $('#writingArea');
+    var ta = ltArea(ctx);
     var currentText = ta ? ta.value : text;
     var stale = currentText !== text;
+    var where = ctx === 'summary' ? '내용 요약' : '자기 글쓰기';
 
     if (!matches.length) {
-      box.innerHTML = '<div class="lt-panel"><div class="lt-head"><h3>🔍 문법·철자 검사</h3><span class="lt-summary">LanguageTool · en-US</span></div><p class="lt-ok">🎉 문법·철자 오류를 찾지 못했어요!</p></div>';
+      box.innerHTML = '<div class="lt-panel"><div class="lt-head"><h3>🔍 문법·철자 검사</h3><span class="lt-summary">LanguageTool · en-US · ' + esc(where) + '</span></div><p class="lt-ok">🎉 문법·철자 오류를 찾지 못했어요!</p></div>';
       return;
     }
     var items = matches.map(function (m, i) {
@@ -2366,14 +2428,14 @@
       var before = text.slice(start, m.offset);
       var bad = text.slice(m.offset, m.offset + m.length);
       var after = text.slice(m.offset + m.length, end);
-      var ctx = (start > 0 ? '…' : '') + esc(before) + '<mark>' + esc(bad || '') + '</mark>' + esc(after) + (end < text.length ? '…' : '');
+      var ctxHtml = (start > 0 ? '…' : '') + esc(before) + '<mark>' + esc(bad || '') + '</mark>' + esc(after) + (end < text.length ? '…' : '');
       var sugs = (m.replacements || []).slice(0, 5);
       var sugHtml = sugs.length
         ? sugs.map(function (r, ri) { return '<button type="button" data-mi="' + i + '" data-ri="' + ri + '">' + esc(r.value) + '</button>'; }).join('')
         : '<button type="button" class="none" disabled>제안 없음</button>';
       var ruleName = m.rule && m.rule.description ? ' · ' + m.rule.description : '';
       return '<div class="lt-item">' +
-        '<div class="lt-context">' + ctx + '</div>' +
+        '<div class="lt-context">' + ctxHtml + '</div>' +
         '<div class="lt-msg">' + esc(m.message) + '<small>' + esc(ruleName) + '</small></div>' +
         '<div class="lt-sugs">' + sugHtml + '</div>' +
       '</div>';
@@ -2402,10 +2464,12 @@
     box.onclick = function (e) {
       var b = e.target.closest('button[data-mi]');
       if (!b) return;
-      var m = State.lt.matches[Number(b.getAttribute('data-mi'))];
-      var rep = m.replacements[Number(b.getAttribute('data-ri'))];
-      if (!m || !rep || !ta) return;
-      if (ta.value !== State.lt.checkedText) {
+      var st = State.lt[ctx];
+      var m = st.matches[Number(b.getAttribute('data-mi'))];
+      if (!m) return;
+      var rep = (m.replacements || [])[Number(b.getAttribute('data-ri'))];
+      if (!rep || !ta) return;
+      if (ta.value !== st.checkedText) {
         toast('글이 바뀌었어요. 검사를 다시 눌러 주세요.', '');
         return;
       }
@@ -2413,7 +2477,7 @@
       ta.value = v.slice(0, m.offset) + rep.value + v.slice(m.offset + m.length);
       ta.dispatchEvent(new Event('input'));
       ta.focus();
-      runLanguageCheck();
+      runLanguageCheck(ctx);
     };
   }
 
@@ -2485,6 +2549,7 @@
       State.admin.vocab = (res[4] && !res[4].error && res[4].data) || [];
       State.admin.loaded = true;
       renderAdminRows();
+      renderAdminNewWritings();
       renderVisList();
       fillSubmissionSelects();
       if (State.adminTab === 'submissions') renderSubmissions();
@@ -2540,6 +2605,68 @@
         '<td class="row-actions">' + action + '</td>' +
       '</tr>';
     }).join('');
+  }
+
+  /* ── 📝 새 제출 글 모아보기 (첨삭이 달리지 않은 자기 글쓰기) ──────── */
+  function pendingWritings() {
+    return (State.admin.writings || []).filter(function (w) {
+      if (!String(w.content || '').trim()) return false;
+      return !w.teacher_comment && !w.teacher_corrected && !w.commented_at;
+    }).sort(function (a, b) {
+      return String(b.updated_at || b.created_at || '').localeCompare(String(a.updated_at || a.created_at || ''));
+    });
+  }
+
+  function adminStudentName(uid) {
+    for (var i = 0; i < State.admin.students.length; i++) {
+      var p = State.admin.students[i];
+      if (p.id === uid) return p.display_name || p.name || p.username || '학생';
+    }
+    return '학생';
+  }
+
+  function renderAdminNewWritings() {
+    var card = $('#adminNewWritings');
+    if (!card) return;
+    if (!State.admin.loaded || !State.serverTablesOk) { card.hidden = true; return; }
+    card.hidden = false;
+    var list = pendingWritings();
+    if ($('#newWritingsCount')) $('#newWritingsCount').textContent = list.length + '건';
+    if ($('#newWritingsEmpty')) $('#newWritingsEmpty').hidden = list.length > 0;
+    var box = $('#newWritingsList');
+    if (!box) return;
+    if (!list.length) { box.innerHTML = ''; return; }
+    box.innerHTML = list.map(function (w) {
+      var issue = issueById(w.issue_id);
+      var issueTxt = issue ? (issue.month + '월 ' + issue.label + ' · ' + issue.title) : (w.issue_id || '');
+      var preview = String(w.content || '').replace(/\s+/g, ' ').trim();
+      if (preview.length > 120) preview = preview.slice(0, 120) + '…';
+      return '<button type="button" class="nw-item" data-uid="' + esc(w.user_id) + '" data-issue="' + esc(w.issue_id) + '">' +
+        '<span class="nw-top">' +
+          '<b class="nw-name">' + esc(w.learner || adminStudentName(w.user_id)) + '</b>' +
+          '<span class="nw-issue">' + esc(issueTxt) + '</span>' +
+          '<span class="nw-when">' + esc(fmtWhen(w.updated_at || w.created_at)) + ' 제출</span>' +
+        '</span>' +
+        '<span class="nw-preview">' + esc(preview) + '</span>' +
+      '</button>';
+    }).join('');
+  }
+
+  /* 모아보기에서 한 건을 누르면 그 학생 · 그 호수의 첨삭 화면으로 바로 간다 */
+  function openSubmission(uid, issueId) {
+    if (!uid) return;
+    fillSubmissionSelects();
+    if ($('#subStudent')) $('#subStudent').value = uid;
+    if ($('#subIssue') && issueId) $('#subIssue').value = issueId;
+    switchAdminTab('submissions');
+    var block = $('#subWritingBlock');
+    if (block) {
+      block.classList.add('flash');
+      try { block.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { block.scrollIntoView(); }
+      setTimeout(function () { block.classList.remove('flash'); }, 1800);
+    }
+    var cc = $('#tcComment');
+    if (cc) { try { cc.focus({ preventScroll: true }); } catch (e) { cc.focus(); } }
   }
 
   /* ── 학생 탈퇴 / 재가입 ─────────────────────────────── */
@@ -2740,7 +2867,7 @@
         (issue ? '<span class="muted small">' + esc(issue.title) + '</span>' : '') + '</div>' +
         '<div class="sub-block"><h3>❓ 퀴즈 기록 <span class="stat-pill">' + attempts.length + '회</span></h3>' + attemptsHtml + '</div>' +
         '<div class="sub-block"><h3>📝 내용 요약</h3>' + summaryHtml + '</div>' +
-        '<div class="sub-block"><h3>✍️ 자기 글쓰기 <span class="stat-pill">' + (writing ? '제출됨' : '미제출') + '</span></h3>' + writingHtml + '</div>' +
+        '<div class="sub-block" id="subWritingBlock"><h3>✍️ 자기 글쓰기 <span class="stat-pill">' + (writing ? '제출됨' : '미제출') + '</span></h3>' + writingHtml + '</div>' +
         '<div class="sub-block"><h3>📖 단어 학습</h3>' + vocabHtml + '</div>' +
       '</div>';
 
@@ -2783,6 +2910,7 @@
       }
       adminMsg('첨삭을 저장했어요. 학생이 글쓰기 화면에서 볼 수 있어요.', 'ok');
       renderAdminRows();
+      renderAdminNewWritings();
       renderSubmissions();
     }).catch(function () {
       btn.disabled = false; btn.textContent = '첨삭 저장';
@@ -2857,6 +2985,11 @@
     });
     if ($('#subStudent')) $('#subStudent').addEventListener('change', renderSubmissions);
     if ($('#subIssue')) $('#subIssue').addEventListener('change', renderSubmissions);
+    if ($('#newWritingsList')) $('#newWritingsList').addEventListener('click', function (e) {
+      var b = e.target.closest('.nw-item');
+      if (!b) return;
+      openSubmission(b.getAttribute('data-uid'), b.getAttribute('data-issue'));
+    });
 
     document.addEventListener('keydown', function (e) {
       if (!ME || !$('#adminView').hidden) return;

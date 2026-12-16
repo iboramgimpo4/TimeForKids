@@ -1,20 +1,24 @@
 {
  "title": "Hit the Road: Route 66 Turns 100 (Vol. 17, No. 4)",
- "oneLine": "이번 호는 100주년을 맞은 66번 국도와 냄새로 병을 찾는 영웅 쥐, 포켓몬 30주년 이야기를 전합니다.",
+ "articleTitle": "MILES OF HISTORY",
+ "articleTitleKo": "100살이 된 66번 국도",
+ "articlePage": 5,
+ "oneLine": "1926년에 문을 연 66번 국도가 100주년을 맞아 미국 곳곳에서 축제와 퍼레이드로 축하받고 있어요.",
  "guide": [
-  "1단락 — Route 66이 어떤 길인지(어디에서 어디까지, 얼마나 긴지) 소개해 보세요.",
-  "2단락 — Route 66이 미국을 어떻게 하나로 이었는지, 오늘날 사람들이 어떻게 이 길을 기념하는지 설명해 보세요.",
-  "3단락 — HeroRats가 어떤 훈련을 받고, 어떤 점에서 사람보다 뛰어난지 비교해 보세요.",
-  "마무리 — 이번 호에 소개된 다른 주제(티카요, 포켓몬, Game of Pets) 중 하나를 골라 한두 문장으로 소개해 보세요."
+  "1단락 — 66번 국도가 어디에서 어디까지 이어지는지, 길이가 얼마인지 소개해 보세요.",
+  "2단락 — 66번 국도가 생겼을 때 미국의 도로 사정은 어땠고, 이 길이 무엇을 이어 주었는지 설명해 보세요.",
+  "3단락 — 스프링필드와 털사가 100주년을 어떻게 축하했는지 예를 들어 써 보세요.",
+  "마무리 — 'This road is everybody's road.'라는 말이 무슨 뜻인지 내 말로 한 문장 써 보세요."
  ],
  "keyWords": [
   "Route 66",
   "centennial",
-  "HeroRats",
-  "tuberculosis",
-  "Pokémon"
+  "Chicago",
+  "Santa Monica",
+  "classic car parade",
+  "interstate highway"
  ],
  "minWords": 60,
- "model": "This issue celebrates the 100th anniversary of Route 66, the 2,400-mile highway from Chicago to Santa Monica, and describes how communities are marking its centennial. It also introduces HeroRats trained by APOPO to sniff out tuberculosis, reports the discovery of a new wild cat species called the ticaylo in the Andes, and previews the 2026 Youth Olympic Games in Senegal. Pokémon turns 30, and a reporter visits its World Championships in San Francisco. Finally, an interview with author Aaron Blabey explores his new book, Game of Pets, and the environmental message behind its humor.",
- "modelKo": "이번 호는 시카고에서 산타모니카까지 이어지는 2,400마일 도로, 66번 국도의 100주년을 기념하며 각 지역 사회가 어떻게 이를 축하하는지 소개합니다. APOPO가 결핵 냄새를 맡도록 훈련시킨 히어로 랫, 안데스산맥에서 발견된 새로운 야생 고양이 종 티카요, 세네갈에서 열리는 2026 청소년 올림픽 미리보기도 다룹니다. 포켓몬은 30주년을 맞았고, 기자는 샌프란시스코 세계 대회를 다녀옵니다. 마지막으로 작가 에런 블레이비와의 인터뷰에서 새 책 Game of Pets와 그 유머 뒤에 숨은 환경 메시지를 살펴봅니다."
+ "model": "This article is about Route 66, one of the most famous roads in the United States, which turns 100 this year. The 2,400-mile highway runs from Chicago, Illinois, to Santa Monica, California, and was established in 1926. When Route 66 was created, most American roads were made of dirt and many were not connected, so driving long distances was hard. Route 66 connected a lot of them, and by 1938 all of it was paved. In the 1950s, families used it for sightseeing and stopped at gas stations, shops, and motels. Today it is a historic road and is no longer part of the numbered interstate highway system, but visitors can still drive on much of it. Communities are celebrating its centennial: Springfield, Missouri held the national kickoff celebration, and Tulsa, Oklahoma hosted the largest classic car parade in history with more than 3,500 drivers.",
+ "modelKo": "이 기사는 미국에서 가장 유명한 도로 가운데 하나인 66번 국도가 올해 100살이 된 이야기입니다. 2,400마일에 이르는 이 도로는 일리노이주 시카고에서 캘리포니아주 산타모니카까지 이어지며 1926년에 만들어졌습니다. 66번 국도가 생겼을 때 미국의 도로는 대부분 흙길이었고 서로 이어지지 않아 먼 거리를 운전하기 어려웠습니다. 66번 국도는 그 길들을 이어 주었고 1938년에는 전 구간이 포장되었습니다. 1950년대에는 가족들이 이 길로 여행을 다니며 주유소, 가게, 모텔에 들렀습니다. 오늘날 66번 국도는 역사적인 도로가 되어 번호가 붙은 주간고속도로 체계에서는 빠졌지만, 많은 구간을 여전히 운전할 수 있습니다. 각 지역은 100주년을 축하하고 있습니다. 미주리주 스프링필드에서는 전국 기념 시작 행사가 열렸고, 오클라호마주 털사에서는 3,500명이 넘는 운전자가 참가한 역사상 가장 큰 클래식 자동차 퍼레이드가 열렸습니다."
 }

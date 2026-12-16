@@ -1,5 +1,5 @@
 {
- "pass": 318,
+ "pass": 340,
  "fail": 0,
  "results": [
   {
@@ -38,6 +38,46 @@
    "detail": "2"
   },
   {
+   "name": "관리자: 새 제출 글 모아보기 카드 · 1건",
+   "ok": true,
+   "detail": "1건"
+  },
+  {
+   "name": "새 글: 학생 이름 · 호수 제목 · 제출 시각 · 글 앞부분",
+   "ok": true,
+   "detail": "박준호 | 12월 2챕터 · Animal Effort: Wildlife Crossing | 12. 16. 오후 02:50 제출 | Near my home, there is a busy road next to a small park. Many frogs and insects cross the road at night, and some are hi…"
+  },
+  {
+   "name": "새 글: 이미 첨삭한 글(김민지)은 목록에서 빠짐",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "새 글 클릭 → 그 학생·호수 첨삭 화면",
+   "ok": true,
+   "detail": "('33333333-3333-4333-8333-333333333333', '2026-12-2')"
+  },
+  {
+   "name": "새 글 클릭 → 글 내용 · 코멘트 칸에 바로 입력 가능",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "새 글 첨삭이 서버에 저장됨",
+   "ok": true,
+   "detail": "좋은 생각이에요! 어떤 동물이 다니는지 더 알려 주세요."
+  },
+  {
+   "name": "첨삭하면 모아보기에서 사라짐(0건)",
+   "ok": true,
+   "detail": "0건"
+  },
+  {
+   "name": "미첨삭 글 0건 → 모든 제출 글 첨삭을 완료했어요!",
+   "ok": true,
+   "detail": ""
+  },
+  {
    "name": "학생 계정 만들기 성공 안내",
    "ok": true,
    "detail": "sujin3 (이수진) 계정을 만들었어요. 이 아이디로 로그인하면 돼요."
@@ -70,7 +110,7 @@
   {
    "name": "숨김 토글 → tfk_issue_visibility 저장",
    "ok": true,
-   "detail": "[{'issue_id': '2026-11-2', 'visible': False, 'updated_at': '2026-12-16T13:42:37.063Z', 'id': 101, 'created_at': '2026-12-16T13:42:37.067Z'}]"
+   "detail": "[{'issue_id': '2026-11-2', 'visible': False, 'updated_at': '2026-12-16T13:54:35.017Z', 'id': 101, 'created_at': '2026-12-16T13:54:35.017Z'}]"
   },
   {
    "name": "숨김 상태 표시",
@@ -80,7 +120,7 @@
   {
    "name": "다시 공개로 되돌리기",
    "ok": true,
-   "detail": "[{'issue_id': '2026-11-2', 'visible': True, 'updated_at': '2026-12-16T13:42:37.995Z', 'id': 101, 'created_at': '2026-12-16T13:42:37.067Z'}]"
+   "detail": "[{'issue_id': '2026-11-2', 'visible': True, 'updated_at': '2026-12-16T13:54:35.951Z', 'id': 101, 'created_at': '2026-12-16T13:54:35.017Z'}]"
   },
   {
    "name": "제출물: 퀴즈 기록(8 / 10)",
@@ -143,6 +183,16 @@
    "detail": ""
   },
   {
+   "name": "모바일 관리자: 새 제출 글 모아보기 1건 · 화면 폭 안",
+   "ok": true,
+   "detail": "{'hidden': False, 'count': '1건', 'items': 1, 'cardRight': 376, 'itemRight': 361, 'cont': 332, 'vw': 390}"
+  },
+  {
+   "name": "모바일 관리자 흐름: 콘솔 오류 0건",
+   "ok": true,
+   "detail": ""
+  },
+  {
    "name": "관리자 흐름: 콘솔 오류 0건",
    "ok": true,
    "detail": ""
@@ -165,7 +215,7 @@
   {
    "name": "프로필 is_active=false · withdrawn_at 기록",
    "ok": true,
-   "detail": "{'id': '33333333-3333-4333-8333-333333333333', 'username': 'junho2', 'display_name': '박준호', 'name': '박준호', 'is_admin': False, 'is_active': False, 'withdrawn_at': '2026-12-16T13:42:43.064Z'}"
+   "detail": "{'id': '33333333-3333-4333-8333-333333333333', 'username': 'junho2', 'display_name': '박준호', 'name': '박준호', 'is_admin': False, 'is_active': False, 'withdrawn_at': '2026-12-16T13:54:42.069Z'}"
   },
   {
    "name": "목록에 흐린 탈퇴 표시 · 탈퇴 배지 · 재가입 버튼",
@@ -345,7 +395,7 @@
   {
    "name": "▶ 재생 → 지금 쪽(5쪽) 첫 기사 음원 0초부터 재생",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p05.mp3', 'paused': False, 't': 0.864282, 'rate': 1, 'mode': 'chain'}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p05.mp3', 'paused': False, 't': 0.793298, 'rate': 1, 'mode': 'chain'}"
   },
   {
    "name": "재생 중에도 배속 1.0× 유지",
@@ -415,7 +465,7 @@
   {
    "name": "체크가 tfk_vocab_progress 'learning'으로 저장",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T13:42:54.162Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T13:54:53.334Z'}"
   },
   {
    "name": "두 번째 체크 → (2개)",
@@ -525,7 +575,7 @@
   {
    "name": "끝까지 내리면 '아는 단어'로 인식·저장(✓ 아는 단어 배지)",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'known', 'id': 101, 'created_at': '2026-12-16T13:42:54.162Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'known', 'id': 101, 'created_at': '2026-12-16T13:54:53.334Z'}"
   },
   {
    "name": "아직 모르는 단어가 남아 0개 안내는 숨김",
@@ -535,7 +585,7 @@
   {
    "name": "다시 위로 덮으면 '모르는 단어'로 되돌림(🔁 모르는 단어)",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T13:42:54.162Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T13:54:53.334Z'}"
   },
   {
    "name": "다시 덮으면 뜻이 가려짐",
@@ -555,7 +605,7 @@
   {
    "name": "뜻 영역에서 위로 드래그 → 다시 덮임 + 모르는 단어로 저장",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T13:42:54.162Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T13:54:53.334Z'}"
   },
   {
    "name": "뜻 영역에서 빠른 위로 플릭 → 덮임",
@@ -728,9 +778,19 @@
    "detail": ""
   },
   {
-   "name": "요약: 작성 가이드 · 핵심 단어",
+   "name": "요약: 요약할 기사 한 편 표시(5쪽 PACKED WITH CARE)",
    "ok": true,
-   "detail": "📝 Service Stars: Comfort Kits (Vol. 17, No. 5)  이번 호는 지역 사회를"
+   "detail": "요약할 기사 · 5쪽 PACKED WITH CARE"
+  },
+  {
+   "name": "요약: 기사 한 줄 소개 · 작성 가이드(1단락)",
+   "ok": true,
+   "detail": "요약할 기사 · 5쪽 PACKED WITH CARE 이달의 샤이닝 스타, 레저 맨  버지니아의 9살 레저 맨이 자폐 아동을 진정시키는 물건을 담"
+  },
+  {
+   "name": "요약: 꼭 넣어야 할 핵심 단어 6개",
+   "ok": true,
+   "detail": "LGM bag first responder autism fidget spinner headphones stuffed animal"
   },
   {
    "name": "요약: 이미 제출한 내용 불러옴 + 모범 요약 보임",
@@ -738,9 +798,49 @@
    "detail": ""
   },
   {
+   "name": "요약: 쓰는 동안 핵심 단어 사용 표시",
+   "ok": true,
+   "detail": "핵심 단어 1 / 6 사용"
+  },
+  {
+   "name": "요약: 문법·철자 검사 버튼 · LanguageTool 호출(en-US)",
+   "ok": true,
+   "detail": "en-US"
+  },
+  {
+   "name": "요약: 틀린 곳 2개 · 형광펜 미리보기",
+   "ok": true,
+   "detail": "LanguageTool · en-US · 오류 2개"
+  },
+  {
+   "name": "요약: 추천 단어 클릭 → childs가 children으로",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "요약: 적용 뒤 자동 재검사(오류 1개)",
+   "ok": true,
+   "detail": "calls=2"
+  },
+  {
+   "name": "요약 검사 결과가 글쓰기 탭에 겹치지 않음",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "요약 탭으로 돌아오면 검사 결과 유지",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "요약: 핵심 단어 6개를 모두 넣으면 6 / 6 표시",
+   "ok": true,
+   "detail": "핵심 단어 6 / 6 사용"
+  },
+  {
    "name": "요약 단어 수 표시",
    "ok": true,
-   "detail": "66 words · 충분해요!"
+   "detail": "70 words · 충분해요!"
   },
   {
    "name": "요약 저장 → 수정 저장 버튼 · 제출됨 표시",
@@ -750,7 +850,7 @@
   {
    "name": "요약이 서버(tfk_summaries)에 저장",
    "ok": true,
-   "detail": "This issue of TIME for Kids is about young Service"
+   "detail": "This article is about Ledger Mann, a nine-year-old"
   },
   {
    "name": "제출 후 모범 요약(영어+한국어) 표시",
@@ -795,7 +895,7 @@
   {
    "name": "적용 뒤 자동 재검사(오류 1개)",
    "ok": true,
-   "detail": "calls=2"
+   "detail": "calls=4"
   },
   {
    "name": "글쓰기 제출 → 수정 제출 표시",
@@ -1000,12 +1100,12 @@
   {
    "name": "목차에서 기사를 누르면 그 쪽으로 가서 재생(6쪽 CYCLING FOR GOOD)",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p06.mp3', 't': 1.329071, 'paused': False, 'dur': 119.24898, 'mode': 'article', 'idx': 6, 'page': 6, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p06.mp3', 't': 1.332102, 'paused': False, 'dur': 119.24898, 'mode': 'article', 'idx': 6, 'page': 6, 'ended': False}"
   },
   {
    "name": "🔊 누르면 그 기사 음원(p01-cover.mp3)이 바로 재생",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p01-cover.mp3', 't': 1.289888, 'paused': False, 'dur': 39.262041, 'mode': 'article', 'idx': 0, 'page': 1, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p01-cover.mp3', 't': 1.330541, 'paused': False, 'dur': 39.262041, 'mode': 'article', 'idx': 0, 'page': 1, 'ended': False}"
   },
   {
    "name": "재생 중인 기사 칩 강조 + 진행 막대",
@@ -1030,7 +1130,7 @@
   {
    "name": "끝난 기사 스피커를 다시 누르면 처음부터 다시 재생",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p01-cover.mp3', 't': 0.933467, 'paused': False, 'dur': 39.262041, 'mode': 'article', 'idx': 0, 'page': 1, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p01-cover.mp3', 't': 0.920447, 'paused': False, 'dur': 39.262041, 'mode': 'article', 'idx': 0, 'page': 1, 'ended': False}"
   },
   {
    "name": "같은 스피커를 다시 누르면 일시정지",
@@ -1050,12 +1150,12 @@
   {
    "name": "2쪽 STARS IN ACTION ① 은 p02-02.mp3 처음부터",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p02-02.mp3', 't': 0.833387, 'paused': False, 'dur': 124.970862, 'mode': 'article', 'idx': 2, 'page': 2, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p02-02.mp3', 't': 0.789282, 'paused': False, 'dur': 124.970862, 'mode': 'article', 'idx': 2, 'page': 2, 'ended': False}"
   },
   {
    "name": "기사 듣던 중 쪽을 넘기면 3쪽 기사(p03.mp3)로 이어 듣기",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p03.mp3', 't': 1.430813, 'paused': False, 'dur': 135.392449, 'mode': 'article', 'idx': 3, 'page': 3, 'ended': False} / file=2026-12-1/p03.mp3"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p03.mp3', 't': 1.433949, 'paused': False, 'dur': 135.392449, 'mode': 'article', 'idx': 3, 'page': 3, 'ended': False} / file=2026-12-1/p03.mp3"
   },
   {
    "name": "3쪽 기사(STARS IN ACTION ②)도 0초부터 — 2쪽 마지막 문장이 섞이지 않음",
@@ -1070,7 +1170,7 @@
   {
    "name": "상단 ▶ → 지금 쪽(2쪽) 첫 기사 p02-01.mp3 를 0초부터 재생",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p02-01.mp3', 't': 1.034958, 'paused': False, 'dur': 47.098776, 'mode': 'chain', 'idx': 1, 'page': 2, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p02-01.mp3', 't': 1.036647, 'paused': False, 'dur': 47.098776, 'mode': 'chain', 'idx': 1, 'page': 2, 'ended': False}"
   },
   {
    "name": "상단 모드 표시 '이어 듣기'",
@@ -1080,12 +1180,12 @@
   {
    "name": "한 쪽에 기사 2개: 1번 기사가 끝나면 2번 기사(p02-02.mp3)를 0초부터 이어 재생",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p02-02.mp3', 't': 1.116048, 'paused': False, 'dur': 124.970862, 'mode': 'chain', 'idx': 2, 'page': 2, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p02-02.mp3', 't': 0.927148, 'paused': False, 'dur': 124.970862, 'mode': 'chain', 'idx': 2, 'page': 2, 'ended': False}"
   },
   {
    "name": "2쪽 마지막 기사가 끝나면 3쪽으로 자동 넘김 + 3쪽 첫 기사 0초부터 재생",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p03.mp3', 't': 0.926337, 'paused': False, 'dur': 135.392449, 'mode': 'chain', 'idx': 3, 'page': 3, 'ended': False} / expected=2026-12-1/p03.mp3"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p03.mp3', 't': 0.914976, 'paused': False, 'dur': 135.392449, 'mode': 'chain', 'idx': 3, 'page': 3, 'ended': False} / expected=2026-12-1/p03.mp3"
   },
   {
    "name": "자동 넘김 뒤 화면 이미지·기사 버튼도 3쪽",
@@ -1095,7 +1195,7 @@
   {
    "name": "이어 듣기 중 손으로 쪽을 넘기면 그 쪽 첫 기사(p02-01.mp3) 0초부터 재생",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p02-01.mp3', 't': 0.936517, 'paused': False, 'dur': 47.098776, 'mode': 'chain', 'idx': 1, 'page': 2, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p02-01.mp3', 't': 0.938315, 'paused': False, 'dur': 47.098776, 'mode': 'chain', 'idx': 1, 'page': 2, 'ended': False}"
   },
   {
    "name": "쪽 자동 넘김 끄기 → 해제",
@@ -1105,22 +1205,22 @@
   {
    "name": "자동 넘김이 꺼져도 수동으로 넘긴 쪽 기사(p04.mp3)는 0초부터 재생",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p04.mp3', 't': 0.902856, 'paused': False, 'dur': 73.926531, 'mode': 'chain', 'idx': 4, 'page': 4, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p04.mp3', 't': 0.943916, 'paused': False, 'dur': 73.926531, 'mode': 'chain', 'idx': 4, 'page': 4, 'ended': False}"
   },
   {
    "name": "쪽 자동 넘김을 끄면 쪽의 마지막 기사가 끝나도 다음 쪽으로 넘어가지 않고 정지",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p04.mp3', 't': 73.784515, 'paused': True, 'dur': 73.926531, 'mode': 'chain', 'idx': 4, 'page': 4, 'ended': True}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p04.mp3', 't': 73.926531, 'paused': True, 'dur': 73.926531, 'mode': 'chain', 'idx': 4, 'page': 4, 'ended': True}"
   },
   {
    "name": "8쪽에서 상단 ▶ → 8쪽 첫 기사(p08.mp3) 재생",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p08.mp3', 't': 0.926016, 'paused': False, 'dur': 163.84, 'mode': 'chain', 'idx': 8, 'page': 8, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p08.mp3', 't': 0.932336, 'paused': False, 'dur': 163.84, 'mode': 'chain', 'idx': 8, 'page': 8, 'ended': False}"
   },
   {
    "name": "8쪽 마지막 기사가 끝나면 더 넘어가지 않고 정지",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p08.mp3', 't': 163.700709, 'paused': True, 'dur': 163.84, 'mode': 'chain', 'idx': 8, 'page': 8, 'ended': True}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p08.mp3', 't': 163.84, 'paused': True, 'dur': 163.84, 'mode': 'chain', 'idx': 8, 'page': 8, 'ended': True}"
   },
   {
    "name": "진행 막대: 끝까지 들으면 현재 시간 = 전체 길이",
@@ -1145,7 +1245,7 @@
   {
    "name": "4쪽 스피커 → p04.mp3 처음부터 재생",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-11-1/p04.mp3', 't': 1.033618, 'paused': False, 'dur': 102.44, 'mode': 'article', 'idx': 5, 'page': 4, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-11-1/p04.mp3', 't': 0.899099, 'paused': False, 'dur': 102.44, 'mode': 'article', 'idx': 5, 'page': 4, 'ended': False}"
   },
   {
    "name": "11월 1챕터 5쪽: ② 기사가 별도 파일 p05.mp3",
@@ -1190,7 +1290,7 @@
   {
    "name": "모바일: 기사 버튼 탭 → 그 기사 음원 재생",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p02-01.mp3', 't': 1.090091, 'paused': False, 'dur': 47.098776, 'mode': 'article', 'idx': 1, 'page': 2, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p02-01.mp3', 't': 1.116294, 'paused': False, 'dur': 47.098776, 'mode': 'article', 'idx': 1, 'page': 2, 'ended': False}"
   },
   {
    "name": "기사 음원 모바일 콘솔 오류 0건",
@@ -1448,6 +1548,16 @@
    "detail": "0"
   },
   {
+   "name": "모바일 요약: 요약할 기사 배지 · 핵심 단어 6개",
+   "ok": true,
+   "detail": "{'kicker': '요약할 기사 · 5쪽 WILDLIFE CROSSING', 'kw': 6, 'btn': True, 'btnIn': True, 'kickerIn': True, 'overflow': 0}"
+  },
+  {
+   "name": "모바일 요약: 문법·철자 검사 버튼 · 넘침 없음",
+   "ok": true,
+   "detail": "{'kicker': '요약할 기사 · 5쪽 WILDLIFE CROSSING', 'kw': 6, 'btn': True, 'btnIn': True, 'kickerIn': True, 'overflow': 0}"
+  },
+  {
    "name": "모바일: 줄을 탭해 모르는 단어 체크",
    "ok": true,
    "detail": ""
@@ -1500,7 +1610,7 @@
   {
    "name": "모바일: 위로 스와이프 → 'learning'으로 저장",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-2', 'word_id': 'author', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T13:44:54.359Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-2', 'word_id': 'author', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T13:56:57.395Z'}"
   },
   {
    "name": "모바일: 다시 손가락으로 내려 열기(아는 단어)",
@@ -1510,7 +1620,7 @@
   {
    "name": "모바일: 카드 하단 여백에서 위로 스와이프해도 덮임",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-2', 'word_id': 'author', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T13:44:54.359Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-2', 'word_id': 'author', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T13:56:57.395Z'}"
   },
   {
    "name": "모바일: 퀴즈 즉시 채점",

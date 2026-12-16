@@ -1,20 +1,24 @@
 {
  "title": "Service Stars: Comfort Kits (Vol. 17, No. 5)",
- "oneLine": "이번 호는 지역 사회를 위해 직접 행동에 나선 어린 'Service Stars'들의 이야기입니다.",
+ "articleTitle": "PACKED WITH CARE",
+ "articleTitleKo": "이달의 샤이닝 스타, 레저 맨",
+ "articlePage": 5,
+ "oneLine": "버지니아의 9살 레저 맨이 자폐 아동을 진정시키는 물건을 담은 LGM 가방을 만들어 응급 구조 요원에게 나눠 주는 이야기예요.",
  "guide": [
-  "1단락 — 이번 호의 주인공은 누구인가요? Service Stars가 무엇을 하는지 한 문장으로 소개해 보세요.",
-  "2단락 — Alexa, Crimaldi 형제, Evan, Ledger처럼 기사에 나온 인물 중 두 명을 골라 '누가 → 무엇을 → 왜' 했는지 정리해 보세요.",
-  "3단락 — Ledger의 LGM 가방에는 무엇이 들어가고, 어떤 도움이 필요한 아이들에게 쓰이는지 설명해 보세요.",
-  "마무리 — 이번 호를 읽고 '나도 해 보고 싶은 일'을 한 문장으로 덧붙여 보세요."
+  "1단락 — LGM 가방이 무엇인지(누가 만들었는지, 무엇을 담는지) 소개해 보세요.",
+  "2단락 — 레저가 가방을 만들게 된 계기를 아버지 이야기와 함께 설명해 보세요.",
+  "3단락 — 가방 속 물건이 자폐 아동에게 왜 도움이 되는지 기사 속 예를 들어 써 보세요.",
+  "마무리 — 지금까지 몇 개를 나눠 주었고 레저의 다음 목표가 무엇인지 한 문장으로 써 보세요."
  ],
  "keyWords": [
-  "Service Stars",
-  "first responders",
+  "LGM bag",
+  "first responder",
   "autism",
-  "LGM bags",
-  "World Bicycle Relief"
+  "fidget spinner",
+  "headphones",
+  "stuffed animal"
  ],
  "minWords": 60,
- "model": "This issue of TIME for Kids celebrates young Service Stars who saw a problem and took action. Alexa collected 159 signatures to save her local library, and the Crimaldi siblings created Ready Together to teach kids about hurricane preparedness. In Virginia, nine-year-old Ledger Mann packs LGM bags with items like fidget spinners, headphones, and dry erase boards to help first responders calm children with autism. His idea began after his police officer father told him about a missing autistic child. More than 450 bags have been distributed to police officers, firefighters, and paramedics. The issue also introduces Sarah Ruggins, who cycled across Europe to raise money for World Bicycle Relief.",
- "modelKo": "이번 TIME for Kids 호는 문제를 보고 직접 행동에 나선 어린 Service Stars를 소개합니다. 알렉사는 지역 도서관을 지키려고 청원서에 159개의 서명을 모았고, 크리말디 형제는 허리케인 대비를 알리는 Ready Together를 만들었습니다. 버지니아의 9살 레저 맨은 피젯 스피너, 헤드폰, 지우개 보드 같은 물건을 담은 LGM 가방을 싸서 응급 구조 요원들이 자폐 아동을 진정시키도록 돕습니다. 이 아이디어는 경찰관인 아버지가 실종된 자폐 아동 이야기를 들려준 뒤 시작했습니다. 450개가 넘는 가방이 경찰관, 소방관, 구급대원에게 전달되었습니다. 이번 호에는 월드 바이시클 릴리프를 위해 유럽을 가로질러 자전거를 탄 사라 러긴스도 소개됩니다."
+ "model": "This article is about Ledger Mann, a nine-year-old from Virginia who created LGM bags for first responders. The clear backpacks hold stuffed animals, fidget spinners, headphones, sunglasses, and dry erase boards. These items help calm children with autism, who may be sensitive to loud noises, bright lights, or touch, and who may not speak. Ledger had the idea after his father, a police sergeant, told him about a missing autistic child. Ledger and his dad have packed and distributed more than 450 bags to police officers, firefighters, and paramedics. He started with $100 from his piggy bank. Now every ambulance in Ulster County, New York has one, and Ledger wants to cover all of America.",
+ "modelKo": "이 기사는 응급 구조 요원을 위해 LGM 가방을 만든 버지니아의 9살 레저 맨 이야기입니다. 투명한 백팩에는 봉제 인형, 피젯 스피너, 헤드폰, 선글라스, 지우개 보드가 들어 있습니다. 이런 물건은 큰 소리나 밝은 빛, 손길에 예민하고 말을 하지 못할 수도 있는 자폐 아동을 진정시키는 데 도움이 됩니다. 레저는 경찰관인 아버지가 실종된 자폐 아동 이야기를 해 준 뒤 이 아이디어를 떠올렸습니다. 레저와 아버지는 450개가 넘는 가방을 만들어 경찰관, 소방관, 구급대원에게 나눠 주었습니다. 처음에는 저금통에서 꺼낸 100달러로 시작했고, 지금은 뉴욕 얼스터 카운티의 모든 구급차에 가방이 한 개씩 있습니다. 레저의 목표는 미국 전체를 채우는 것입니다."
 }

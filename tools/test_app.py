@@ -72,7 +72,11 @@ MOCK_JS = r"""
         teacher_comment: "Great idea! Tell us more about when and where the club would meet.",
         teacher_corrected: "In my town, many older people live alone. I could start a club to visit them and bring them cards.",
         commented_at: "2026-12-16T07:40:00+00:00",
-        created_at: "2026-12-16T07:30:00+00:00", updated_at: "2026-12-16T07:30:00+00:00" }
+        created_at: "2026-12-16T07:30:00+00:00", updated_at: "2026-12-16T07:30:00+00:00" },
+      { id: 2, user_id: S2, learner: "박준호", issue_id: "2026-12-2",
+        content: "Near my home, there is a busy road next to a small park. Many frogs and insects cross the road at night, and some are hit by cars. We could build a small tunnel under the road so animals can pass safely.",
+        teacher_comment: null, teacher_corrected: null, commented_at: null,
+        created_at: "2026-12-16T05:45:00+00:00", updated_at: "2026-12-16T05:50:00+00:00" }
     ],
     tfk_vocab_progress: [
       { id: 1, user_id: S1, learner: "김민지", issue_id: "2026-12-1", word_id: "aquarium", status: "known", updated_at: "2026-12-16T07:05:00+00:00" }
@@ -375,6 +379,33 @@ def test_admin_features(browser, base, tag=""):
     page.wait_for_selector("#adminView:not([hidden])", timeout=8000)
     page.wait_for_selector("#adminRows .admin-row")
 
+    # 📝 새 제출 글 모아보기 (첨삭이 달리지 않은 자기 글쓰기)
+    check(tag + "관리자: 새 제출 글 모아보기 카드 · 1건", page.locator("#adminNewWritings").is_visible() and page.locator("#newWritingsCount").inner_text() == "1건", page.locator("#newWritingsCount").inner_text())
+    first_nw = page.locator(".nw-item").first.inner_text()
+    check(tag + "새 글: 학생 이름 · 호수 제목 · 제출 시각 · 글 앞부분",
+          page.locator(".nw-item").count() == 1 and "박준호" in first_nw and "12월 2챕터" in first_nw and "Wildlife Crossing" in first_nw
+          and "제출" in first_nw and "Near my home" in first_nw, first_nw.replace("\n", " | "))
+    check(tag + "새 글: 이미 첨삭한 글(김민지)은 목록에서 빠짐", "김민지" not in first_nw and "old people live alone" not in first_nw)
+    shot(page, f"{tag}23a_admin_new_writings.png")
+    page.locator(".nw-item").first.click()
+    page.wait_for_selector("#admin-submissions:not([hidden])")
+    page.wait_for_timeout(500)
+    check(tag + "새 글 클릭 → 그 학생·호수 첨삭 화면", page.locator("#subStudent").input_value() == S2["id"] and page.locator("#subIssue").input_value() == "2026-12-2"
+          and page.locator("#subWritingBlock.flash").count() == 1,
+          (page.locator("#subStudent").input_value(), page.locator("#subIssue").input_value()))
+    check(tag + "새 글 클릭 → 글 내용 · 코멘트 칸에 바로 입력 가능", "Near my home" in page.locator("#subContent").inner_text()
+          and page.evaluate("document.activeElement && document.activeElement.id") == "tcComment")
+    page.fill("#tcComment", "좋은 생각이에요! 어떤 동물이 다니는지 더 알려 주세요.")
+    page.fill("#tcCorrected", "Near my home, there is a busy road next to a small park. Many frogs and insects cross the road at night, and some are hit by cars. We could build a small tunnel under the road so animals can pass safely.")
+    page.click("#tcSaveBtn"); page.wait_for_timeout(700)
+    w2 = page.evaluate("window.__DB.tfk_writings.filter(function(x){return x.user_id==='%s';})[0]" % S2["id"])
+    check(tag + "새 글 첨삭이 서버에 저장됨", str(w2.get("teacher_comment", "")).startswith("좋은 생각") and bool(w2.get("commented_at")), w2.get("teacher_comment", "")[:40])
+    check(tag + "첨삭하면 모아보기에서 사라짐(0건)", page.locator("#newWritingsCount").inner_text() == "0건" and page.locator(".nw-item").count() == 0, page.locator("#newWritingsCount").inner_text())
+    check(tag + "미첨삭 글 0건 → 모든 제출 글 첨삭을 완료했어요!", page.locator("#newWritingsEmpty").is_visible() and "모든 제출 글 첨삭을 완료했어요!" in page.locator("#newWritingsEmpty").inner_text())
+    shot(page, f"{tag}23b_admin_new_writings_done.png")
+    page.click("#adminTabs button[data-atab='students']")
+    page.wait_for_timeout(300)
+
     # 학생 계정 만들기
     page.fill("#newUsername", "sujin3"); page.fill("#newName", "이수진"); page.fill("#newPassword", "pw1234")
     page.click("#newStudentBtn"); page.wait_for_timeout(600)
@@ -450,6 +481,28 @@ def test_admin_features(browser, base, tag=""):
     page.click("#logoutBtn")
     page.wait_for_selector("#loginScreen:not([hidden])", timeout=8000)
     check(tag + "로그아웃 → 로그인 화면", page.locator("#loginScreen").is_visible())
+
+    # 모바일 관리자: 새 제출 글 모아보기 카드
+    cm = Ctx(browser, base, ADMIN, viewport={"width": 390, "height": 844}, mobile=True)
+    pm = cm.goto()
+    pm.wait_for_selector("#adminView:not([hidden])", timeout=8000)
+    pm.wait_for_selector("#adminRows .admin-row")
+    pm.wait_for_timeout(500)
+    mrow = pm.evaluate("""() => {
+      const card = document.querySelector('#adminNewWritings');
+      const item = document.querySelector('.nw-item');
+      const cb = card.getBoundingClientRect(), ib = item ? item.getBoundingClientRect() : null;
+      return { hidden: card.hidden, count: document.querySelector('#newWritingsCount').innerText,
+               items: document.querySelectorAll('.nw-item').length, cardRight: cb.right, itemRight: ib ? ib.right : 0,
+               cont: document.querySelector('#newWritingsList').clientWidth, vw: window.innerWidth };
+    }""")
+    check(tag + "모바일 관리자: 새 제출 글 모아보기 1건 · 화면 폭 안",
+          (not mrow["hidden"]) and mrow["items"] == 1 and "1건" in mrow["count"]
+          and mrow["cardRight"] <= mrow["vw"] + 1 and mrow["itemRight"] <= mrow["vw"] + 1, mrow)
+    shot(pm, f"{tag}23c_admin_new_writings_mobile.png")
+    console_clean(pm, tag + "모바일 관리자 흐름")
+    cm.close()
+
     console_clean(page, tag + "관리자 흐름")
     c.close()
 
@@ -915,23 +968,49 @@ def test_student_desktop(browser, base, tag=""):
     check(tag + "문제별 확인 10개", page.locator(".review-item").count() == 10)
     shot(page, f"{tag}12_student_quiz_desktop.png")
 
-    # 내용 요약
+    # 내용 요약 — 기사 한 편만 요약 + 꼭 넣을 핵심 단어 + 문법 검사
     page.click("#tabs button[data-tab='summary']")
     page.wait_for_selector("#summaryArea")
     s = page.locator("#tab-summary").inner_text()
-    check(tag + "요약: 작성 가이드 · 핵심 단어", "1단락" in s and "Service Stars" in s, s[:60].replace("\n", " "))
+    kicker = page.locator(".ab-kicker").inner_text()
+    check(tag + "요약: 요약할 기사 한 편 표시(5쪽 PACKED WITH CARE)", "요약할 기사" in kicker and "5쪽 PACKED WITH CARE" in kicker, kicker)
+    check(tag + "요약: 기사 한 줄 소개 · 작성 가이드(1단락)", "버지니아의 9살" in s and "1단락" in s and "이렇게 써 보세요" in s, s[:80].replace("\n", " "))
+    kw = page.locator("#summaryKeyWords .kw")
+    check(tag + "요약: 꼭 넣어야 할 핵심 단어 6개", kw.count() == 6 and "LGM bag" in page.locator("#summaryKeyWords").inner_text() and "autism" in page.locator("#summaryKeyWords").inner_text(), page.locator("#summaryKeyWords").inner_text().replace("\n", " "))
     check(tag + "요약: 이미 제출한 내용 불러옴 + 모범 요약 보임", "Alexa saved a library" in page.locator("#summaryArea").input_value() and page.locator(".model-box").count() == 1)
-    text = ("This issue of TIME for Kids is about young Service Stars who help their communities. "
-            "Alexa collected signatures to save her library, and Ledger Mann packs LGM bags to help first responders calm children with autism. "
-            "The issue also introduces Sarah Ruggins, who cycled across Europe to raise money for World Bicycle Relief. "
-            "I learned that small actions can make a big difference in a community.")
-    page.fill("#summaryArea", text); page.wait_for_timeout(200)
+    check(tag + "요약: 쓰는 동안 핵심 단어 사용 표시", page.locator("#summaryKeyWords .kw.used").count() >= 1 and "핵심 단어" in page.locator("#kwUsage").inner_text(), page.locator("#kwUsage").inner_text())
+    shot(page, f"{tag}13a_student_summary_article_desktop.png")
+
+    # 요약 탭 문법 검사(같은 LanguageTool, 요약 글에만 적용)
+    n_lt = len(lt_calls)
+    page.fill("#summaryArea", "Ledger is a nine year old boy. He recieve bags for childs with autism.")
+    page.wait_for_timeout(250)
+    page.click("#ltCheckBtnSummary")
+    page.wait_for_selector("#ltPanel-summary .lt-item", timeout=8000)
+    check(tag + "요약: 문법·철자 검사 버튼 · LanguageTool 호출(en-US)", len(lt_calls) == n_lt + 1 and lt_calls[-1]["language"] == "en-US" and "nine year old" in lt_calls[-1]["text"], lt_calls[-1]["language"] if lt_calls else "")
+    check(tag + "요약: 틀린 곳 2개 · 형광펜 미리보기", page.locator("#ltPanel-summary .lt-item").count() == 2 and page.locator("#ltPanel-summary .lt-preview mark").count() == 2, page.locator("#ltPanel-summary .lt-summary").inner_text())
+    page.locator("#ltPanel-summary .lt-item").first.locator(".lt-sugs button").first.click()
+    page.wait_for_timeout(900)
+    check(tag + "요약: 추천 단어 클릭 → childs가 children으로", "children" in page.locator("#summaryArea").input_value() and "childs" not in page.locator("#summaryArea").input_value())
+    check(tag + "요약: 적용 뒤 자동 재검사(오류 1개)", page.locator("#ltPanel-summary .lt-item").count() == 1 and len(lt_calls) == n_lt + 2, f"calls={len(lt_calls)}")
+    shot(page, f"{tag}13b_student_summary_lt_desktop.png")
+    page.click("#tabs button[data-tab='writing']"); page.wait_for_selector("#writingArea")
+    check(tag + "요약 검사 결과가 글쓰기 탭에 겹치지 않음", page.locator("#ltPanel-writing .lt-item").count() == 0 and page.locator("#ltPanel-writing .lt-panel").count() == 0)
+    page.click("#tabs button[data-tab='summary']"); page.wait_for_selector("#summaryArea")
+    check(tag + "요약 탭으로 돌아오면 검사 결과 유지", page.locator("#ltPanel-summary .lt-item").count() == 1 and "children" in page.locator("#summaryArea").input_value())
+
+    text = ("This article is about Ledger Mann, a nine-year-old from Virginia who makes LGM bags for first responders. "
+            "The bags hold fidget spinners, headphones, and stuffed animals that help children with autism feel calm. "
+            "He started after his father, a police sergeant, told him about a missing autistic child. "
+            "He and his dad have given out more than 450 bags, and now every ambulance in Ulster County, New York has one.")
+    page.fill("#summaryArea", text); page.wait_for_timeout(250)
+    check(tag + "요약: 핵심 단어 6개를 모두 넣으면 6 / 6 표시", page.locator("#summaryKeyWords .kw.used").count() == 6 and "6 / 6" in page.locator("#kwUsage").inner_text(), page.locator("#kwUsage").inner_text())
     check(tag + "요약 단어 수 표시", "words" in page.locator("#summaryCount").inner_text() and "충분해요" in page.locator("#summaryCount").inner_text(), page.locator("#summaryCount").inner_text())
     page.click("#summarySaveBtn"); page.wait_for_timeout(700)
     check(tag + "요약 저장 → 수정 저장 버튼 · 제출됨 표시", "수정 저장" in page.locator("#summarySaveBtn").inner_text() and "제출됨" in page.locator("#tab-summary").inner_text())
     sm = page.evaluate("window.__DB.tfk_summaries.filter(function(x){return x.user_id==='%s' && x.issue_id==='2026-12-1';})[0]" % S1["id"])
-    check(tag + "요약이 서버(tfk_summaries)에 저장", "Sarah Ruggins" in sm["content"], sm["content"][:50])
-    check(tag + "제출 후 모범 요약(영어+한국어) 표시", "This issue of TIME for Kids celebrates" in page.locator(".model-box").inner_text() and "문제를 보고" in page.locator(".model-box").inner_text())
+    check(tag + "요약이 서버(tfk_summaries)에 저장", "Ulster County" in sm["content"], sm["content"][:50])
+    check(tag + "제출 후 모범 요약(영어+한국어) 표시", "This article is about Ledger Mann" in page.locator(".model-box").inner_text() and "레저" in page.locator(".model-box").inner_text())
     shot(page, f"{tag}13_student_summary_desktop.png")
 
     # 자기 글쓰기 + 문법 검사
@@ -945,16 +1024,16 @@ def test_student_desktop(browser, base, tag=""):
           "Older students could meet them in the library after class and practice together. It would make our school a kinder place.")
     page.fill("#writingArea", wt); page.wait_for_timeout(200)
     page.click("#ltCheckBtn")
-    page.wait_for_selector(".lt-item", timeout=8000)
-    check(tag + "문법 검사: LanguageTool 호출(en-US)", len(lt_calls) >= 1 and lt_calls[0]["language"] == "en-US" and "api.languagetool.org/v2/check" in lt_calls[0]["url"], lt_calls[0] if lt_calls else "")
-    check(tag + "문법 검사: 오류 2개 표시 · 하이라이트", page.locator(".lt-item").count() == 2 and page.locator(".lt-preview mark").count() == 2, page.locator(".lt-summary").inner_text())
-    first_msg = page.locator(".lt-item").first.inner_text()
+    page.wait_for_selector("#ltPanel-writing .lt-item", timeout=8000)
+    check(tag + "문법 검사: LanguageTool 호출(en-US)", len(lt_calls) >= 1 and lt_calls[-1]["language"] == "en-US" and "api.languagetool.org/v2/check" in lt_calls[-1]["url"], lt_calls[-1] if lt_calls else "")
+    check(tag + "문법 검사: 오류 2개 표시 · 하이라이트", page.locator("#ltPanel-writing .lt-item").count() == 2 and page.locator("#ltPanel-writing .lt-preview mark").count() == 2, page.locator("#ltPanel-writing .lt-summary").inner_text())
+    first_msg = page.locator("#ltPanel-writing .lt-item").first.inner_text()
     check(tag + "문법 검사: 오류 문맥 · 메시지 · 제안", "childs" in first_msg and "Possible spelling" in first_msg and "children" in first_msg, first_msg[:70].replace("\n", " "))
     shot(page, f"{tag}14_student_writing_lt_desktop.png")
-    page.locator(".lt-item").first.locator(".lt-sugs button").first.click()
+    page.locator("#ltPanel-writing .lt-item").first.locator(".lt-sugs button").first.click()
     page.wait_for_timeout(900)
     check(tag + "제안 원클릭 적용 → childs가 children으로", "children" in page.locator("#writingArea").input_value() and "childs" not in page.locator("#writingArea").input_value())
-    check(tag + "적용 뒤 자동 재검사(오류 1개)", page.locator(".lt-item").count() == 1 and len(lt_calls) >= 2, f"calls={len(lt_calls)}")
+    check(tag + "적용 뒤 자동 재검사(오류 1개)", page.locator("#ltPanel-writing .lt-item").count() == 1 and len(lt_calls) >= 2, f"calls={len(lt_calls)}")
     page.click("#writingSaveBtn"); page.wait_for_timeout(700)
     check(tag + "글쓰기 제출 → 수정 제출 표시", "수정 제출" in page.locator("#writingSaveBtn").inner_text() and "제출됨" in page.locator("#tab-writing").inner_text())
     wr = page.evaluate("window.__DB.tfk_writings.filter(function(x){return x.user_id==='%s' && x.issue_id==='2026-12-1';})[0]" % S1["id"])
@@ -1466,6 +1545,21 @@ def test_mobile(browser, base, tag=""):
         page.wait_for_timeout(350)
         check(tag + f"모바일: {tab} 탭 열림 · 가로 넘침 없음", page.locator(sel).first.is_visible() and overflow() <= 2, overflow())
         shot(page, f"{tag}{name}")
+
+    # 모바일 내용 요약: 기사 한 편 + 핵심 단어 + 문법 검사 버튼
+    page.click("#tabs button[data-tab='summary']"); page.wait_for_selector("#summaryArea")
+    page.wait_for_timeout(350)
+    ms = page.evaluate("""() => {
+      const k = document.querySelector('.ab-kicker'), b = document.querySelector('#ltCheckBtnSummary');
+      const kb = k ? k.getBoundingClientRect() : null, bb = b ? b.getBoundingClientRect() : null;
+      return { kicker: k ? k.innerText : '', kw: document.querySelectorAll('#summaryKeyWords .kw').length,
+               btn: !!b, btnIn: bb ? (bb.left >= -1 && bb.right <= window.innerWidth + 1 && bb.height >= 28) : false,
+               kickerIn: kb ? kb.right <= window.innerWidth + 1 : false,
+               overflow: document.documentElement.scrollWidth - window.innerWidth };
+    }""")
+    check(tag + "모바일 요약: 요약할 기사 배지 · 핵심 단어 6개", "요약할 기사" in ms["kicker"] and "5쪽 WILDLIFE CROSSING" in ms["kicker"] and ms["kw"] == 6 and ms["kickerIn"], ms)
+    check(tag + "모바일 요약: 문법·철자 검사 버튼 · 넘침 없음", ms["btn"] and ms["btnIn"] and ms["overflow"] <= 2, ms)
+    shot(page, f"{tag}35b_mobile_summary_article.png")
     # 모바일에서 단어 체크 → 가림막 학습 · 퀴즈 진입
     page.click("#tabs button[data-tab='vocab']"); page.wait_for_selector("#vocabBody .word-row")
     page.wait_for_timeout(300)
@@ -1999,7 +2093,12 @@ def test_live(browser, tag="live "):
     check(tag + "라이브: 퀴즈 즉시 채점", page.locator(".quiz-explain").count() == 1)
     shot(page, tag.replace(" ", "_") + "41_live_quiz_desktop.png")
     page.click("#tabs button[data-tab='summary']"); page.wait_for_selector("#summaryArea")
+    live_kicker = page.locator(".ab-kicker").inner_text()
+    check(tag + "라이브: 요약할 기사 한 편(5쪽 PACKED WITH CARE) · 핵심 단어 6개",
+          "요약할 기사" in live_kicker and "5쪽 PACKED WITH CARE" in live_kicker and page.locator("#summaryKeyWords .kw").count() == 6, live_kicker)
+    check(tag + "라이브: 요약 탭 문법 검사 버튼", page.locator("#ltCheckBtnSummary").is_visible() and "문법" in page.locator("#ltCheckBtnSummary").inner_text())
     check(tag + "라이브: 요약 가이드", "1단락" in page.locator("#tab-summary").inner_text())
+    shot(page, tag.replace(" ", "_") + "42b_live_summary_desktop.png")
     page.click("#tabs button[data-tab='writing']"); page.wait_for_selector("#writingArea")
     check(tag + "라이브: 글쓰기 프롬프트 + 검사 버튼", page.locator("#ltCheckBtn").is_visible() and "Service Stars" in page.locator("#tab-writing").inner_text())
     shot(page, tag.replace(" ", "_") + "42_live_writing_desktop.png")
@@ -2080,6 +2179,16 @@ def test_live(browser, tag="live "):
     p4 = c4.goto("")
     p4.wait_for_selector("#adminView:not([hidden])", timeout=20000)
     p4.wait_for_selector("#adminRows .admin-row")
+    p4.wait_for_timeout(600)
+    lvn = p4.evaluate("""() => {
+      const c = document.querySelector('#adminNewWritings'), i = document.querySelector('.nw-item');
+      const ib = i ? i.getBoundingClientRect() : null;
+      return { hidden: !c || c.hidden, count: document.querySelector('#newWritingsCount') ? document.querySelector('#newWritingsCount').innerText : '',
+               items: document.querySelectorAll('.nw-item').length, right: ib ? ib.right : 0, vw: window.innerWidth };
+    }""")
+    check(tag + "라이브 모바일 관리자: 새 제출 글 모아보기 1건 · 화면 폭 안",
+          (not lvn["hidden"]) and lvn["items"] == 1 and "1건" in lvn["count"] and lvn["right"] <= lvn["vw"] + 1, lvn)
+    shot(p4, tag.replace(" ", "_") + "50b_live_admin_new_writings_mobile.png")
     p4.click("#adminPreview")
     p4.wait_for_selector("#studentView:not([hidden])")
     p4.wait_for_selector("#readerImg")

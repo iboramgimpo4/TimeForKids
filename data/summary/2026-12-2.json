@@ -1,20 +1,24 @@
 {
  "title": "Animal Effort: Wildlife Crossing (Vol. 17, No. 6)",
- "oneLine": "이번 호는 로스앤젤레스에 문을 여는 세계 최대 야생동물 생태 다리를 집중 조명합니다.",
+ "articleTitle": "WILDLIFE CROSSING",
+ "articleTitleKo": "야생동물 생태 다리",
+ "articlePage": 5,
+ "oneLine": "로스앤젤레스의 101번 국도 위에 세계에서 가장 큰 야생동물 다리가 12월 2일 문을 열어요.",
  "guide": [
-  "1단락 — Wallis Annenberg Wildlife Crossing이 무엇인지(어디에, 무엇 위에, 언제 여는지) 소개해 보세요.",
-  "2단락 — 고속도로가 야생동물에게 왜 문제인지, 생태 다리가 어떻게 그 문제를 해결하는지 설명해 보세요.",
-  "3단락 — 기사에 나온 다른 소식(중간선거, Starship, NASA 모의 임무 등) 중 하나를 골라 두 문장으로 요약해 보세요.",
-  "마무리 — P-22가 '도시 야생동물의 대사'라고 불린 이유를 내 말로 한 문장 써 보세요."
+  "1단락 — 월리스 애넌버그 야생동물 통로가 무엇인지(어디에, 무엇 위에, 언제 여는지, 공사비) 소개해 보세요.",
+  "2단락 — 고속도로가 야생동물에게 왜 문제가 되는지와, 생태 다리가 그 문제를 어떻게 푸는지 설명해 보세요.",
+  "3단락 — 다리가 모든 크기의 동물을 위해 어떻게 만들어졌는지, 과학자들이 무엇으로 동물을 관찰하는지 써 보세요.",
+  "마무리 — P-22가 '도시 야생동물의 대사'라고 불린 까닭을 내 말로 한 문장 써 보세요."
  ],
  "keyWords": [
   "wildlife crossing",
   "U.S. 101",
-  "mountain lion",
   "habitat",
+  "mountain lion",
+  "coyote",
   "P-22"
  ],
  "minWords": 60,
- "model": "This issue covers the Wallis Annenberg Wildlife Crossing, the world's largest wildlife bridge, which opens on December 2 over a 10-lane section of U.S. 101 in Los Angeles County. Freeways split animal habitats and act as barriers for mountain lions and other wildlife. The $114 million crossing is covered with soil and native plants, and more than 50 cameras will track the animals that use it. The issue also explains the midterm elections on November 3, reports SpaceX's Starship reaching orbit, describes NASA's yearlong simulated Mars mission at the Johnson Space Center, and shares Angela's advice on how to apologize well.",
- "modelKo": "이번 호는 로스앤젤레스 카운티의 101번 국도 10차선 위에 12월 2일 문을 여는 세계 최대 야생동물 다리, 월리스 애넌버그 야생동물 통로를 다룹니다. 고속도로는 동물의 서식지를 갈라놓고 퓨마 등 야생동물에게 장벽이 됩니다. 1억 1,400만 달러가 든 이 다리는 흙과 토종 식물로 덮여 있고, 50대가 넘는 카메라가 이 다리를 이용하는 동물을 관찰할 것입니다. 이번 호에는 11월 3일 중간선거 설명, 스페이스X 스타십의 궤도 도달 소식, 존슨 우주 센터에서 열리는 NASA의 1년짜리 모의 화성 임무, 그리고 좋은 사과 방법에 대한 안젤라의 조언도 실려 있습니다."
+ "model": "This article is about the Wallis Annenberg Wildlife Crossing, which opens on December 2 over a 10-lane section of U.S. 101 in Los Angeles County. The $114 million bridge will be the largest wildlife crossing ever built. Freeways split habitats, so animals cannot safely move from one side to the other. For mountain lions, the 101 is a major barrier. When groups stay apart, they have fewer chances to find mates and the whole population gets weaker. The crossing is covered with soil and plants, and rock piles give small animals such as coyotes, lizards, and insects hiding places. More than 50 remote cameras and tracking collars will show which animals use it. P-22, a famous mountain lion from Griffith Park, is remembered as an ambassador for urban wildlife, and the crossing is part of his legacy.",
+ "modelKo": "이 기사는 로스앤젤레스 카운티의 101번 국도 10차선 위에 12월 2일 문을 여는 월리스 애넌버그 야생동물 통로를 다룹니다. 1억 1,400만 달러가 든 이 다리는 지금까지 지어진 야생동물 통로 가운데 가장 큽니다. 고속도로는 서식지를 갈라놓아 동물이 안전하게 건너가지 못하게 합니다. 퓨마에게 101번 국도는 큰 장벽입니다. 무리가 떨어져 지내면 짝을 만날 기회가 줄어들어 개체군 전체가 약해집니다. 이 다리는 흙과 식물로 덮여 있고, 작은 돌무더기가 코요테·도마뱀·곤충 같은 작은 동물의 은신처가 됩니다. 50대가 넘는 원격 카메라와 추적 목걸이가 어떤 동물이 다리를 이용하는지 보여 줄 것입니다. 그리피스 공원에 살던 유명한 퓨마 P-22는 도시 야생동물의 대사로 기억되며, 이 다리는 그의 유산입니다."
 }
