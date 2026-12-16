@@ -25,7 +25,7 @@
   {
    "name": "live 라이브: 음원 재생 시작",
    "ok": true,
-   "detail": "{'t': 0.807082, 'paused': False, 'rate': 1}"
+   "detail": "{'t': 0.811582, 'paused': False, 'rate': 1}"
   },
   {
    "name": "live 라이브: 배속 1.0× 고정 · 배속 버튼 없음",
