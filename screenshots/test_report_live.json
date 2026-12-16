@@ -1,5 +1,5 @@
 {
- "pass": 41,
+ "pass": 46,
  "fail": 0,
  "results": [
   {
@@ -25,7 +25,7 @@
   {
    "name": "live 라이브: 상단 ▶ → 1쪽 첫 기사(p01-cover.mp3) 재생 시작",
    "ok": true,
-   "detail": "{'src': 'https://iboramgimpo4.github.io/TimeForKids/assets/audio/2026-12-1/p01-cover.mp3', 't': 0.861899, 'paused': False, 'rate': 1, 'mode': 'chain'}"
+   "detail": "{'src': 'https://iboramgimpo4.github.io/TimeForKids/assets/audio/2026-12-1/p01-cover.mp3', 't': 0.977035, 'paused': False, 'rate': 1, 'mode': 'chain'}"
   },
   {
    "name": "live 라이브: 배속 1.0× 고정 · 배속 버튼 없음",
@@ -108,6 +108,21 @@
    "detail": "1 / 1"
   },
   {
+   "name": "live 라이브: 내용 퀴즈 첫 문제 질문 자동 발음",
+   "ok": true,
+   "detail": "How many signatures did Alexa collect on her petition?"
+  },
+  {
+   "name": "live 라이브: 질문 옆 🔊 다시 듣기 버튼",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "live 라이브: 🔊 버튼으로 질문 다시 듣기",
+   "ok": true,
+   "detail": "How many signatures did Alexa collect on her petition?"
+  },
+  {
    "name": "live 라이브: 퀴즈 즉시 채점",
    "ok": true,
    "detail": ""
@@ -135,7 +150,7 @@
   {
    "name": "live 라이브: 11월호 기사 버튼 → 기사 음원 재생",
    "ok": true,
-   "detail": "{'src': 'https://iboramgimpo4.github.io/TimeForKids/assets/audio/2026-11-1/p01-cover.mp3', 't': 1.43188, 'paused': False, 'dur': 35.004082, 'mode': 'article', 'idx': 0, 'page': 1, 'ended': False}"
+   "detail": "{'src': 'https://iboramgimpo4.github.io/TimeForKids/assets/audio/2026-11-1/p01-cover.mp3', 't': 1.382187, 'paused': False, 'dur': 35.004082, 'mode': 'article', 'idx': 0, 'page': 1, 'ended': False}"
   },
   {
    "name": "live 라이브 단어장 2026-12-1: 133개 · 섹션 7개 · 첫 단어 aquarium",
@@ -171,6 +186,16 @@
    "name": "live 라이브 모바일: 호수 이동",
    "ok": true,
    "detail": ""
+  },
+  {
+   "name": "live 라이브 모바일: 퀴즈 질문 자동 발음",
+   "ok": true,
+   "detail": "What is Election Day for this year's midterm elections?"
+  },
+  {
+   "name": "live 라이브 모바일: 질문 + 🔊 버튼 한 줄 · 넘침 없음",
+   "ok": true,
+   "detail": "{'overflow': 0, 'btn': 36, 'inView': True}"
   },
   {
    "name": "live 라이브 모바일 콘솔 오류 0건",

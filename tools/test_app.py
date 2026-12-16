@@ -1982,13 +1982,15 @@ def test_live(browser, tag="live "):
     check(tag + "라이브: 퀴즈 결과 1 / 1", "1" in page.locator(".score-big").inner_text() and "/ 1" in page.locator(".score-big").inner_text(), page.locator(".score-big").inner_text())
     page.click("#vocabBack"); page.wait_for_selector("#vocabBody .word-row"); page.wait_for_timeout(300)
     page.click("#tabs button[data-tab='quiz']"); page.wait_for_selector("#quizStart")
+    n_before = page.evaluate("window.__SAY.length")
     page.click("#quizStart"); page.wait_for_selector(".quiz-opt")
     try:
-        page.wait_for_function("window.__SAY.length >= 1", timeout=5000)
+        page.wait_for_function("n => window.__SAY.length >= n", arg=n_before + 1, timeout=6000)
     except Exception:
         pass
     live_say = page.evaluate("window.__SAY.length ? window.__SAY[window.__SAY.length - 1] : ''")
-    check(tag + "라이브: 내용 퀴즈 첫 문제 질문 자동 발음", live_say == QUIZ["2026-12-1"][0]["question"], live_say)
+    check(tag + "라이브: 내용 퀴즈 첫 문제 질문 자동 발음", page.evaluate("window.__SAY.length") > n_before
+          and live_say == QUIZ["2026-12-1"][0]["question"], live_say)
     check(tag + "라이브: 질문 옆 🔊 다시 듣기 버튼", page.locator(".quiz-question-row #quizSay").count() == 1 and page.locator("#quizSay").is_visible()
           and page.locator("#quizSay").get_attribute("data-say") == live_say)
     page.click("#quizSay"); page.wait_for_timeout(400)
@@ -2044,13 +2046,15 @@ def test_live(browser, tag="live "):
     # 라이브 모바일: 퀴즈 질문 자동 발음 + 질문 줄 배치
     p2.evaluate("window.scrollTo(0,0)")
     p2.click("#tabs button[data-tab='quiz']"); p2.wait_for_selector("#quizStart")
+    m_before = p2.evaluate("window.__SAY.length")
     p2.click("#quizStart"); p2.wait_for_selector(".quiz-opt")
     try:
-        p2.wait_for_function("window.__SAY.length >= 1", timeout=5000)
+        p2.wait_for_function("n => window.__SAY.length >= n", arg=m_before + 1, timeout=6000)
     except Exception:
         pass
     m_say = p2.evaluate("window.__SAY.length ? window.__SAY[window.__SAY.length - 1] : ''")
-    check(tag + "라이브 모바일: 퀴즈 질문 자동 발음", m_say == QUIZ["2026-12-2"][0]["question"], m_say)
+    check(tag + "라이브 모바일: 퀴즈 질문 자동 발음", p2.evaluate("window.__SAY.length") > m_before
+          and m_say == QUIZ["2026-12-2"][0]["question"], m_say)
     m_row = p2.evaluate("""() => {
       var q = document.querySelector('.quiz-question-row .quiz-question');
       var b = document.querySelector('#quizSay');
