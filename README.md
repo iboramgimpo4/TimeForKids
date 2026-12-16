@@ -68,7 +68,7 @@ TIME for Kids 타임지(2026년 11월·12월, 총 4챕터)를 읽고 **단어 �
          "page": "2-3", "powerWord": false } ] }
      ```
    - 같은 챕터에 같은 단어가 여러 기사에 또 나오면 `id`가 `word` → `word~2`, `word~3`으로 구분됩니다(진행 저장 키는 `id`). `pos`·`meaningEn`·`example`(`exampleWord`)·`exampleKo`가 있는 자료도 화면에 그대로 표시됩니다.
-   - 본문 예문은 `python3 tools/build_examples.py --write`로 만듭니다. 스캔 지면 32쪽을 옮겨 적은 `work/tfk_text/{호수}-pNN.txt`를 읽어, 단어의 `section` → 그 기사 쪽 → 호수 전체 순서로 문장을 찾고 `example`·`exampleWord`를 채웁니다(굴절형·어근 매칭 포함). 지면에 없는 단어는 비워 두고 `tools/example_report.md`에 남깁니다.
+   - 본문 예문은 `python3 tools/build_examples.py --write`로 만듭니다. 스캔 지면 32쪽을 옮겨 적은 `tools/pagetext/{호수}-pNN.txt`를 읽어, 단어의 `section` → 그 기사 쪽 → 호수 전체 순서로 문장을 찾고 `example`·`exampleWord`를 채웁니다(굴절형·어근 매칭 포함). 지면에 없는 단어는 비워 두고 `tools/example_report.md`에 남깁니다. 공식 단어장 PDF는 EDITION 3-6, 스캔 지면은 EDITION 3-4라 3-6판에만 있는 단어(718개 중 76개)는 예문이 없습니다.
 5. `python3 tools/build_data.py`는 호수 목록·퀴즈·요약·글쓰기 데이터를 다시 만드는 스크립트입니다(단어 JSON은 건드리지 않습니다).
 6. `python3 tools/test_app.py` → 통과 확인 후 커밋·푸시.
 
