@@ -1,5 +1,5 @@
 {
- "pass": 120,
+ "pass": 158,
  "fail": 0,
  "results": [
   {
@@ -70,7 +70,7 @@
   {
    "name": "숨김 토글 → tfk_issue_visibility 저장",
    "ok": true,
-   "detail": "[{'issue_id': '2026-11-2', 'visible': False, 'updated_at': '2026-12-16T08:25:49.803Z', 'id': 101, 'created_at': '2026-12-16T08:25:49.806Z'}]"
+   "detail": "[{'issue_id': '2026-11-2', 'visible': False, 'updated_at': '2026-12-16T09:25:35.111Z', 'id': 101, 'created_at': '2026-12-16T09:25:35.117Z'}]"
   },
   {
    "name": "숨김 상태 표시",
@@ -80,7 +80,7 @@
   {
    "name": "다시 공개로 되돌리기",
    "ok": true,
-   "detail": "[{'issue_id': '2026-11-2', 'visible': True, 'updated_at': '2026-12-16T08:25:50.735Z', 'id': 101, 'created_at': '2026-12-16T08:25:49.806Z'}]"
+   "detail": "[{'issue_id': '2026-11-2', 'visible': True, 'updated_at': '2026-12-16T09:25:36.078Z', 'id': 101, 'created_at': '2026-12-16T09:25:35.117Z'}]"
   },
   {
    "name": "제출물: 퀴즈 기록(8 / 10)",
@@ -119,6 +119,11 @@
   },
   {
    "name": "미리보기: 퀴즈 채점은 그대로 동작",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "미리보기: 체크 → 학습 카드 진입",
    "ok": true,
    "detail": ""
   },
@@ -230,7 +235,7 @@
   {
    "name": "▶ 재생 → 재생 중 · 시간 진행",
    "ok": true,
-   "detail": "{'paused': False, 't': 0.673316}"
+   "detail": "{'paused': False, 't': 0.680035}"
   },
   {
    "name": "1.0× 버튼 → playbackRate 1",
@@ -248,9 +253,14 @@
    "detail": ""
   },
   {
-   "name": "단어 학습: 첫 단어 aquarium 카드",
+   "name": "단어 학습: 기본 화면이 단어·한글 뜻 전체 목록(133개)",
    "ok": true,
-   "detail": "1 / 133 aquarium STARS IN ACTION! · 2-3쪽 🔊 카드를 누르면 뜻이 보여요 · 🔊 발음을 들어 보세요"
+   "detail": "133"
+  },
+  {
+   "name": "목록 첫 줄: aquarium · 수족관, 어항 · 기사 위치",
+   "ok": true,
+   "detail": "✓ aquarium 수족관, 어항 STARS IN ACTION! · 2-3쪽 🔊 외웠어요"
   },
   {
    "name": "외운 단어 1 / 133 (기존 기록)",
@@ -258,64 +268,219 @@
    "detail": "외운 단어 1 / 133"
   },
   {
-   "name": "발음 버튼(Web Speech)",
+   "name": "체크 0개면 학습 버튼 잠김 + 먼저 체크 안내",
+   "ok": true,
+   "detail": "아직 체크한 단어가 없어요. 먼저 리스트에서 모르는 단어를 눌러 체크해 주세요."
+  },
+  {
+   "name": "기존에 외운 단어 표시",
    "ok": true,
    "detail": ""
   },
   {
-   "name": "카드 클릭 → 뜻·기사 위치 공개",
-   "ok": true,
-   "detail": "1 / 133 aquarium STARS IN ACTION! · 2-3쪽 수족관, 어항 카드를 다시 누르면 앞면이 보여요"
-  },
-  {
-   "name": "다음 카드 → athlete",
+   "name": "줄을 누르면 모르는 단어로 체크(aria-checked)",
    "ok": true,
    "detail": ""
   },
   {
-   "name": "✓ 외웠어요 → 외운 단어 2 · 다음 단어로",
+   "name": "체크 즉시 학습 버튼 (1개) 활성",
    "ok": true,
-   "detail": "외운 단어 2 / 133"
+   "detail": "📖 모르는 단어 학습하기\n(1개)"
   },
   {
-   "name": "단어 진행이 서버(tfk_vocab_progress)에 저장",
+   "name": "체크가 tfk_vocab_progress 'learning'으로 저장",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'known', 'id': 101, 'created_at': '2026-12-16T08:26:02.167Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T09:25:48.293Z'}"
   },
   {
-   "name": "🔁 다시 볼래요 → learning 저장",
+   "name": "두 번째 체크 → (2개)",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'benefit', 'status': 'learning', 'id': 102, 'created_at': '2026-12-16T08:26:02.701Z'}"
+   "detail": "📖 모르는 단어 학습하기\n(2개)"
   },
   {
-   "name": "Power Words 필터 → 1개(12월 1챕터, remote)",
+   "name": "목록 🔊 → 발음만 읽고 체크는 그대로",
    "ok": true,
-   "detail": "1 / 1\n⭐ Power Word"
+   "detail": "['aquarium']"
   },
   {
-   "name": "단어 목록 → 133개",
+   "name": "체크를 다시 누르면 해제(서버 기록도 삭제)",
    "ok": true,
-   "detail": "133"
+   "detail": "0"
   },
   {
-   "name": "단어 목록: 뜻 · 기사 섹션 · 쪽",
+   "name": "🔁 모르는 단어 필터 → 체크한 2개만",
    "ok": true,
-   "detail": "aquarium STARS IN ACTION! · 2-3쪽 수족관, 어항 🔊 외웠어요"
-  },
-  {
-   "name": "단어 목록: 외웠어요 표시",
-   "ok": true,
-   "detail": ""
+   "detail": "2"
   },
   {
    "name": "기사 섹션 필터 → STARS IN ACTION! 31개",
    "ok": true,
-   "detail": "외운 단어 2 / 31"
+   "detail": "외운 단어 1 / 31"
   },
   {
-   "name": "전체 기사로 복귀 → 133개",
+   "name": "섹션 안에서도 체크 2개 유지",
    "ok": true,
-   "detail": "133"
+   "detail": ""
+  },
+  {
+   "name": "모르는 단어 학습하기 → 체크한 단어만 (1 / 2) · 첫 카드 athlete",
+   "ok": true,
+   "detail": "1 / 2 🔁 모르는 단어 athlete 🔊 STARS IN ACTION"
+  },
+  {
+   "name": "카드가 펼쳐지자마자 자동 발음(athlete)",
+   "ok": true,
+   "detail": "['aquarium', 'athlete']"
+  },
+  {
+   "name": "진입 시 가림막 닫힘 · 🔁 모르는 단어 배지",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "보조 버튼: 뜻 내리기 · 다시 듣기 · 아는 단어",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "가림막을 끝까지 내리면 뜻 공개(운동선수)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "끝까지 내리면 '아는 단어'로 인식·저장(✓ 아는 단어 배지)",
+   "ok": true,
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'known', 'id': 101, 'created_at': '2026-12-16T09:25:48.293Z'}"
+  },
+  {
+   "name": "아직 모르는 단어가 남아 0개 안내는 숨김",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "다시 위로 덮으면 '모르는 단어'로 되돌림(🔁 모르는 단어)",
+   "ok": true,
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T09:25:48.293Z'}"
+  },
+  {
+   "name": "다시 덮으면 뜻이 가려짐",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "가림막 탭 → 뜻 보기 + 아는 단어",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "손잡이를 다시 탭 → 덮기 + 모르는 단어",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "보조 버튼 '뜻 끝까지 내리기' → 아는 단어",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "다음 → benefit 카드 · 가림막 다시 덮임 · 자동 발음",
+   "ok": true,
+   "detail": "['aquarium', 'athlete', 'benefit']"
+  },
+  {
+   "name": "학습 머리글: 외운 1개",
+   "ok": true,
+   "detail": "2 / 2 · ✓ 외운 1개"
+  },
+  {
+   "name": "마지막 모르는 단어를 내리면 0개 안내 + 퀴즈 버튼",
+   "ok": true,
+   "detail": "🎉 모르는 단어 0개! 🎯 단어 퀴즈 2문제 풀기"
+  },
+  {
+   "name": "단어 퀴즈 진입: 체크한 2개 단어 · 2문항",
+   "ok": true,
+   "detail": "문제 1 / 2\n0개 맞힘"
+  },
+  {
+   "name": "퀴즈 1번 단어는 체크한 단어(athlete/benefit)",
+   "ok": true,
+   "detail": "athlete"
+  },
+  {
+   "name": "퀴즈 선택지 4개(같은 챕터 뜻으로 채움)",
+   "ok": true,
+   "detail": "4"
+  },
+  {
+   "name": "퀴즈 문항 자동 발음",
+   "ok": true,
+   "detail": "['aquarium', 'athlete', 'benefit', 'athlete']"
+  },
+  {
+   "name": "퀴즈 🔊 버튼",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "틀린 답 → 즉시 오답 피드백 + 정답 표시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "2번 단어도 체크한 단어",
+   "ok": true,
+   "detail": "benefit"
+  },
+  {
+   "name": "맞힌 답 → 정답 피드백",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "결과: 1 / 2 점 + 오답 단어 목록",
+   "ok": true,
+   "detail": "1 / 2"
+  },
+  {
+   "name": "틀린 단어 다시 모르는 단어로 체크 → 목록 1개",
+   "ok": true,
+   "detail": "['athlete']"
+  },
+  {
+   "name": "22개 더 체크 → 학습 버튼 개수 증가",
+   "ok": true,
+   "detail": "23"
+  },
+  {
+   "name": "체크 단어를 모두 아는 단어로 → 완료 + 20문제 퀴즈 버튼",
+   "ok": true,
+   "detail": "🎉 모르는 단어를 모두 외웠어요!  체크한 23개 단어를 모두 아는 단어로 바꿨어요. 이제 단어 퀴즈로 확인해 볼까요?  🎯 단어 퀴즈 20문제 풀기"
+  },
+  {
+   "name": "체크한 단어가 20개 넘으면 20문항으로 출제",
+   "ok": true,
+   "detail": "문제 1 / 20\n0개 맞힘"
+  },
+  {
+   "name": "20문항 선택지 클릭 가능",
+   "ok": true,
+   "detail": "None"
+  },
+  {
+   "name": "20문항 모두 체크한 단어에서만 출제",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "20문제 만점 결과 + 새 20문제 버튼",
+   "ok": true,
+   "detail": "20 / 20"
+  },
+  {
+   "name": "목록 복귀: 외운 단어 25 · 학습 버튼 잠김",
+   "ok": true,
+   "detail": "외운 단어 25 / 133"
   },
   {
    "name": "퀴즈 시작 화면: 10문항 · 최고 점수 8 / 10",
@@ -480,7 +645,7 @@
   {
    "name": "11월 1챕터 단어 171개 · 첫 단어 affect",
    "ok": true,
-   "detail": "1 / 171 affect EL NIÑO · 2-3쪽 🔊 카드를 누르면 "
+   "detail": "외운 단어 0 / 171"
   },
   {
    "name": "11월 1챕터 퀴즈 시작 화면",
@@ -558,7 +723,32 @@
    "detail": "0"
   },
   {
-   "name": "모바일: 단어 카드 뒤집기",
+   "name": "모바일: 줄을 탭해 모르는 단어 체크",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "모바일: 학습 카드 + 자동 발음(author)",
+   "ok": true,
+   "detail": "['author']"
+  },
+  {
+   "name": "모바일: 학습 화면 가로 넘침 없음",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "모바일: 가림막 탭 → 한글 뜻 + 아는 단어",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "모바일: 모르는 단어 0개 → 퀴즈 버튼",
+   "ok": true,
+   "detail": "🎉 모르는 단어 0개! 🎯 단어 퀴즈 1문제 풀기"
+  },
+  {
+   "name": "모바일: 손잡이를 다시 탭하면 덮임 + 모르는 단어",
    "ok": true,
    "detail": ""
   },
