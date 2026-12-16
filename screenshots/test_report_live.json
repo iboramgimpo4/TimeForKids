@@ -1,0 +1,101 @@
+{
+ "pass": 19,
+ "fail": 0,
+ "results": [
+  {
+   "name": "live 라이브 데스크톱: 12월 1챕터 자동 오픈",
+   "ok": true,
+   "detail": "TIME FOR KIDS · VOL. 17, NO. 5 Service Stars: Comfort Kits  "
+  },
+  {
+   "name": "live 라이브: 사이드바 4개 호수",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "live 라이브: 1쪽 이미지 로드(1400px)",
+   "ok": true,
+   "detail": "{'w': 1400, 'h': 1985, 'src': 'assets/pages/2026-12-1/page-01.jpg'}"
+  },
+  {
+   "name": "live 라이브: 12월 1챕터 음원 로드",
+   "ok": true,
+   "detail": "1063.8s"
+  },
+  {
+   "name": "live 라이브: 음원 재생 시작",
+   "ok": true,
+   "detail": "{'t': 0.676586, 'paused': False}"
+  },
+  {
+   "name": "live 라이브: 단어 학습 카드",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "live 라이브: 단어 카드 뜻 공개",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "live 라이브: 퀴즈 즉시 채점",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "live 라이브: 요약 가이드",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "live 라이브: 글쓰기 프롬프트 + 검사 버튼",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "live 라이브: 11월 1챕터 이미지 로드",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "live 라이브: 11월호 음원 준비 중 안내",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "live 라이브 데스크톱 콘솔 오류 0건",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "live 라이브 모바일: 가로 넘침 없음",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "live 라이브 모바일: 호수 이동",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "live 라이브 모바일 콘솔 오류 0건",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "live 라이브 로그인 화면 표시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "live 라이브 로그인 화면 콘솔 오류 0건",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "4xx/5xx 응답 없음(같은 출처)",
+   "ok": true,
+   "detail": "[]"
+  }
+ ]
+}
