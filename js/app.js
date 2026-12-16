@@ -114,6 +114,7 @@
     quiz: null,             // 현재 챕터 퀴즈 세션
     page: 1, zoom: 1,
     audioUrl: null,
+    audioSrcAbs: null, audioMode: 'total', artIdx: null, autoTurn: true, syncLock: 0, artEnded: false,
     vocabMode: 'list', vocabFilter: 'all', vocabSection: 'all', vocabIndex: 0, vocabFlipped: false,
     vocabSpeakNext: false, vocabStudyDone: 0, vocabQueue: [], vocabFocus: [], vocabQuiz: null,
     lt: { loading: false, error: '', matches: null, checkedText: '' },
@@ -139,23 +140,78 @@
     return null;
   }
 
+  /* ── 음원 재생기 ───────────────────────────────────────
+     두 가지로 쓴다.
+     · 전체 통음원 : 챕터 통음원(total.mp3) 하나를 이어 듣는다. 쪽 넘김과 서로 맞춘다.
+     · 기사 음원   : 지금 쪽 기사 하나만 그 구간(offset~offset+duration)만큼 듣는다.
+     통음원은 기사 음원을 쪽 순서로 이어 붙인 파일이라, 기사별 시작 초(pageStarts·articles.start)를
+     tools/build_audio.py가 실제 파형을 대조해 계산해 data/issues.json에 넣어 둔다. */
   var player = new Audio();
   player.preload = 'metadata';
-  player.addEventListener('timeupdate', syncAudioUI);
+  var pendingSeek = null;      /* 새 파일을 갈아 끼운 직후의 이동 요청은 메타데이터가 온 뒤에 적용 */
+  player.addEventListener('timeupdate', onAudioTick);
   player.addEventListener('durationchange', syncAudioUI);
-  player.addEventListener('loadedmetadata', function () { applyRate(); syncAudioUI(); });
-  player.addEventListener('play', syncAudioUI);
-  player.addEventListener('pause', syncAudioUI);
-  player.addEventListener('ended', syncAudioUI);
+  player.addEventListener('loadedmetadata', function () {
+    applyRate();
+    if (pendingSeek != null) {
+      var want = pendingSeek; pendingSeek = null;
+      try { player.currentTime = want; } catch (e) { /* 무시 */ }
+    }
+    syncAudioUI(); updateArticleUI();
+  });
+  player.addEventListener('play', function () { syncAudioUI(); updateArticleUI(); });
+  player.addEventListener('pause', function () { syncAudioUI(); updateArticleUI(); });
+  player.addEventListener('ended', function () { State.artEnded = true; syncAudioUI(); updateArticleUI(); });
+
+  function absOf(rel) { try { return new URL(rel, window.location.href).href; } catch (e) { return rel; } }
+  function curIssue() { return issueById(State.currentId); }
+  function issueArticles(issue) { return (issue && issue.articles) || []; }
+  function pageStartOf(issue, n) {
+    var s = (issue && issue.pageStarts) || [];
+    var v = s[n - 1];
+    return isFinite(v) ? v : 0;
+  }
+  /* 재생 위치가 몇 쪽인지 (쪽 시작 0.3초 뒤에 넘어가도록 여유를 준다) */
+  function pageForTime(issue, t) {
+    var s = (issue && issue.pageStarts) || [];
+    var n = 1;
+    for (var i = 0; i < s.length; i++) if (t + 0.3 >= s[i]) n = i + 1;
+    return n;
+  }
+  function curArticle() {
+    var issue = curIssue();
+    if (!issue || State.artIdx == null) return null;
+    return issueArticles(issue)[State.artIdx] || null;
+  }
+  /* 지금 듣고 있는 기사 번호 — 기사 모드면 고른 기사, 통음원 모드면 재생 위치의 기사 */
+  function activeArticleIndex() {
+    var issue = curIssue();
+    var list = issueArticles(issue);
+    if (!list.length) return null;
+    if (State.audioMode === 'article') return State.artIdx;
+    if (State.audioSrcAbs !== absOf(issue.audio)) return null;
+    var t = player.currentTime;
+    for (var i = 0; i < list.length; i++) if (t + 0.2 >= list[i].start && t < list[i].end - 0.2) return i;
+    return null;
+  }
 
   function syncAudioUI() {
     var btn = $('#audioToggle');
     if (btn) btn.textContent = player.paused ? '▶' : '❚❚';
     var cur = $('#audioCur'), dur = $('#audioDur'), seek = $('#audioSeek');
-    if (cur) cur.textContent = fmtClock(player.currentTime);
-    if (dur) dur.textContent = isFinite(player.duration) ? fmtClock(player.duration) : '0:00';
-    if (seek && isFinite(player.duration) && player.duration > 0) {
-      if (document.activeElement !== seek) seek.value = String(Math.round(player.currentTime / player.duration * 1000));
+    var a = State.audioMode === 'article' ? curArticle() : null;
+    var base = a ? a.offset : 0;
+    var total = a ? a.duration : (isFinite(player.duration) ? player.duration : 0);
+    var pos = Math.max(0, Math.min(total, player.currentTime - base));
+    if (cur) cur.textContent = fmtClock(pos);
+    if (dur) dur.textContent = total > 0 ? fmtClock(total) : '0:00';
+    if (seek && total > 0 && document.activeElement !== seek) {
+      seek.value = String(Math.round(pos / total * 1000));
+    }
+    var mode = $('#audioModeLabel');
+    if (mode) {
+      mode.textContent = a ? '기사별 음원' : '전체 통음원';
+      mode.classList.toggle('article', !!a);
     }
   }
   /* 배속 기능은 빼고 항상 기본 1.0×로 재생한다 */
@@ -165,17 +221,66 @@
   function stopAudio() {
     try { player.pause(); } catch (e) { /* 무시 */ }
   }
+  function ensurePlay() {
+    applyRate();
+    var pr = null;
+    try { pr = player.play(); } catch (e) { /* 무시 */ }
+    if (pr && pr.catch) pr.catch(function () { toast('음원을 재생하지 못했어요.', 'bad'); });
+  }
+  function seekWhenReady(t) {
+    if (!isFinite(t)) return;
+    pendingSeek = t;
+    applyPendingSeek();
+  }
+  /* 새 파일이 실제로 올라온 뒤에만 이동을 적용한다(이전 파일의 readyState와 섞이지 않게) */
+  function applyPendingSeek() {
+    if (pendingSeek == null) return;
+    var cur = player.currentSrc || '';
+    if (!cur || (State.audioSrcAbs && cur !== State.audioSrcAbs)) return;
+    if (player.readyState < 1) return;
+    var want = pendingSeek;
+    try { player.currentTime = want; } catch (e) { return; }
+    pendingSeek = null;
+  }
+  /* 재생 중 0.25초마다: 기사 끝 처리 · 통음원이면 쪽 따라가기 */
+  function onAudioTick() {
+    var issue = curIssue();
+    applyPendingSeek();
+    syncAudioUI();
+    updateArticleUI();
+    if (!issue) return;
+    var t = player.currentTime;
+    if (State.audioMode === 'article') {
+      var a = curArticle();
+      if (a && !player.paused && State.audioSrcAbs === absOf('assets/audio/' + a.file) && t >= a.offset + a.duration - 0.15) {
+        try { player.pause(); } catch (e) { /* 무시 */ }
+        State.artEnded = true;
+        updateArticleUI();
+      }
+      return;
+    }
+    if (!State.autoTurn || player.paused) return;
+    if (pendingSeek != null) return;
+    if (Date.now() < State.syncLock) return;      /* 쪽을 손으로 넘겨 생긴 이동은 무시 */
+    var p = pageForTime(issue, t);
+    if (p !== State.page) setPage(p, { fromAudio: true });
+  }
+
+  /* 호수를 바꾸면 그 호수의 통음원으로 갈아 끼운다(재생은 하지 않는다) */
   function setupAudio(issue) {
-    if (!issue.audioReady) {
+    if (!issue || !issue.audioReady || !issue.audio) {
       stopAudio();
       try { player.removeAttribute('src'); player.load(); } catch (e) { /* 무시 */ }
-      State.audioUrl = null;
+      State.audioSrcAbs = null;
+      State.audioMode = 'total';
+      State.artIdx = null;
       return false;
     }
-    var abs = new URL(issue.audio, window.location.href).href;
-    if (State.audioUrl !== abs) {
+    if (State.audioSrcAbs !== absOf(issue.audio)) {
       stopAudio();
-      State.audioUrl = abs;
+      State.audioMode = 'total';
+      State.artIdx = null;
+      State.audioSrcAbs = absOf(issue.audio);
       player.src = issue.audio;
       applyRate();
       try { player.load(); } catch (e) { /* 무시 */ }
@@ -183,6 +288,77 @@
       applyRate();
     }
     return true;
+  }
+
+  /* 기사 하나 재생 — 이미 듣고 있는 기사면 재생/일시정지 토글 */
+  function playArticleAt(idx, opts) {
+    var issue = curIssue();
+    var a = issueArticles(issue)[idx];
+    if (!issue || !a) return;
+    var rel = 'assets/audio/' + a.file;
+    var sameFile = State.audioSrcAbs === absOf(rel);
+    var sameChip = State.audioMode === 'article' && State.artIdx === idx;
+    if (sameChip && !player.paused) { player.pause(); updateArticleUI(); return; }
+    State.audioMode = 'article';
+    State.artIdx = idx;
+    State.artEnded = false;
+    if (!sameFile) {
+      stopAudio();
+      State.audioSrcAbs = absOf(rel);
+      player.src = rel;
+      applyRate();
+      try { player.load(); } catch (e) { /* 무시 */ }
+      seekWhenReady(a.offset);
+    } else if (!sameChip || player.currentTime < a.offset - 0.5 || player.currentTime > a.offset + a.duration - 0.3) {
+      seekWhenReady(a.offset);        /* 다른 기사로 건너뛰었거나 끝까지 들은 기사를 다시 누름 */
+    }
+    if (!opts || opts.autoplay !== false) ensurePlay();
+    syncAudioUI();
+    updateArticleUI();
+  }
+
+  /* 전체 통음원 듣기 — 화면에 있는 쪽 위치에서 시작한다 */
+  function playTotal(opts) {
+    var issue = curIssue();
+    if (!issue || !issue.audioReady || !issue.audio) return;
+    var switching = State.audioMode !== 'total' || State.audioSrcAbs !== absOf(issue.audio);
+    State.audioMode = 'total';
+    State.artIdx = null;
+    State.artEnded = false;
+    if (switching) {
+      stopAudio();
+      State.audioSrcAbs = absOf(issue.audio);
+      player.src = issue.audio;
+      applyRate();
+      try { player.load(); } catch (e) { /* 무시 */ }
+      seekWhenReady(pageStartOf(issue, State.page));
+    }
+    if (!opts || opts.autoplay !== false) ensurePlay();
+    syncAudioUI();
+    updateArticleUI();
+  }
+
+  /* 쪽을 손으로 넘겼을 때 음원도 그 쪽으로 맞춘다 (양방향 동기화) */
+  function syncAudioToPage(issue, n) {
+    if (!issue || !issue.audioReady) return;
+    var wasPlaying = !player.paused;
+    if (State.audioMode === 'total' && State.audioSrcAbs === absOf(issue.audio)) {
+      State.syncLock = Date.now() + 1200;     /* 이 이동으로 자동 넘김이 다시 걸리지 않게 */
+      seekWhenReady(pageStartOf(issue, n));
+      syncAudioUI();
+      return;
+    }
+    if (State.audioMode === 'article') {
+      var first = -1, list = issueArticles(issue);
+      for (var i = 0; i < list.length; i++) if (list[i].page === n) { first = i; break; }
+      if (wasPlaying && first >= 0) {          /* 듣던 중이면 새 쪽 첫 기사로 이어 듣기 */
+        playArticleAt(first);
+      } else {
+        stopAudio();
+        State.artIdx = null;
+        updateArticleUI();
+      }
+    }
   }
 
   /* ── 데이터 불러오기 ─────────────────────────────────── */
@@ -202,7 +378,8 @@
           (m.issues || []).forEach(function (it) {
             flat.push({ id: it.id, month: m.month || it.month, monthLabel: m.label, chapter: it.chapter, label: it.label,
               title: it.title, titleKo: it.titleKo, issue: it.issue, date: it.date, cover: it.cover,
-              pages: it.pages || 8, audio: it.audio, audioReady: !!it.audioReady, accent: it.accent || '#D5261F' });
+              pages: it.pages || 8, audio: it.audio, audioReady: !!it.audioReady, accent: it.accent || '#D5261F',
+              audioDuration: it.audioDuration || null, pageStarts: it.pageStarts || null, articles: it.articles || [] });
           });
         });
       });
@@ -536,11 +713,18 @@
     var audioHtml;
     if (hasAudio) {
       audioHtml =
-        '<div class="audio-player">' +
-          '<button type="button" class="audio-play" id="audioToggle" aria-label="재생/일시정지">' + (player.paused ? '▶' : '❚❚') + '</button>' +
-          '<span class="audio-time" id="audioCur">' + fmtClock(player.currentTime) + '</span>' +
-          '<input type="range" class="audio-seek" id="audioSeek" min="0" max="1000" value="0" aria-label="재생 위치">' +
-          '<span class="audio-time" id="audioDur">' + (isFinite(player.duration) ? fmtClock(player.duration) : '0:00') + '</span>' +
+        '<div class="audio-player" id="audioPlayer">' +
+          '<div class="ap-row">' +
+            '<button type="button" class="audio-play" id="audioToggle" aria-label="재생/일시정지">' + (player.paused ? '▶' : '❚❚') + '</button>' +
+            '<span class="audio-time" id="audioCur">' + fmtClock(0) + '</span>' +
+            '<input type="range" class="audio-seek" id="audioSeek" min="0" max="1000" value="0" aria-label="재생 위치">' +
+            '<span class="audio-time" id="audioDur">' + fmtClock(0) + '</span>' +
+          '</div>' +
+          '<div class="ap-row ap-tools">' +
+            '<span class="audio-src" id="audioModeLabel">전체 통음원</span>' +
+            '<button type="button" class="btn small ghost" id="totalPlay">🎧 전체 통음원 듣기</button>' +
+            '<label class="auto-turn"><input type="checkbox" id="autoTurn"' + (State.autoTurn ? ' checked' : '') + '> 쪽 자동 넘김</label>' +
+          '</div>' +
         '</div>';
     } else {
       audioHtml = '<div class="audio-pending"><span class="tag">음원 준비 중</span> 이번 호의 음원은 아직 준비 중이에요. 먼저 눈으로 읽어 보세요!</div>';
@@ -557,6 +741,7 @@
           '<button type="button" class="btn small ghost" id="zoomReset">원래대로</button>' +
         '</div>' +
       '</div>' +
+      '<div class="page-articles" id="pageArticles"></div>' +
       '<div class="reader-viewport" id="readerViewport">' +
         '<img id="readerImg" src="' + pageSrc(issue.id, State.page) + '" alt="' + esc(issue.title) + ' ' + State.page + '쪽" draggable="false">' +
       '</div>' +
@@ -568,7 +753,66 @@
 
     applyZoom(false);
     updatePager();
+    refreshArticles();
     wireReader(issue);
+  }
+
+  /* ── 이 쪽 기사 목록(🔊 스피커 버튼) ─────────────────── */
+  function pageArticleIndexes(issue, n) {
+    var list = issueArticles(issue), out = [];
+    for (var i = 0; i < list.length; i++) if (list[i].page === n) out.push(i);
+    return out;
+  }
+  function refreshArticles() {
+    var box = $('#pageArticles');
+    var issue = curIssue();
+    if (!box || !issue) return;
+    if (!issue.audioReady || !issueArticles(issue).length) { box.innerHTML = ''; box.hidden = true; return; }
+    box.hidden = false;
+    var idxs = pageArticleIndexes(issue, State.page);
+    if (!idxs.length) {
+      box.innerHTML = '<div class="pa-head"><b>' + State.page + '쪽 기사</b><span class="pa-none">이 쪽은 기사별 음원이 없어요. 아래 ‘전체 통음원 듣기’로 들을 수 있어요.</span></div>';
+      return;
+    }
+    var html = '<div class="pa-head"><b>' + State.page + '쪽 기사</b><span>' + idxs.length + '개 · 스피커를 누르면 바로 들려요</span></div><div class="pa-list">';
+    idxs.forEach(function (i) {
+      var a = issueArticles(issue)[i];
+      html += '<button type="button" class="art-chip" data-art="' + i + '" aria-label="' + esc(a.title) + ' 음원 재생">' +
+        '<span class="ac-ico" aria-hidden="true">🔊</span>' +
+        '<span class="ac-body"><span class="ac-title">' + esc(a.title) + '</span>' +
+        '<span class="ac-ko">' + esc(a.titleKo) + ' · ' + fmtClock(a.duration) + '</span></span>' +
+        '<span class="ac-bar"><i></i></span>' +
+      '</button>';
+    });
+    box.innerHTML = html + '</div>';
+    updateArticleUI();
+  }
+  function updateArticleUI() {
+    var box = $('#pageArticles');
+    var issue = curIssue();
+    if (!box || !issue) return;
+    var act = activeArticleIndex();
+    var a = act == null ? null : issueArticles(issue)[act];
+    $$('#pageArticles .art-chip').forEach(function (btn) {
+      var i = Number(btn.getAttribute('data-art'));
+      var on = i === act;
+      btn.classList.toggle('on', on);
+      var ico = btn.querySelector('.ac-ico');
+      if (ico) ico.textContent = on && !player.paused ? '❚❚' : '🔊';
+      var bar = btn.querySelector('.ac-bar');
+      var art = issueArticles(issue)[i];
+      var pct = 0;
+      if (on && art && art.duration > 0) pct = Math.max(0, Math.min(1, (player.currentTime - art.offset) / art.duration));
+      if (bar) {
+        bar.hidden = !on;
+        var fill = bar.querySelector('i');
+        if (fill) fill.style.width = Math.round((on ? pct : 0) * 100) + '%';
+      }
+    });
+    if ($('#audioModeLabel')) {
+      $('#audioModeLabel').classList.toggle('article', State.audioMode === 'article');
+      $('#audioModeLabel').textContent = State.audioMode === 'article' ? '기사별 음원' : '전체 통음원';
+    }
   }
 
   function wireReader(issue) {
@@ -576,14 +820,33 @@
     var at = $('#audioToggle');
     if (at) at.addEventListener('click', function () {
       if (player.paused) {
-        applyRate();
-        var pr = player.play();
-        if (pr && pr.catch) pr.catch(function () { toast('음원을 재생하지 못했어요.', 'bad'); });
+        var a = curArticle();
+        if (a) playArticleAt(State.artIdx);
+        else playTotal();
       } else player.pause();
+    });
+    if ($('#totalPlay')) $('#totalPlay').addEventListener('click', function () { playTotal(); });
+    var aut = $('#autoTurn');
+    if (aut) aut.addEventListener('change', function () {
+      State.autoTurn = aut.checked;
+      toast(State.autoTurn ? '쪽 자동 넘김을 켰어요.' : '쪽 자동 넘김을 껐어요.');
+      if (State.autoTurn) { var i = curIssue(); if (i) { var p = pageForTime(i, player.currentTime); if (p !== State.page && !player.paused) setPage(p, { fromAudio: true }); } }
+    });
+    var box = $('#pageArticles');
+    if (box) box.addEventListener('click', function (e) {
+      var b = e.target.closest('.art-chip');
+      if (!b) return;
+      playArticleAt(Number(b.getAttribute('data-art')));
     });
     var seek = $('#audioSeek');
     if (seek) seek.addEventListener('input', function () {
-      if (isFinite(player.duration) && player.duration > 0) player.currentTime = Number(seek.value) / 1000 * player.duration;
+      var a = State.audioMode === 'article' ? curArticle() : null;
+      var base = a ? a.offset : 0;
+      var total = a ? a.duration : player.duration;
+      if (isFinite(total) && total > 0) {
+        State.syncLock = Date.now() + 1200;
+        player.currentTime = base + Number(seek.value) / 1000 * total;
+      }
     });
     if ($('#zoomIn')) $('#zoomIn').addEventListener('click', function () { setZoom(State.zoom + 0.5, true); });
     if ($('#zoomOut')) $('#zoomOut').addEventListener('click', function () { setZoom(State.zoom - 0.5, true); });
@@ -657,19 +920,23 @@
     if ($('#pageIndicator')) $('#pageIndicator').textContent = State.page + ' / ' + issue.pages;
     $$('#pageDots .dot').forEach(function (d) { d.classList.toggle('on', Number(d.getAttribute('data-page')) === State.page); });
   }
-  function setPage(n) {
+  function setPage(n, opts) {
     var issue = issueById(State.currentId);
     if (!issue) return;
+    opts = opts || {};
     n = Math.max(1, Math.min(issue.pages, n));
     if (n === State.page) return;
     State.page = n;
-    State.zoom = 1;
+    if (!opts.fromAudio) State.zoom = 1;   /* 음원이 넘기는 쪽은 확대 상태를 그대로 둔다 */
     var img = $('#readerImg');
     if (img) img.src = pageSrc(issue.id, n);
     applyZoom(false);
     updatePager();
+    refreshArticles();
     var view = $('#readerViewport');
     if (view) view.scrollTop = 0;
+    if (!opts.fromAudio) syncAudioToPage(issue, n);
+    else setTimeout(function () { if (State.page === n) syncAudioUI(); }, 0);
   }
 
   /* ── 📖 단어 학습 ───────────────────────────────────── */
@@ -2458,6 +2725,10 @@
     state: function () { return State; },
     me: function () { return ME; },
     player: player,
+    playArticleAt: playArticleAt,
+    playTotal: playTotal,
+    setPage: setPage,
+    articles: function () { return issueArticles(curIssue()); },
     openIssue: function (id, tab) { goIssue(id, tab || 'read'); },
     switchTab: switchTab,
     openAdmin: openAdmin,

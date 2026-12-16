@@ -193,7 +193,16 @@ body.admin-mode .main { max-width: 1120px; margin: 0 auto; }
   background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
   padding: 10px 14px; margin-bottom: 10px; box-shadow: var(--shadow);
 }
-.audio-player { display: flex; align-items: center; gap: 9px; flex: 1 1 340px; min-width: 0; }
+.audio-player { display: flex; flex-direction: column; gap: 8px; flex: 1 1 430px; min-width: 0; }
+.ap-row { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.ap-tools { gap: 8px; flex-wrap: wrap; }
+.audio-src {
+  font-size: 11.5px; font-weight: 800; letter-spacing: .01em; padding: 3px 9px; border-radius: 999px;
+  border: 1px solid var(--line-strong); background: #F3EEE7; color: var(--muted);
+}
+.audio-src.article { background: var(--red-soft); border-color: var(--red); color: var(--red-dark); }
+.auto-turn { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); cursor: pointer; }
+.auto-turn input { accent-color: var(--red); width: 15px; height: 15px; }
 .audio-play {
   width: 42px; height: 42px; flex: 0 0 42px; border-radius: 50%; border: 0; background: var(--red);
   color: #fff; font-size: 16px; display: inline-flex; align-items: center; justify-content: center;
@@ -204,6 +213,30 @@ body.admin-mode .main { max-width: 1120px; margin: 0 auto; }
 .audio-pending { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13.5px; flex: 1 1 340px; }
 .audio-pending .tag { background: #EFE9E0; color: #5D544C; font-size: 11.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
 .reader-tools { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+
+/* 이 쪽 기사별 음원 */
+.page-articles {
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 10px 12px 12px; margin-bottom: 10px; box-shadow: var(--shadow);
+}
+.pa-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); margin-bottom: 8px; }
+.pa-head b { color: var(--ink); font-size: 13.5px; }
+.pa-none { font-size: 12.5px; }
+.pa-list { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.art-chip {
+  position: relative; flex: 0 0 auto; display: flex; align-items: center; gap: 9px; text-align: left;
+  background: #FAF7F2; border: 1px solid var(--line); border-radius: 12px; padding: 9px 14px 12px;
+  cursor: pointer; max-width: 330px; transition: border-color .12s, background .12s;
+}
+.art-chip:hover { border-color: var(--line-strong); background: #F5F0E8; }
+.art-chip.on { border-color: var(--red); background: var(--red-soft); box-shadow: inset 0 0 0 1px var(--red); }
+.ac-ico { font-size: 16px; line-height: 1; }
+.ac-body { display: flex; flex-direction: column; min-width: 0; }
+.ac-title { font-weight: 800; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ac-ko { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.art-chip.on .ac-title { color: var(--red-dark); }
+.ac-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(213, 38, 31, .16); }
+.ac-bar i { display: block; height: 100%; width: 0; background: var(--red); transition: width .2s linear; }
 .page-indicator { font-size: 13.5px; font-weight: 800; min-width: 54px; text-align: center; font-variant-numeric: tabular-nums; }
 .zoom-label { font-size: 12px; color: var(--muted); min-width: 42px; text-align: center; font-variant-numeric: tabular-nums; }
 .reader-viewport {
@@ -552,6 +585,9 @@ textarea.answer:focus { border-color: var(--red); }
   .reader-viewport { max-height: none; min-height: 260px; padding: 8px; }
   .reader-tools { margin-left: 0; width: 100%; justify-content: space-between; }
   .audio-player { flex-basis: 100%; }
+  .page-articles { padding: 9px 10px 10px; }
+  .art-chip { max-width: 78vw; }
+  .ac-title { font-size: 13px; }
   .flashcard { padding: 26px 18px; min-height: 260px; }
   .sub-grid { grid-template-columns: 1fr; }
   .card { padding: 14px 14px; }

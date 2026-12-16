@@ -1,0 +1,73 @@
+{
+ "_note": "기사별 음원 원본(네이버 MYBOX K34 공유 폴더) → 앱 자산 매핑. build_audio.py가 읽어 assets/audio/{호수}/ 에 96kbps mp3로 넣고, 통음원 안에서 각 기사/쪽이 시작하는 초를 계산해 data/issues.json 에 쓴다.",
+ "issues": {
+  "2026-11-1": {
+   "rawDir": "K34_No3",
+   "rawTotal": "K34_No3_Total.mp3",
+   "articles": [
+    {"file": "K34_No3_Page01cover.mp3", "out": "p01-cover.mp3", "page": 1, "title": "SEE THE WORLD", "titleKo": "표지 · 세계를 보다"},
+    {"file": "K34_No3_Page02.mp3", "out": "p02.mp3", "page": 2, "title": "TFK EXPLAINS: EL NIÑO", "titleKo": "엘니뇨, 무엇일까요?"},
+    {"file": "K34_No3_Page03_01.mp3", "out": "p03-01.mp3", "page": 3, "title": "SNAPSHOT: BIRDBATH", "titleKo": "사진 · 물가의 새"},
+    {"file": "K34_No3_Page03_02.mp3", "out": "p03-02.mp3", "page": 3, "title": "TELESCOPE TAKES OFF", "titleKo": "로만 우주 망원경 발사"},
+    {"file": "K34_No3_Page03_03.mp3", "out": "p03-03.mp3", "page": 3, "title": "TIGER CUB CARE", "titleKo": "수마트라 호랑이 새끼들"},
+    {"file": "K34_No3_Page04.mp3", "out": "p04.mp3", "page": 4, "until": 0.539, "title": "WORLD'S GREATEST PLACES ①", "titleKo": "세계 최고의 장소들 ①"},
+    {"file": "K34_No3_Page04.mp3", "out": "p04.mp3", "page": 5, "from": 0.539, "title": "WORLD'S GREATEST PLACES ②", "titleKo": "세계 최고의 장소들 ②"},
+    {"file": "K34_No3_Page06.mp3", "out": "p06.mp3", "page": 6, "title": "AI SCHOOLS LOG ON", "titleKo": "AI가 가르치는 학교"},
+    {"file": "K34_No3_Page07.mp3", "out": "p07.mp3", "page": 7, "title": "MAGIC NUMBERS", "titleKo": "수학을 마술로 보여 주는 사람"},
+    {"file": "K34_No3_Page08_01.mp3", "out": "p08-01.mp3", "page": 8, "title": "FORGET ME NOT", "titleKo": "영화 《포가튼 아일랜드》"},
+    {"file": "K34_No3_Page08_02.mp3", "out": "p08-02.mp3", "page": 8, "title": "RABBIT RESCUE", "titleKo": "책 《더 와일드 시즌》"}
+   ]
+  },
+  "2026-11-2": {
+   "rawDir": "K34_No4",
+   "rawTotal": "K34_No4_Total.mp3",
+   "articles": [
+    {"file": "K34_No4_Page01cover.mp3", "out": "p01-cover.mp3", "page": 1, "title": "HIT THE ROAD", "titleKo": "표지 · 길 위로"},
+    {"file": "K34_No4_Page02_01.mp3", "out": "p02-01.mp3", "page": 2, "title": "SMALL BUT FIERCE", "titleKo": "새로 밝혀진 작은 고양이과, 틀리카요"},
+    {"file": "K34_No4_Page02_02.mp3", "out": "p02-02.mp3", "page": 2, "title": "YOUTH OLYMPICS PREVIEW", "titleKo": "유스 올림픽 미리 보기"},
+    {"file": "K34_No4_Page03_01.mp3", "out": "p03-01.mp3", "page": 3, "title": "SNAPSHOT: HUGE HARVEST", "titleKo": "사진 · 거대 채소 대회"},
+    {"file": "K34_No4_Page03_02.mp3", "out": "p03-02.mp3", "page": 3, "title": "LUNAR CRATER FOUND", "titleKo": "달에 새로 생긴 크레이터"},
+    {"file": "K34_No4_Page03_03.mp3", "out": "p03-03.mp3", "page": 3, "title": "STORIES ON DISPLAY", "titleKo": "루카스 이야기 박물관 개관"},
+    {"file": "K34_No4_Page04.mp3", "out": "p04.mp3", "page": 4, "title": "ROUTE 66, IN PHOTOS", "titleKo": "사진으로 보는 66번 국도"},
+    {"file": "K34_No4_Page05_01.mp3", "out": "p05-01.mp3", "page": 5, "title": "MILES OF HISTORY", "titleKo": "100살이 된 66번 국도"},
+    {"file": "K34_No4_Page05_02.mp3", "out": "p05-02.mp3", "page": 5, "title": "PULL OVER!", "titleKo": "길가의 별난 볼거리"},
+    {"file": "K34_No4_Page06.mp3", "out": "p06.mp3", "page": 6, "title": "AW, RATS!", "titleKo": "영웅 쥐들"},
+    {"file": "K34_No4_Page07.mp3", "out": "p07.mp3", "page": 7, "title": "POKÉMON TURNS 30", "titleKo": "포켓몬, 30살이 되다"},
+    {"file": "K34_No4_Page08.mp3", "out": "p08.mp3", "page": 8, "title": "8 QUESTIONS FOR AARON BLABEY", "titleKo": "작가 에런 블레이비 인터뷰"}
+   ]
+  },
+  "2026-12-1": {
+   "rawDir": "K34_No5",
+   "rawTotal": "K34_No5_Total.mp3",
+   "articles": [
+    {"file": "K34_No5_Page01cover.mp3", "out": "p01-cover.mp3", "page": 1, "title": "COMFORT KITS", "titleKo": "표지 · 마음 챙김 가방"},
+    {"file": "K34_No5_Page02_01.mp3", "out": "p02-01.mp3", "page": 2, "title": "DEAR READERS", "titleKo": "편집장이 보내는 편지"},
+    {"file": "K34_No5_Page02_02.mp3", "out": "p02-02.mp3", "page": 2, "until": 0.456, "title": "STARS IN ACTION ①", "titleKo": "봉사하는 별들 ①"},
+    {"file": "K34_No5_Page02_02.mp3", "out": "p02-02.mp3", "page": 3, "from": 0.456, "title": "STARS IN ACTION ②", "titleKo": "봉사하는 별들 ②"},
+    {"file": "K34_No5_Page04.mp3", "out": "p04.mp3", "page": 4, "title": "COMFORT KITS, IN PHOTOS", "titleKo": "사진으로 보는 마음 챙김 가방"},
+    {"file": "K34_No5_Page05.mp3", "out": "p05.mp3", "page": 5, "title": "PACKED WITH CARE", "titleKo": "이달의 샤이닝 스타, 레저"},
+    {"file": "K34_No5_Page06.mp3", "out": "p06.mp3", "page": 6, "title": "CYCLING FOR GOOD", "titleKo": "자전거로 세상을 바꾸다"},
+    {"file": "K34_No5_Page07.mp3", "out": "p07.mp3", "page": 7, "title": "OUR RESOLUTIONS", "titleKo": "우리의 다짐"},
+    {"file": "K34_No5_Page08.mp3", "out": "p08.mp3", "page": 8, "title": "BE A SERVICE STAR", "titleKo": "봉사하는 별이 되어 보세요"}
+   ]
+  },
+  "2026-12-2": {
+   "rawDir": "K34_No6",
+   "rawTotal": "K34_No6_Total.mp3",
+   "articles": [
+    {"file": "K34_No6_Page01cover.mp3", "out": "p01-cover.mp3", "page": 1, "title": "ANIMAL EFFORT", "titleKo": "표지 · 동물을 위한 노력"},
+    {"file": "K34_No6_Page02.mp3", "out": "p02.mp3", "page": 2, "title": "TFK EXPLAINS: MIDTERM ELECTIONS", "titleKo": "미국 중간선거 설명"},
+    {"file": "K34_No6_Page03_01.mp3", "out": "p03-01.mp3", "page": 3, "title": "SNAPSHOT: OLD BONES", "titleKo": "사진 · 새로 발견된 공룡"},
+    {"file": "K34_No6_Page03_02.mp3", "out": "p03-02.mp3", "page": 3, "title": "NOBELS ANNOUNCED", "titleKo": "2026 노벨상 발표"},
+    {"file": "K34_No6_Page03_03.mp3", "out": "p03-03.mp3", "page": 3, "title": "STARSHIP IN ORBIT", "titleKo": "스타십, 궤도에 오르다"},
+    {"file": "K34_No6_Page04.mp3", "out": "p04.mp3", "page": 4, "title": "WILDLIFE CROSSING, IN PHOTOS", "titleKo": "사진으로 보는 야생동물 생태 다리"},
+    {"file": "K34_No6_Page05_01.mp3", "out": "p05-01.mp3", "page": 5, "title": "WILDLIFE CROSSING", "titleKo": "야생동물 생태 다리"},
+    {"file": "K34_No6_Page05_02.mp3", "out": "p05-02.mp3", "page": 5, "title": "FOR ALL ANIMALS", "titleKo": "모든 동물을 위해"},
+    {"file": "K34_No6_Page06.mp3", "out": "p06.mp3", "page": 6, "title": "PRACTICE MISSION", "titleKo": "지구에서 하는 화성 연습"},
+    {"file": "K34_No6_Page07.mp3", "out": "p07.mp3", "page": 7, "title": "ASK ANGELA", "titleKo": "앤절라에게 물어보세요"},
+    {"file": "K34_No6_Page08_01.mp3", "out": "p08-01.mp3", "page": 8, "title": "THE CAT'S BACK", "titleKo": "영화 《고양이와 모자》"},
+    {"file": "K34_No6_Page08_02.mp3", "out": "p08-02.mp3", "page": 8, "title": "BRAVING THE STORM", "titleKo": "책 《시스터즈 얼론》"}
+   ]
+  }
+ }
+}
