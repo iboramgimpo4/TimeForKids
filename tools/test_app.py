@@ -810,10 +810,24 @@ def test_mobile(browser, base, tag=""):
     shot(page, f"{tag}33b_mobile_vocab_card.png")
     page.locator("#vCover").click(position={"x": 30, "y": 20}); page.wait_for_timeout(400)
     check(tag + "모바일: 가림막 탭 → 한글 뜻 + 아는 단어", "연구 결과를 작성한 사람" in page.locator("#vReveal .v-body").inner_text() and "아는 단어" in page.locator("#vBadge").inner_text())
-    shot(page, f"{tag}33c_mobile_vocab_cover_open.png")
-    check(tag + "모바일: 모르는 단어 0개 → 퀴즈 버튼", page.locator("#vocabDoneCallout").is_visible() and "퀴즈 1문제" in page.locator("#vocabDoneCallout").inner_text(), page.locator("#vocabDoneCallout").inner_text()[:50].replace("\n", " "))
     page.locator("#vHandle").click(); page.wait_for_timeout(400)
     check(tag + "모바일: 손잡이를 다시 탭하면 덮임 + 모르는 단어", page.locator("#vCover").get_attribute("aria-expanded") == "false" and "모르는 단어" in page.locator("#vBadge").inner_text())
+
+    # 손가락 터치 드래그(CDP)로 가림막을 끝까지 내려 아는 단어 만들기
+    touch_travel = page.evaluate("Math.max(60, document.querySelector('#vReveal').clientHeight)")
+    tbox = page.locator("#vCover").bounding_box()
+    tx = tbox["x"] + tbox["width"] / 2
+    ty = tbox["y"] + tbox["height"] / 2
+    cdp = c.ctx.new_cdp_session(page)
+    cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": tx, "y": ty}]})
+    for k in range(1, 11):
+        cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": tx, "y": ty + (touch_travel + 24) * k / 10}]})
+        page.wait_for_timeout(18)
+    cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+    page.wait_for_timeout(500)
+    check(tag + "모바일: 손가락 드래그로 끝까지 내리면 아는 단어", page.locator("#vCover").get_attribute("aria-expanded") == "true" and "아는 단어" in page.locator("#vBadge").inner_text(), page.locator("#vBadge").inner_text())
+    check(tag + "모바일: 모르는 단어 0개 → 퀴즈 버튼", page.locator("#vocabDoneCallout").is_visible() and "퀴즈 1문제" in page.locator("#vocabDoneCallout").inner_text(), page.locator("#vocabDoneCallout").inner_text()[:50].replace("\n", " "))
+    shot(page, f"{tag}33c_mobile_vocab_cover_open.png")
     page.click("#tabs button[data-tab='quiz']"); page.wait_for_selector("#quizStart")
     page.click("#quizStart"); page.wait_for_selector(".quiz-opt")
     page.locator(".quiz-opt").first.click(); page.wait_for_timeout(200)
