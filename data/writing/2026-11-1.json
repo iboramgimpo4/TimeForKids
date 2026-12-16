@@ -1,0 +1,18 @@
+{
+ "topic": "World's Greatest Places",
+ "prompt": "TIME made a list of some of the world's most interesting places. Choose one place from this issue, or a place you know well, that should be on the World's Greatest Places list. Describe it and explain why it deserves to be on the list.",
+ "promptKo": "TIME지는 세계에서 가장 흥미로운 장소들을 목록으로 정했습니다. 이번 호에 소개된 곳이나 내가 잘 아는 곳 중 '세계 최고의 장소' 목록에 들어가야 할 곳 하나를 골라 보세요. 그곳을 소개하고, 왜 목록에 들어갈 자격이 있는지 설명해 보세요.",
+ "hints": [
+  "Where is the place?",
+  "What can visitors see or do there?",
+  "What makes it special or different?",
+  "What interesting fact should readers know?"
+ ],
+ "starters": [
+  "________ should be on the list because ...",
+  "Visitors can ...",
+  "It is special because ...",
+  "One amazing fact is that ..."
+ ],
+ "minWords": 70
+}

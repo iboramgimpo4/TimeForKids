@@ -1,0 +1,124 @@
+{
+ "questions": [
+  {
+   "page": 2,
+   "question": "How many signatures did Alexa collect on her petition?",
+   "choices": [
+    "59 signatures",
+    "159 signatures",
+    "259 signatures",
+    "359 signatures"
+   ],
+   "answer": 1,
+   "explain": "캘리포니아의 11세 알렉사는 예산 삭감에 맞서 도서관을 구하려고 청원서에 159개의 서명을 받아 시의회 예산 회의에서 발표했습니다. (2쪽)"
+  },
+  {
+   "page": 2,
+   "question": "What is Ready Together?",
+   "choices": [
+    "A program that teaches kids about hurricane preparedness",
+    "A club where students build robots and solve puzzles",
+    "A group that makes bracelets for homeless animals",
+    "A class that teaches kids to speak in public"
+   ],
+   "answer": 0,
+   "explain": "크리말디 형제는 2022년 허리케인 이언이 상륙한 뒤 아이들이 허리케인 대비에 참여하도록 Ready Together 프로그램을 만들었습니다. (2쪽)"
+  },
+  {
+   "page": 2,
+   "question": "What does Evan's nonprofit, Ivan the Angelfish, try to improve?",
+   "choices": [
+    "Public parks",
+    "Mental health",
+    "School lunches",
+    "Animal shelters"
+   ],
+   "answer": 1,
+   "explain": "에번은 수족관과 테라리움으로 정신 건강을 돕는 비영리 단체 Ivan the Angelfish를 세웠습니다. (2쪽)"
+  },
+  {
+   "page": 3,
+   "question": "How much money has Declan Chang raised through Kicking for Miracles?",
+   "choices": [
+    "More than $1,000",
+    "More than $10,000",
+    "More than $100,000",
+    "More than $1 million"
+   ],
+   "answer": 2,
+   "explain": "데클란은 9년째 태권도 자선 행사 Kicking for Miracles에 참여하며 보건 단체를 위해 10만 달러가 넘는 돈을 모았습니다. (3쪽)"
+  },
+  {
+   "page": 4,
+   "question": "Who are LGM bags designed to help?",
+   "choices": [
+    "Children with autism",
+    "New police officers",
+    "Hospital nurses",
+    "School bus drivers"
+   ],
+   "answer": 0,
+   "explain": "LGM 가방은 응급 구조 요원들이 도움이 필요한 자폐 아동을 진정시킬 수 있도록 만든 가방입니다. (4~5쪽)"
+  },
+  {
+   "page": 5,
+   "question": "What is Ledger's father's job?",
+   "choices": [
+    "A firefighter",
+    "A paramedic",
+    "A police officer",
+    "A school teacher"
+   ],
+   "answer": 2,
+   "explain": "레저의 아버지 J.T. 맨은 버지니아 프린스 조지 카운티 경찰서의 경사입니다. (5쪽)"
+  },
+  {
+   "page": 5,
+   "question": "How many LGM bags has Ledger packed and distributed?",
+   "choices": [
+    "More than 45 bags",
+    "More than 150 bags",
+    "More than 450 bags",
+    "More than 4,500 bags"
+   ],
+   "answer": 2,
+   "explain": "레저는 지금까지 450개가 넘는 가방을 싸서 배포했습니다. (5쪽)"
+  },
+  {
+   "page": 5,
+   "question": "According to the article, how many children in the United States have been diagnosed with autism spectrum disorder?",
+   "choices": [
+    "One in 13 children",
+    "One in 31 children",
+    "One in 50 children",
+    "One in 100 children"
+   ],
+   "answer": 1,
+   "explain": "기사에 따르면 미국에서는 아이 31명 중 1명이 자폐 스펙트럼 장애 진단을 받았습니다. (5쪽)"
+  },
+  {
+   "page": 6,
+   "question": "Where did Sarah Ruggins finish her record-breaking bike ride across Europe?",
+   "choices": [
+    "Tarifa, Spain",
+    "Nordkapp, Norway",
+    "London, England",
+    "Rome, Italy"
+   ],
+   "answer": 1,
+   "explain": "사라는 스페인 타리파에서 출발해 9개국을 지나 노르웨이 노르드카프에 가장 빠르게 도착했습니다. (6쪽)"
+  },
+  {
+   "page": 6,
+   "question": "Why does World Bicycle Relief give bicycles to people in remote areas?",
+   "choices": [
+    "To help sell them in local shops",
+    "To fight mobility poverty",
+    "To train for cycling races",
+    "To carry tourists around cities"
+   ],
+   "answer": 1,
+   "explain": "월드 바이시클 릴리프는 버스나 기차가 없는 외진 지역 사람들에게 자전거를 줘서 이동 빈곤과 싸웁니다. (6쪽)"
+  }
+ ]
+}

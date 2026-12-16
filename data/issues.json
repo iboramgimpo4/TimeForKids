@@ -1,0 +1,83 @@
+{
+ "appTitle": "Time for Kids 학습",
+ "shortName": "TFK",
+ "years": [
+  {
+   "year": 2026,
+   "months": [
+    {
+     "month": 12,
+     "label": "12월 타임지",
+     "issues": [
+      {
+       "id": "2026-12-1",
+       "month": 12,
+       "chapter": 1,
+       "label": "1챕터",
+       "title": "Service Stars: Comfort Kits",
+       "titleKo": "봉사하는 별들 · 응급 구조 요원을 위한 마음 챙김 가방",
+       "issue": "Vol. 17, No. 5",
+       "date": "October 23, 2026",
+       "cover": "assets/pages/2026-12-1/page-01.jpg",
+       "pages": 8,
+       "audio": "assets/audio/2026-12-1.mp3",
+       "audioReady": true,
+       "accent": "#D5261F"
+      },
+      {
+       "id": "2026-12-2",
+       "month": 12,
+       "chapter": 2,
+       "label": "2챕터",
+       "title": "Animal Effort: Wildlife Crossing",
+       "titleKo": "동물을 위한 노력 · 야생동물 생태 다리",
+       "issue": "Vol. 17, No. 6",
+       "date": "November 6, 2026",
+       "cover": "assets/pages/2026-12-2/page-01.jpg",
+       "pages": 8,
+       "audio": "assets/audio/2026-12-2.mp3",
+       "audioReady": true,
+       "accent": "#1E8F86"
+      }
+     ]
+    },
+    {
+     "month": 11,
+     "label": "11월 타임지",
+     "issues": [
+      {
+       "id": "2026-11-1",
+       "month": 11,
+       "chapter": 1,
+       "label": "1챕터",
+       "title": "See the World: World's Greatest Places",
+       "titleKo": "세계를 보다 · 세계 최고의 장소들",
+       "issue": "Vol. 17, No. 3",
+       "date": "September 25, 2026",
+       "cover": "assets/pages/2026-11-1/page-01.jpg",
+       "pages": 8,
+       "audio": "assets/audio/2026-11-1.mp3",
+       "audioReady": false,
+       "accent": "#1B7FA8"
+      },
+      {
+       "id": "2026-11-2",
+       "month": 11,
+       "chapter": 2,
+       "label": "2챕터",
+       "title": "Hit the Road: Route 66 Turns 100",
+       "titleKo": "길 위로 · 100살이 된 66번 국도",
+       "issue": "Vol. 17, No. 4",
+       "date": "October 9, 2026",
+       "cover": "assets/pages/2026-11-2/page-01.jpg",
+       "pages": 8,
+       "audio": "assets/audio/2026-11-2.mp3",
+       "audioReady": false,
+       "accent": "#C9772B"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

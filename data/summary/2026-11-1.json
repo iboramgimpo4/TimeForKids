@@ -1,0 +1,20 @@
+{
+ "title": "See the World: World's Greatest Places (Vol. 17, No. 3)",
+ "oneLine": "이번 호는 세계 최고의 장소들로 떠나는 여행과 함께 날씨, 우주, AI 학교 소식을 전합니다.",
+ "guide": [
+  "1단락 — '세계 최고의 장소'로 소개된 곳 중 두 곳을 골라 어디에 있는지, 무엇으로 유명한지 소개해 보세요.",
+  "2단락 — El Niño가 무엇이고, 올해 왜 '슈퍼 엘니뇨'라고 불리는지 설명해 보세요.",
+  "3단락 — Alpha School의 수업 방식이 보통 학교와 어떻게 다른지 비교해 보세요.",
+  "마무리 — 이번 호를 읽고 가장 가 보고 싶은 곳과 그 이유를 한 문장으로 써 보세요."
+ ],
+ "keyWords": [
+  "El Niño",
+  "Grand Egyptian Museum",
+  "Alpha School",
+  "mathemagician",
+  "artifact"
+ ],
+ "minWords": 60,
+ "model": "This issue takes readers to some of the world's greatest places: the Grand Egyptian Museum in Cairo, the El Camino de Costa Rica trail, the Huajiang Canyon Bridge in China, the underwater sculpture park REEFLINE in Miami Beach, and the Murujuga Cultural Landscape in Australia. El Niño, a natural weather pattern that begins in the Pacific Ocean, may bring a Super El Niño this year. The issue also reports on NASA's Nancy Grace Roman Space Telescope and Sumatran tiger cubs, explains how Alpha Schools use AI to teach, and introduces Arthur Benjamin, a mathemagician who shows that mathematics is the science of patterns.",
+ "modelKo": "이번 호는 독자들을 세계 최고의 장소들로 안내합니다. 카이로의 대 이집트 박물관, 엘 카미노 데 코스타리카 등산로, 중국의 화장 협곡 다리, 마이애미 비치의 바닷속 조각 공원 REEFLINE, 호주의 무루주가 문화 경관 등입니다. 태평양에서 시작되는 자연 날씨 패턴인 엘니뇨는 올해 '슈퍼 엘니뇨'가 될 수도 있습니다. 이번 호에는 NASA의 낸시 그레이스 로먼 우주 망원경과 수마트라 호랑이 새끼 소식, AI로 가르치는 알파 스쿨의 수업 방식, 그리고 수학이 패턴의 과학임을 보여 주는 수학 마술사 아서 벤저민의 인터뷰도 있습니다."
+}

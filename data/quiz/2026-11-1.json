@@ -1,0 +1,124 @@
+{
+ "questions": [
+  {
+   "page": 2,
+   "question": "How often does El Niño occur on average?",
+   "choices": [
+    "Every two to seven years",
+    "Every five to ten years",
+    "Every ten to fifteen years",
+    "Every twenty to thirty years"
+   ],
+   "answer": 0,
+   "explain": "엘니뇨는 평균적으로 2년에서 7년마다 일어나는 거대한 자연 날씨 패턴입니다. (2쪽)"
+  },
+  {
+   "page": 2,
+   "question": "What happens to the trade winds during an El Niño year?",
+   "choices": [
+    "They blow much stronger than usual",
+    "They slow down or even blow in reverse",
+    "They stop blowing over the Atlantic Ocean",
+    "They carry cold water to the western Pacific"
+   ],
+   "answer": 1,
+   "explain": "엘니뇨가 오는 해에는 무역풍이 느려지거나 심지어 반대 방향으로 불기도 합니다. (2쪽)"
+  },
+  {
+   "page": 2,
+   "question": "How long do the effects of El Niño typically last?",
+   "choices": [
+    "One to three months",
+    "Three to six months",
+    "Nine to twelve months",
+    "Three to four years"
+   ],
+   "answer": 2,
+   "explain": "엘니뇨의 영향은 보통 9~12개월 이어지며 때로는 더 오래갑니다. (2쪽)"
+  },
+  {
+   "page": 3,
+   "question": "What can the Nancy Grace Roman Space Telescope do?",
+   "choices": [
+    "It can see an area of sky 100 times larger than Hubble or James Webb",
+    "It can travel to Mars and bring samples back to Earth",
+    "It can take pictures of Earth from the Moon",
+    "It can send astronauts to the International Space Station"
+   ],
+   "answer": 0,
+   "explain": "허블이나 제임스 웹보다 100배 넓은 하늘을 볼 수 있습니다. (3쪽)"
+  },
+  {
+   "page": 4,
+   "question": "The Grand Egyptian Museum holds every item found in whose tomb?",
+   "choices": [
+    "King Tut's tomb",
+    "Cleopatra's tomb",
+    "Ramses II's tomb",
+    "Alexander's tomb"
+   ],
+   "answer": 0,
+   "explain": "박물관에는 투탕카멘 왕의 무덤에서 발견된 모든 유물이 보관되어 있습니다. (4쪽)"
+  },
+  {
+   "page": 4,
+   "question": "How long is the El Camino de Costa Rica trail?",
+   "choices": [
+    "74 miles",
+    "114 miles",
+    "174 miles",
+    "274 miles"
+   ],
+   "answer": 2,
+   "explain": "엘 카미노 데 코스타리카는 174마일 길이의 등산로입니다. (4쪽)"
+  },
+  {
+   "page": 5,
+   "question": "How high is the Huajiang Canyon Bridge in the air?",
+   "choices": [
+    "250 feet",
+    "2,050 feet",
+    "5,200 feet",
+    "20,500 feet"
+   ],
+   "answer": 1,
+   "explain": "화장 협곡 다리는 지상에서 2,050피트 높이에 있습니다. (5쪽)"
+  },
+  {
+   "page": 5,
+   "question": "How old are the rock carvings in the Murujuga Cultural Landscape?",
+   "choices": [
+    "Up to 5,000 years old",
+    "Up to 15,000 years old",
+    "Up to 50,000 years old",
+    "Up to 500,000 years old"
+   ],
+   "answer": 2,
+   "explain": "이곳의 고대 암각화는 최대 5만 년 전의 것입니다. (5쪽)"
+  },
+  {
+   "page": 6,
+   "question": "Who leads classrooms at an Alpha School?",
+   "choices": [
+    "Adult guides, not teachers",
+    "Only AI robots",
+    "Traditional subject teachers",
+    "Older students from other schools"
+   ],
+   "answer": 0,
+   "explain": "알파 스쿨 교실에는 교사가 없고, 성인 가이드가 학생들의 개별 학습을 감독합니다. (6쪽)"
+  },
+  {
+   "page": 7,
+   "question": "Complete the sentence from Arthur Benjamin's board: 'Mathematics is the science of ___.'",
+   "choices": [
+    "patterns",
+    "numbers",
+    "magic",
+    "chance"
+   ],
+   "answer": 0,
+   "explain": "수학 마술사 아서 벤저민은 칠판에 '수학은 패턴의 과학'이라고 적어 두었습니다. (7쪽)"
+  }
+ ]
+}

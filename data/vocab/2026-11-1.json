@@ -1,0 +1,205 @@
+{
+ "source": "2026년 11월 타임지 1챕터 · Vol. 17, No. 3 (September 25, 2026)",
+ "words": [
+  {
+   "word": "artifact",
+   "pos": "noun",
+   "meaning": "유물",
+   "meaningEn": "a human-made object from an earlier time",
+   "example": "The Grand Egyptian Museum is filled with thousands of artifacts.",
+   "exampleKo": "대 이집트 박물관은 수천 점의 유물로 가득 차 있습니다.",
+   "page": 4,
+   "power": true
+  },
+  {
+   "word": "remote",
+   "pos": "adjective",
+   "meaning": "외진, 멀리 떨어진",
+   "meaningEn": "far away from populated places",
+   "example": "It's in China's remote Guizhou Province.",
+   "exampleKo": "그것은 중국의 외진 구이저우성에 있습니다.",
+   "page": 5,
+   "power": true
+  },
+  {
+   "word": "tomb",
+   "pos": "noun",
+   "meaning": "무덤, 묘",
+   "meaningEn": "a place where a dead person is buried",
+   "example": "It holds every item found in King Tut's tomb.",
+   "exampleKo": "그곳에는 투탕카멘 왕의 무덤에서 나온 모든 유물이 있습니다.",
+   "page": 4,
+   "power": false
+  },
+  {
+   "word": "pyramid",
+   "pos": "noun",
+   "meaning": "피라미드",
+   "meaningEn": "a large stone building with a square base and four triangular sides",
+   "example": "The Pyramids of Giza are nearby.",
+   "exampleKo": "기자 피라미드가 가까이에 있습니다.",
+   "page": 4,
+   "power": false
+  },
+  {
+   "word": "trail",
+   "pos": "noun",
+   "meaning": "길, 등산로",
+   "meaningEn": "a long path through the countryside",
+   "example": "It's a 174-mile trail.",
+   "exampleKo": "그것은 174마일 길이의 등산로입니다.",
+   "page": 4,
+   "power": false
+  },
+  {
+   "word": "rainforest",
+   "pos": "noun",
+   "meaning": "열대우림",
+   "meaningEn": "a thick forest in a warm, wet part of the world",
+   "example": "Visitors see rivers and rainforests.",
+   "exampleKo": "방문객들은 강과 열대우림을 봅니다.",
+   "page": 4,
+   "power": false
+  },
+  {
+   "word": "iguana",
+   "pos": "noun",
+   "meaning": "이구아나",
+   "meaningEn": "a large tropical lizard",
+   "example": "Look for animals, such as monkeys and iguanas.",
+   "exampleKo": "원숭이와 이구아나 같은 동물들을 찾아보세요.",
+   "page": 4,
+   "power": false
+  },
+  {
+   "word": "sculpture",
+   "pos": "noun",
+   "meaning": "조각(품)",
+   "meaningEn": "a work of art made by shaping stone, metal, or other material",
+   "example": "REEFLINE is an underwater sculpture park and snorkel trail.",
+   "exampleKo": "REEFLINE은 바닷속 조각 공원이자 스노클링 코스입니다.",
+   "page": 5,
+   "power": false
+  },
+  {
+   "word": "goggles",
+   "pos": "noun",
+   "meaning": "물안경, 고글",
+   "meaningEn": "a pair of glasses that fit closely around the eyes to protect them",
+   "example": "Goggles on! REEFLINE is an underwater sculpture park and snorkel trail.",
+   "exampleKo": "물안경을 쓰세요! REEFLINE은 바닷속 조각 공원이자 스노클링 코스입니다.",
+   "page": 5,
+   "power": false
+  },
+  {
+   "word": "ancient",
+   "pos": "adjective",
+   "meaning": "고대의",
+   "meaningEn": "very old, from long ago",
+   "example": "It contains thousands of miles of ancient rock carvings.",
+   "exampleKo": "그곳에는 수천 마일에 걸친 고대 암각화가 있습니다.",
+   "page": 5,
+   "power": false
+  },
+  {
+   "word": "carving",
+   "pos": "noun",
+   "meaning": "새김, 조각",
+   "meaningEn": "a shape or pattern cut into a surface",
+   "example": "It contains thousands of miles of ancient rock carvings.",
+   "exampleKo": "그곳에는 수천 마일에 걸친 고대 암각화가 있습니다.",
+   "page": 5,
+   "power": false
+  },
+  {
+   "word": "depict",
+   "pos": "verb",
+   "meaning": "묘사하다, 나타내다",
+   "meaningEn": "to show or describe something in a picture or story",
+   "example": "Some depict extinct animals, such as the Tasmanian tiger.",
+   "exampleKo": "일부는 태즈메이니아 호랑이처럼 멸종한 동물을 나타냅니다.",
+   "page": 5,
+   "power": false
+  },
+  {
+   "word": "extinct",
+   "pos": "adjective",
+   "meaning": "멸종한",
+   "meaningEn": "no longer existing",
+   "example": "Some depict extinct animals, such as the Tasmanian tiger.",
+   "exampleKo": "일부는 태즈메이니아 호랑이처럼 멸종한 동물을 나타냅니다.",
+   "page": 5,
+   "power": false
+  },
+  {
+   "word": "telescope",
+   "pos": "noun",
+   "meaning": "망원경",
+   "meaningEn": "a tool that makes distant objects look larger",
+   "example": "On August 30, NASA launched the Nancy Grace Roman Space Telescope.",
+   "exampleKo": "8월 30일, NASA는 낸시 그레이스 로먼 우주 망원경을 발사했습니다.",
+   "page": 3,
+   "power": false
+  },
+  {
+   "word": "launch",
+   "pos": "verb",
+   "meaning": "발사하다",
+   "meaningEn": "to send something into the sky or space",
+   "example": "On August 30, NASA launched the Nancy Grace Roman Space Telescope.",
+   "exampleKo": "8월 30일, NASA는 낸시 그레이스 로먼 우주 망원경을 발사했습니다.",
+   "page": 3,
+   "power": false
+  },
+  {
+   "word": "antenna",
+   "pos": "noun",
+   "meaning": "안테나",
+   "meaningEn": "a device that sends or receives radio signals",
+   "example": "Its antenna will send pictures and data back to Earth at record speed.",
+   "exampleKo": "그 안테나는 기록적인 속도로 사진과 데이터를 지구로 보낼 것입니다.",
+   "page": 3,
+   "power": false
+  },
+  {
+   "word": "universe",
+   "pos": "noun",
+   "meaning": "우주",
+   "meaningEn": "all of space and everything in it",
+   "example": "It will give us a new atlas of the universe.",
+   "exampleKo": "그것은 우리에게 우주의 새로운 지도를 보여 줄 것입니다.",
+   "page": 3,
+   "power": false
+  },
+  {
+   "word": "endangered",
+   "pos": "adjective",
+   "meaning": "멸종 위기에 처한",
+   "meaningEn": "at risk of disappearing completely",
+   "example": "Their birth is a milestone for the critically endangered species.",
+   "exampleKo": "그들의 탄생은 심각한 멸종 위기에 놓인 종에게 이정표입니다.",
+   "page": 3,
+   "power": false
+  },
+  {
+   "word": "model",
+   "pos": "noun",
+   "meaning": "모델, 본보기(구조·예시)",
+   "meaningEn": "a structure or example that can be followed",
+   "example": "These are private schools built on an AI-powered learning model.",
+   "exampleKo": "이들은 AI 기반 학습 모델 위에 세워진 사립학교입니다.",
+   "page": 6,
+   "power": true
+  },
+  {
+   "word": "concise",
+   "pos": "adjective",
+   "meaning": "간결한",
+   "meaningEn": "short; giving a lot of information clearly in few words",
+   "example": "You're getting what you need academically in a very concise amount of time.",
+   "exampleKo": "아주 짧은 시간 안에 학업에 필요한 것을 얻고 있는 것입니다.",
+   "page": 6,
+   "power": true
+  }
+ ]
+}

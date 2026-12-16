@@ -1,0 +1,205 @@
+{
+ "source": "2026년 12월 타임지 1챕터 · Vol. 17, No. 5 (October 23, 2026)",
+ "words": [
+  {
+   "word": "equip",
+   "pos": "verb",
+   "meaning": "~에게 필요한 것을 제공하다, 장비를 갖추다",
+   "meaningEn": "to provide someone with the things they need",
+   "example": "Ledger equips first responders with helpful items.",
+   "exampleKo": "레저는 응급 구조 요원들에게 도움이 되는 물품을 제공합니다.",
+   "page": 1,
+   "power": false
+  },
+  {
+   "word": "first responder",
+   "pos": "noun",
+   "meaning": "응급 구조 요원(경찰·소방관·구급대원 등)",
+   "meaningEn": "a person who is among the first to arrive at an emergency",
+   "example": "Ledger equips first responders with helpful items.",
+   "exampleKo": "레저는 응급 구조 요원들에게 도움이 되는 물품을 제공합니다.",
+   "page": 1,
+   "power": false
+  },
+  {
+   "word": "petition",
+   "pos": "noun",
+   "meaning": "청원(서), 진정서",
+   "meaningEn": "a written request signed by many people",
+   "example": "She collected 159 signatures on a petition and presented it at a city council budget meeting.",
+   "exampleKo": "그녀는 청원서에 159개의 서명을 받아 시의회 예산 회의에서 발표했습니다.",
+   "page": 2,
+   "power": false
+  },
+  {
+   "word": "budget",
+   "pos": "noun",
+   "meaning": "예산",
+   "meaningEn": "a plan for how much money is available and how it will be spent",
+   "example": "She helped save a local library that was facing budget cuts.",
+   "exampleKo": "그녀는 예산 삭감을 앞둔 지역 도서관을 구하는 데 힘을 보탰습니다.",
+   "page": 2,
+   "power": false
+  },
+  {
+   "word": "preparedness",
+   "pos": "noun",
+   "meaning": "대비 태세",
+   "meaningEn": "the state of being ready for something, especially a disaster",
+   "example": "After Hurricane Ian hit in 2022, they created a program called Ready Together to get kids involved in hurricane preparedness.",
+   "exampleKo": "2022년 허리케인 이언이 상륙한 뒤, 형제는 아이들이 허리케인 대비에 참여하도록 'Ready Together' 프로그램을 만들었습니다.",
+   "page": 2,
+   "power": false
+  },
+  {
+   "word": "level the playing field",
+   "pos": "idiom",
+   "meaning": "공정한 기회를 만들다, 조건을 같게 하다",
+   "meaningEn": "to make a situation fair for everyone",
+   "example": "She founded Thrifty Nifty Athletics to level the playing field for girls in sports.",
+   "exampleKo": "그녀는 여자아이들이 스포츠에서 공정한 기회를 갖도록 Thrifty Nifty Athletics를 세웠습니다.",
+   "page": 2,
+   "power": false
+  },
+  {
+   "word": "underserved",
+   "pos": "adjective",
+   "meaning": "지원이 부족한, 소외된",
+   "meaningEn": "not receiving enough help or services",
+   "example": "She wanted to level the playing field for girls in sports, especially in underserved communities.",
+   "exampleKo": "그녀는 특히 지원이 부족한 지역 사회에서 여자아이들의 스포츠 기회를 공평하게 만들고 싶었습니다.",
+   "page": 2,
+   "power": false
+  },
+  {
+   "word": "nonprofit",
+   "pos": "noun",
+   "meaning": "비영리 단체",
+   "meaningEn": "an organization that uses its money to help people, not to make a profit",
+   "example": "Evan founded Ivan the Angelfish, a nonprofit that improves mental health with aquariums and terrariums.",
+   "exampleKo": "에번은 수족관과 테라리움으로 정신 건강을 돕는 비영리 단체 'Ivan the Angelfish'를 세웠습니다.",
+   "page": 2,
+   "power": false
+  },
+  {
+   "word": "terrarium",
+   "pos": "noun",
+   "meaning": "테라리움(식물이나 작은 동물을 키우는 유리 상자)",
+   "meaningEn": "a glass container in which plants or small animals are kept",
+   "example": "Evan founded Ivan the Angelfish, a nonprofit that improves mental health with aquariums and terrariums.",
+   "exampleKo": "에번은 수족관과 테라리움으로 정신 건강을 돕는 비영리 단체를 세웠습니다.",
+   "page": 2,
+   "power": false
+  },
+  {
+   "word": "confidence",
+   "pos": "noun",
+   "meaning": "자신감",
+   "meaningEn": "the feeling that you are able to do things well",
+   "example": "Aarush started a Rubik's Cube club at his school to help students build confidence.",
+   "exampleKo": "아루시는 학생들이 자신감을 키우도록 학교에 루빅스 큐브 동아리를 만들었습니다.",
+   "page": 3,
+   "power": false
+  },
+  {
+   "word": "proceeds",
+   "pos": "noun",
+   "meaning": "수익금",
+   "meaningEn": "the money that is received from selling something",
+   "example": "Harper designed, produced, and sold handmade bracelets and donated the proceeds to help homeless pets.",
+   "exampleKo": "하퍼는 손수 만든 팔찌를 디자인하고 만들어 팔아, 그 수익금을 주인 없는 반려동물을 돕는 데 기부했습니다.",
+   "page": 3,
+   "power": false
+  },
+  {
+   "word": "pantry",
+   "pos": "noun",
+   "meaning": "식품 저장고, 푸드뱅크",
+   "meaningEn": "a place where food is kept and given to people who need it",
+   "example": "Students at Jackson Avenue School created 70 summer swag bags for a local food pantry.",
+   "exampleKo": "잭슨 애비뉴 학교 학생들은 지역 푸드뱅크를 위해 여름 선물 가방 70개를 만들었습니다.",
+   "page": 3,
+   "power": false
+  },
+  {
+   "word": "rejuvenate",
+   "pos": "verb",
+   "meaning": "다시 활기를 불어넣다, 되살리다",
+   "meaningEn": "to make something look or feel young and healthy again",
+   "example": "Five kids worked to rejuvenate River Farm Park.",
+   "exampleKo": "다섯 아이들은 리버 팜 공원에 다시 활기를 불어넣기 위해 애썼습니다.",
+   "page": 3,
+   "power": false
+  },
+  {
+   "word": "run-down",
+   "pos": "adjective",
+   "meaning": "황폐한, 낡아 빠진",
+   "meaningEn": "in bad condition because of age or lack of care",
+   "example": "Before we restored the park, it was run-down and nobody really used it.",
+   "exampleKo": "우리가 공원을 되살리기 전에는 낡아 빠져서 아무도 거의 쓰지 않았습니다.",
+   "page": 3,
+   "power": false
+  },
+  {
+   "word": "paramedic",
+   "pos": "noun",
+   "meaning": "구급대원",
+   "meaningEn": "a person who gives emergency medical care outside a hospital",
+   "example": "The bags now go to police officers, firefighters, and paramedics.",
+   "exampleKo": "이제 이 가방들은 경찰관, 소방관, 구급대원에게 전달됩니다.",
+   "page": 5,
+   "power": false
+  },
+  {
+   "word": "nonverbal",
+   "pos": "adjective",
+   "meaning": "말을 하지 않는, 비언어적인",
+   "meaningEn": "not speaking, or not able to speak",
+   "example": "The bags include dry erase boards for kids who might be nonverbal.",
+   "exampleKo": "가방에는 말을 하지 못하는 아이들을 위한 지우개 보드도 들어 있습니다.",
+   "page": 5,
+   "power": false
+  },
+  {
+   "word": "diagnose",
+   "pos": "verb",
+   "meaning": "진단하다",
+   "meaningEn": "to identify an illness by examining someone",
+   "example": "In the United States, one in 31 children has been diagnosed with autism spectrum disorder.",
+   "exampleKo": "미국에서는 아이 31명 중 1명이 자폐 스펙트럼 장애 진단을 받았습니다.",
+   "page": 5,
+   "power": false
+  },
+  {
+   "word": "sensitive",
+   "pos": "adjective",
+   "meaning": "민감한",
+   "meaningEn": "easily affected by things around you",
+   "example": "Some children with autism are sensitive to loud noises, bright lights, or touch.",
+   "exampleKo": "자폐가 있는 일부 아이들은 큰 소리, 밝은 빛, 접촉에 민감합니다.",
+   "page": 5,
+   "power": false
+  },
+  {
+   "word": "mobility",
+   "pos": "noun",
+   "meaning": "이동 능력, 이동성",
+   "meaningEn": "the ability to move from one place to another",
+   "example": "World Bicycle Relief fights mobility poverty by giving bicycles to people in remote areas.",
+   "exampleKo": "월드 바이시클 릴리프는 외진 지역 사람들에게 자전거를 줘서 '이동 빈곤'과 싸웁니다.",
+   "page": 6,
+   "power": true
+  },
+  {
+   "word": "remote",
+   "pos": "adjective",
+   "meaning": "외진, 멀리 떨어진",
+   "meaningEn": "far away from populated places",
+   "example": "The group gives bicycles to people in remote areas without buses or trains.",
+   "exampleKo": "이 단체는 버스나 기차가 없는 외진 지역 사람들에게 자전거를 줍니다.",
+   "page": 6,
+   "power": true
+  }
+ ]
+}

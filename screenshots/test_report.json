@@ -1,0 +1,596 @@
+{
+ "pass": 118,
+ "fail": 0,
+ "results": [
+  {
+   "name": "로그인 화면: 아이디·비밀번호·로그인 버튼",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "로그인 전 앱 화면 감춤",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "틀린 비밀번호 안내",
+   "ok": true,
+   "detail": "아이디 또는 비밀번호가 맞지 않아요."
+  },
+  {
+   "name": "아이디를 {id}@student.local 로 보냄",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "관리자 로그인 → 관리자 화면",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "헤더: 이름·관리자·로그아웃",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "학생 목록 2명(관리자 제외)",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "name": "학생 계정 만들기 성공 안내",
+   "ok": true,
+   "detail": "sujin3 (이수진) 계정을 만들었어요. 이 아이디로 로그인하면 돼요."
+  },
+  {
+   "name": "admin_create_student RPC 사용",
+   "ok": true,
+   "detail": "{'name': 'admin_create_student', 'params': {'p_username': 'sujin3', 'p_password': 'pw1234', 'p_name': '이수진'}}"
+  },
+  {
+   "name": "만든 학생이 목록에 추가(3명)",
+   "ok": true,
+   "detail": "3"
+  },
+  {
+   "name": "중복 아이디 안내",
+   "ok": true,
+   "detail": "이미 쓰고 있는 아이디예요. 다른 아이디로 해 주세요."
+  },
+  {
+   "name": "호수 공개/숨김 목록 4개",
+   "ok": true,
+   "detail": "4"
+  },
+  {
+   "name": "기본은 모두 공개",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "숨김 토글 → tfk_issue_visibility 저장",
+   "ok": true,
+   "detail": "[{'issue_id': '2026-11-2', 'visible': False, 'updated_at': '2026-12-16T07:13:55.719Z', 'id': 101, 'created_at': '2026-12-16T07:13:55.723Z'}]"
+  },
+  {
+   "name": "숨김 상태 표시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "다시 공개로 되돌리기",
+   "ok": true,
+   "detail": "[{'issue_id': '2026-11-2', 'visible': True, 'updated_at': '2026-12-16T07:13:56.667Z', 'id': 101, 'created_at': '2026-12-16T07:13:55.723Z'}]"
+  },
+  {
+   "name": "제출물: 퀴즈 기록(8 / 10)",
+   "ok": true,
+   "detail": "김민지 · 12월 1챕터 Service Stars: Comfort Kits ❓ 퀴즈 기록 1회 12. 16. 오후 04:10 8 / 10 📝 내용 요약 This issue is about young Service Stars who help others. Alexa saved a libr"
+  },
+  {
+   "name": "제출물: 요약 내용 표시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "제출물: 글쓰기 + 기존 첨삭 표시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "첨삭 저장 안내",
+   "ok": true,
+   "detail": "첨삭을 저장했어요. 학생이 글쓰기 화면에서 볼 수 있어요."
+  },
+  {
+   "name": "첨삭 내용이 서버에 저장됨",
+   "ok": true,
+   "detail": "첨삭 코멘트를 새로 썼어요. 아주 좋아요!"
+  },
+  {
+   "name": "미리보기: 최신 공개 호수(12월 1챕터) 자동 오픈",
+   "ok": true,
+   "detail": "TIME FOR KIDS · VOL. 17, NO. 5 Service Stars: Comfort Kits  12월 타임지 1챕터 · 봉사하는 별"
+  },
+  {
+   "name": "미리보기: 헤더에 미리보기 표시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "미리보기: 퀴즈 채점은 그대로 동작",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "미리보기: 학습해도 저장하지 않음",
+   "ok": true,
+   "detail": "0건"
+  },
+  {
+   "name": "관리자로 돌아오기",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "로그아웃 → 로그인 화면",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "관리자 흐름: 콘솔 오류 0건",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "로그인 시 최신 공개 호수(12월 1챕터) 자동 오픈",
+   "ok": true,
+   "detail": "TIME FOR KIDS · VOL. 17, NO. 5 Service Stars: Comfort Kits  12월 타임지 1챕터 · 봉사하는 별들 · 응급 구조 "
+  },
+  {
+   "name": "사이드바에 2026년 · 12월/11월 타임지 · 4개 챕터",
+   "ok": true,
+   "detail": "2026년 12월 타임지 1챕터 NEW Service Stars: Comfort Kits 2챕터 Animal Effort: Wildlife Crossing 11월 타임지 1챕터 See the World: World'"
+  },
+  {
+   "name": "활성 호수 표시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "5개 학습 탭",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "상단 헤더: 이름·로그아웃",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "1쪽 이미지 로드",
+   "ok": true,
+   "detail": "{'src': 'assets/pages/2026-12-1/page-01.jpg', 'w': 1400, 'h': 1985, 'cw': 1000}"
+  },
+  {
+   "name": "쪽 표시 1 / 8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "다음 쪽 → 2쪽 이미지",
+   "ok": true,
+   "detail": "assets/pages/2026-12-1/page-02.jpg"
+  },
+  {
+   "name": "쪽 번호 점 → 5쪽",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "확대(+) → 이미지 폭 증가 · 150%",
+   "ok": true,
+   "detail": "1000 → 1400"
+  },
+  {
+   "name": "원래대로 → 100%",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "이미지 클릭 확대 → 200%",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "이미지 다시 클릭 → 100%",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "키보드 → 다음 쪽(6쪽)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "키보드 ← 이전 쪽(5쪽)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "12월 1챕터 음원 로드(10분 이상)",
+   "ok": true,
+   "detail": "dur=1063.8s"
+  },
+  {
+   "name": "기본 배속 0.85×",
+   "ok": true,
+   "detail": "0.85"
+  },
+  {
+   "name": "▶ 재생 → 재생 중 · 시간 진행",
+   "ok": true,
+   "detail": "{'paused': False, 't': 0.682609}"
+  },
+  {
+   "name": "1.0× 버튼 → playbackRate 1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "재생 시간 표시",
+   "ok": true,
+   "detail": "0:01"
+  },
+  {
+   "name": "❚❚ 다시 누르면 일시정지",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "단어 학습: 첫 단어 equip 카드",
+   "ok": true,
+   "detail": "1 / 20 equip 동사 🔊 카드를 누르면 뜻과 예문이 보여요 · 🔊 발음을 들어 보세요"
+  },
+  {
+   "name": "외운 단어 1 / 20 (기존 기록)",
+   "ok": true,
+   "detail": "외운 단어 1 / 20"
+  },
+  {
+   "name": "발음 버튼(Web Speech)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "카드 클릭 → 뜻·예문 공개",
+   "ok": true,
+   "detail": "1 / 20 equip ~에게 필요한 것을 제공하다, 장비를 갖추다 to provide someone with the things they ne"
+  },
+  {
+   "name": "다음 카드 → first responder",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "✓ 외웠어요 → 외운 단어 2 · 다음 단어로",
+   "ok": true,
+   "detail": "외운 단어 2 / 20"
+  },
+  {
+   "name": "단어 진행이 서버(tfk_vocab_progress)에 저장",
+   "ok": true,
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'first responder', 'status': 'known', 'id': 101, 'created_at': '2026-12-16T07:14:08.194Z'}"
+  },
+  {
+   "name": "🔁 다시 볼래요 → learning 저장",
+   "ok": true,
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'petition', 'status': 'learning', 'id': 102, 'created_at': '2026-12-16T07:14:08.735Z'}"
+  },
+  {
+   "name": "Power Words 필터 → 2개(12월 1챕터)",
+   "ok": true,
+   "detail": "1 / 2\n⭐ Power Word"
+  },
+  {
+   "name": "단어 목록 → 20개",
+   "ok": true,
+   "detail": "20"
+  },
+  {
+   "name": "단어 목록: 품사·뜻·예문·예문 해설",
+   "ok": true,
+   "detail": "equip 동사 ~에게 필요한 것을 제공하다, 장비를 갖추다 Ledger equips first responders with helpful it"
+  },
+  {
+   "name": "단어 목록: 외웠어요 표시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "퀴즈 시작 화면: 10문항 · 최고 점수 8 / 10",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "답 고르면 즉시 채점 + 해설",
+   "ok": true,
+   "detail": "⭕ 정답이에요! 캘리포니아의 11세 알렉사는 예산 삭감에 맞서 도서관을 구하려고 청원서에 159개의 서명을 "
+  },
+  {
+   "name": "정답 선택지 초록 표시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "선택지 순서가 매번 섞임(원래 순서와 다를 수 있음)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "틀린 답: 빨간 표시 + 정답 안내",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "결과: 9 / 10 점",
+   "ok": true,
+   "detail": "9 / 10"
+  },
+  {
+   "name": "결과 저장 안내",
+   "ok": true,
+   "detail": "/ 10 아주 잘했어요! 조금만 더 다듬어 봐요.  결과가 저장되었어요."
+  },
+  {
+   "name": "퀴즈 결과가 서버(tfk_quiz_attempts)에 저장",
+   "ok": true,
+   "detail": "9"
+  },
+  {
+   "name": "문제별 확인 10개",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "요약: 작성 가이드 · 핵심 단어",
+   "ok": true,
+   "detail": "📝 Service Stars: Comfort Kits (Vol. 17, No. 5)  이번 호는 지역 사회를"
+  },
+  {
+   "name": "요약: 이미 제출한 내용 불러옴 + 모범 요약 보임",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "요약 단어 수 표시",
+   "ok": true,
+   "detail": "66 words · 충분해요!"
+  },
+  {
+   "name": "요약 저장 → 수정 저장 버튼 · 제출됨 표시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "요약이 서버(tfk_summaries)에 저장",
+   "ok": true,
+   "detail": "This issue of TIME for Kids is about young Service"
+  },
+  {
+   "name": "제출 후 모범 요약(영어+한국어) 표시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "글쓰기: 주제 프롬프트 · 힌트 · 시작 문장",
+   "ok": true,
+   "detail": "✍️ Service Stars This issue introduces young people who saw a problem "
+  },
+  {
+   "name": "글쓰기: 선생님 첨삭 표시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "글쓰기: 기존 제출 내용 불러옴",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "문법 검사: LanguageTool 호출(en-US)",
+   "ok": true,
+   "detail": "{'text': 'At my school, childs recieve homework every day. I think we should start a club to help younger students with reading and writing. Older students could meet them in the library after class and practice together. It would make our school a kinder place.', 'language': 'en-US', 'url': 'https://api.languagetool.org/v2/check'}"
+  },
+  {
+   "name": "문법 검사: 오류 2개 표시 · 하이라이트",
+   "ok": true,
+   "detail": "LanguageTool · en-US · 오류 2개"
+  },
+  {
+   "name": "문법 검사: 오류 문맥 · 메시지 · 제안",
+   "ok": true,
+   "detail": "At my school, childs recieve homework every day. I t… Possible spellin"
+  },
+  {
+   "name": "제안 원클릭 적용 → childs가 children으로",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "적용 뒤 자동 재검사(오류 1개)",
+   "ok": true,
+   "detail": "calls=2"
+  },
+  {
+   "name": "글쓰기 제출 → 수정 제출 표시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "글쓰기가 서버(tfk_writings)에 저장",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "제출 후에도 선생님 첨삭 유지",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "사이드바 → 12월 2챕터 열기",
+   "ok": true,
+   "detail": "TIME FOR KIDS · VOL. 17, NO. 6 Animal Effort: Wildlife Cross"
+  },
+  {
+   "name": "호수 바꾸면 타임지 보기 탭 · 1쪽",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "12월 2챕터 음원으로 교체",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "사이드바 → 11월 1챕터 열기",
+   "ok": true,
+   "detail": "TIME FOR KIDS · VOL. 17, NO. 3 See the World: World's Greate"
+  },
+  {
+   "name": "11월호: 음원 준비 중 안내 · 플레이어 없음",
+   "ok": true,
+   "detail": "음원 준비 중\n이번 호의 음원은 아직 준비 중이에요. 먼저 눈으로 읽어 보세요!"
+  },
+  {
+   "name": "11월호: 이미지 로드",
+   "ok": true,
+   "detail": "assets/pages/2026-11-1/page-01.jpg"
+  },
+  {
+   "name": "11월 1챕터 단어 20개 · 첫 단어 artifact",
+   "ok": true,
+   "detail": "1 / 20 ⭐ Power Word artifact 명사 🔊 카드를 누르"
+  },
+  {
+   "name": "11월 1챕터 퀴즈 시작 화면",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "11월 1챕터: 제출 전에는 모범 요약 잠김",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "11월 1챕터 글쓰기 프롬프트",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "학생 흐름 콘솔 오류 0건",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "12월 1챕터가 숨겨지면 최신 공개 호수(12월 2챕터) 자동 오픈",
+   "ok": true,
+   "detail": "TIME FOR KIDS · VOL. 17, NO. 6 Animal Effort: Wildlife Cross"
+  },
+  {
+   "name": "숨긴 호수는 사이드바에서 빠짐(3개)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "모바일: 타임지 보기 화면 · 가로 넘침 없음",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "모바일: 메뉴 버튼 보임 · 사이드바 닫힘",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "모바일: ☰ → 서랍 메뉴 열림",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "모바일: 서랍에서 호수 고르면 닫힘",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "모바일: read 탭 열림 · 가로 넘침 없음",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "모바일: vocab 탭 열림 · 가로 넘침 없음",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "모바일: quiz 탭 열림 · 가로 넘침 없음",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "모바일: summary 탭 열림 · 가로 넘침 없음",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "모바일: writing 탭 열림 · 가로 넘침 없음",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "모바일: 단어 카드 뒤집기",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "모바일: 퀴즈 즉시 채점",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "모바일 흐름 콘솔 오류 0건",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "테이블 없어도 최신 호수 정상 열림",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "테이블 없음 → 퀴즈 결과를 이 기기에 저장",
+   "ok": true,
+   "detail": "10 / 10 완벽해요! 모든 문제를 맞혔어요.  이 기기에 저장했어요."
+  },
+  {
+   "name": "localStorage에 퀴즈 1판 저장",
+   "ok": true,
+   "detail": "10"
+  },
+  {
+   "name": "테이블 없음 → 요약 저장 + 모범 요약 표시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "관리자: tfk_ 테이블 없음 안내(setup_tfk_tables.sql)",
+   "ok": true,
+   "detail": "서버에 tfk_ 테이블이 아직 없어요. Supabase SQL 편집기에서 setup_tfk_tables.sql 을 실행한 뒤 새로고침해 주세요."
+  },
+  {
+   "name": "4xx/5xx 응답 없음(같은 출처)",
+   "ok": true,
+   "detail": "[]"
+  }
+ ]
+}

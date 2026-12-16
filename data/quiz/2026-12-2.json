@@ -1,0 +1,124 @@
+{
+ "questions": [
+  {
+   "page": 2,
+   "question": "What is Election Day for this year's midterm elections?",
+   "choices": [
+    "October 5",
+    "November 3",
+    "November 11",
+    "December 2"
+   ],
+   "answer": 1,
+   "explain": "이번 중간선거의 투표일은 11월 3일입니다. (2쪽)"
+  },
+  {
+   "page": 2,
+   "question": "How many seats in Congress are up for election this year?",
+   "choices": [
+    "35 seats",
+    "100 seats",
+    "435 seats",
+    "470 seats"
+   ],
+   "answer": 3,
+   "explain": "이번 해에는 하원 435석 전부와 상원 100석 중 35석, 모두 470석이 선출 대상입니다. (2쪽)"
+  },
+  {
+   "page": 2,
+   "question": "About what percentage of voters turned out in the 2022 midterms?",
+   "choices": [
+    "About 46%",
+    "About 56%",
+    "About 64%",
+    "About 84%"
+   ],
+   "answer": 0,
+   "explain": "2022년 중간선거 투표율은 약 46%였고, 2024년 대통령 선거는 약 64%였습니다. (2쪽)"
+  },
+  {
+   "page": 2,
+   "question": "According to an October Pew Research Center survey, what percentage of registered voters said economic issues are 'very important'?",
+   "choices": [
+    "64%",
+    "74%",
+    "84%",
+    "94%"
+   ],
+   "answer": 2,
+   "explain": "10월 퓨 리서치 센터 조사에서 등록 유권자의 84%가 경제 문제를 '매우 중요하다'고 답했습니다. (2쪽)"
+  },
+  {
+   "page": 5,
+   "question": "What does the Wallis Annenberg Wildlife Crossing go over?",
+   "choices": [
+    "A 10-lane section of U.S. 101",
+    "A river in Griffith Park",
+    "A railway in Los Angeles",
+    "A canyon in Santa Monica"
+   ],
+   "answer": 0,
+   "explain": "이 생태 다리는 로스앤젤레스 카운티의 101번 국도 10차선 구간 위를 가로지릅니다. (5쪽)"
+  },
+  {
+   "page": 5,
+   "question": "How much does the wildlife crossing project cost?",
+   "choices": [
+    "$14 million",
+    "$44 million",
+    "$114 million",
+    "$114 billion"
+   ],
+   "answer": 2,
+   "explain": "4년 넘게 시작된 이 공사는 1억 1,400만 달러 규모의 프로젝트입니다. (5쪽)"
+  },
+  {
+   "page": 5,
+   "question": "When will the wildlife crossing open?",
+   "choices": [
+    "October 23",
+    "November 6",
+    "December 2",
+    "August 2027"
+   ],
+   "answer": 2,
+   "explain": "월리스 애넌버그 야생동물 통로는 12월 2일에 개장합니다. (5쪽)"
+  },
+  {
+   "page": 6,
+   "question": "What is the name of NASA's yearlong simulated mission?",
+   "choices": [
+    "Artemis Lunar Base",
+    "Moon and Mars Exploration Analog",
+    "Red Planet Test Run",
+    "Johnson Space Center Mission"
+   ],
+   "answer": 1,
+   "explain": "NASA의 1년짜리 모의 우주 임무는 '달·화성 탐사 아날로그'라고 불립니다. (6쪽)"
+  },
+  {
+   "page": 5,
+   "question": "Who was P-22?",
+   "choices": [
+    "A famous mountain lion that lived in Griffith Park",
+    "A scientist who studied coyotes in the city",
+    "A small fence lizard found on the bridge",
+    "A builder who led the crossing project"
+   ],
+   "answer": 0,
+   "explain": "P-22는 로스앤젤레스 한복판 그리피스 공원에 살았던 유명한 퓨마입니다. (5쪽)"
+  },
+  {
+   "page": 7,
+   "question": "According to the Ask Angela column, what should you do the next time you meet the person you apologized to?",
+   "choices": [
+    "Bring up the mistake again to explain it fully",
+    "Avoid the person until they talk to you first",
+    "Say hi and act normal without bringing it up again",
+    "Apologize several more times to show you mean it"
+   ],
+   "answer": 2,
+   "explain": "사과한 뒤 다음에 만나면 반갑게 인사하고, 그 실수를 다시 꺼내지 말고 평소처럼 행동하라고 조언합니다. (7쪽)"
+  }
+ ]
+}

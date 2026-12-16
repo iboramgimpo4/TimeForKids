@@ -1,0 +1,205 @@
+{
+ "source": "2026년 11월 타임지 2챕터 · Vol. 17, No. 4 (October 9, 2026)",
+ "words": [
+  {
+   "word": "adaptable",
+   "pos": "adjective",
+   "meaning": "적응력이 있는",
+   "meaningEn": "able to change to suit new conditions",
+   "example": "They're super adaptable animals, Marco Wendt told TIME for Kids.",
+   "exampleKo": "마르코 웬트는 그것들이 적응력이 아주 뛰어난 동물이라고 TFK에 말했습니다.",
+   "page": 6,
+   "power": true
+  },
+  {
+   "word": "ambassador",
+   "pos": "noun",
+   "meaning": "대사, 홍보대사",
+   "meaningEn": "a representative",
+   "example": "He met an APOPO rat ambassador.",
+   "exampleKo": "그는 APOPO의 쥐 대사를 만났습니다.",
+   "page": 6,
+   "power": true
+  },
+  {
+   "word": "ecological",
+   "pos": "adjective",
+   "meaning": "생태학적, 환경의",
+   "meaningEn": "relating to the environment or ecosystems",
+   "example": "They're getting us to make terrible ecological choices to destroy our planet.",
+   "exampleKo": "그들은 우리에게 지구를 파괴하는 끔찍한 생태적 선택을 하게 만들고 있습니다.",
+   "page": 8,
+   "power": true
+  },
+  {
+   "word": "intergalactic",
+   "pos": "adjective",
+   "meaning": "은하 간의, 은하 사이의",
+   "meaningEn": "relating to outer space; between galaxies",
+   "example": "They're actually part of an intergalactic game show.",
+   "exampleKo": "그들은 사실 은하를 넘나드는 게임 쇼의 일부입니다.",
+   "page": 8,
+   "power": true
+  },
+  {
+   "word": "species",
+   "pos": "noun",
+   "meaning": "종(생물 분류)",
+   "meaningEn": "a group of animals or plants that are similar and can have young together",
+   "example": "It says the ticaylo is the first new wild cat species found in more than 100 years.",
+   "exampleKo": "그것은 티카요가 100년 넘게 만에 발견된 첫 번째 새로운 야생 고양이 종이라고 말합니다.",
+   "page": 2,
+   "power": false
+  },
+  {
+   "word": "conservation",
+   "pos": "noun",
+   "meaning": "보존, 보호",
+   "meaningEn": "the protection of nature and wildlife",
+   "example": "He called Tigrino an ambassador for conservation.",
+   "exampleKo": "그는 티그리노를 보전의 대사라고 불렀습니다.",
+   "page": 2,
+   "power": false
+  },
+  {
+   "word": "sanctuary",
+   "pos": "noun",
+   "meaning": "보호구역, 보호소",
+   "meaningEn": "a place where animals are protected",
+   "example": "There's a ticaylo named Tigrino at the Senda Verde Wildlife Sanctuary.",
+   "exampleKo": "센다 베르데 야생동물 보호구역에는 티그리노라는 티카요가 있습니다.",
+   "page": 2,
+   "power": false
+  },
+  {
+   "word": "torchbearer",
+   "pos": "noun",
+   "meaning": "성화 봉송 주자",
+   "meaningEn": "a person who carries a torch, especially in a relay",
+   "example": "On September 14, torchbearers in Dakar carry the Olympic flame.",
+   "exampleKo": "9월 14일, 다카르의 성화 봉송 주자들이 올림픽 성화를 나릅니다.",
+   "page": 2,
+   "power": false
+  },
+  {
+   "word": "mascot",
+   "pos": "noun",
+   "meaning": "마스코트",
+   "meaningEn": "an animal or character used as a symbol of a team or event",
+   "example": "Look for the official Games mascot, Ayo the Lion.",
+   "exampleKo": "공식 대회 마스코트인 사자 아요를 찾아보세요.",
+   "page": 2,
+   "power": false
+  },
+  {
+   "word": "crater",
+   "pos": "noun",
+   "meaning": "분화구, 크레이터",
+   "meaningEn": "a large hole in the ground or on the surface of the moon",
+   "example": "On September 16, scientists announced the discovery of a new moon crater.",
+   "exampleKo": "9월 16일, 과학자들은 새로운 달 분화구의 발견을 발표했습니다.",
+   "page": 3,
+   "power": false
+  },
+  {
+   "word": "meteorite",
+   "pos": "noun",
+   "meaning": "운석",
+   "meaningEn": "a piece of rock from space that lands on a planet or moon",
+   "example": "A meteorite must have crashed into the lunar surface.",
+   "exampleKo": "운석이 달 표면에 충돌했음이 분명합니다.",
+   "page": 3,
+   "power": false
+  },
+  {
+   "word": "estimate",
+   "pos": "verb",
+   "meaning": "추정하다",
+   "meaningEn": "to roughly calculate or judge the value of something",
+   "example": "Scientists estimate that the crater was made in spring 2024.",
+   "exampleKo": "과학자들은 그 분화구가 2024년 봄에 만들어졌다고 추정합니다.",
+   "page": 3,
+   "power": false
+  },
+  {
+   "word": "exhibit",
+   "pos": "noun",
+   "meaning": "전시품",
+   "meaningEn": "an object or collection shown in a museum",
+   "example": "Exhibits range from prehistoric cave paintings to comics and movies.",
+   "exampleKo": "전시품은 선사 시대 동굴 벽화부터 만화와 영화까지 다양합니다.",
+   "page": 3,
+   "power": false
+  },
+  {
+   "word": "found",
+   "pos": "verb",
+   "meaning": "설립하다",
+   "meaningEn": "to start an organization or institution",
+   "example": "The museum was founded by George Lucas.",
+   "exampleKo": "그 박물관은 조지 루커스가 설립했습니다.",
+   "page": 3,
+   "power": false
+  },
+  {
+   "word": "centennial",
+   "pos": "noun",
+   "meaning": "100주년",
+   "meaningEn": "the 100th anniversary of something",
+   "example": "This year marks its centennial, or 100th anniversary.",
+   "exampleKo": "올해는 이 길의 100주년을 기념하는 해입니다.",
+   "page": 5,
+   "power": false
+  },
+  {
+   "word": "pave",
+   "pos": "verb",
+   "meaning": "포장하다",
+   "meaningEn": "to cover a road with a hard surface",
+   "example": "By 1938, all of Route 66 had been paved.",
+   "exampleKo": "1938년까지 66번 국도는 모두 포장되었습니다.",
+   "page": 5,
+   "power": false
+  },
+  {
+   "word": "quirky",
+   "pos": "adjective",
+   "meaning": "별난, 기발한",
+   "meaningEn": "unusual and interesting",
+   "example": "People enjoyed checking out quirky attractions along the way.",
+   "exampleKo": "사람들은 길을 따라 이색적인 명소를 둘러보는 것을 즐겼습니다.",
+   "page": 5,
+   "power": false
+  },
+  {
+   "word": "prairie",
+   "pos": "noun",
+   "meaning": "대초원",
+   "meaningEn": "a wide flat area of grassland",
+   "example": "From rolling prairie to rugged desert, varied landscapes await those who drive Route 66.",
+   "exampleKo": "출렁이는 대초원에서 험한 사막까지, 66번 국도를 달리는 사람들을 다양한 풍경이 기다립니다.",
+   "page": 5,
+   "power": false
+  },
+  {
+   "word": "infectious",
+   "pos": "adjective",
+   "meaning": "전염성의",
+   "meaningEn": "able to spread from one person or animal to another",
+   "example": "This is a deadly infectious disease.",
+   "exampleKo": "이것은 치명적인 전염병입니다.",
+   "page": 6,
+   "power": false
+  },
+  {
+   "word": "debut",
+   "pos": "verb",
+   "meaning": "처음 선보이다, 데뷔하다",
+   "meaningEn": "to appear or be shown for the first time",
+   "example": "Pokémon debuted on February 27, 1996, in Japan.",
+   "exampleKo": "포켓몬은 1996년 2월 27일 일본에서 처음 선보였습니다.",
+   "page": 7,
+   "power": false
+  }
+ ]
+}

@@ -1,0 +1,205 @@
+{
+ "source": "2026년 12월 타임지 2챕터 · Vol. 17, No. 6 (November 6, 2026)",
+ "words": [
+  {
+   "word": "biologist",
+   "pos": "noun",
+   "meaning": "생물학자",
+   "meaningEn": "a scientist who studies living things",
+   "example": "Jeff Sikich is a wildlife biologist for the Santa Monica Mountains National Recreation Area.",
+   "exampleKo": "제프 시키치는 산타모니카 산맥 국립 휴양지의 야생동물 생물학자입니다.",
+   "page": 4,
+   "power": true
+  },
+  {
+   "word": "sustainable",
+   "pos": "adjective",
+   "meaning": "지속 가능한",
+   "meaningEn": "able to be maintained over time",
+   "example": "Without a safe and sustainable wildlife crossing, movement between these areas is severely restricted.",
+   "exampleKo": "안전하고 지속 가능한 야생동물 통로가 없으면 이 지역들 사이의 이동이 심하게 제한됩니다.",
+   "page": 5,
+   "power": true
+  },
+  {
+   "word": "habitat",
+   "pos": "noun",
+   "meaning": "서식지",
+   "meaningEn": "the natural home of an animal or plant",
+   "example": "Freeways are a problem for wild animals. They split habitats.",
+   "exampleKo": "고속도로는 야생동물에게 문제입니다. 서식지를 갈라놓기 때문입니다.",
+   "page": 5,
+   "power": false
+  },
+  {
+   "word": "barrier",
+   "pos": "noun",
+   "meaning": "장벽, 방해물",
+   "meaningEn": "something that blocks movement or progress",
+   "example": "Sikich told TIME for Kids that the 101 freeway is a major barrier for the lions.",
+   "exampleKo": "시키치는 101번 고속도로가 사자들에게 큰 장벽이라고 TFK에 말했습니다.",
+   "page": 5,
+   "power": false
+  },
+  {
+   "word": "freeway",
+   "pos": "noun",
+   "meaning": "고속도로",
+   "meaningEn": "a wide road for fast traffic",
+   "example": "Freeways are a problem for wild animals.",
+   "exampleKo": "고속도로는 야생동물에게 골칫거리입니다.",
+   "page": 5,
+   "power": false
+  },
+  {
+   "word": "split",
+   "pos": "verb",
+   "meaning": "갈라놓다, 나누다",
+   "meaningEn": "to divide into separate parts",
+   "example": "Freeways split habitats.",
+   "exampleKo": "고속도로는 서식지를 갈라놓습니다.",
+   "page": 5,
+   "power": false
+  },
+  {
+   "word": "restrict",
+   "pos": "verb",
+   "meaning": "제한하다",
+   "meaningEn": "to limit something",
+   "example": "Movement between these remaining areas of natural habitat is severely restricted.",
+   "exampleKo": "남아 있는 자연 서식지 사이의 이동이 심각하게 제한됩니다.",
+   "page": 5,
+   "power": false
+  },
+  {
+   "word": "trap",
+   "pos": "verb",
+   "meaning": "가두다",
+   "meaningEn": "to keep someone or something in a place and prevent escape",
+   "example": "Wildlife within the Santa Monica Mountains is essentially trapped.",
+   "exampleKo": "산타모니카 산맥 안의 야생동물은 사실상 갇혀 있습니다.",
+   "page": 5,
+   "power": false
+  },
+  {
+   "word": "mate",
+   "pos": "noun",
+   "meaning": "짝",
+   "meaningEn": "a partner in a relationship between animals",
+   "example": "Mountain lions have fewer opportunities to find mates from other areas.",
+   "exampleKo": "퓨마들은 다른 지역에서 짝을 찾을 기회가 줄어듭니다.",
+   "page": 5,
+   "power": false
+  },
+  {
+   "word": "adaptable",
+   "pos": "adjective",
+   "meaning": "적응력이 좋은",
+   "meaningEn": "able to change to suit new conditions",
+   "example": "Wildlife is often more curious and adaptable than we expect.",
+   "exampleKo": "야생동물은 우리가 생각하는 것보다 호기심 많고 적응력이 좋은 경우가 많습니다.",
+   "page": 5,
+   "power": false
+  },
+  {
+   "word": "campaign",
+   "pos": "noun",
+   "meaning": "(사회적) 운동, 캠페인",
+   "meaningEn": "organized actions to achieve a particular goal",
+   "example": "She helped lead the campaign to build the crossing.",
+   "exampleKo": "그녀는 이 통로를 만들기 위한 캠페인을 이끄는 데 힘을 보탰습니다.",
+   "page": 5,
+   "power": false
+  },
+  {
+   "word": "remote",
+   "pos": "adjective",
+   "meaning": "멀리 떨어진, 원격의",
+   "meaningEn": "controlled from a distance",
+   "example": "Scientists will use remote cameras and tracking collars to see what animals show up.",
+   "exampleKo": "과학자들은 어떤 동물이 나타나는지 보려고 원격 카메라와 추적 목걸이를 사용할 것입니다.",
+   "page": 5,
+   "power": false
+  },
+  {
+   "word": "collar",
+   "pos": "noun",
+   "meaning": "(동물 목에 채우는) 목걸이",
+   "meaningEn": "a band worn around an animal's neck",
+   "example": "Scientists will use remote cameras and tracking collars.",
+   "exampleKo": "과학자들은 원격 카메라와 추적 목걸이를 사용할 것입니다.",
+   "page": 5,
+   "power": false
+  },
+  {
+   "word": "lizard",
+   "pos": "noun",
+   "meaning": "도마뱀",
+   "meaningEn": "a small reptile with a long tail and four legs",
+   "example": "Riley remembers a small fence lizard.",
+   "exampleKo": "라일리는 작은 울타리 도마뱀을 기억합니다.",
+   "page": 5,
+   "power": false
+  },
+  {
+   "word": "ambassador",
+   "pos": "noun",
+   "meaning": "대사, 홍보대사",
+   "meaningEn": "a person or thing that represents something to others",
+   "example": "Jeff Sikich has called P-22 an important ambassador for urban wildlife.",
+   "exampleKo": "제프 시키치는 P-22를 도시 야생동물의 중요한 대사라고 불렀습니다.",
+   "page": 5,
+   "power": false
+  },
+  {
+   "word": "analog",
+   "pos": "noun",
+   "meaning": "유사물, 비슷하게 흉내 낸 것",
+   "meaningEn": "something similar or comparable to something else",
+   "example": "It's called the Moon and Mars Exploration Analog.",
+   "exampleKo": "그것은 '달·화성 탐사 아날로그'라고 불립니다.",
+   "page": 6,
+   "power": true
+  },
+  {
+   "word": "simulated",
+   "pos": "adjective",
+   "meaning": "모의의, 시뮬레이션된",
+   "meaningEn": "reproducing the appearance or effects of something",
+   "example": "They're needed for a yearlong simulated mission to space.",
+   "exampleKo": "그들은 1년 동안 이어지는 모의 우주 임무에 필요합니다.",
+   "page": 6,
+   "power": true
+  },
+  {
+   "word": "volunteer",
+   "pos": "noun",
+   "meaning": "지원자, 자원봉사자",
+   "meaningEn": "a person who offers to do something without being forced",
+   "example": "NASA is seeking four volunteers for a yearlong mission.",
+   "exampleKo": "미 항공우주국은 1년 임무에 참여할 지원자 네 명을 찾고 있습니다.",
+   "page": 6,
+   "power": false
+  },
+  {
+   "word": "habitation",
+   "pos": "noun",
+   "meaning": "거주, 주거",
+   "meaningEn": "the act of living in a place",
+   "example": "We want to develop permanent habitation on the moon.",
+   "exampleKo": "우리는 달에 영구적인 거주지를 개발하고 싶습니다.",
+   "page": 6,
+   "power": false
+  },
+  {
+   "word": "delay",
+   "pos": "noun",
+   "meaning": "지연, 지체",
+   "meaningEn": "a period of waiting before something happens",
+   "example": "They'll face communication delays.",
+   "exampleKo": "그들은 통신 지연을 겪게 될 것입니다.",
+   "page": 6,
+   "power": false
+  }
+ ]
+}

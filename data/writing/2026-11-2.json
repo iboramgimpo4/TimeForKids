@@ -1,0 +1,18 @@
+{
+ "topic": "Route 66 Turns 100",
+ "prompt": "Route 66, the historic highway from Chicago to Santa Monica, turns 100 this year. If you could plan a road trip to celebrate a historic place in Korea, where would you go? What would you see and learn along the way?",
+ "promptKo": "시카고에서 산타모니카까지 이어지는 역사적인 도로, 66번 국도가 올해 100살이 되었습니다. 한국의 역사적인 장소를 기념하는 자동차 여행을 계획한다면 어디로 가고 싶나요? 가는 길에 무엇을 보고 배울 수 있을까요?",
+ "hints": [
+  "Where would you start and finish your trip?",
+  "What places or foods would you stop for?",
+  "What history would you learn along the way?",
+  "Why would this trip be fun or meaningful?"
+ ],
+ "starters": [
+  "If I could plan a road trip, I would ...",
+  "First, I would stop at ...",
+  "Along the way, I would learn about ...",
+  "This trip would be special because ..."
+ ],
+ "minWords": 70
+}

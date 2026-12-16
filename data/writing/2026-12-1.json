@@ -1,0 +1,18 @@
+{
+ "topic": "Service Stars",
+ "prompt": "This issue introduces young people who saw a problem and took action. Think of a problem in your school, town, or neighborhood that you care about. What small project could you start to help? Describe your idea and explain how it would make a difference.",
+ "promptKo": "이번 호에는 문제를 보고 직접 행동에 나선 어린이들이 나옵니다. 학교, 동네, 지역 사회에서 내가 신경 쓰는 문제를 떠올려 보세요. 그것을 돕기 위해 어떤 작은 일을 시작할 수 있을까요? 내 아이디어를 소개하고 왜 도움이 될지 설명해 보세요.",
+ "hints": [
+  "What is the problem? Who does it affect?",
+  "What exactly would you do? (a drive, a club, a collection...)",
+  "Who could help you?",
+  "How would your town or school be better?"
+ ],
+ "starters": [
+  "I care about ...",
+  "My idea is to ...",
+  "If we work together, ...",
+  "This would make a difference because ..."
+ ],
+ "minWords": 70
+}

@@ -1,0 +1,98 @@
+# Time for Kids 학습 앱 (TFK)
+
+TIME for Kids 타임지(2026년 11월·12월, 총 4챕터)를 읽고 **단어 학습 · 내용 퀴즈 · 내용 요약 · 자기 글쓰기**를 공부하는 학생용 PWA입니다.
+
+- 라이브 주소: https://iboramgimpo4.github.io/TimeForKids/
+- 저장소: `iboramgimpo4/TimeForKids` (GitHub Pages, `main` 브랜치 루트)
+- 기존 단어장(SNword2000)·말하기 영어 67과 **같은 Supabase 프로젝트**와 **같은 아이디/비밀번호 로그인**(`{아이디}@student.local`)을 씁니다.
+
+## 이번에 올라간 호수
+
+| 호수 ID | 달 | 챕터 | 잡지 호수 | 날짜 | 음원 |
+|---|---|---|---|---|---|
+| `2026-12-1` | 12월 타임지 | 1챕터 | Vol. 17, No. 5 | October 23, 2026 | ✅ `assets/audio/2026-12-1.mp3` |
+| `2026-12-2` | 12월 타임지 | 2챕터 | Vol. 17, No. 6 | November 6, 2026 | ✅ `assets/audio/2026-12-2.mp3` |
+| `2026-11-1` | 11월 타임지 | 1챕터 | Vol. 17, No. 3 | September 25, 2026 | 음원 준비 중 |
+| `2026-11-2` | 11월 타임지 | 2챕터 | Vol. 17, No. 4 | October 9, 2026 | 음원 준비 중 |
+
+- 로그인하면 **가장 최신 공개 호수(2026년 12월 타임지 1챕터)** 가 자동으로 열립니다.
+- 왼쪽 사이드바(모바일은 ☰ 서랍 메뉴): `2026년 → 12월 타임지(1·2챕터) / 11월 타임지(1·2챕터)`.
+- 선생님이 숨긴 호수는 학생의 사이드바와 자동 열기에서 빠집니다.
+
+## 학생 화면 — 챕터마다 5개 탭
+
+1. **📰 타임지 보기** — 8쪽 고해상도 웹 이미지(가로 1400px JPEG). 확대(＋/− · 이미지 클릭 200% · 100~300%), 쪽 넘기기(버튼·번호·키보드 ←/→·모바일 스와이프), 상단 오디오 플레이어(재생/일시정지·위치 이동·**0.85× / 1.0×** 배속). 11월호는 "음원 준비 중" 안내.
+2. **📖 단어 학습** — 챕터마다 20개(Power Words 포함). 플래시카드/단어 목록 전환, 전체·Power Words·다시 볼 단어 필터, 뜻·품사·영어 정의·예문·예문 해설, 🔊 Web Speech 발음 듣기, `✓ 외웠어요 / 🔁 다시 볼래요` 진행 저장. 단어 데이터는 `data/vocab/{호수}.json` 하나만 바꾸면 화면이 그대로 바뀝니다.
+3. **❓ 내용 퀴즈** — 챕터마다 10문항 객관식(지면 내용 기반, 선지 순서는 매번 섞임). 답을 고르면 즉시 채점·해설 표시, 결과·문항별 확인, 점수는 `tfk_quiz_attempts`에 저장.
+4. **📝 내용 요약** — 챕터별 작성 가이드(단락별 안내·핵심 단어·최소 단어 수) + 학생 요약 입력 + 제출 후 **모범 요약(영어·한국어)** 확인 + `tfk_summaries`에 저장(수정 가능).
+5. **✍️ 자기 글쓰기** — 주제별 프롬프트(영어·한국어·힌트·시작 문장) + **🔍 문법·철자 검사**(LanguageTool `https://api.languagetool.org/v2/check`, `language=en-US`) → 오류 문맥/메시지/하이라이트 미리보기 + 제안 원클릭 적용(적용하면 자동 재검사) + `tfk_writings`에 제출 + **선생님 첨삭(교정문·코멘트)** 표시.
+
+## 관리자(`admin`) 화면
+
+로그인하면 바로 관리자 화면이 열립니다. (헤더의 `관리자` 버튼으로 오감)
+
+- **👥 학생 관리** — 새 학생 계정 만들기(`admin_create_student` RPC, 기존 단어장·말하기 영어와 같은 함수), 학생 목록(퀴즈 횟수·최고 점수, 요약/글쓰기 제출·첨삭 여부, 마지막 활동).
+- **📚 호수 공개/숨김** — 호수별 스위치. `tfk_issue_visibility`에 저장하며, 끄면 학생 화면에서 즉시 빠집니다(9개월 단위 정리용).
+- **📝 제출물 · 첨삭** — 학생·호수를 고르면 퀴즈 기록, 요약 내용, 글쓰기 원문, 단어 학습 현황을 보고 **선생님 교정문·첨삭 코멘트를 입력해 저장**할 수 있습니다. 학생은 글쓰기 탭에서 첨삭을 봅니다.
+- **학생 화면 보기** — 관리자가 학생 화면을 미리 볼 수 있고, 이때는 어떤 기록도 저장하지 않습니다.
+
+## Supabase 설정 (한 번만)
+
+1. Supabase 대시보드(Supabase 프로젝트 `lrshkvzgbxefanylvbrw`) → SQL Editor.
+2. `setup_tfk_tables.sql` 전체를 붙여 넣고 RUN. (여러 번 실행해도 안전)
+   - 만드는 표: `tfk_issue_visibility`, `tfk_quiz_attempts`, `tfk_summaries`, `tfk_writings`, `tfk_vocab_progress` (모두 `tfk_` 접두사)
+   - RLS: 학생은 자기 기록만, `admin`(profiles.is_admin)은 전체 조회 + 글쓰기 첨삭 수정 + 공개 여부 수정.
+   - 학생이 글쓰기 첨삭 칸을 바꾸지 못하도록 트리거(`tfk_writings_guard`)로 보호합니다.
+   - 쓰는 함수: `tfk_is_admin()`, `tfk_touch_updated_at()`, `tfk_guard_writing_teacher_fields()`.
+3. **SQL을 실행하기 전에도** 앱은 열리고, 기록은 그 기기(localStorage)에 임시 저장되며 안내 문구가 뜹니다. 관리자 화면에는 `setup_tfk_tables.sql`을 실행하라는 안내가 표시됩니다.
+
+## 새 호수 추가하기
+
+1. 스캔 PDF의 16쪽을 두 챕터(8쪽+8쪽)로 나눠 `assets/pages/{호수ID}/page-01.jpg … page-08.jpg` 생성:
+   ```bash
+   python3 tools/build_pages.py "/workspace/attachments/.../새타임지.pdf:2027-01-1:2027-01-2"
+   ```
+2. 음원이 있으면 `assets/audio/{호수ID}.mp3`로 넣고 `data/issues.json`에 `audioReady: true`.
+3. `data/issues.json`에 호수 항목 추가(달·챕터·제목·잡지 호수·날짜·accent 색).
+4. `data/vocab/{호수ID}.json` (단어 15~20개), `data/quiz/{호수ID}.json` (10문항), `data/summary/{호수ID}.json`, `data/writing/{호수ID}.json` 작성.
+   - 단어 PDF가 오면 `data/vocab/{호수ID}.json`의 `words` 배열만 교체하면 됩니다. 형식:
+     ```json
+     { "source": "…", "words": [
+       { "word": "equip", "pos": "verb", "meaning": "~에게 필요한 것을 제공하다",
+         "meaningEn": "to provide someone with the things they need",
+         "example": "Ledger equips first responders with helpful items.",
+         "exampleKo": "레저는 응급 구조 요원들에게 도움이 되는 물품을 제공합니다.",
+         "page": 1, "power": false } ] }
+     ```
+5. `python3 tools/build_data.py`는 이번 4챕터 데이터를 다시 만드는 스크립트입니다(새 호수는 JSON을 직접 추가해도 됩니다).
+6. `python3 tools/test_app.py` → 통과 확인 후 커밋·푸시.
+
+## 파일 구조
+
+```
+index.html               앱 화면 (로그인 · 학생 5탭 · 관리자)
+css/style.css            스타일 (데스크톱 · 모바일 서랍 메뉴)
+js/config.js             Supabase 주소·anon 키
+js/app.js                로그인 · 화면 · 저장 · 관리자 · LanguageTool
+manifest.webmanifest     PWA 매니페스트
+sw.js                    서비스 워커(앱 껍데기·쪽 이미지·음원 캐시)
+icons/icon-192.png, icon-512.png, apple-touch-icon.png, favicon.png
+data/issues.json         연도 → 달 → 챕터(호수) 목록
+data/vocab|quiz|summary|writing/{호수ID}.json
+assets/pages/{호수ID}/page-01..08.jpg    (각 8쪽, 가로 1400px JPEG)
+assets/audio/2026-12-1.mp3, 2026-12-2.mp3 (96kbps로 재인코딩)
+setup_tfk_tables.sql     Supabase 테이블·RLS·트리거·권한
+tools/build_pages.py     PDF → 쪽 이미지
+tools/build_data.py      이번 4챕터 데이터 생성 스크립트
+tools/test_app.py        Playwright 점검 (로컬 118개 항목 + --live 라이브 점검)
+screenshots/             점검 스크린샷 · test_report.json
+```
+
+## 점검
+
+```bash
+python3 tools/test_app.py          # 로컬 서버 + 가짜 Supabase로 전체 흐름 118개 항목
+python3 tools/test_app.py --live   # 배포된 GitHub Pages 라이브 화면 (데스크톱·모바일)
+```
+
+실제 계정·실제 기록은 시험하지 않습니다. Playwright가 `supabase-js` 요청과 LanguageTool 요청만 시험용 응답으로 바꿔 끼웁니다.

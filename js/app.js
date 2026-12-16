@@ -1,0 +1,1765 @@
+/* ============================================================
+   Time for Kids 학습 앱 · 메인 스크립트
+   - 로그인: 기존 단어장·말하기 영어 67과 같은 Supabase Auth
+     아이디/비밀번호 ({아이디}@student.local)
+   - 저장: Supabase tfk_ 테이블 (setup_tfk_tables.sql)
+     서버 테이블이 아직 없으면 이 기기(localStorage)에 저장하고 안내한다.
+   - 관리자: 학생 계정 만들기, 호수 공개/숨김, 제출물 조회·첨삭
+   ============================================================ */
+(function () {
+  'use strict';
+
+  /* ── 작은 도우미 ─────────────────────────────────────── */
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function fmtWhen(ts) {
+    if (!ts) return '-';
+    var d = new Date(ts);
+    if (isNaN(d.getTime())) return '-';
+    return d.toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  }
+  function fmtClock(sec) {
+    if (!isFinite(sec) || sec < 0) sec = 0;
+    var m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function countWords(t) {
+    var m = String(t || '').trim().match(/[A-Za-z0-9'’-]+/g);
+    return m ? m.length : 0;
+  }
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function trimSlash(p) { return String(p || '').replace(/\/+$/, ''); }
+  function posKo(pos) {
+    return ({ noun: '명사', verb: '동사', adjective: '형용사', adverb: '부사', idiom: '관용구', phrase: '구', pronoun: '대명사' })[pos] || pos || '';
+  }
+
+  var toastTimer = null;
+  function toast(msg, kind) {
+    var el = $('#toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.className = 'toast' + (kind ? ' ' + kind : '');
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.hidden = true; }, 2800);
+  }
+
+  /* ── 설정 · Supabase ─────────────────────────────────── */
+  var cfg = window.TFK_CONFIG || {};
+  var sbCfg = cfg.supabase || {};
+  var client = null;
+  function sb() {
+    if (!sbCfg.enabled) return null;
+    if (client) return client;
+    if (!window.supabase || !window.supabase.createClient) return null;
+    try { client = window.supabase.createClient(sbCfg.url, sbCfg.key); } catch (e) { client = null; }
+    return client;
+  }
+  function isMissingTableErr(err) {
+    if (!err) return false;
+    var m = String(err.message || '');
+    return err.code === '42P01' || err.code === 'PGRST205' || /does not exist|schema cache|Could not find the table/i.test(m);
+  }
+
+  /* ── 이 기기 저장(localStorage) — 서버 테이블이 없을 때의 안전망 ── */
+  var LS_BASE = 'tfk_local_v1';
+  function localKey() { return LS_BASE + '_' + (ME && ME.id ? ME.id : 'anon'); }
+  function localRead() {
+    try {
+      var raw = localStorage.getItem(localKey());
+      var d = raw ? JSON.parse(raw) : null;
+      if (!d || typeof d !== 'object') d = {};
+      if (!d.quiz) d.quiz = {};
+      if (!d.summaries) d.summaries = {};
+      if (!d.writings) d.writings = {};
+      if (!d.vocab) d.vocab = {};
+      return d;
+    } catch (e) { return { quiz: {}, summaries: {}, writings: {}, vocab: {} }; }
+  }
+  function localWrite(d) {
+    try { localStorage.setItem(localKey(), JSON.stringify(d)); } catch (e) { /* 저장 공간 부족 등은 조용히 넘어감 */ }
+  }
+  var localNoticeShown = false;
+  function noteLocalSave() {
+    if (localNoticeShown) return;
+    localNoticeShown = true;
+    toast('선생님 설정 전이라 이 기기에만 저장돼요.', '');
+  }
+
+  /* ── 상태 ────────────────────────────────────────────── */
+  var ME = null;
+  var State = {
+    preview: false,
+    issues: [],             // 최신순 평탄 목록
+    tree: [],               // [{year, months:[{month,label,issues:[]}]}]
+    visible: {},            // issue_id -> bool (없으면 공개)
+    currentId: null,
+    tab: 'read',
+    chapterData: {},        // id -> {vocab, quiz, summary, writing}
+    myData: {},             // id -> {attempts, summary, writing, vocab}
+    drafts: { summary: {}, writing: {} },
+    quiz: null,             // 현재 챕터 퀴즈 세션
+    page: 1, zoom: 1,
+    audioRate: 0.85, audioUrl: null,
+    vocabMode: 'card', vocabFilter: 'all', vocabIndex: 0, vocabFlipped: false,
+    lt: { loading: false, error: '', matches: null, checkedText: '' },
+    admin: { students: [], attempts: [], summaries: [], writings: [], vocab: [], sort: 'recent', loaded: false },
+    adminTab: 'students',
+    serverTablesOk: true,
+    tablesWarned: false
+  };
+
+  function myName() { return ME ? (ME.display_name || ME.username || '') : ''; }
+  function canWrite() { return !!(ME && !State.preview); }
+  function issueById(id) {
+    for (var i = 0; i < State.issues.length; i++) if (State.issues[i].id === id) return State.issues[i];
+    return null;
+  }
+  function issueLabel(issue) {
+    if (!issue) return '';
+    return issue.month + '월 ' + issue.label + ' · ' + issue.titleKo;
+  }
+  function isVisible(id) { return State.visible[id] !== false; }
+  function latestVisible() {
+    for (var i = 0; i < State.issues.length; i++) if (isVisible(State.issues[i].id)) return State.issues[i].id;
+    return null;
+  }
+
+  var player = new Audio();
+  player.preload = 'metadata';
+  player.addEventListener('timeupdate', syncAudioUI);
+  player.addEventListener('durationchange', syncAudioUI);
+  player.addEventListener('loadedmetadata', function () { applyRate(); syncAudioUI(); });
+  player.addEventListener('play', syncAudioUI);
+  player.addEventListener('pause', syncAudioUI);
+  player.addEventListener('ended', syncAudioUI);
+
+  function syncAudioUI() {
+    var btn = $('#audioToggle');
+    if (btn) btn.textContent = player.paused ? '▶' : '❚❚';
+    var cur = $('#audioCur'), dur = $('#audioDur'), seek = $('#audioSeek');
+    if (cur) cur.textContent = fmtClock(player.currentTime);
+    if (dur) dur.textContent = isFinite(player.duration) ? fmtClock(player.duration) : '0:00';
+    if (seek && isFinite(player.duration) && player.duration > 0) {
+      if (document.activeElement !== seek) seek.value = String(Math.round(player.currentTime / player.duration * 1000));
+    }
+    $$('.speed-btn').forEach(function (b) {
+      b.classList.toggle('on', Math.abs(Number(b.getAttribute('data-rate')) - State.audioRate) < 1e-6);
+    });
+  }
+  function applyRate() {
+    try { player.playbackRate = State.audioRate; player.preservesPitch = true; } catch (e) { /* 무시 */ }
+  }
+  function stopAudio() {
+    try { player.pause(); } catch (e) { /* 무시 */ }
+  }
+  function setupAudio(issue) {
+    if (!issue.audioReady) {
+      stopAudio();
+      try { player.removeAttribute('src'); player.load(); } catch (e) { /* 무시 */ }
+      State.audioUrl = null;
+      return false;
+    }
+    var abs = new URL(issue.audio, window.location.href).href;
+    if (State.audioUrl !== abs) {
+      stopAudio();
+      State.audioUrl = abs;
+      player.src = issue.audio;
+      applyRate();
+      try { player.load(); } catch (e) { /* 무시 */ }
+    } else {
+      applyRate();
+    }
+    return true;
+  }
+
+  /* ── 데이터 불러오기 ─────────────────────────────────── */
+  function fetchJSON(path) {
+    return fetch(path, { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('불러오지 못했어요: ' + path + ' (' + r.status + ')');
+      return r.json();
+    });
+  }
+
+  function loadIssues() {
+    return fetchJSON('data/issues.json').then(function (d) {
+      State.tree = d.years || [];
+      var flat = [];
+      State.tree.forEach(function (y) {
+        (y.months || []).forEach(function (m) {
+          (m.issues || []).forEach(function (it) {
+            flat.push({ id: it.id, month: m.month || it.month, monthLabel: m.label, chapter: it.chapter, label: it.label,
+              title: it.title, titleKo: it.titleKo, issue: it.issue, date: it.date, cover: it.cover,
+              pages: it.pages || 8, audio: it.audio, audioReady: !!it.audioReady, accent: it.accent || '#D5261F' });
+          });
+        });
+      });
+      flat.sort(function (a, b) {
+        if (a.month !== b.month) return b.month - a.month;
+        return a.chapter - b.chapter;
+      });
+      State.issues = flat;
+    });
+  }
+
+  function loadVisibility() {
+    var c = sb();
+    if (!c || !sbCfg.enabled) { State.serverTablesOk = false; return Promise.resolve(); }
+    return c.from('tfk_issue_visibility').select('issue_id,visible').then(function (res) {
+      if (res && res.error) {
+        if (isMissingTableErr(res.error)) State.serverTablesOk = false;
+        console.info('[tfk] 공개 설정을 읽지 못했습니다:', res.error.message);
+        return;
+      }
+      State.visible = {};
+      (res.data || []).forEach(function (r) { State.visible[r.issue_id] = r.visible !== false; });
+    }).catch(function () { /* 오프라인 등 */ });
+  }
+
+  function ensureChapterData(id) {
+    if (State.chapterData[id]) return Promise.resolve(State.chapterData[id]);
+    return Promise.all([
+      fetchJSON('data/vocab/' + id + '.json'),
+      fetchJSON('data/quiz/' + id + '.json'),
+      fetchJSON('data/summary/' + id + '.json'),
+      fetchJSON('data/writing/' + id + '.json')
+    ]).then(function (arr) {
+      State.chapterData[id] = { vocab: arr[0], quiz: arr[1], summary: arr[2], writing: arr[3] };
+      return State.chapterData[id];
+    });
+  }
+
+  function blankMy(id) {
+    return { attempts: [], summary: null, writing: null, vocab: {} };
+  }
+
+  function loadMyData(id) {
+    if (!ME) return Promise.resolve(blankMy(id));
+    if (State.preview) { State.myData[id] = blankMy(id); return Promise.resolve(State.myData[id]); }
+    var out = blankMy(id);
+    var c = sb();
+    var useServer = !!(c && sbCfg.enabled && State.serverTablesOk);
+    var p;
+    if (useServer) {
+      p = Promise.all([
+        c.from('tfk_quiz_attempts').select('*').eq('user_id', ME.id).eq('issue_id', id).order('created_at', { ascending: false }),
+        c.from('tfk_summaries').select('*').eq('user_id', ME.id).eq('issue_id', id).maybeSingle(),
+        c.from('tfk_writings').select('*').eq('user_id', ME.id).eq('issue_id', id).maybeSingle(),
+        c.from('tfk_vocab_progress').select('*').eq('user_id', ME.id).eq('issue_id', id)
+      ]).then(function (res) {
+        var bad = res.filter(function (r) { return r && r.error; });
+        var missing = bad.some(function (r) { return isMissingTableErr(r.error); });
+        if (missing) { State.serverTablesOk = false; return false; }
+        if (bad.length) { console.info('[tfk] 내 기록을 읽지 못했습니다:', bad[0].error.message); return false; }
+        out.attempts = res[0].data || [];
+        out.summary = res[1].data || null;
+        out.writing = res[2].data || null;
+        (res[3].data || []).forEach(function (r) { out.vocab[r.word_id] = r.status; });
+        return true;
+      }).catch(function () { return false; });
+    } else {
+      p = Promise.resolve(false);
+    }
+    return p.then(function (ok) {
+      if (!ok) {
+        var db = localRead();
+        out.attempts = (db.quiz[id] || []).slice().sort(function (a, b) { return String(b.created_at).localeCompare(String(a.created_at)); });
+        out.summary = db.summaries[id] || null;
+        out.writing = db.writings[id] || null;
+        out.vocab = db.vocab[id] || {};
+      }
+      State.myData[id] = out;
+      delete State.drafts.summary[id];
+      delete State.drafts.writing[id];
+      return out;
+    });
+  }
+
+  /* ── 로그인 ──────────────────────────────────────────── */
+  function loginMsg(text, kind) {
+    var el = $('#loginMsg');
+    if (!el) return;
+    el.textContent = text || '';
+    el.className = 'login-msg' + (kind ? ' ' + kind : '');
+  }
+  function showLogin(text) {
+    var screen = $('#loginScreen'), shell = $('#app');
+    if (shell) shell.hidden = true;
+    if (screen) screen.hidden = false;
+    loginMsg(text || '');
+    setTimeout(function () { var el = $('#loginId'); if (el) { try { el.focus(); } catch (e) { /* 무시 */ } } }, 60);
+  }
+  function showAppShell() {
+    var screen = $('#loginScreen'), shell = $('#app');
+    if (screen) screen.hidden = true;
+    if (shell) shell.hidden = false;
+  }
+  function setLoginBusy(on) {
+    var btn = $('#loginBtn');
+    if (!btn) return;
+    btn.disabled = !!on;
+    btn.textContent = on ? '들어가는 중…' : '로그인';
+  }
+
+  function signIn(ev) {
+    if (ev) ev.preventDefault();
+    var c = sb();
+    var id = String($('#loginId').value || '').trim().toLowerCase();
+    var pw = $('#loginPw').value || '';
+    if (!id) { loginMsg('아이디를 입력해 주세요.'); $('#loginId').focus(); return; }
+    if (!pw) { loginMsg('비밀번호를 입력해 주세요.'); $('#loginPw').focus(); return; }
+    if (!c) { loginMsg('서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.'); return; }
+    setLoginBusy(true);
+    loginMsg('');
+    c.auth.signInWithPassword({ email: id + '@student.local', password: pw }).then(function (res) {
+      setLoginBusy(false);
+      if (res && res.error) {
+        var m = res.error.message || '';
+        if (/invalid login credentials/i.test(m)) loginMsg('아이디 또는 비밀번호가 맞지 않아요.');
+        else if (/email not confirmed/i.test(m)) loginMsg('아직 사용할 수 없는 계정이에요. 선생님께 문의해 주세요.');
+        else loginMsg('로그인하지 못했어요: ' + m);
+        return;
+      }
+      $('#loginPw').value = '';
+      enter();
+    }).catch(function () {
+      setLoginBusy(false);
+      loginMsg('서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+    });
+  }
+
+  function paintHeader() {
+    var name = myName();
+    if ($('#userName')) $('#userName').textContent = name;
+    if ($('#userAvatar')) $('#userAvatar').textContent = name ? name.slice(0, 1) : '🙂';
+    var admin = !!(ME && ME.is_admin);
+    var adminBtn = $('#adminBtn');
+    if (adminBtn) {
+      adminBtn.hidden = !admin;
+      adminBtn.textContent = State.preview ? '관리자로 돌아가기' : '관리자';
+    }
+    if ($('#previewBadge')) $('#previewBadge').hidden = !State.preview;
+  }
+
+  function enter() {
+    var c = sb();
+    if (!c) { showLogin('서버에 연결하지 못했어요.'); return; }
+    c.auth.getUser().then(function (uRes) {
+      var u = uRes && uRes.data ? uRes.data.user : null;
+      if (!u) { showLogin(); return Promise.resolve(); }
+      return c.from('profiles').select('*').eq('id', u.id).single().then(function (pRes) {
+        var prof = pRes && pRes.data ? pRes.data : null;
+        if (pRes && pRes.error) console.info('[tfk] 프로필을 읽지 못했습니다:', pRes.error.message);
+        var fallback = String(u.email || '').split('@')[0];
+        ME = {
+          id: u.id,
+          username: (prof && prof.username) || fallback,
+          display_name: (prof && (prof.display_name || prof.name)) || (prof && prof.username) || fallback,
+          is_admin: !!(prof && prof.is_admin)
+        };
+        State.preview = false;
+        State.serverTablesOk = true;
+        return Promise.all([loadIssues(), loadVisibility()]);
+      }).then(function () {
+        showAppShell();
+        paintHeader();
+        if (ME.is_admin) { openAdmin(); }
+        else { openStudent(latestVisible()); }
+      });
+    }).catch(function (err) {
+      console.info('[tfk] 로그인 처리 중 오류:', err);
+      showLogin('로그인 정보를 확인하지 못했어요. 다시 시도해 주세요.');
+    });
+  }
+
+  function logout() {
+    stopAudio();
+    var c = sb();
+    var done = function () { ME = null; State.preview = false; State.currentId = null; try { window.location.reload(); } catch (e) { showLogin(); } };
+    if (c) { c.auth.signOut().then(done).catch(done); } else { done(); }
+  }
+
+  /* ── 사이드바 · 호수 열기 ────────────────────────────── */
+  function renderSidebar() {
+    var nav = $('#issueNav');
+    if (!nav) return;
+    var html = '';
+    var newestId = latestVisible();
+    State.tree.forEach(function (y) {
+      html += '<div class="year-tag" style="padding:6px 8px 2px;font-size:18px">' + esc(y.year) + '년</div>';
+      (y.months || []).forEach(function (m) {
+        var list = (m.issues || []).filter(function (it) { return isVisible(it.id); });
+        if (!list.length) return;
+        html += '<div class="month-group"><div class="month-title">' + esc(m.label || (m.month + '월 타임지')) + '</div>';
+        list.sort(function (a, b) { return (a.chapter || 0) - (b.chapter || 0); });
+        list.forEach(function (it) {
+          var active = it.id === State.currentId ? ' active' : '';
+          html += '<button type="button" class="issue-link' + active + '" data-issue="' + esc(it.id) + '">' +
+            '<span class="ch-line"><span class="ch-badge">' + esc(it.chapter) + '챕터</span>' +
+            (it.id === newestId ? '<span class="ch-new">NEW</span>' : '') + '</span>' +
+            '<span class="ch-title">' + esc(it.title) + '</span></button>';
+        });
+        html += '</div>';
+      });
+    });
+    if (!html) html = '<p class="empty">지금은 공개된 호수가 없어요.</p>';
+    nav.innerHTML = html;
+  }
+
+  function closeDrawer() {
+    var sbEl = $('#sidebar'), scrim = $('#scrim');
+    if (sbEl) sbEl.classList.remove('open');
+    if (scrim) scrim.hidden = true;
+  }
+
+  function openStudent(id) {
+    document.body.classList.remove('admin-mode');
+    if (State.preview) { /* 관리자 미리보기 */ }
+    var target = id && isVisible(id) ? id : latestVisible();
+    if (!target) {
+      $('#studentView').hidden = false;
+      $('#adminView').hidden = true;
+      $('#issueHeader').innerHTML = '<div class="issue-kicker">Time for Kids</div><h1>공개된 호수가 없어요</h1><p class="issue-ko">선생님이 호수를 숨긴 상태예요. 곧 새 호수가 올라올 거예요.</p>';
+      $('#tabs').hidden = true;
+      $$('.tab-panel').forEach(function (p) { p.hidden = true; });
+      renderSidebar();
+      return;
+    }
+    $('#studentView').hidden = false;
+    $('#adminView').hidden = true;
+    $('#tabs').hidden = false;
+    goIssue(target, State.tab || 'read');
+  }
+
+  function goIssue(id, tab) {
+    var issue = issueById(id);
+    if (!issue || !isVisible(id)) return;
+    if (State.currentId !== id) {
+      stopAudio();
+      State.currentId = id;
+      State.page = 1;
+      State.zoom = 1;
+      State.quiz = null;
+      State.vocabIndex = 0;
+      State.vocabFlipped = false;
+      State.lt = { loading: false, error: '', matches: null, checkedText: '' };
+    }
+    State.tab = tab || 'read';
+    closeDrawer();
+    renderSidebar();
+    renderIssueHeader(issue);
+    setActiveTab(State.tab);
+    ensureChapterData(id).then(function () { return loadMyData(id); }).then(function () {
+      renderTab(State.tab);
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }).catch(function (err) {
+      console.info('[tfk] 자료를 불러오지 못했습니다:', err);
+      toast('학습 자료를 불러오지 못했어요. 새로고침해 주세요.', 'bad');
+    });
+  }
+
+  function renderIssueHeader(issue) {
+    var el = $('#issueHeader');
+    if (!el) return;
+    el.style.setProperty('--issue-accent', issue.accent || '#D5261F');
+    el.innerHTML =
+      '<div class="issue-kicker">TIME for Kids · ' + esc(issue.issue) + '</div>' +
+      '<h1>' + esc(issue.title) + '</h1>' +
+      '<p class="issue-ko">' + esc(issue.month) + '월 타임지 ' + esc(issue.label) + ' · ' + esc(issue.titleKo) + '</p>' +
+      '<div class="issue-meta"><span>📅 ' + esc(issue.date) + '</span><span>📄 ' + issue.pages + '쪽</span>' +
+      (issue.audioReady ? '<span>🎧 음원 있음</span>' : '<span>🎧 음원 준비 중</span>') + '</div>';
+  }
+
+  function setActiveTab(tab) {
+    $$('#tabs .tab-btn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-tab') === tab); });
+    ['read', 'vocab', 'quiz', 'summary', 'writing'].forEach(function (t) {
+      var p = $('#tab-' + t);
+      if (p) p.hidden = t !== tab;
+    });
+  }
+
+  function switchTab(tab) {
+    if (!State.currentId) return;
+    if (tab !== 'read') stopAudio();
+    State.tab = tab;
+    setActiveTab(tab);
+    renderTab(tab);
+  }
+
+  function renderTab(tab) {
+    if (tab === 'read') renderRead();
+    else if (tab === 'vocab') renderVocab();
+    else if (tab === 'quiz') renderQuiz();
+    else if (tab === 'summary') renderSummary();
+    else if (tab === 'writing') renderWriting();
+  }
+
+  /* ── 📰 타임지 보기 ──────────────────────────────────── */
+  function pageSrc(id, n) { return 'assets/pages/' + id + '/page-' + (n < 10 ? '0' + n : n) + '.jpg'; }
+
+  function renderRead() {
+    var issue = issueById(State.currentId);
+    var panel = $('#tab-read');
+    if (!issue || !panel) return;
+    var hasAudio = setupAudio(issue);
+    var audioHtml;
+    if (hasAudio) {
+      audioHtml =
+        '<div class="audio-player">' +
+          '<button type="button" class="audio-play" id="audioToggle" aria-label="재생/일시정지">' + (player.paused ? '▶' : '❚❚') + '</button>' +
+          '<span class="audio-time" id="audioCur">' + fmtClock(player.currentTime) + '</span>' +
+          '<input type="range" class="audio-seek" id="audioSeek" min="0" max="1000" value="0" aria-label="재생 위치">' +
+          '<span class="audio-time" id="audioDur">' + (isFinite(player.duration) ? fmtClock(player.duration) : '0:00') + '</span>' +
+          '<div class="speed-group" role="group" aria-label="재생 속도">' +
+            '<button type="button" class="speed-btn' + (State.audioRate === 0.85 ? ' on' : '') + '" data-rate="0.85">0.85×</button>' +
+            '<button type="button" class="speed-btn' + (State.audioRate === 1 ? ' on' : '') + '" data-rate="1">1.0×</button>' +
+          '</div>' +
+        '</div>';
+    } else {
+      audioHtml = '<div class="audio-pending"><span class="tag">음원 준비 중</span> 이번 호의 음원은 아직 준비 중이에요. 먼저 눈으로 읽어 보세요!</div>';
+    }
+    var dots = '';
+    for (var n = 1; n <= issue.pages; n++) dots += '<button type="button" class="dot' + (n === State.page ? ' on' : '') + '" data-page="' + n + '">' + n + '</button>';
+    panel.innerHTML =
+      '<div class="reader-toolbar">' + audioHtml +
+        '<div class="reader-tools">' +
+          '<span class="page-indicator" id="pageIndicator">' + State.page + ' / ' + issue.pages + '</span>' +
+          '<button type="button" class="btn small ghost" id="zoomOut" aria-label="축소">−</button>' +
+          '<span class="zoom-label" id="zoomLabel">' + Math.round(State.zoom * 100) + '%</span>' +
+          '<button type="button" class="btn small ghost" id="zoomIn" aria-label="확대">＋</button>' +
+          '<button type="button" class="btn small ghost" id="zoomReset">원래대로</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="reader-viewport" id="readerViewport">' +
+        '<img id="readerImg" src="' + pageSrc(issue.id, State.page) + '" alt="' + esc(issue.title) + ' ' + State.page + '쪽" draggable="false">' +
+      '</div>' +
+      '<div class="pager">' +
+        '<button type="button" class="btn" id="prevPage">◀ 이전 쪽</button>' +
+        '<div class="dots" id="pageDots">' + dots + '</div>' +
+        '<button type="button" class="btn primary" id="nextPage">다음 쪽 ▶</button>' +
+      '</div>';
+
+    applyZoom(false);
+    updatePager();
+    wireReader(issue);
+  }
+
+  function wireReader(issue) {
+    var img = $('#readerImg'), view = $('#readerViewport');
+    var at = $('#audioToggle');
+    if (at) at.addEventListener('click', function () {
+      if (player.paused) {
+        applyRate();
+        var pr = player.play();
+        if (pr && pr.catch) pr.catch(function () { toast('음원을 재생하지 못했어요.', 'bad'); });
+      } else player.pause();
+    });
+    var seek = $('#audioSeek');
+    if (seek) seek.addEventListener('input', function () {
+      if (isFinite(player.duration) && player.duration > 0) player.currentTime = Number(seek.value) / 1000 * player.duration;
+    });
+    $$('.speed-btn', $('#tab-read')).forEach(function (b) {
+      b.addEventListener('click', function () {
+        State.audioRate = Number(b.getAttribute('data-rate')) === 1 ? 1 : 0.85;
+        try { localStorage.setItem('tfk_rate', String(State.audioRate)); } catch (e) { /* 무시 */ }
+        applyRate();
+        syncAudioUI();
+      });
+    });
+    if ($('#zoomIn')) $('#zoomIn').addEventListener('click', function () { setZoom(State.zoom + 0.5, true); });
+    if ($('#zoomOut')) $('#zoomOut').addEventListener('click', function () { setZoom(State.zoom - 0.5, true); });
+    if ($('#zoomReset')) $('#zoomReset').addEventListener('click', function () { setZoom(1, true); });
+    if (img) img.addEventListener('click', function (e) {
+      if (State.zoom <= 1) {
+        var rx = e.offsetX / Math.max(1, img.clientWidth);
+        var ry = e.offsetY / Math.max(1, img.clientHeight);
+        State.zoom = 2;
+        applyZoom(false);
+        var v = $('#readerViewport');
+        if (v) {
+          v.scrollLeft = Math.max(0, rx * v.scrollWidth - v.clientWidth / 2);
+          v.scrollTop = Math.max(0, ry * v.scrollHeight - v.clientHeight / 2);
+        }
+      } else {
+        setZoom(1, true);
+      }
+    });
+    if ($('#prevPage')) $('#prevPage').addEventListener('click', function () { setPage(State.page - 1); });
+    if ($('#nextPage')) $('#nextPage').addEventListener('click', function () { setPage(State.page + 1); });
+    var dots = $('#pageDots');
+    if (dots) dots.addEventListener('click', function (e) {
+      var b = e.target.closest('.dot');
+      if (b) setPage(Number(b.getAttribute('data-page')));
+    });
+    if (view) {
+      var startX = null, startY = null;
+      view.addEventListener('touchstart', function (e) {
+        if (State.zoom > 1 || e.touches.length !== 1) { startX = null; return; }
+        startX = e.touches[0].clientX; startY = e.touches[0].clientY;
+      }, { passive: true });
+      view.addEventListener('touchend', function (e) {
+        if (startX == null || !e.changedTouches || !e.changedTouches.length) return;
+        var dx = e.changedTouches[0].clientX - startX;
+        var dy = e.changedTouches[0].clientY - startY;
+        startX = null;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+          if (dx < 0) setPage(State.page + 1); else setPage(State.page - 1);
+        }
+      }, { passive: true });
+    }
+    syncAudioUI();
+  }
+
+  function applyZoom(scrollCenter) {
+    var img = $('#readerImg'), view = $('#readerViewport');
+    if (!img) return;
+    var z = State.zoom;
+    img.style.width = (z * 100) + '%';
+    img.classList.toggle('zoomed', z > 1);
+    if (view) view.style.justifyContent = z > 1 ? 'flex-start' : 'center';
+    if ($('#zoomLabel')) $('#zoomLabel').textContent = Math.round(z * 100) + '%';
+    if (scrollCenter && view) {
+      requestAnimationFrame(function () {
+        view.scrollLeft = Math.max(0, (view.scrollWidth - view.clientWidth) / 2);
+        view.scrollTop = Math.max(0, (view.scrollHeight - view.clientHeight) / 2);
+      });
+    }
+  }
+  function setZoom(z, scrollCenter) {
+    State.zoom = Math.max(1, Math.min(3, Math.round(z * 2) / 2));
+    applyZoom(scrollCenter);
+  }
+  function updatePager() {
+    var issue = issueById(State.currentId);
+    if (!issue) return;
+    var prev = $('#prevPage'), next = $('#nextPage');
+    if (prev) prev.disabled = State.page <= 1;
+    if (next) next.disabled = State.page >= issue.pages;
+    if ($('#pageIndicator')) $('#pageIndicator').textContent = State.page + ' / ' + issue.pages;
+    $$('#pageDots .dot').forEach(function (d) { d.classList.toggle('on', Number(d.getAttribute('data-page')) === State.page); });
+  }
+  function setPage(n) {
+    var issue = issueById(State.currentId);
+    if (!issue) return;
+    n = Math.max(1, Math.min(issue.pages, n));
+    if (n === State.page) return;
+    State.page = n;
+    State.zoom = 1;
+    var img = $('#readerImg');
+    if (img) img.src = pageSrc(issue.id, n);
+    applyZoom(false);
+    updatePager();
+    var view = $('#readerViewport');
+    if (view) view.scrollTop = 0;
+  }
+
+  /* ── 📖 단어 학습 ───────────────────────────────────── */
+  function speak(text) {
+    if (!('speechSynthesis' in window)) { toast('이 브라우저에서는 발음 듣기를 쓸 수 없어요.'); return; }
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      u.rate = 0.85;
+      var voices = window.speechSynthesis.getVoices() || [];
+      var v = null;
+      for (var i = 0; i < voices.length; i++) { if (/^en[-_]US/i.test(voices[i].lang) && /Google|Samantha|Aria|Jenny|Zira|Microsoft/i.test(voices[i].name)) { v = voices[i]; break; } }
+      if (!v) for (var j = 0; j < voices.length; j++) { if (/^en/i.test(voices[j].lang)) { v = voices[j]; break; } }
+      if (v) u.voice = v;
+      window.speechSynthesis.speak(u);
+    } catch (e) { toast('발음 듣기를 재생하지 못했어요.'); }
+  }
+
+  function vocabWords() {
+    var cd = State.chapterData[State.currentId];
+    return cd && cd.vocab ? cd.vocab.words : [];
+  }
+  function vocabStatusMap() {
+    var my = State.myData[State.currentId];
+    return (my && my.vocab) || {};
+  }
+  function filteredVocab() {
+    var words = vocabWords();
+    var st = vocabStatusMap();
+    if (State.vocabFilter === 'power') return words.filter(function (w) { return w.power; });
+    if (State.vocabFilter === 'need') return words.filter(function (w) { return st[w.word] === 'learning'; });
+    return words;
+  }
+
+  function renderVocab() {
+    var panel = $('#tab-vocab');
+    if (!panel) return;
+    var words = vocabWords();
+    var st = vocabStatusMap();
+    var known = words.filter(function (w) { return st[w.word] === 'known'; }).length;
+    var learning = words.filter(function (w) { return st[w.word] === 'learning'; }).length;
+    var powerN = words.filter(function (w) { return w.power; }).length;
+    var list = filteredVocab();
+    if (State.vocabIndex >= list.length) State.vocabIndex = Math.max(0, list.length - 1);
+    if (State.vocabIndex < 0) State.vocabIndex = 0;
+
+    var html =
+      '<div class="vocab-bar">' +
+        '<div class="seg">' +
+          '<button type="button" data-vmode="card" class="' + (State.vocabMode === 'card' ? 'on' : '') + '">📇 플래시카드</button>' +
+          '<button type="button" data-vmode="list" class="' + (State.vocabMode === 'list' ? 'on' : '') + '">📋 단어 목록</button>' +
+        '</div>' +
+        '<button type="button" class="chip' + (State.vocabFilter === 'all' ? ' on' : '') + '" data-vfilter="all">전체 ' + words.length + '</button>' +
+        '<button type="button" class="chip' + (State.vocabFilter === 'power' ? ' on' : '') + '" data-vfilter="power">⭐ Power Words ' + powerN + '</button>' +
+        '<button type="button" class="chip' + (State.vocabFilter === 'need' ? ' on' : '') + '" data-vfilter="need">🔁 다시 볼 단어 ' + learning + '</button>' +
+        '<span class="vocab-progress"><b>외운 단어 ' + known + '</b> / ' + words.length + '</span>' +
+      '</div>' +
+      '<div id="vocabBody"></div>';
+    panel.innerHTML = html;
+
+    $$('[data-vmode]', panel).forEach(function (b) {
+      b.addEventListener('click', function () { State.vocabMode = b.getAttribute('data-vmode'); State.vocabFlipped = false; renderVocab(); });
+    });
+    $$('[data-vfilter]', panel).forEach(function (b) {
+      b.addEventListener('click', function () { State.vocabFilter = b.getAttribute('data-vfilter'); State.vocabIndex = 0; State.vocabFlipped = false; renderVocab(); });
+    });
+
+    var body = $('#vocabBody');
+    if (!list.length) {
+      body.innerHTML = '<div class="card"><p class="empty">' + (State.vocabFilter === 'need' ? '아직 다시 볼 단어로 표시한 단어가 없어요.' : '단어가 없어요.') + '</p></div>';
+      return;
+    }
+    if (State.vocabMode === 'list') {
+      body.innerHTML = '<div class="vocab-list">' + list.map(function (w) {
+        var s = st[w.word];
+        var badge = s === 'known' ? '<span class="w-status known">외웠어요</span>' :
+                    s === 'learning' ? '<span class="w-status learning">다시 볼래요</span>' : '';
+        return '<div class="word-row" data-word="' + esc(w.word) + '">' +
+          '<div class="w-main"><div class="w-head"><span class="w-word">' + esc(w.word) + '</span>' +
+            '<span class="w-pos">' + esc(posKo(w.pos)) + '</span>' + (w.power ? '<span class="power-badge">⭐ Power Word</span>' : '') + '</div>' +
+            '<div class="w-meaning">' + esc(w.meaning) + '</div>' +
+            '<div class="w-ex">' + esc(w.example) + '</div>' +
+            '<div class="w-ex-ko">' + esc(w.exampleKo) + '</div></div>' +
+          '<div class="w-side"><button type="button" class="speak-btn" data-say="' + esc(w.word) + '" aria-label="' + esc(w.word) + ' 발음 듣기">🔊</button>' + badge + '</div>' +
+        '</div>';
+      }).join('') + '</div>';
+    } else {
+      var w = list[State.vocabIndex];
+      var flipped = State.vocabFlipped;
+      body.innerHTML =
+        '<div class="flashcard-wrap">' +
+          '<div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="카드를 눌러 뜻 보기">' +
+            '<div class="fc-top"><span>' + (State.vocabIndex + 1) + ' / ' + list.length + '</span>' +
+              (w.power ? '<span class="power-badge">⭐ Power Word</span>' : '<span></span>') + '</div>' +
+            (flipped
+              ? '<div class="fc-back">' +
+                  '<div class="fc-word" style="font-size:26px;text-align:center;margin-bottom:8px">' + esc(w.word) + '</div>' +
+                  '<div class="fc-meaning">' + esc(w.meaning) + '</div>' +
+                  (w.meaningEn ? '<div class="fc-meaning-en">' + esc(w.meaningEn) + '</div>' : '') +
+                  '<div class="fc-example">' + esc(w.example) + '<div class="fc-example-ko">' + esc(w.exampleKo) + '</div></div>' +
+                  '<div class="fc-hint" style="text-align:center">카드를 다시 누르면 앞면이 보여요</div>' +
+                '</div>'
+              : '<div class="fc-word">' + esc(w.word) + '</div>' +
+                '<div class="fc-pos">' + esc(posKo(w.pos)) + '</div>' +
+                '<button type="button" class="speak-btn fc-say" data-say="' + esc(w.word) + '" aria-label="' + esc(w.word) + ' 발음 듣기">🔊</button>' +
+                '<div class="fc-hint">카드를 누르면 뜻과 예문이 보여요 · 🔊 발음을 들어 보세요</div>') +
+          '</div>' +
+          '<div class="fc-nav">' +
+            '<button type="button" class="btn" id="fcPrev"' + (State.vocabIndex <= 0 ? ' disabled' : '') + '>◀ 이전</button>' +
+            '<div class="fc-actions">' +
+              '<button type="button" class="btn ghost" id="fcLearning">🔁 다시 볼래요</button>' +
+              '<button type="button" class="btn teal" id="fcKnown">✓ 외웠어요</button>' +
+            '</div>' +
+            '<button type="button" class="btn" id="fcNext"' + (State.vocabIndex >= list.length - 1 ? ' disabled' : '') + '>다음 ▶</button>' +
+          '</div>' +
+        '</div>';
+    }
+    body.onclick = function (e) {
+      var say = e.target.closest('[data-say]');
+      if (say) { e.stopPropagation(); speak(say.getAttribute('data-say')); return; }
+      var card = e.target.closest('#flashcard');
+      if (card) { State.vocabFlipped = !State.vocabFlipped; renderVocab(); return; }
+      var id = e.target.closest('button') ? e.target.closest('button').id : '';
+      if (id === 'fcPrev') { State.vocabIndex = Math.max(0, State.vocabIndex - 1); State.vocabFlipped = false; renderVocab(); }
+      else if (id === 'fcNext') { State.vocabIndex = Math.min(list.length - 1, State.vocabIndex + 1); State.vocabFlipped = false; renderVocab(); }
+      else if (id === 'fcKnown') markWord(list[State.vocabIndex], 'known');
+      else if (id === 'fcLearning') markWord(list[State.vocabIndex], 'learning');
+    };
+    var fc = $('#flashcard');
+    if (fc) fc.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); State.vocabFlipped = !State.vocabFlipped; renderVocab(); } });
+  }
+
+  function markWord(w, status) {
+    if (!w) return;
+    var id = State.currentId;
+    var my = State.myData[id] || (State.myData[id] = blankMy(id));
+    my.vocab[w.word] = status;
+    var list = filteredVocab();
+    if (State.vocabMode === 'card' && State.vocabFilter === 'all') {
+      State.vocabFlipped = false;
+      if (State.vocabIndex < list.length - 1) State.vocabIndex += 1;
+    }
+    renderVocab();
+    if (!canWrite()) return;
+    saveVocabProgress(id, w.word, status);
+  }
+
+  function saveVocabProgress(id, word, status) {
+    var c = sb();
+    var doLocal = function () {
+      var db = localRead();
+      if (!db.vocab[id]) db.vocab[id] = {};
+      if (status) db.vocab[id][word] = status; else delete db.vocab[id][word];
+      localWrite(db);
+    };
+    if (!c || !sbCfg.enabled || !State.serverTablesOk) { doLocal(); noteLocalSave(); return; }
+    var q;
+    if (status) {
+      q = c.from('tfk_vocab_progress').upsert({
+        user_id: ME.id, learner: myName(), issue_id: id, word_id: word, status: status
+      }, { onConflict: 'user_id,issue_id,word_id' });
+    } else {
+      q = c.from('tfk_vocab_progress').delete().eq('user_id', ME.id).eq('issue_id', id).eq('word_id', word);
+    }
+    q.then(function (res) {
+      if (res && res.error) {
+        if (isMissingTableErr(res.error)) State.serverTablesOk = false;
+        doLocal();
+        noteLocalSave();
+      }
+    }).catch(function () { doLocal(); noteLocalSave(); });
+  }
+
+  /* ── ❓ 내용 퀴즈 ───────────────────────────────────── */
+  function renderQuiz() {
+    var panel = $('#tab-quiz');
+    if (!panel) return;
+    var cd = State.chapterData[State.currentId];
+    if (!cd || !cd.quiz) return;
+    var qs = cd.quiz.questions || [];
+    var my = State.myData[State.currentId] || blankMy(State.currentId);
+    var attempts = my.attempts || [];
+
+    if (!State.quiz) {
+      var best = 0;
+      attempts.forEach(function (a) { var v = a.total ? a.score / a.total : 0; if (v > best) best = v; });
+      var bestScore = null;
+      attempts.forEach(function (a) { if (a.total && a.score / a.total === best) bestScore = a.score + ' / ' + a.total; });
+      var rows = attempts.slice(0, 5).map(function (a) {
+        return '<div class="attempt-row"><span>' + fmtWhen(a.created_at) + '</span><b>' + a.score + ' / ' + (a.total || qs.length) + '</b></div>';
+      }).join('');
+      panel.innerHTML =
+        '<div class="quiz-wrap">' +
+          '<div class="card">' +
+            '<h3>❓ 내용 퀴즈 · ' + qs.length + '문항</h3>' +
+            '<p class="muted">이번 호의 기사를 꼼꼼히 읽었다면 풀 수 있어요. 답을 고르면 바로 채점되고 해설이 나와요.</p>' +
+            '<div class="badge-line">' +
+              '<span class="stat-pill">총 ' + qs.length + '문항 객관식</span>' +
+              (bestScore ? '<span class="stat-pill">최고 점수 ' + bestScore + '</span>' : '') +
+              '<span class="stat-pill">도전 ' + attempts.length + '회</span>' +
+            '</div>' +
+            '<div class="btn-row"><button type="button" class="btn primary" id="quizStart">퀴즈 시작하기 ▶</button></div>' +
+            (rows ? '<h3 style="margin-top:16px;font-size:15px">최근 기록</h3><div class="attempt-list">' + rows + '</div>' : '') +
+          '</div>' +
+        '</div>';
+      $('#quizStart').addEventListener('click', startQuiz);
+      return;
+    }
+
+    var session = State.quiz;
+    if (session.done) { renderQuizResult(panel, qs); return; }
+
+    var idx = session.index;
+    var item = session.items[idx];
+    var q = item.q;
+    var ans = session.answers[idx];
+    var answered = !!ans;
+    var pct = Math.round((idx + (answered ? 1 : 0)) / qs.length * 100);
+    var opts = item.order.map(function (origIdx, dispIdx) {
+      var cls = 'quiz-opt';
+      if (answered) {
+        if (origIdx === q.answer) cls += ' correct';
+        else if (dispIdx === ans.display) cls += ' wrong';
+        else cls += ' dim';
+      }
+      return '<button type="button" class="' + cls + '" data-disp="' + dispIdx + '"' + (answered ? ' disabled' : '') + '>' +
+        '<span class="num">' + (dispIdx + 1) + '</span><span>' + esc(q.choices[origIdx]) + '</span></button>';
+    }).join('');
+    var explainHtml = '';
+    if (answered) {
+      explainHtml =
+        '<div class="quiz-explain' + (ans.correct ? ' correct' : '') + '">' +
+          '<b>' + (ans.correct ? '⭕ 정답이에요!' : '❌ 아쉬워요. 정답은 "' + esc(q.choices[q.answer]) + '"') + '</b>' +
+          esc(q.explain) +
+        '</div>' +
+        '<div class="quiz-next"><button type="button" class="btn primary" id="quizNext">' +
+          (idx + 1 < qs.length ? '다음 문제 ▶' : '결과 보기 ▶') + '</button></div>';
+    }
+    panel.innerHTML =
+      '<div class="quiz-wrap"><div class="card">' +
+        '<div class="quiz-progress"><i style="width:' + pct + '%"></i></div>' +
+        '<div class="quiz-meta"><span>문제 ' + (idx + 1) + ' / ' + qs.length + '</span><span>' + (session.answers.filter(Boolean).filter(function (a) { return a.correct; }).length) + '개 맞힘</span></div>' +
+        '<span class="quiz-page-tag">📄 ' + q.page + '쪽 기사에서</span>' +
+        '<div class="quiz-question">' + esc(q.question) + '</div>' +
+        '<div class="quiz-options">' + opts + '</div>' + explainHtml +
+      '</div></div>';
+    $$('.quiz-opt', panel).forEach(function (b) {
+      b.addEventListener('click', function () { answerQuiz(Number(b.getAttribute('data-disp'))); });
+    });
+    if ($('#quizNext')) $('#quizNext').addEventListener('click', function () {
+      if (session.index + 1 < qs.length) { session.index += 1; renderQuiz(); }
+      else finishQuiz();
+    });
+  }
+
+  function startQuiz() {
+    var cd = State.chapterData[State.currentId];
+    var qs = cd.quiz.questions;
+    State.quiz = {
+      items: qs.map(function (q) { return { q: q, order: shuffle([0, 1, 2, 3]) }; }),
+      index: 0, answers: [], done: false, saved: false, saveNote: ''
+    };
+    renderQuiz();
+  }
+
+  function answerQuiz(dispIdx) {
+    var session = State.quiz;
+    if (!session || session.answers[session.index]) return;
+    var item = session.items[session.index];
+    var original = item.order[dispIdx];
+    var correct = original === item.q.answer;
+    session.answers[session.index] = { q: session.index, choice: original, display: dispIdx, correct: correct };
+    renderQuiz();
+  }
+
+  function finishQuiz() {
+    var session = State.quiz;
+    var qs = State.chapterData[State.currentId].quiz.questions;
+    var score = session.answers.filter(function (a) { return a && a.correct; }).length;
+    session.done = true;
+    session.score = score;
+    session.total = qs.length;
+    session.saveNote = canWrite() ? '저장 중…' : '미리보기에서는 기록을 저장하지 않아요.';
+    renderQuiz();
+    if (!canWrite()) return;
+    var id = State.currentId;
+    var answers = session.answers.map(function (a) { return { q: a.q, choice: a.choice, correct: a.correct }; });
+    var row = { user_id: ME.id, learner: myName(), issue_id: id, score: score, total: qs.length, answers: answers, created_at: new Date().toISOString() };
+    var c = sb();
+    var doLocal = function (note) {
+      var db = localRead();
+      if (!db.quiz[id]) db.quiz[id] = [];
+      db.quiz[id].unshift(row);
+      localWrite(db);
+      var my = State.myData[id] || (State.myData[id] = blankMy(id));
+      my.attempts = db.quiz[id];
+      session.saveNote = note || '이 기기에 저장했어요.';
+      if (State.tab === 'quiz' && State.quiz === session) renderQuiz();
+    };
+    if (!c || !sbCfg.enabled || !State.serverTablesOk) { doLocal(); noteLocalSave(); return; }
+    c.from('tfk_quiz_attempts').insert(row).select().single().then(function (res) {
+      if (res && res.error) {
+        if (isMissingTableErr(res.error)) State.serverTablesOk = false;
+        doLocal('서버에 저장하지 못해 이 기기에 저장했어요.');
+        return;
+      }
+      var saved = res.data || row;
+      var my = State.myData[id] || (State.myData[id] = blankMy(id));
+      my.attempts = [saved].concat(my.attempts || []);
+      session.saveNote = '결과가 저장되었어요.';
+      if (State.tab === 'quiz' && State.quiz === session) renderQuiz();
+    }).catch(function () { doLocal('서버에 저장하지 못해 이 기기에 저장했어요.'); });
+  }
+
+  function renderQuizResult(panel, qs) {
+    var session = State.quiz;
+    var score = session.score, total = session.total;
+    var pct = Math.round(score / total * 100);
+    var msg = pct >= 100 ? '완벽해요! 모든 문제를 맞혔어요.' : pct >= 80 ? '아주 잘했어요! 조금만 더 다듬어 봐요.' : pct >= 60 ? '잘했어요. 틀린 문제의 해설을 다시 읽어 보세요.' : pct >= 40 ? '좋아요. 타임지를 다시 읽고 도전해 봐요.' : '타임지를 한 번 더 읽고 다시 도전해 봐요!';
+    var review = session.items.map(function (item, i) {
+      var q = item.q;
+      var a = session.answers[i];
+      var myChoice = a ? q.choices[a.choice] : '';
+      return '<div class="review-item">' +
+        '<div class="rq">' + (i + 1) + '. ' + esc(q.question) + '</div>' +
+        (a && a.correct ? '<div class="ra">⭕ ' + esc(myChoice) + '</div>' : '<div class="rw">❌ 내 답: ' + esc(myChoice) + '</div><div class="ra">정답: ' + esc(q.choices[q.answer]) + '</div>') +
+        '<div class="re">' + esc(q.explain) + '</div>' +
+      '</div>';
+    }).join('');
+    panel.innerHTML =
+      '<div class="quiz-wrap">' +
+        '<div class="card">' +
+          '<div class="score-hero">' +
+            '<div class="score-big">' + score + '<small> / ' + total + '</small></div>' +
+            '<div class="score-msg">' + msg + '</div>' +
+            '<p class="muted small" style="margin-top:6px">' + esc(session.saveNote || '') + '</p>' +
+          '</div>' +
+          '<div class="btn-row" style="justify-content:center">' +
+            '<button type="button" class="btn primary" id="quizRetry">다시 풀기</button>' +
+            '<button type="button" class="btn" id="quizGoRead">📰 타임지 다시 보기</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="card">' +
+          '<h3>문제별 확인</h3>' +
+          '<div class="review-list">' + review + '</div>' +
+        '</div>' +
+      '</div>';
+    $('#quizRetry').addEventListener('click', startQuiz);
+    $('#quizGoRead').addEventListener('click', function () { switchTab('read'); });
+  }
+
+  /* ── 📝 내용 요약 ───────────────────────────────────── */
+  function renderSummary() {
+    var panel = $('#tab-summary');
+    if (!panel) return;
+    var cd = State.chapterData[State.currentId];
+    var guide = cd.summary;
+    var my = State.myData[State.currentId] || blankMy(State.currentId);
+    var saved = my.summary;
+    var draft = State.drafts.summary[State.currentId];
+    var text = draft != null ? draft : (saved && saved.content ? saved.content : '');
+    var minWords = guide.minWords || 60;
+    var wc = countWords(text);
+    var submitted = !!(saved && String(saved.content || '').trim());
+
+    var html =
+      '<div class="stack-narrow">' +
+        '<div class="guide-box">' +
+          '<h3>📝 ' + esc(guide.title) + '</h3>' +
+          '<p class="muted" style="margin:0;font-size:14px">' + esc(guide.oneLine || '') + '</p>' +
+          '<ol>' + (guide.guide || []).map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ol>' +
+          '<div class="keywords">' + (guide.keyWords || []).map(function (k) { return '<span>' + esc(k) + '</span>'; }).join('') + '</div>' +
+        '</div>' +
+        '<div class="card">' +
+          '<h3>내 요약 쓰기</h3>' +
+          '<textarea class="answer" id="summaryArea" placeholder="영어로 요약을 써 보세요. (약 ' + minWords + '단어 이상)">' + esc(text) + '</textarea>' +
+          '<div class="area-foot">' +
+            '<span class="word-count ' + (wc >= minWords ? 'ok' : 'short') + '" id="summaryCount">' + wc + ' words · ' + (wc >= minWords ? '충분해요!' : minWords + '단어 이상 써 보세요') + '</span>' +
+            '<div class="btn-row">' +
+              (submitted ? '<span class="saved-note">✓ 제출됨 · ' + fmtWhen(saved.updated_at || saved.created_at) + '</span>' : '') +
+              '<button type="button" class="btn primary" id="summarySaveBtn">' + (submitted ? '수정 저장' : '요약 제출하기') + '</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        (submitted
+          ? '<div class="model-box">' +
+              '<h3>🌟 모범 요약 (Model Summary)</h3>' +
+              '<div class="model-en">' + esc(guide.model) + '</div>' +
+              '<div class="model-ko">' + esc(guide.modelKo) + '</div>' +
+            '</div>'
+          : '<div class="model-locked">🔒 요약을 제출하면 <b>모범 요약</b>을 보며 내 글과 비교할 수 있어요.</div>') +
+      '</div>';
+    panel.innerHTML = html;
+
+    var ta = $('#summaryArea');
+    ta.addEventListener('input', function () {
+      State.drafts.summary[State.currentId] = ta.value;
+      var n = countWords(ta.value);
+      var c = $('#summaryCount');
+      c.textContent = n + ' words · ' + (n >= minWords ? '충분해요!' : minWords + '단어 이상 써 보세요');
+      c.className = 'word-count ' + (n >= minWords ? 'ok' : 'short');
+    });
+    $('#summarySaveBtn').addEventListener('click', function () {
+      var val = ta.value.trim();
+      if (val.length < 10) { toast('요약을 먼저 써 주세요.', ''); ta.focus(); return; }
+      saveSummary(val, this);
+    });
+  }
+
+  function saveSummary(val, btn) {
+    var id = State.currentId;
+    if (btn) { btn.disabled = true; btn.textContent = '저장 중…'; }
+    var finish = function (row, note, isErr) {
+      var my = State.myData[id] || (State.myData[id] = blankMy(id));
+      my.summary = row;
+      State.drafts.summary[id] = val;
+      if (btn) { btn.disabled = false; btn.textContent = '수정 저장'; }
+      if (State.tab === 'summary') renderSummary();
+      toast(note || '요약을 저장했어요.', isErr ? '' : 'ok');
+    };
+    if (!canWrite()) { toast('미리보기에서는 저장하지 않아요.', ''); if (btn) { btn.disabled = false; btn.textContent = '수정 저장'; } return; }
+    var now = new Date().toISOString();
+    var c = sb();
+    var doLocal = function (note) {
+      var db = localRead();
+      var prev = db.summaries[id] || {};
+      var row = { content: val, created_at: prev.created_at || now, updated_at: now };
+      db.summaries[id] = row;
+      localWrite(db);
+      finish(row, note || '이 기기에 저장했어요.');
+    };
+    if (!c || !sbCfg.enabled || !State.serverTablesOk) { doLocal(); noteLocalSave(); return; }
+    c.from('tfk_summaries').upsert({
+      user_id: ME.id, learner: myName(), issue_id: id, content: val, updated_at: now
+    }, { onConflict: 'user_id,issue_id' }).select().single().then(function (res) {
+      if (res && res.error) {
+        if (isMissingTableErr(res.error)) State.serverTablesOk = false;
+        doLocal('서버에 저장하지 못해 이 기기에 저장했어요.');
+        return;
+      }
+      finish(res.data || { content: val, updated_at: now }, '요약을 저장했어요.');
+    }).catch(function () { doLocal('서버에 저장하지 못해 이 기기에 저장했어요.'); });
+  }
+
+  /* ── ✍️ 자기 글쓰기 ─────────────────────────────────── */
+  function renderWriting() {
+    var panel = $('#tab-writing');
+    if (!panel) return;
+    var cd = State.chapterData[State.currentId];
+    var w = cd.writing;
+    var my = State.myData[State.currentId] || blankMy(State.currentId);
+    var saved = my.writing;
+    var draft = State.drafts.writing[State.currentId];
+    var text = draft != null ? draft : (saved && saved.content ? saved.content : '');
+    var minWords = w.minWords || 70;
+    var wc = countWords(text);
+    var submitted = !!(saved && String(saved.content || '').trim());
+    var hasFeedback = !!(saved && (saved.teacher_comment || saved.teacher_corrected));
+
+    panel.innerHTML =
+      '<div class="stack-narrow">' +
+        '<div class="card">' +
+          '<h3>✍️ ' + esc(w.topic) + '</h3>' +
+          '<div class="prompt-en">' + esc(w.prompt) + '</div>' +
+          '<div class="prompt-ko">' + esc(w.promptKo) + '</div>' +
+          '<ul class="hint-list">' + (w.hints || []).map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('') + '</ul>' +
+          '<div class="starter-chips">' + (w.starters || []).map(function (s) { return '<button type="button" data-starter="' + esc(s) + '">' + esc(s) + '</button>'; }).join('') + '</div>' +
+        '</div>' +
+        '<div class="card">' +
+          '<div class="textarea-wrap">' +
+            '<textarea class="answer" id="writingArea" placeholder="영어로 내 생각을 써 보세요. (약 ' + minWords + '단어 이상)">' + esc(text) + '</textarea>' +
+          '</div>' +
+          '<div class="area-foot">' +
+            '<span class="word-count ' + (wc >= minWords ? 'ok' : 'short') + '" id="writingCount">' + wc + ' words · ' + (wc >= minWords ? '충분해요!' : minWords + '단어 이상 써 보세요') + '</span>' +
+            '<div class="btn-row">' +
+              '<button type="button" class="btn" id="ltCheckBtn">🔍 문법·철자 검사</button>' +
+              '<button type="button" class="btn primary" id="writingSaveBtn">' + (submitted ? '수정 제출' : '제출하기') + '</button>' +
+            '</div>' +
+          '</div>' +
+          (submitted ? '<p class="saved-note" style="margin-top:8px">✓ 제출됨 · ' + fmtWhen(saved.updated_at || saved.created_at) + '</p>' : '') +
+          '<div id="ltPanel"></div>' +
+        '</div>' +
+        (hasFeedback
+          ? '<div class="feedback-box">' +
+              '<h3>👩‍🏫 선생님 첨삭</h3>' +
+              (saved.teacher_corrected ? '<div class="model-ko" style="margin:0 0 4px;font-weight:800">교정문</div><div class="fb-corrected">' + esc(saved.teacher_corrected) + '</div>' : '') +
+              (saved.teacher_comment ? '<div class="model-ko" style="margin:8px 0 4px;font-weight:800">선생님 코멘트</div><div class="fb-comment">' + esc(saved.teacher_comment) + '</div>' : '') +
+              '<div class="fb-when">' + fmtWhen(saved.commented_at) + ' 첨삭</div>' +
+            '</div>'
+          : '') +
+      '</div>';
+
+    var ta = $('#writingArea');
+    ta.addEventListener('input', function () {
+      State.drafts.writing[State.currentId] = ta.value;
+      var n = countWords(ta.value);
+      var c = $('#writingCount');
+      c.textContent = n + ' words · ' + (n >= minWords ? '충분해요!' : minWords + '단어 이상 써 보세요');
+      c.className = 'word-count ' + (n >= minWords ? 'ok' : 'short');
+      if (State.lt.matches || State.lt.error) { State.lt = { loading: false, error: '', matches: null, checkedText: '' }; renderLT(); }
+    });
+    $$('[data-starter]', panel).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var s = b.getAttribute('data-starter');
+        var cur = ta.value;
+        ta.value = cur.trim() ? cur.replace(/\s+$/, '') + ' ' + s + ' ' : s + ' ';
+        ta.dispatchEvent(new Event('input'));
+        ta.focus();
+      });
+    });
+    $('#ltCheckBtn').addEventListener('click', runLanguageCheck);
+    $('#writingSaveBtn').addEventListener('click', function () {
+      var val = ta.value.trim();
+      if (val.length < 10) { toast('글을 먼저 써 주세요.', ''); ta.focus(); return; }
+      saveWriting(val, this);
+    });
+    renderLT();
+  }
+
+  function saveWriting(val, btn) {
+    var id = State.currentId;
+    if (btn) { btn.disabled = true; btn.textContent = '저장 중…'; }
+    var done = function (row, note) {
+      var my = State.myData[id] || (State.myData[id] = blankMy(id));
+      my.writing = row;
+      State.drafts.writing[id] = val;
+      if (btn) { btn.disabled = false; btn.textContent = '수정 제출'; }
+      if (State.tab === 'writing') renderWriting();
+      toast(note || '글을 제출했어요.', 'ok');
+    };
+    if (!canWrite()) { toast('미리보기에서는 저장하지 않아요.', ''); if (btn) { btn.disabled = false; btn.textContent = '수정 제출'; } return; }
+    var now = new Date().toISOString();
+    var c = sb();
+    var doLocal = function (note) {
+      var db = localRead();
+      var prev = db.writings[id] || {};
+      var row = {
+        content: val, created_at: prev.created_at || now, updated_at: now,
+        teacher_comment: prev.teacher_comment || null, teacher_corrected: prev.teacher_corrected || null, commented_at: prev.commented_at || null
+      };
+      db.writings[id] = row;
+      localWrite(db);
+      done(row, note || '이 기기에 저장했어요.');
+    };
+    if (!c || !sbCfg.enabled || !State.serverTablesOk) { doLocal(); noteLocalSave(); return; }
+    c.from('tfk_writings').upsert({
+      user_id: ME.id, learner: myName(), issue_id: id, content: val, updated_at: now
+    }, { onConflict: 'user_id,issue_id' }).select().single().then(function (res) {
+      if (res && res.error) {
+        if (isMissingTableErr(res.error)) State.serverTablesOk = false;
+        doLocal('서버에 저장하지 못해 이 기기에 저장했어요.');
+        return;
+      }
+      done(res.data || { content: val, updated_at: now }, '글을 제출했어요.');
+    }).catch(function () { doLocal('서버에 저장하지 못해 이 기기에 저장했어요.'); });
+  }
+
+  /* ── 문법·철자 검사 (LanguageTool) ───────────────────── */
+  var LT_URL = 'https://api.languagetool.org/v2/check';
+
+  function runLanguageCheck() {
+    var ta = $('#writingArea');
+    if (!ta) return;
+    var text = ta.value;
+    if (!text.trim()) { toast('검사할 글을 먼저 써 주세요.', ''); ta.focus(); return; }
+    State.lt = { loading: true, error: '', matches: null, checkedText: text };
+    renderLT();
+    var body = new URLSearchParams();
+    body.append('text', text);
+    body.append('language', 'en-US');
+    fetch(LT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
+      body: body.toString()
+    }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }).then(function (data) {
+      State.lt = { loading: false, error: '', matches: data.matches || [], checkedText: text };
+      renderLT();
+    }).catch(function (err) {
+      console.info('[tfk] LanguageTool 오류:', err && err.message);
+      State.lt = { loading: false, error: '검사 서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.', matches: null, checkedText: '' };
+      renderLT();
+    });
+  }
+
+  function renderLT() {
+    var box = $('#ltPanel');
+    if (!box) return;
+    var lt = State.lt;
+    if (lt.loading) {
+      box.innerHTML = '<div class="lt-panel"><div class="lt-head"><h3>🔍 문법·철자 검사</h3><span class="lt-summary">검사 중…</span></div><p class="muted small" style="margin:0">LanguageTool이 글을 살펴보고 있어요.</p></div>';
+      return;
+    }
+    if (lt.error) {
+      box.innerHTML = '<div class="lt-panel"><div class="lt-head"><h3>🔍 문법·철자 검사</h3></div><p class="lt-summary" style="color:var(--red-dark)">' + esc(lt.error) + '</p></div>';
+      return;
+    }
+    if (!lt.matches) { box.innerHTML = ''; return; }
+    var text = lt.checkedText;
+    var matches = lt.matches;
+    var ta = $('#writingArea');
+    var currentText = ta ? ta.value : text;
+    var stale = currentText !== text;
+
+    if (!matches.length) {
+      box.innerHTML = '<div class="lt-panel"><div class="lt-head"><h3>🔍 문법·철자 검사</h3><span class="lt-summary">LanguageTool · en-US</span></div><p class="lt-ok">🎉 문법·철자 오류를 찾지 못했어요!</p></div>';
+      return;
+    }
+    var items = matches.map(function (m, i) {
+      var start = Math.max(0, m.offset - 32);
+      var end = Math.min(text.length, m.offset + m.length + 32);
+      var before = text.slice(start, m.offset);
+      var bad = text.slice(m.offset, m.offset + m.length);
+      var after = text.slice(m.offset + m.length, end);
+      var ctx = (start > 0 ? '…' : '') + esc(before) + '<mark>' + esc(bad || '') + '</mark>' + esc(after) + (end < text.length ? '…' : '');
+      var sugs = (m.replacements || []).slice(0, 5);
+      var sugHtml = sugs.length
+        ? sugs.map(function (r, ri) { return '<button type="button" data-mi="' + i + '" data-ri="' + ri + '">' + esc(r.value) + '</button>'; }).join('')
+        : '<button type="button" class="none" disabled>제안 없음</button>';
+      var ruleName = m.rule && m.rule.description ? ' · ' + m.rule.description : '';
+      return '<div class="lt-item">' +
+        '<div class="lt-context">' + ctx + '</div>' +
+        '<div class="lt-msg">' + esc(m.message) + '<small>' + esc(ruleName) + '</small></div>' +
+        '<div class="lt-sugs">' + sugHtml + '</div>' +
+      '</div>';
+    }).join('');
+
+    /* 본문 하이라이트 미리보기: 오류 구간을 겹치지 않게 표시 */
+    var sorted = matches.map(function (m) { return { offset: m.offset, length: m.length, message: m.message }; })
+      .filter(function (m) { return m.offset >= 0 && m.length > 0; })
+      .sort(function (a, b) { return a.offset - b.offset; });
+    var previewHtml = '', pos = 0;
+    sorted.forEach(function (m) {
+      if (m.offset < pos) return; /* 겹치면 건너뜀 */
+      previewHtml += esc(text.slice(pos, m.offset)) + '<mark title="' + esc(m.message) + '">' + esc(text.slice(m.offset, m.offset + m.length)) + '</mark>';
+      pos = m.offset + m.length;
+    });
+    previewHtml += esc(text.slice(pos));
+
+    box.innerHTML =
+      '<div class="lt-panel">' +
+        '<div class="lt-head"><h3>🔍 문법·철자 검사</h3><span class="lt-summary">LanguageTool · en-US · 오류 ' + matches.length + '개</span></div>' +
+        (stale ? '<p class="small" style="color:#A65A00;margin:0 0 8px">글을 고친 뒤라면 <b>문법·철자 검사</b>를 다시 눌러 주세요.</p>' : '') +
+        '<div class="lt-list">' + items + '</div>' +
+        '<div class="lt-preview"><div class="lt-preview-label">오류 표시 미리보기 (빨간 부분을 고쳐 보세요)</div>' + previewHtml + '</div>' +
+      '</div>';
+
+    box.onclick = function (e) {
+      var b = e.target.closest('button[data-mi]');
+      if (!b) return;
+      var m = State.lt.matches[Number(b.getAttribute('data-mi'))];
+      var rep = m.replacements[Number(b.getAttribute('data-ri'))];
+      if (!m || !rep || !ta) return;
+      if (ta.value !== State.lt.checkedText) {
+        toast('글이 바뀌었어요. 검사를 다시 눌러 주세요.', '');
+        return;
+      }
+      var v = ta.value;
+      ta.value = v.slice(0, m.offset) + rep.value + v.slice(m.offset + m.length);
+      ta.dispatchEvent(new Event('input'));
+      ta.focus();
+      runLanguageCheck();
+    };
+  }
+
+  /* ── 관리자 ──────────────────────────────────────────── */
+  function adminMsg(text, kind) {
+    var el = $('#adminMsg');
+    if (!el) return;
+    el.textContent = text || '';
+    el.className = 'admin-msg' + (kind ? ' ' + kind : '');
+  }
+  function studentMsg(text, kind) {
+    var el = $('#newStudentMsg');
+    if (!el) return;
+    el.textContent = text || '';
+    el.className = 'admin-msg' + (kind ? ' ' + kind : '');
+  }
+
+  function openAdmin() {
+    if (!ME || !ME.is_admin) return;
+    stopAudio();
+    State.preview = false;
+    State.serverTablesOk = true;
+    document.body.classList.add('admin-mode');
+    paintHeader();
+    $('#studentView').hidden = true;
+    $('#adminView').hidden = false;
+    switchAdminTab(State.adminTab || 'students');
+    loadAdmin();
+  }
+
+  function switchAdminTab(tab) {
+    State.adminTab = tab;
+    $$('#adminTabs button').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-atab') === tab); });
+    ['students', 'visibility', 'submissions'].forEach(function (t) {
+      var p = $('#admin-' + t);
+      if (p) p.hidden = t !== tab;
+    });
+    if (tab === 'visibility') renderVisList();
+    if (tab === 'submissions') renderSubmissions();
+  }
+
+  function loadAdmin() {
+    var c = sb();
+    if (!c) { adminMsg('서버에 연결하지 못했어요.', 'bad'); return; }
+    adminMsg('불러오는 중…');
+    if ($('#adminRows')) $('#adminRows').innerHTML = '<tr><td colspan="5" class="admin-loading">불러오는 중…</td></tr>';
+    Promise.all([
+      c.from('profiles').select('*').eq('is_admin', false),
+      c.from('tfk_quiz_attempts').select('*').order('created_at', { ascending: false }),
+      c.from('tfk_summaries').select('*'),
+      c.from('tfk_writings').select('*'),
+      c.from('tfk_vocab_progress').select('*')
+    ]).then(function (res) {
+      var errs = res.map(function (r) { return r && r.error ? r.error : null; }).filter(Boolean);
+      var missing = errs.some(function (e) { return isMissingTableErr(e); });
+      if (missing) {
+        State.serverTablesOk = false;
+        adminMsg('서버에 tfk_ 테이블이 아직 없어요. Supabase SQL 편집기에서 setup_tfk_tables.sql 을 실행한 뒤 새로고침해 주세요.', 'bad');
+      } else if (errs.length) {
+        adminMsg('일부 기록을 읽지 못했어요: ' + errs[0].message, 'bad');
+      } else {
+        adminMsg('');
+        State.serverTablesOk = true;
+      }
+      State.admin.students = (res[0] && !res[0].error && res[0].data) || [];
+      State.admin.attempts = (res[1] && !res[1].error && res[1].data) || [];
+      State.admin.summaries = (res[2] && !res[2].error && res[2].data) || [];
+      State.admin.writings = (res[3] && !res[3].error && res[3].data) || [];
+      State.admin.vocab = (res[4] && !res[4].error && res[4].data) || [];
+      State.admin.loaded = true;
+      renderAdminRows();
+      renderVisList();
+      fillSubmissionSelects();
+      if (State.adminTab === 'submissions') renderSubmissions();
+    }).catch(function (err) {
+      adminMsg('관리자 자료를 불러오지 못했어요: ' + (err && err.message ? err.message : err), 'bad');
+      renderAdminRows();
+    });
+  }
+
+  function lastActivity(s) {
+    var list = [];
+    State.admin.attempts.forEach(function (r) { if (r.user_id === s.id) list.push(r.created_at); });
+    State.admin.summaries.forEach(function (r) { if (r.user_id === s.id) list.push(r.updated_at || r.created_at); });
+    State.admin.writings.forEach(function (r) { if (r.user_id === s.id) list.push(r.updated_at || r.created_at); });
+    State.admin.vocab.forEach(function (r) { if (r.user_id === s.id) list.push(r.updated_at); });
+    list = list.filter(Boolean).sort();
+    return list.length ? list[list.length - 1] : null;
+  }
+
+  function adminRowsData() {
+    var list = State.admin.students.map(function (p) {
+      var name = p.display_name || p.name || p.username || '';
+      var attempts = State.admin.attempts.filter(function (r) { return r.user_id === p.id; });
+      var summaries = State.admin.summaries.filter(function (r) { return r.user_id === p.id; });
+      var writings = State.admin.writings.filter(function (r) { return r.user_id === p.id; });
+      var best = null;
+      attempts.forEach(function (a) { if (a.total && (best == null || a.score / a.total > best)) best = a.score / a.total; });
+      return { p: p, id: p.id, name: name, username: p.username || '', attempts: attempts, summaries: summaries, writings: writings, best: best, last: lastActivity(p) };
+    });
+    if (State.admin.sort === 'name') list.sort(function (a, b) { return a.name.localeCompare(b.name, 'ko'); });
+    else list.sort(function (a, b) { return String(b.last || '').localeCompare(String(a.last || '')); });
+    return list;
+  }
+
+  function renderAdminRows() {
+    var tbody = $('#adminRows');
+    if (!tbody) return;
+    var list = adminRowsData();
+    if ($('#adminCount')) $('#adminCount').textContent = list.length ? '(' + list.length + '명)' : '';
+    if ($('#adminEmpty')) $('#adminEmpty').hidden = list.length > 0;
+    if (!list.length) { tbody.innerHTML = ''; return; }
+    tbody.innerHTML = list.map(function (s) {
+      return '<tr class="admin-row" data-uid="' + esc(s.id) + '">' +
+        '<td><b>' + esc(s.name) + '</b><br><small>' + esc(s.username) + '</small></td>' +
+        '<td>' + s.attempts.length + '회' + (s.best != null ? '<br><small>최고 ' + Math.round(s.best * 100) + '%</small>' : '') + '</td>' +
+        '<td>' + (s.summaries.length ? '<span class="w-status known">제출</span>' : '<span class="w-status none">없음</span>') + '</td>' +
+        '<td>' + (s.writings.length ? (s.writings[0].teacher_comment || s.writings[0].teacher_corrected ? '<span class="w-status known">첨삭됨</span>' : '<span class="w-status learning">제출</span>') : '<span class="w-status none">없음</span>') + '</td>' +
+        '<td>' + fmtWhen(s.last) + '</td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  function createStudent() {
+    var c = sb();
+    var u = ($('#newUsername').value || '').trim().toLowerCase();
+    var n = ($('#newName').value || '').trim();
+    var pw = $('#newPassword').value || '';
+    if (!/^[a-z0-9_]{3,20}$/.test(u)) { studentMsg('아이디는 영문 소문자·숫자·밑줄 3~20자로 만들어 주세요. (예: minji1)'); $('#newUsername').focus(); return; }
+    if (!n) { studentMsg('이름을 입력해 주세요.'); $('#newName').focus(); return; }
+    if (pw.length < 6) { studentMsg('비밀번호는 6자 이상으로 만들어 주세요.'); $('#newPassword').focus(); return; }
+    if (!c) { studentMsg('서버에 연결하지 못했어요.'); return; }
+    var btn = $('#newStudentBtn');
+    btn.disabled = true; btn.textContent = '만드는 중…';
+    c.rpc('admin_create_student', { p_username: u, p_password: pw, p_name: n }).then(function (res) {
+      btn.disabled = false; btn.textContent = '만들기';
+      if (res && res.error) {
+        var msg = res.error.message || '';
+        if (/duplicate|already|exists|unique/i.test(msg)) studentMsg('이미 쓰고 있는 아이디예요. 다른 아이디로 해 주세요.', 'bad');
+        else if (/function .* does not exist|schema cache/i.test(msg)) studentMsg('계정 만들기 함수(admin_create_student)가 이 프로젝트에 없어요. 단어장 관리자 화면과 같은 함수가 필요해요.', 'bad');
+        else studentMsg('만들지 못했어요: ' + msg, 'bad');
+        return;
+      }
+      studentMsg(u + ' (' + n + ') 계정을 만들었어요. 이 아이디로 로그인하면 돼요.', 'ok');
+      $('#newUsername').value = ''; $('#newName').value = ''; $('#newPassword').value = '';
+      loadAdmin();
+    }).catch(function () {
+      btn.disabled = false; btn.textContent = '만들기';
+      studentMsg('서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.', 'bad');
+    });
+  }
+
+  function renderVisList() {
+    var box = $('#visList');
+    if (!box) return;
+    if (!State.issues.length) { box.innerHTML = '<p class="empty">호수 목록을 불러오지 못했어요.</p>'; return; }
+    box.innerHTML = State.issues.map(function (it) {
+      var on = isVisible(it.id);
+      return '<div class="vis-row" data-issue="' + esc(it.id) + '">' +
+        '<div class="vis-info">' +
+          '<div class="vis-title">' + esc(it.month) + '월 타임지 ' + esc(it.label) + ' · ' + esc(it.title) + '</div>' +
+          '<div class="vis-sub">' + esc(it.issue) + ' · ' + esc(it.date) + ' · ' + esc(it.titleKo) + '</div>' +
+        '</div>' +
+        '<span class="vis-state ' + (on ? 'on' : 'off') + '">' + (on ? '공개 중' : '숨김') + '</span>' +
+        '<label class="switch" title="학생에게 공개"><input type="checkbox" data-vis="' + esc(it.id) + '"' + (on ? ' checked' : '') + '><span></span></label>' +
+      '</div>';
+    }).join('');
+    box.onchange = function (e) {
+      var cb = e.target.closest('input[data-vis]');
+      if (!cb) return;
+      setVisibility(cb.getAttribute('data-vis'), cb.checked, cb);
+    };
+  }
+
+  function setVisibility(id, visible, cb) {
+    var c = sb();
+    var revert = function () {
+      if (cb) cb.checked = !visible;
+      renderVisList();
+    };
+    if (!c) { adminMsg('서버에 연결하지 못했어요.', 'bad'); revert(); return; }
+    var old = State.visible[id];
+    State.visible[id] = visible;
+    renderSidebar();
+    adminMsg('저장 중…');
+    c.from('tfk_issue_visibility').upsert({ issue_id: id, visible: visible, updated_at: new Date().toISOString() }, { onConflict: 'issue_id' })
+      .then(function (res) {
+        if (res && res.error) {
+          State.visible[id] = old;
+          if (isMissingTableErr(res.error)) { State.serverTablesOk = false; adminMsg('tfk_issue_visibility 테이블이 없어요. setup_tfk_tables.sql 을 먼저 실행해 주세요.', 'bad'); }
+          else adminMsg('공개 설정을 저장하지 못했어요: ' + res.error.message, 'bad');
+          renderVisList();
+          renderSidebar();
+          return;
+        }
+        adminMsg(issueLabel(issueById(id)) + ' → ' + (visible ? '학생에게 공개' : '숨김') + '으로 저장했어요.', 'ok');
+        renderVisList();
+        renderSidebar();
+      }).catch(function () {
+        State.visible[id] = old;
+        adminMsg('서버에 연결하지 못해 저장하지 못했어요.', 'bad');
+        renderVisList();
+        renderSidebar();
+      });
+  }
+
+  function fillSubmissionSelects() {
+    var selS = $('#subStudent'), selI = $('#subIssue');
+    if (selS) {
+      var prevS = selS.value;
+      selS.innerHTML = '<option value="">학생을 고르세요</option>' + State.admin.students.slice().sort(function (a, b) {
+        return String(a.display_name || a.name || a.username).localeCompare(String(b.display_name || b.name || b.username), 'ko');
+      }).map(function (p) {
+        return '<option value="' + esc(p.id) + '">' + esc(p.display_name || p.name || p.username) + ' (' + esc(p.username) + ')</option>';
+      }).join('');
+      if (prevS) selS.value = prevS;
+    }
+    if (selI) {
+      var prevI = selI.value || State.currentId || (State.issues[0] && State.issues[0].id) || '';
+      selI.innerHTML = State.issues.map(function (it) {
+        return '<option value="' + esc(it.id) + '">' + esc(it.month) + '월 ' + esc(it.label) + ' · ' + esc(it.title) + '</option>';
+      }).join('');
+      selI.value = prevI;
+    }
+  }
+
+  function renderSubmissions() {
+    var box = $('#subContent');
+    if (!box) return;
+    fillSubmissionSelects();
+    var uid = $('#subStudent') ? $('#subStudent').value : '';
+    var issueId = $('#subIssue') ? $('#subIssue').value : '';
+    if (!uid) { box.innerHTML = '<div class="card"><p class="empty">학생을 고르면 퀴즈 점수·요약·글쓰기를 볼 수 있어요.</p></div>'; return; }
+    var p = null;
+    State.admin.students.forEach(function (s) { if (s.id === uid) p = s; });
+    if (!p) { box.innerHTML = '<div class="card"><p class="empty">학생을 찾지 못했어요.</p></div>'; return; }
+    var issue = issueById(issueId);
+    var attempts = State.admin.attempts.filter(function (r) { return r.user_id === uid && r.issue_id === issueId; });
+    var summary = State.admin.summaries.filter(function (r) { return r.user_id === uid && r.issue_id === issueId; })[0] || null;
+    var writing = State.admin.writings.filter(function (r) { return r.user_id === uid && r.issue_id === issueId; })[0] || null;
+    var vocab = State.admin.vocab.filter(function (r) { return r.user_id === uid && r.issue_id === issueId; });
+    var known = vocab.filter(function (v) { return v.status === 'known'; }).length;
+    var learning = vocab.filter(function (v) { return v.status === 'learning'; }).length;
+    var words = vocabWordsOf(issueId);
+    var name = p.display_name || p.name || p.username;
+
+    var attemptsHtml = attempts.length
+      ? '<div class="attempt-list">' + attempts.slice(0, 10).map(function (a) {
+          return '<div class="attempt-row"><span>' + fmtWhen(a.created_at) + '</span><b>' + a.score + ' / ' + (a.total || 10) + '</b></div>';
+        }).join('') + '</div>'
+      : '<p class="subempt">아직 이 호수의 퀴즈 기록이 없어요.</p>';
+
+    var summaryHtml = summary && String(summary.content || '').trim()
+      ? '<div class="sub-content-text">' + esc(summary.content) + '</div><p class="muted small" style="margin-top:6px">' + fmtWhen(summary.updated_at || summary.created_at) + ' 제출</p>'
+      : '<p class="subempt">아직 요약을 제출하지 않았어요.</p>';
+
+    var writingHtml = writing && String(writing.content || '').trim()
+      ? '<div class="sub-content-text">' + esc(writing.content) + '</div><p class="muted small" style="margin-top:6px">' + fmtWhen(writing.updated_at || writing.created_at) + ' 제출</p>' +
+        '<div class="correct-area">' +
+          '<div><label for="tcCorrected">선생님 교정문</label><textarea id="tcCorrected" placeholder="학생 글을 고친 교정문을 적어 주세요.">' + esc(writing.teacher_corrected || '') + '</textarea></div>' +
+          '<div><label for="tcComment">선생님 첨삭 코멘트</label><textarea id="tcComment" placeholder="칭찬할 점, 고칠 점을 적어 주세요.">' + esc(writing.teacher_comment || '') + '</textarea></div>' +
+          '<div class="btn-row"><button type="button" class="btn primary" id="tcSaveBtn">첨삭 저장</button>' +
+            (writing.commented_at ? '<span class="saved-note">마지막 첨삭 · ' + fmtWhen(writing.commented_at) + '</span>' : '') +
+          '</div>' +
+        '</div>'
+      : '<p class="subempt">아직 글을 제출하지 않았어요.</p>';
+
+    var vocabHtml = (known || learning)
+      ? '<div class="badge-line"><span class="stat-pill">✓ 외웠어요 ' + known + '</span><span class="stat-pill">🔁 다시 볼래요 ' + learning + '</span></div>' +
+        '<p class="small muted" style="margin:0">' + vocab.map(function (v) {
+          return esc(v.word_id) + (v.status === 'known' ? ' ✓' : ' 🔁');
+        }).join(' · ') + '</p>'
+      : '<p class="subempt">아직 단어 학습 기록이 없어요.</p>';
+
+    box.innerHTML =
+      '<div class="card"><div class="card-head"><h3>' + esc(name) + ' · ' + esc(issue ? (issue.month + '월 ' + issue.label) : issueId) + '</h3>' +
+        (issue ? '<span class="muted small">' + esc(issue.title) + '</span>' : '') + '</div>' +
+        '<div class="sub-block"><h3>❓ 퀴즈 기록 <span class="stat-pill">' + attempts.length + '회</span></h3>' + attemptsHtml + '</div>' +
+        '<div class="sub-block"><h3>📝 내용 요약</h3>' + summaryHtml + '</div>' +
+        '<div class="sub-block"><h3>✍️ 자기 글쓰기 <span class="stat-pill">' + (writing ? '제출됨' : '미제출') + '</span></h3>' + writingHtml + '</div>' +
+        '<div class="sub-block"><h3>📖 단어 학습</h3>' + vocabHtml + '</div>' +
+      '</div>';
+
+    var saveBtn = $('#tcSaveBtn');
+    if (saveBtn) saveBtn.addEventListener('click', function () { saveTeacherFeedback(writing, saveBtn); });
+  }
+
+  function wordsKey(issueId) { return 'data/vocab/' + issueId + '.json'; }
+  var vocabWordsCache = {};
+  function vocabWordsOf(issueId) {
+    if (State.chapterData[issueId] && State.chapterData[issueId].vocab) return State.chapterData[issueId].vocab.words;
+    if (vocabWordsCache[issueId]) return vocabWordsCache[issueId];
+    fetchJSON(wordsKey(issueId)).then(function (d) { vocabWordsCache[issueId] = d.words || []; }).catch(function () {});
+    return [];
+  }
+
+  function saveTeacherFeedback(writing, btn) {
+    if (!writing) return;
+    var comment = ($('#tcComment') ? $('#tcComment').value : '').trim();
+    var corrected = ($('#tcCorrected') ? $('#tcCorrected').value : '').trim();
+    var c = sb();
+    if (!c) { adminMsg('서버에 연결하지 못했어요.', 'bad'); return; }
+    btn.disabled = true; btn.textContent = '저장 중…';
+    var now = new Date().toISOString();
+    c.from('tfk_writings').update({
+      teacher_comment: comment || null, teacher_corrected: corrected || null, commented_at: now
+    }).eq('id', writing.id).select().single().then(function (res) {
+      btn.disabled = false; btn.textContent = '첨삭 저장';
+      if (res && res.error) { adminMsg('첨삭을 저장하지 못했어요: ' + res.error.message, 'bad'); return; }
+      var updated = res.data || writing;
+      for (var i = 0; i < State.admin.writings.length; i++) {
+        if (State.admin.writings[i].id === writing.id) State.admin.writings[i] = updated;
+      }
+      adminMsg('첨삭을 저장했어요. 학생이 글쓰기 화면에서 볼 수 있어요.', 'ok');
+      renderAdminRows();
+      renderSubmissions();
+    }).catch(function () {
+      btn.disabled = false; btn.textContent = '첨삭 저장';
+      adminMsg('서버에 연결하지 못해 저장하지 못했어요.', 'bad');
+    });
+  }
+
+  /* ── 이벤트 연결 ─────────────────────────────────────── */
+  function wire() {
+    var form = $('#loginForm');
+    if (form) form.addEventListener('submit', signIn);
+    if ($('#logoutBtn')) $('#logoutBtn').addEventListener('click', logout);
+    if ($('#adminBtn')) $('#adminBtn').addEventListener('click', function () {
+      if (!ME || !ME.is_admin) return;
+      openAdmin();
+    });
+    if ($('#menuBtn')) $('#menuBtn').addEventListener('click', function () {
+      var s = $('#sidebar');
+      if (!s) return;
+      s.classList.toggle('open');
+      if ($('#scrim')) $('#scrim').hidden = !s.classList.contains('open');
+    });
+    if ($('#scrim')) $('#scrim').addEventListener('click', closeDrawer);
+    if ($('#issueNav')) $('#issueNav').addEventListener('click', function (e) {
+      var b = e.target.closest('.issue-link');
+      if (!b) return;
+      if (State.adminTab && !$('#adminView').hidden) return;
+      State.tab = 'read';
+      goIssue(b.getAttribute('data-issue'), 'read');
+    });
+    if ($('#tabs')) $('#tabs').addEventListener('click', function (e) {
+      var b = e.target.closest('.tab-btn');
+      if (b) switchTab(b.getAttribute('data-tab'));
+    });
+    if ($('#adminTabs')) $('#adminTabs').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-atab]');
+      if (b) switchAdminTab(b.getAttribute('data-atab'));
+    });
+    if ($('#adminPreview')) $('#adminPreview').addEventListener('click', function () {
+      if (!ME || !ME.is_admin) return;
+      State.preview = true;
+      State.tab = 'read';
+      State.currentId = null;
+      State.quiz = null;
+      paintHeader();
+      closeDrawer();
+      openStudent(latestVisible());
+      toast('미리보기예요. 학습 기록은 저장되지 않아요.', 'ok');
+    });
+    if ($('#adminRefresh')) $('#adminRefresh').addEventListener('click', loadAdmin);
+    if ($('#newStudentBtn')) $('#newStudentBtn').addEventListener('click', createStudent);
+    ['#newUsername', '#newName', '#newPassword'].forEach(function (sel) {
+      var el = $(sel);
+      if (!el) return;
+      el.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); createStudent(); } });
+    });
+    if ($('#sortRecent')) $('#sortRecent').addEventListener('click', function () {
+      State.admin.sort = 'recent'; $('#sortRecent').classList.add('on'); $('#sortName').classList.remove('on'); renderAdminRows();
+    });
+    if ($('#sortName')) $('#sortName').addEventListener('click', function () {
+      State.admin.sort = 'name'; $('#sortName').classList.add('on'); $('#sortRecent').classList.remove('on'); renderAdminRows();
+    });
+    if ($('#adminRows')) $('#adminRows').addEventListener('click', function (e) {
+      var tr = e.target.closest('tr.admin-row');
+      if (!tr) return;
+      var uid = tr.getAttribute('data-uid');
+      fillSubmissionSelects();
+      if ($('#subStudent')) $('#subStudent').value = uid;
+      switchAdminTab('submissions');
+    });
+    if ($('#subStudent')) $('#subStudent').addEventListener('change', renderSubmissions);
+    if ($('#subIssue')) $('#subIssue').addEventListener('change', renderSubmissions);
+
+    document.addEventListener('keydown', function (e) {
+      if (!ME || !$('#adminView').hidden) return;
+      if (State.tab !== 'read') return;
+      var tag = (document.activeElement && document.activeElement.tagName) || '';
+      if (/INPUT|TEXTAREA|SELECT/.test(tag)) return;
+      if (e.key === 'ArrowLeft') { setPage(State.page - 1); }
+      else if (e.key === 'ArrowRight') { setPage(State.page + 1); }
+    });
+
+    try {
+      var savedRate = Number(localStorage.getItem('tfk_rate'));
+      if (savedRate === 1 || savedRate === 0.85) State.audioRate = savedRate;
+    } catch (e) { /* 무시 */ }
+
+    /* 서비스 워커(PWA) */
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js').catch(function (err) {
+          console.info('[tfk] 서비스 워커를 등록하지 못했습니다:', err && err.message);
+        });
+      });
+    }
+
+    /* 이미 로그인한 상태면 로그인 화면을 건너뛴다 */
+    var c = sb();
+    if (!c) { showLogin('서버에 연결하지 못했어요. 잠시 뒤 새로고침해 주세요.'); return; }
+    c.auth.getSession().then(function (res) {
+      var session = res && res.data ? res.data.session : null;
+      if (session) enter(); else showLogin();
+    }).catch(function () { showLogin(); });
+  }
+
+  /* 바깥에서 시험할 때 쓸 수 있는 작은 창구 (테스트 전용) */
+  window.TFK = {
+    state: function () { return State; },
+    me: function () { return ME; },
+    player: player,
+    openIssue: function (id, tab) { goIssue(id, tab || 'read'); },
+    switchTab: switchTab,
+    openAdmin: openAdmin,
+    refresh: function () { if (ME && ME.is_admin && !State.preview) loadAdmin(); else if (State.currentId) goIssue(State.currentId, State.tab); }
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire);
+  else wire();
+})();

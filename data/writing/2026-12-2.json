@@ -1,0 +1,18 @@
+{
+ "topic": "Wildlife Crossing",
+ "prompt": "A wildlife crossing helps animals move safely across a busy highway. Think of a place near your home where people and nature need to share space better. What could be built or changed there, and why is it important?",
+ "promptKo": "야생동물 통로는 동물들이 번화한 고속도로를 안전하게 건너도록 도와줍니다. 집 근처에서 사람과 자연이 더 잘 함께 지낼 수 있도록 무언가 바뀌면 좋을 장소를 떠올려 보세요. 그곳에 무엇을 짓거나 바꿀 수 있을까요? 왜 중요할까요?",
+ "hints": [
+  "Where is the place, and what is the problem there?",
+  "Which animals or plants live there?",
+  "What would you build or change?",
+  "How would people and animals both benefit?"
+ ],
+ "starters": [
+  "Near my home, there is ...",
+  "One problem is that ...",
+  "We could build ...",
+  "This is important because ..."
+ ],
+ "minWords": 70
+}

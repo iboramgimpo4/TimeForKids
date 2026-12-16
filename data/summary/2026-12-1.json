@@ -1,0 +1,20 @@
+{
+ "title": "Service Stars: Comfort Kits (Vol. 17, No. 5)",
+ "oneLine": "이번 호는 지역 사회를 위해 직접 행동에 나선 어린 'Service Stars'들의 이야기입니다.",
+ "guide": [
+  "1단락 — 이번 호의 주인공은 누구인가요? Service Stars가 무엇을 하는지 한 문장으로 소개해 보세요.",
+  "2단락 — Alexa, Crimaldi 형제, Evan, Ledger처럼 기사에 나온 인물 중 두 명을 골라 '누가 → 무엇을 → 왜' 했는지 정리해 보세요.",
+  "3단락 — Ledger의 LGM 가방에는 무엇이 들어가고, 어떤 도움이 필요한 아이들에게 쓰이는지 설명해 보세요.",
+  "마무리 — 이번 호를 읽고 '나도 해 보고 싶은 일'을 한 문장으로 덧붙여 보세요."
+ ],
+ "keyWords": [
+  "Service Stars",
+  "first responders",
+  "autism",
+  "LGM bags",
+  "World Bicycle Relief"
+ ],
+ "minWords": 60,
+ "model": "This issue of TIME for Kids celebrates young Service Stars who saw a problem and took action. Alexa collected 159 signatures to save her local library, and the Crimaldi siblings created Ready Together to teach kids about hurricane preparedness. In Virginia, nine-year-old Ledger Mann packs LGM bags with items like fidget spinners, headphones, and dry erase boards to help first responders calm children with autism. His idea began after his police officer father told him about a missing autistic child. More than 450 bags have been distributed to police officers, firefighters, and paramedics. The issue also introduces Sarah Ruggins, who cycled across Europe to raise money for World Bicycle Relief.",
+ "modelKo": "이번 TIME for Kids 호는 문제를 보고 직접 행동에 나선 어린 Service Stars를 소개합니다. 알렉사는 지역 도서관을 지키려고 청원서에 159개의 서명을 모았고, 크리말디 형제는 허리케인 대비를 알리는 Ready Together를 만들었습니다. 버지니아의 9살 레저 맨은 피젯 스피너, 헤드폰, 지우개 보드 같은 물건을 담은 LGM 가방을 싸서 응급 구조 요원들이 자폐 아동을 진정시키도록 돕습니다. 이 아이디어는 경찰관인 아버지가 실종된 자폐 아동 이야기를 들려준 뒤 시작했습니다. 450개가 넘는 가방이 경찰관, 소방관, 구급대원에게 전달되었습니다. 이번 호에는 월드 바이시클 릴리프를 위해 유럽을 가로질러 자전거를 탄 사라 러긴스도 소개됩니다."
+}

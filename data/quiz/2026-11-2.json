@@ -1,0 +1,124 @@
+{
+ "questions": [
+  {
+   "page": 5,
+   "question": "Route 66 runs between which two cities?",
+   "choices": [
+    "Chicago, Illinois and Santa Monica, California",
+    "New York City and Los Angeles, California",
+    "Seattle, Washington and Miami, Florida",
+    "Dallas, Texas and San Francisco, California"
+   ],
+   "answer": 0,
+   "explain": "66번 국도는 일리노이주 시카고와 캘리포니아주 산타모니카를 잇는 2,400마일의 도로입니다. (5쪽)"
+  },
+  {
+   "page": 5,
+   "question": "How long is Route 66?",
+   "choices": [
+    "1,200 miles",
+    "2,400 miles",
+    "3,600 miles",
+    "4,800 miles"
+   ],
+   "answer": 1,
+   "explain": "66번 국도의 길이는 2,400마일입니다. (5쪽)"
+  },
+  {
+   "page": 5,
+   "question": "What is Route 66's official birthday?",
+   "choices": [
+    "February 27",
+    "September 25",
+    "October 9",
+    "November 11"
+   ],
+   "answer": 3,
+   "explain": "66번 국도는 1926년에 만들어졌고, 공식 생일은 11월 11일입니다. (5쪽)"
+  },
+  {
+   "page": 5,
+   "question": "What is the Blue Whale of Catoosa?",
+   "choices": [
+    "A famous roadside attraction in Oklahoma",
+    "A large aquarium on the California coast",
+    "A movie about a whale on Route 66",
+    "A gas station built inside a whale"
+   ],
+   "answer": 0,
+   "explain": "캐투사 블루 웨일은 오클라호마주의 별난 도로변 명소로, 높이 20피트, 길이 80피트입니다. (5쪽)"
+  },
+  {
+   "page": 6,
+   "question": "What do APOPO's HeroRats use to help detect tuberculosis?",
+   "choices": [
+    "Their sharp eyesight",
+    "Their strong sense of smell",
+    "Their loud squeaks",
+    "Their fast running speed"
+   ],
+   "answer": 1,
+   "explain": "아프리카주머니쥐인 히어로 랫은 뛰어난 후각으로 결핵(TB)을 찾아냅니다. (6쪽)"
+  },
+  {
+   "page": 6,
+   "question": "How many TB samples can trained rats check in 20 minutes?",
+   "choices": [
+    "10 samples",
+    "50 samples",
+    "100 samples",
+    "1,000 samples"
+   ],
+   "answer": 2,
+   "explain": "훈련된 쥐는 20분 만에 결핵 검체 100개를 검사할 수 있습니다. 사람 검사 기사는 나흘이 걸릴 수 있습니다. (6쪽)"
+  },
+  {
+   "page": 7,
+   "question": "In which country did Pokémon debut on February 27, 1996?",
+   "choices": [
+    "Japan",
+    "The United States",
+    "South Korea",
+    "England"
+   ],
+   "answer": 0,
+   "explain": "포켓몬은 1996년 2월 27일 일본에서 처음 나왔습니다. (7쪽)"
+  },
+  {
+   "page": 7,
+   "question": "How many Pokémon fans gathered in San Francisco for the 2026 World Championships?",
+   "choices": [
+    "More than 5,000 fans",
+    "More than 15,000 fans",
+    "More than 50,000 fans",
+    "More than 150,000 fans"
+   ],
+   "answer": 2,
+   "explain": "8월 28~30일 샌프란시스코에서 열린 대회에는 5만 명이 넘는 팬이 모였습니다. (7쪽)"
+  },
+  {
+   "page": 2,
+   "question": "How long was it since scientists had found a new wild cat species before the ticaylo?",
+   "choices": [
+    "More than 10 years",
+    "More than 50 years",
+    "More than 100 years",
+    "More than 200 years"
+   ],
+   "answer": 2,
+   "explain": "티카요는 100년이 넘는 시간 동안 발견된 첫 번째 새로운 야생 고양이 종입니다. (2쪽)"
+  },
+  {
+   "page": 8,
+   "question": "In Aaron Blabey's book Game of Pets, what are the pets secretly part of?",
+   "choices": [
+    "An intergalactic game show",
+    "A school science fair",
+    "A pirate treasure hunt",
+    "A national pet contest"
+   ],
+   "answer": 0,
+   "explain": "책 속의 반려동물들은 사실 은하를 넘나드는 게임 쇼의 일부입니다. (8쪽)"
+  }
+ ]
+}

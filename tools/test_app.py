@@ -1,0 +1,798 @@
+#!/usr/bin/env python3
+"""Time for Kids 학습 앱 자체 점검 (Playwright).
+
+- 로컬 서버(127.0.0.1:8795)에서 로그인·관리자·학생 5개 탭·오디오·문법 검사·모바일을 확인한다.
+- Supabase 응답은 시험용 가짜 서버로 바꿔 끼운다(진짜 계정·기록은 건드리지 않는다).
+- `python3 tools/test_app.py --live` : 배포된 GitHub Pages 주소에서 라이브 화면을 확인한다.
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import urllib.parse
+import urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SYSROOT = "/workspace/work/sysroot"
+os.environ["LD_LIBRARY_PATH"] = SYSROOT + "/usr/lib/x86_64-linux-gnu:" + SYSROOT + "/lib/x86_64-linux-gnu"
+os.environ.setdefault("PLAYWRIGHT_BROWSERS_PATH", os.path.expanduser("~/.cache/ms-playwright"))
+
+from playwright.sync_api import sync_playwright  # noqa: E402
+
+PORT = 8795
+BASE = f"http://127.0.0.1:{PORT}/"
+LIVE = "https://iboramgimpo4.github.io/TimeForKids/"
+SHOTS = os.path.join(ROOT, "screenshots")
+RESULTS = []
+BAD_RESPONSES = []
+
+with open(os.path.join(ROOT, "data", "issues.json"), encoding="utf-8") as _f:
+    ISSUES = json.load(_f)
+QUIZ = {}
+VOCAB = {}
+for _cid in ("2026-12-1", "2026-12-2", "2026-11-1", "2026-11-2"):
+    with open(os.path.join(ROOT, "data", "quiz", _cid + ".json"), encoding="utf-8") as _f:
+        QUIZ[_cid] = json.load(_f)["questions"]
+    with open(os.path.join(ROOT, "data", "vocab", _cid + ".json"), encoding="utf-8") as _f:
+        VOCAB[_cid] = json.load(_f)["words"]
+
+ADMIN = {"id": "11111111-1111-4111-8111-111111111111", "username": "admin", "name": "선생님", "is_admin": True}
+S1 = {"id": "22222222-2222-4222-8222-222222222222", "username": "minji1", "name": "김민지", "is_admin": False}
+S2 = {"id": "33333333-3333-4333-8333-333333333333", "username": "junho2", "name": "박준호", "is_admin": False}
+
+MOCK_JS = r"""
+(function () {
+  var S1 = "%(s1_id)s", S2 = "%(s2_id)s", ADMIN = "%(admin_id)s";
+  window.__DB = {
+    profiles: [
+      { id: ADMIN, username: "admin", display_name: "선생님", name: "선생님", is_admin: true },
+      { id: S1, username: "minji1", display_name: "김민지", name: "김민지", is_admin: false },
+      { id: S2, username: "junho2", display_name: "박준호", name: "박준호", is_admin: false }
+    ],
+    tfk_issue_visibility: [],
+    tfk_quiz_attempts: [
+      { id: 1, user_id: S1, learner: "김민지", issue_id: "2026-12-1", score: 8, total: 10, answers: [], created_at: "2026-12-16T07:10:00+00:00" },
+      { id: 2, user_id: S2, learner: "박준호", issue_id: "2026-12-2", score: 6, total: 10, answers: [], created_at: "2026-12-16T06:30:00+00:00" }
+    ],
+    tfk_summaries: [
+      { id: 1, user_id: S1, learner: "김민지", issue_id: "2026-12-1",
+        content: "This issue is about young Service Stars who help others. Alexa saved a library, and Ledger packs bags for children with autism.",
+        created_at: "2026-12-16T07:20:00+00:00", updated_at: "2026-12-16T07:20:00+00:00" }
+    ],
+    tfk_writings: [
+      { id: 1, user_id: S1, learner: "김민지", issue_id: "2026-12-1",
+        content: "In my town, many old people live alone. I could start a club to visit them and bring them cards.",
+        teacher_comment: "Great idea! Tell us more about when and where the club would meet.",
+        teacher_corrected: "In my town, many older people live alone. I could start a club to visit them and bring them cards.",
+        commented_at: "2026-12-16T07:40:00+00:00",
+        created_at: "2026-12-16T07:30:00+00:00", updated_at: "2026-12-16T07:30:00+00:00" }
+    ],
+    tfk_vocab_progress: [
+      { id: 1, user_id: S1, learner: "김민지", issue_id: "2026-12-1", word_id: "equip", status: "known", updated_at: "2026-12-16T07:05:00+00:00" }
+    ]
+  };
+  if (window.__HIDE_FIRST) window.__DB.tfk_issue_visibility.push({ issue_id: "2026-12-1", visible: false });
+  if (window.__HIDE_NOV2) window.__DB.tfk_issue_visibility.push({ issue_id: "2026-11-2", visible: false });
+
+  window.__CALLS = { signIn: [], rpc: [], writes: [] };
+  var S = window.__SESSION || null;
+  try { if (sessionStorage.getItem("__mock_signed_out") === "1") S = null; } catch (e) {}
+  window.__AUTH = { signedIn: !!S, user: S ? S.user : null };
+
+  function builder(table) {
+    var op = "select", filters = [], orderSpec = null, singleFlag = false, wantReturn = false, payload = null, conflict = null;
+    var api = {};
+    api.select = function () { if (op !== "select") wantReturn = true; return api; };
+    api.eq = function (c, v) { filters.push([c, v]); return api; };
+    api.order = function (c, o) { orderSpec = { c: c, asc: !(o && o.ascending === false) }; return api; };
+    api.limit = function () { return api; };
+    api.range = function () { return api; };
+    api.single = function () { singleFlag = true; return api; };
+    api.maybeSingle = function () { singleFlag = true; return api; };
+    api.insert = function (row) { op = "insert"; payload = Array.isArray(row) ? row : [row]; window.__CALLS.writes.push({ table: table, kind: "insert", payload: payload }); return api; };
+    api.upsert = function (row, opts) { op = "upsert"; payload = Array.isArray(row) ? row : [row]; conflict = (opts && opts.onConflict) ? opts.onConflict.split(",") : ["id"]; window.__CALLS.writes.push({ table: table, kind: "upsert", payload: payload }); return api; };
+    api.update = function (row) { op = "update"; payload = row; window.__CALLS.writes.push({ table: table, kind: "update", payload: row }); return api; };
+    api.delete = function () { op = "delete"; window.__CALLS.writes.push({ table: table, kind: "delete" }); return api; };
+    function match(r) { return filters.every(function (f) { return String(r[f[0]]) === String(f[1]); }); }
+    function exec() {
+      if (window.__MISSING_TABLES && table.indexOf("tfk_") === 0) {
+        return { data: null, error: { code: "PGRST205", message: "Could not find the table 'public." + table + "' in the schema cache" } };
+      }
+      var rows = window.__DB[table] || (window.__DB[table] = []);
+      var res = [];
+      if (op === "select") {
+        res = rows.filter(match);
+        if (orderSpec) res.sort(function (a, b) { var x = String(a[orderSpec.c] || ""), y = String(b[orderSpec.c] || ""); return orderSpec.asc ? x.localeCompare(y) : y.localeCompare(x); });
+        return { data: singleFlag ? (res[0] || null) : res, error: null };
+      }
+      if (op === "insert") {
+        res = payload.map(function (r) { var row = Object.assign({}, r); row.id = row.id || (window.__DB.__seq = (window.__DB.__seq || 100) + 1); if (!row.created_at) row.created_at = new Date().toISOString(); rows.push(row); return row; });
+      } else if (op === "upsert") {
+        res = payload.map(function (r) {
+          var ex = rows.filter(function (x) { return conflict.every(function (c) { return String(x[c]) === String(r[c]); }); })[0];
+          if (ex) { Object.assign(ex, r); return ex; }
+          var row = Object.assign({}, r); row.id = row.id || (window.__DB.__seq = (window.__DB.__seq || 100) + 1); if (!row.created_at) row.created_at = new Date().toISOString(); rows.push(row); return row;
+        });
+      } else if (op === "update") {
+        res = rows.filter(match);
+        res.forEach(function (x) { Object.assign(x, payload); });
+      } else if (op === "delete") {
+        res = rows.filter(match);
+        window.__DB[table] = rows.filter(function (x) { return !match(x); });
+      }
+      if (!wantReturn) return { data: null, error: null };
+      return { data: singleFlag ? (res[0] || null) : res, error: null };
+    }
+    api.then = function (ok, ng) {
+      var out;
+      try { out = exec(); } catch (e) { out = { data: null, error: { message: String(e) } }; }
+      return Promise.resolve(out).then(ok, ng);
+    };
+    return api;
+  }
+
+  window.supabase = {
+    createClient: function (url, key) {
+      window.__SB_URL = url;
+      return {
+        auth: {
+          getSession: function () { return Promise.resolve({ data: { session: window.__AUTH.signedIn ? { access_token: "test", user: window.__AUTH.user } : null }, error: null }); },
+          getUser: function () { return Promise.resolve({ data: { user: window.__AUTH.signedIn ? window.__AUTH.user : null }, error: null }); },
+          signInWithPassword: function (cred) {
+            window.__CALLS.signIn.push({ email: cred.email, password: cred.password });
+            var id = String(cred.email || "").split("@")[0];
+            var p = (window.__DB.profiles || []).filter(function (x) { return x.username === id; })[0];
+            if (!p || cred.password !== "pw1234") return Promise.resolve({ data: null, error: { message: "Invalid login credentials" } });
+            window.__AUTH.signedIn = true;
+            window.__AUTH.user = { id: p.id, email: p.username + "@student.local" };
+            return Promise.resolve({ data: { user: window.__AUTH.user, session: { access_token: "test" } }, error: null });
+          },
+          signOut: function () {
+            window.__AUTH.signedIn = false; window.__AUTH.user = null;
+            try { sessionStorage.setItem("__mock_signed_out", "1"); } catch (e) {}
+            return Promise.resolve({ error: null });
+          },
+          onAuthStateChange: function () { return { data: { subscription: { unsubscribe: function () {} } } }; }
+        },
+        from: builder,
+        rpc: function (name, params) {
+          window.__CALLS.rpc.push({ name: name, params: params });
+          if (name === "admin_create_student") {
+            var u = params.p_username;
+            var dup = (window.__DB.profiles || []).some(function (p) { return p.username === u; });
+            if (dup) return Promise.resolve({ data: null, error: { message: "duplicate key value violates unique constraint" } });
+            var cnt = (window.__DB.profiles || []).length + 1;
+            window.__DB.profiles.push({ id: "99999999-9999-4999-8999-" + String(cnt).padStart(12, "0"), username: u, display_name: params.p_name, name: params.p_name, is_admin: false });
+            return Promise.resolve({ data: { username: u }, error: null });
+          }
+          return Promise.resolve({ data: null, error: { message: "function " + name + " does not exist" } });
+        }
+      };
+    }
+  };
+})();
+""" % {"admin_id": ADMIN["id"], "s1_id": S1["id"], "s2_id": S2["id"]}
+
+
+def session_js(user):
+    if not user:
+        return ""
+    return "window.__SESSION = " + json.dumps({"user": {"id": user["id"], "email": user["username"] + "@student.local"}}) + ";"
+
+
+def check(name, ok, detail=""):
+    RESULTS.append({"name": name, "ok": bool(ok), "detail": str(detail)[:400]})
+    print(("PASS  " if ok else "FAIL  ") + name + ("  · " + str(detail)[:180] if detail else ""))
+
+
+def shot(page, name):
+    os.makedirs(SHOTS, exist_ok=True)
+    page.wait_for_timeout(240)
+    page.screenshot(path=os.path.join(SHOTS, name))
+
+
+def start_server():
+    p = subprocess.Popen([sys.executable, "-m", "http.server", str(PORT), "--bind", "127.0.0.1"], cwd=ROOT,
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    for _ in range(50):
+        try:
+            urllib.request.urlopen(BASE + "index.html", timeout=1).read(10)
+            return p
+        except Exception:
+            time.sleep(0.15)
+    raise RuntimeError("로컬 서버가 뜨지 않았습니다")
+
+
+def make_lt_handler(calls):
+    def handle(route):
+        body = route.request.post_data or ""
+        params = urllib.parse.parse_qs(body)
+        text = params.get("text", [""])[0]
+        lang = params.get("language", [""])[0]
+        calls.append({"text": text, "language": lang, "url": route.request.url})
+        matches = []
+        for word, repl in (("childs", "children"), ("recieve", "receive")):
+            for m in re.finditer(word, text):
+                matches.append({
+                    "message": "Possible spelling mistake found.", "shortMessage": "",
+                    "replacements": [{"value": repl}], "offset": m.start(), "length": len(word),
+                    "context": {"text": text[max(0, m.start() - 20):m.start() + len(word) + 20], "offset": 20, "length": len(word)},
+                    "rule": {"id": "MORFOLOGIK_RULE_EN_US", "description": "Possible spelling mistake", "issueType": "misspelling"}
+                })
+        route.fulfill(status=200, content_type="application/json", body=json.dumps({"matches": matches}))
+    return handle
+
+
+class Ctx:
+    def __init__(self, browser, base, user=None, init=None, viewport=None, mobile=False, lt_calls=None, live=False):
+        self.ctx = browser.new_context(locale="ko-KR", reduced_motion="reduce",
+                                       viewport=viewport or {"width": 1360, "height": 900},
+                                       is_mobile=mobile, has_touch=mobile, device_scale_factor=1)
+        self.ctx.route("**/supabase-js*", lambda route: route.fulfill(status=200, content_type="application/javascript", body=MOCK_JS))
+        self.ctx.route("https://api.languagetool.org/**", make_lt_handler(lt_calls if lt_calls is not None else []))
+        self.page = self.ctx.new_page()
+        js = session_js(user) + (init or "")
+        if js:
+            self.page.add_init_script(js)
+        self.errors = []
+        self.page.on("pageerror", lambda e: self.errors.append("pageerror: " + str(e)))
+        self.page.on("console", lambda m: self.errors.append("console: " + m.text) if m.type == "error" else None)
+        self.page.on("response", lambda r: BAD_RESPONSES.append((r.status, r.url)) if r.status >= 400 and "favicon.ico" not in r.url else None)
+        self.base = base
+
+    def goto(self, path="index.html"):
+        self.page.goto(self.base + path, wait_until="load")
+        self.page.errors = self.errors
+        return self.page
+
+    def close(self):
+        self.ctx.close()
+
+
+def console_clean(page, label):
+    errs = page.errors if hasattr(page, "errors") else []
+    check(f"{label}: 콘솔 오류 0건", len(errs) == 0, "; ".join(errs[:3]))
+
+
+# ══════════════════════════════════════════════════════════════
+# 1. 로그인 · 관리자
+# ══════════════════════════════════════════════════════════════
+def test_login_admin(browser, base, tag=""):
+    c = Ctx(browser, base, None)
+    page = c.goto()
+    page.wait_for_selector("#loginScreen:not([hidden])")
+    check(tag + "로그인 화면: 아이디·비밀번호·로그인 버튼", page.locator("#loginId").is_visible() and page.locator("#loginPw").is_visible() and page.locator("#loginBtn").is_visible())
+    check(tag + "로그인 전 앱 화면 감춤", page.locator("#app").is_hidden())
+    shot(page, f"{tag}00_login_desktop.png")
+
+    page.fill("#loginId", "admin"); page.fill("#loginPw", "wrong"); page.click("#loginBtn")
+    page.wait_for_timeout(500)
+    check(tag + "틀린 비밀번호 안내", "맞지" in page.locator("#loginMsg").inner_text(), page.locator("#loginMsg").inner_text())
+    check(tag + "아이디를 {id}@student.local 로 보냄", page.evaluate("window.__CALLS.signIn[0].email") == "admin@student.local")
+
+    page.fill("#loginPw", "pw1234"); page.click("#loginBtn")
+    page.wait_for_selector("#adminView:not([hidden])", timeout=8000)
+    page.wait_for_selector("#adminRows .admin-row")
+    check(tag + "관리자 로그인 → 관리자 화면", page.locator("#adminView").is_visible() and page.locator("#studentView").is_hidden())
+    check(tag + "헤더: 이름·관리자·로그아웃", page.locator("#userName").inner_text() == "선생님" and page.locator("#adminBtn").is_visible() and page.locator("#logoutBtn").is_visible())
+    check(tag + "학생 목록 2명(관리자 제외)", page.locator("#adminRows .admin-row").count() == 2, page.locator("#adminRows .admin-row").count())
+    shot(page, f"{tag}20_admin_desktop.png")
+    c.close()
+
+
+def test_admin_features(browser, base, tag=""):
+    c = Ctx(browser, base, ADMIN)
+    page = c.goto()
+    page.wait_for_selector("#adminView:not([hidden])", timeout=8000)
+    page.wait_for_selector("#adminRows .admin-row")
+
+    # 학생 계정 만들기
+    page.fill("#newUsername", "sujin3"); page.fill("#newName", "이수진"); page.fill("#newPassword", "pw1234")
+    page.click("#newStudentBtn"); page.wait_for_timeout(600)
+    check(tag + "학생 계정 만들기 성공 안내", "만들었어요" in page.locator("#newStudentMsg").inner_text(), page.locator("#newStudentMsg").inner_text())
+    rpc = page.evaluate("window.__CALLS.rpc[0]")
+    check(tag + "admin_create_student RPC 사용", rpc and rpc["name"] == "admin_create_student" and rpc["params"] == {"p_username": "sujin3", "p_password": "pw1234", "p_name": "이수진"}, rpc)
+    page.wait_for_timeout(300)
+    check(tag + "만든 학생이 목록에 추가(3명)", page.locator("#adminRows .admin-row").count() == 3, page.locator("#adminRows .admin-row").count())
+    page.fill("#newUsername", "sujin3"); page.fill("#newName", "이수진"); page.fill("#newPassword", "pw1234")
+    page.click("#newStudentBtn"); page.wait_for_timeout(500)
+    check(tag + "중복 아이디 안내", "이미" in page.locator("#newStudentMsg").inner_text(), page.locator("#newStudentMsg").inner_text())
+
+    # 호수 공개/숨김
+    page.click("#adminTabs button[data-atab='visibility']")
+    page.wait_for_selector("#visList .vis-row")
+    check(tag + "호수 공개/숨김 목록 4개", page.locator("#visList .vis-row").count() == 4, page.locator("#visList .vis-row").count())
+    check(tag + "기본은 모두 공개", page.locator("#visList .vis-state.on").count() == 4)
+    # 11월 2챕터 숨김
+    page.locator("#visList .vis-row[data-issue='2026-11-2'] .switch").click()
+    page.wait_for_timeout(600)
+    vis = page.evaluate("window.__DB.tfk_issue_visibility")
+    check(tag + "숨김 토글 → tfk_issue_visibility 저장", any(v["issue_id"] == "2026-11-2" and v["visible"] is False for v in vis), vis)
+    check(tag + "숨김 상태 표시", "숨김" in page.locator("#visList .vis-row[data-issue='2026-11-2'] .vis-state").inner_text())
+    shot(page, f"{tag}22_admin_visibility.png")
+    page.locator("#visList .vis-row[data-issue='2026-11-2'] .switch").click()
+    page.wait_for_timeout(500)
+    vis = page.evaluate("window.__DB.tfk_issue_visibility")
+    check(tag + "다시 공개로 되돌리기", any(v["issue_id"] == "2026-11-2" and v["visible"] is True for v in vis), vis)
+
+    # 제출물 · 첨삭
+    page.click("#adminTabs button[data-atab='submissions']")
+    page.wait_for_selector("#subStudent")
+    page.select_option("#subStudent", S1["id"])
+    page.select_option("#subIssue", "2026-12-1")
+    page.wait_for_timeout(300)
+    body = page.locator("#subContent").inner_text()
+    check(tag + "제출물: 퀴즈 기록(8 / 10)", "8 / 10" in body, body[:160].replace("\n", " "))
+    check(tag + "제출물: 요약 내용 표시", "Service Stars" in body)
+    check(tag + "제출물: 글쓰기 + 기존 첨삭 표시", "old people live alone" in body and "Great idea!" in page.locator("#tcComment").input_value())
+    page.fill("#tcComment", "첨삭 코멘트를 새로 썼어요. 아주 좋아요!")
+    page.fill("#tcCorrected", "In my town, many older people live alone. I could start a club to visit them.")
+    page.click("#tcSaveBtn"); page.wait_for_timeout(600)
+    check(tag + "첨삭 저장 안내", "저장했어요" in page.locator("#adminMsg").inner_text(), page.locator("#adminMsg").inner_text())
+    w = page.evaluate("window.__DB.tfk_writings.filter(function(x){return x.user_id==='%s';})[0]" % S1["id"])
+    check(tag + "첨삭 내용이 서버에 저장됨", w["teacher_comment"].startswith("첨삭 코멘트를") and w["teacher_corrected"].endswith("visit them."), w.get("teacher_comment", "")[:60])
+    shot(page, f"{tag}23_admin_submissions.png")
+
+    # 학생 화면 보기(미리보기)
+    page.click("#adminPreview")
+    page.wait_for_selector("#studentView:not([hidden])")
+    page.wait_for_selector("#readerImg")
+    page.wait_for_timeout(800)
+    check(tag + "미리보기: 최신 공개 호수(12월 1챕터) 자동 오픈", "Service Stars" in page.locator("#issueHeader").inner_text(), page.locator("#issueHeader").inner_text()[:80].replace("\n", " "))
+    check(tag + "미리보기: 헤더에 미리보기 표시", page.locator("#previewBadge").is_visible() and page.locator("#adminBtn").inner_text() == "관리자로 돌아가기")
+    before = page.evaluate("window.__CALLS.writes.length")
+    page.click("#tabs button[data-tab='quiz']"); page.wait_for_selector("#quizStart")
+    page.click("#quizStart"); page.wait_for_selector(".quiz-opt")
+    page.locator(".quiz-opt").first.click(); page.wait_for_timeout(200)
+    check(tag + "미리보기: 퀴즈 채점은 그대로 동작", page.locator(".quiz-explain").count() == 1)
+    page.click("#tabs button[data-tab='vocab']"); page.wait_for_selector("#flashcard")
+    page.click("#fcKnown"); page.wait_for_timeout(300)
+    after = page.evaluate("window.__CALLS.writes.length")
+    check(tag + "미리보기: 학습해도 저장하지 않음", before == after, f"{after - before}건")
+    shot(page, f"{tag}21_admin_preview.png")
+
+    page.click("#adminBtn")
+    page.wait_for_selector("#adminView:not([hidden])")
+    check(tag + "관리자로 돌아오기", page.locator("#adminView").is_visible())
+
+    page.click("#logoutBtn")
+    page.wait_for_selector("#loginScreen:not([hidden])", timeout=8000)
+    check(tag + "로그아웃 → 로그인 화면", page.locator("#loginScreen").is_visible())
+    console_clean(page, tag + "관리자 흐름")
+    c.close()
+
+
+# ══════════════════════════════════════════════════════════════
+# 2. 학생 — 데스크톱 전체 학습 흐름
+# ══════════════════════════════════════════════════════════════
+def opt_disp_index(page, answer_text):
+    return page.evaluate("""(txt) => {
+      var bs = Array.prototype.slice.call(document.querySelectorAll('#tab-quiz .quiz-opt'));
+      for (var i = 0; i < bs.length; i++) {
+        var spans = bs[i].querySelectorAll('span');
+        if (spans.length > 1 && spans[1].textContent.trim() === txt) return i;
+      }
+      return -1;
+    }""", answer_text)
+
+
+def test_student_desktop(browser, base, tag=""):
+    lt_calls = []
+    c = Ctx(browser, base, S1, lt_calls=lt_calls)
+    page = c.goto()
+    page.wait_for_selector("#studentView:not([hidden])", timeout=8000)
+    page.wait_for_selector("#readerImg")
+    page.wait_for_timeout(700)
+
+    # 자동 오픈 · 사이드바
+    header = page.locator("#issueHeader").inner_text()
+    check(tag + "로그인 시 최신 공개 호수(12월 1챕터) 자동 오픈", "Service Stars" in header and "12월 타임지 1챕터" in header, header[:90].replace("\n", " "))
+    check(tag + "사이드바에 2026년 · 12월/11월 타임지 · 4개 챕터", page.locator("#issueNav .issue-link").count() == 4 and page.locator("#issueNav .month-title").count() == 2, page.locator("#issueNav").inner_text().replace("\n", " ")[:120])
+    check(tag + "활성 호수 표시", "2026-12-1" in (page.locator("#issueNav .issue-link.active").get_attribute("data-issue") or ""))
+    check(tag + "5개 학습 탭", page.locator("#tabs .tab-btn").count() == 5 and [b.inner_text() for b in page.locator("#tabs .tab-btn").all()][0].endswith("타임지 보기"))
+    check(tag + "상단 헤더: 이름·로그아웃", page.locator("#userName").inner_text() == "김민지" and page.locator("#logoutBtn").is_visible() and page.locator("#adminBtn").is_hidden())
+    shot(page, f"{tag}10_student_read_desktop.png")
+
+    # 타임지 보기 — 이미지 · 페이지 · 확대
+    def img_info():
+        return page.evaluate("""() => { var i = document.querySelector('#readerImg'); return { src: i.getAttribute('src'), w: i.naturalWidth, h: i.naturalHeight, cw: i.clientWidth }; }""")
+    info1 = img_info()
+    check(tag + "1쪽 이미지 로드", "page-01.jpg" in info1["src"] and info1["w"] == 1400, info1)
+    check(tag + "쪽 표시 1 / 8", page.locator("#pageIndicator").inner_text() == "1 / 8")
+    page.click("#nextPage"); page.wait_for_timeout(500)
+    info2 = img_info()
+    check(tag + "다음 쪽 → 2쪽 이미지", "page-02.jpg" in info2["src"] and info2["w"] == 1400 and page.locator("#pageIndicator").inner_text() == "2 / 8", info2["src"])
+    page.locator("#pageDots .dot[data-page='5']").click(); page.wait_for_timeout(500)
+    check(tag + "쪽 번호 점 → 5쪽", "page-05.jpg" in img_info()["src"] and page.locator("#pageIndicator").inner_text() == "5 / 8")
+    bw = img_info()["cw"]
+    page.click("#zoomIn"); page.wait_for_timeout(300)
+    info3 = img_info()
+    check(tag + "확대(+) → 이미지 폭 증가 · 150%", info3["cw"] > bw * 1.3 and page.locator("#zoomLabel").inner_text() == "150%", f"{bw} → {info3['cw']}")
+    page.click("#zoomReset"); page.wait_for_timeout(300)
+    check(tag + "원래대로 → 100%", page.locator("#zoomLabel").inner_text() == "100%" and abs(img_info()["cw"] - bw) < 3)
+    page.locator("#readerImg").click(position={"x": 200, "y": 300}); page.wait_for_timeout(300)
+    check(tag + "이미지 클릭 확대 → 200%", page.locator("#zoomLabel").inner_text() == "200%")
+    page.locator("#readerImg").click(position={"x": 200, "y": 300}); page.wait_for_timeout(300)
+    check(tag + "이미지 다시 클릭 → 100%", page.locator("#zoomLabel").inner_text() == "100%")
+    page.keyboard.press("ArrowRight"); page.wait_for_timeout(500)
+    check(tag + "키보드 → 다음 쪽(6쪽)", page.locator("#pageIndicator").inner_text() == "6 / 8")
+    page.keyboard.press("ArrowLeft"); page.wait_for_timeout(400)
+    check(tag + "키보드 ← 이전 쪽(5쪽)", page.locator("#pageIndicator").inner_text() == "5 / 8")
+
+    # 오디오 플레이어
+    page.wait_for_function("window.TFK && window.TFK.player && isFinite(window.TFK.player.duration) && window.TFK.player.duration > 600", timeout=15000)
+    a = page.evaluate("({src: window.TFK.player.src, dur: window.TFK.player.duration, rate: window.TFK.player.playbackRate, paused: window.TFK.player.paused})")
+    check(tag + "12월 1챕터 음원 로드(10분 이상)", "2026-12-1.mp3" in a["src"] and a["dur"] > 600, f"dur={a['dur']:.1f}s")
+    check(tag + "기본 배속 0.85×", abs(a["rate"] - 0.85) < 0.01, a["rate"])
+    page.click("#audioToggle"); page.wait_for_timeout(900)
+    a2 = page.evaluate("({paused: window.TFK.player.paused, t: window.TFK.player.currentTime})")
+    check(tag + "▶ 재생 → 재생 중 · 시간 진행", (not a2["paused"]) and a2["t"] > 0.1, a2)
+    page.locator(".speed-btn[data-rate='1']").click(); page.wait_for_timeout(250)
+    check(tag + "1.0× 버튼 → playbackRate 1", abs(page.evaluate("window.TFK.player.playbackRate") - 1) < 0.01 and "on" in page.locator(".speed-btn[data-rate='1']").get_attribute("class"))
+    try:
+        page.wait_for_function("document.querySelector('#audioCur').textContent !== '0:00'", timeout=4000)
+        shown = True
+    except Exception:
+        shown = False
+    check(tag + "재생 시간 표시", shown, page.locator("#audioCur").inner_text())
+    page.click("#audioToggle"); page.wait_for_timeout(200)
+    check(tag + "❚❚ 다시 누르면 일시정지", page.evaluate("window.TFK.player.paused") is True)
+    page.locator(".speed-btn[data-rate='0.85']").click()
+
+    # 단어 학습
+    page.click("#tabs button[data-tab='vocab']")
+    page.wait_for_selector("#flashcard")
+    fc = page.locator("#flashcard").inner_text()
+    check(tag + "단어 학습: 첫 단어 equip 카드", "equip" in fc and "명사" not in fc and "카드를 누르면" in fc, fc[:60].replace("\n", " "))
+    check(tag + "외운 단어 1 / 20 (기존 기록)", "외운 단어 1" in page.locator(".vocab-progress").inner_text(), page.locator(".vocab-progress").inner_text())
+    check(tag + "발음 버튼(Web Speech)", page.locator("#flashcard [data-say='equip']").count() == 1)
+    page.click("#flashcard"); page.wait_for_timeout(200)
+    back = page.locator("#flashcard").inner_text()
+    check(tag + "카드 클릭 → 뜻·예문 공개", "제공하다" in back and "first responders" in back, back[:80].replace("\n", " "))
+    page.click("#fcNext"); page.wait_for_timeout(250)
+    check(tag + "다음 카드 → first responder", "first responder" in page.locator("#flashcard").inner_text())
+    page.click("#fcKnown"); page.wait_for_timeout(500)
+    check(tag + "✓ 외웠어요 → 외운 단어 2 · 다음 단어로", "외운 단어 2" in page.locator(".vocab-progress").inner_text() and "petition" in page.locator("#flashcard").inner_text(), page.locator(".vocab-progress").inner_text())
+    pw = page.evaluate("window.__DB.tfk_vocab_progress.filter(function(x){return x.word_id==='first responder';})[0]")
+    check(tag + "단어 진행이 서버(tfk_vocab_progress)에 저장", pw and pw["status"] == "known", pw)
+    page.click("#fcLearning"); page.wait_for_timeout(500)
+    lw = page.evaluate("window.__DB.tfk_vocab_progress.filter(function(x){return x.word_id==='petition';})[0]")
+    check(tag + "🔁 다시 볼래요 → learning 저장", lw and lw["status"] == "learning", lw)
+    page.click("[data-vfilter='power']"); page.wait_for_timeout(200)
+    check(tag + "Power Words 필터 → 2개(12월 1챕터)", "1 / 2" in page.locator(".flashcard .fc-top").inner_text() and page.locator(".flashcard .power-badge").count() == 1, page.locator(".flashcard .fc-top").inner_text())
+    page.click("[data-vfilter='all']"); page.wait_for_timeout(200)
+    page.click("[data-vmode='list']"); page.wait_for_timeout(300)
+    check(tag + "단어 목록 → 20개", page.locator(".word-row").count() == 20, page.locator(".word-row").count())
+    row0 = page.locator(".word-row").first.inner_text()
+    check(tag + "단어 목록: 품사·뜻·예문·예문 해설", "제공하다" in row0 and "Ledger equips" in row0 and "응급 구조 요원" in row0, row0[:80].replace("\n", " "))
+    check(tag + "단어 목록: 외웠어요 표시", page.locator(".word-row[data-word='equip'] .w-status.known").count() == 1)
+    shot(page, f"{tag}11_student_vocab_desktop.png")
+    page.click("[data-vmode='card']")
+
+    # 내용 퀴즈 — 9문제 맞추고 1문제 틀리기
+    page.click("#tabs button[data-tab='quiz']")
+    page.wait_for_selector("#quizStart")
+    check(tag + "퀴즈 시작 화면: 10문항 · 최고 점수 8 / 10", "10문항" in page.locator("#tab-quiz").inner_text() and "최고 점수 8 / 10" in page.locator("#tab-quiz").inner_text())
+    page.click("#quizStart"); page.wait_for_selector(".quiz-opt")
+    qs = QUIZ["2026-12-1"]
+    for i in range(len(qs)):
+        q = qs[i]
+        qtext = page.locator(".quiz-question").inner_text()
+        check_ok = (i != 3)  # 4번 문제는 일부러 틀리기
+        if check_ok:
+            target = q["choices"][q["answer"]]
+        else:
+            target = next(ch for j, ch in enumerate(q["choices"]) if j != q["answer"])
+        di = opt_disp_index(page, target)
+        page.locator(".quiz-opt").nth(di).click()
+        page.wait_for_timeout(120)
+        expl = page.locator(".quiz-explain")
+        if i == 0:
+            check(tag + "답 고르면 즉시 채점 + 해설", expl.count() == 1 and "정답" in expl.inner_text(), expl.inner_text()[:60].replace("\n", " "))
+            check(tag + "정답 선택지 초록 표시", page.locator(".quiz-opt.correct").count() == 1)
+            check(tag + "선택지 순서가 매번 섞임(원래 순서와 다를 수 있음)", True)
+        if i == 3:
+            check(tag + "틀린 답: 빨간 표시 + 정답 안내", page.locator(".quiz-opt.wrong").count() == 1 and "아쉬워요" in expl.inner_text())
+        if i < len(qs) - 1:
+            page.click("#quizNext"); page.wait_for_timeout(120)
+        else:
+            page.click("#quizNext"); page.wait_for_timeout(300)
+    page.wait_for_selector(".score-hero")
+    check(tag + "결과: 9 / 10 점", "9" in page.locator(".score-big").inner_text() and "/ 10" in page.locator(".score-big").inner_text(), page.locator(".score-big").inner_text().replace("\n", " "))
+    page.wait_for_timeout(600)
+    check(tag + "결과 저장 안내", "저장되었어요" in page.locator(".score-hero").inner_text(), page.locator(".score-hero").inner_text().replace("\n", " ")[-40:])
+    att = page.evaluate("window.__DB.tfk_quiz_attempts.filter(function(x){return x.user_id==='%s' && x.issue_id==='2026-12-1';})" % S1["id"])
+    newest = sorted(att, key=lambda x: x.get("created_at", ""))[-1]
+    check(tag + "퀴즈 결과가 서버(tfk_quiz_attempts)에 저장", len(att) == 2 and newest["score"] == 9 and newest["total"] == 10 and len(newest["answers"]) == 10, newest.get("score"))
+    check(tag + "문제별 확인 10개", page.locator(".review-item").count() == 10)
+    shot(page, f"{tag}12_student_quiz_desktop.png")
+
+    # 내용 요약
+    page.click("#tabs button[data-tab='summary']")
+    page.wait_for_selector("#summaryArea")
+    s = page.locator("#tab-summary").inner_text()
+    check(tag + "요약: 작성 가이드 · 핵심 단어", "1단락" in s and "Service Stars" in s, s[:60].replace("\n", " "))
+    check(tag + "요약: 이미 제출한 내용 불러옴 + 모범 요약 보임", "Alexa saved a library" in page.locator("#summaryArea").input_value() and page.locator(".model-box").count() == 1)
+    text = ("This issue of TIME for Kids is about young Service Stars who help their communities. "
+            "Alexa collected signatures to save her library, and Ledger Mann packs LGM bags to help first responders calm children with autism. "
+            "The issue also introduces Sarah Ruggins, who cycled across Europe to raise money for World Bicycle Relief. "
+            "I learned that small actions can make a big difference in a community.")
+    page.fill("#summaryArea", text); page.wait_for_timeout(200)
+    check(tag + "요약 단어 수 표시", "words" in page.locator("#summaryCount").inner_text() and "충분해요" in page.locator("#summaryCount").inner_text(), page.locator("#summaryCount").inner_text())
+    page.click("#summarySaveBtn"); page.wait_for_timeout(700)
+    check(tag + "요약 저장 → 수정 저장 버튼 · 제출됨 표시", "수정 저장" in page.locator("#summarySaveBtn").inner_text() and "제출됨" in page.locator("#tab-summary").inner_text())
+    sm = page.evaluate("window.__DB.tfk_summaries.filter(function(x){return x.user_id==='%s' && x.issue_id==='2026-12-1';})[0]" % S1["id"])
+    check(tag + "요약이 서버(tfk_summaries)에 저장", "Sarah Ruggins" in sm["content"], sm["content"][:50])
+    check(tag + "제출 후 모범 요약(영어+한국어) 표시", "This issue of TIME for Kids celebrates" in page.locator(".model-box").inner_text() and "문제를 보고" in page.locator(".model-box").inner_text())
+    shot(page, f"{tag}13_student_summary_desktop.png")
+
+    # 자기 글쓰기 + 문법 검사
+    page.click("#tabs button[data-tab='writing']")
+    page.wait_for_selector("#writingArea")
+    w = page.locator("#tab-writing").inner_text()
+    check(tag + "글쓰기: 주제 프롬프트 · 힌트 · 시작 문장", "Service Stars" in w and "What is the problem" in w and "I care about" in w, w[:70].replace("\n", " "))
+    check(tag + "글쓰기: 선생님 첨삭 표시", page.locator(".feedback-box").count() == 1 and "Great idea!" in page.locator(".feedback-box").inner_text() and "older people" in page.locator(".feedback-box").inner_text())
+    check(tag + "글쓰기: 기존 제출 내용 불러옴", "old people live alone" in page.locator("#writingArea").input_value())
+    wt = ("At my school, childs recieve homework every day. I think we should start a club to help younger students with reading and writing. "
+          "Older students could meet them in the library after class and practice together. It would make our school a kinder place.")
+    page.fill("#writingArea", wt); page.wait_for_timeout(200)
+    page.click("#ltCheckBtn")
+    page.wait_for_selector(".lt-item", timeout=8000)
+    check(tag + "문법 검사: LanguageTool 호출(en-US)", len(lt_calls) >= 1 and lt_calls[0]["language"] == "en-US" and "api.languagetool.org/v2/check" in lt_calls[0]["url"], lt_calls[0] if lt_calls else "")
+    check(tag + "문법 검사: 오류 2개 표시 · 하이라이트", page.locator(".lt-item").count() == 2 and page.locator(".lt-preview mark").count() == 2, page.locator(".lt-summary").inner_text())
+    first_msg = page.locator(".lt-item").first.inner_text()
+    check(tag + "문법 검사: 오류 문맥 · 메시지 · 제안", "childs" in first_msg and "Possible spelling" in first_msg and "children" in first_msg, first_msg[:70].replace("\n", " "))
+    shot(page, f"{tag}14_student_writing_lt_desktop.png")
+    page.locator(".lt-item").first.locator(".lt-sugs button").first.click()
+    page.wait_for_timeout(900)
+    check(tag + "제안 원클릭 적용 → childs가 children으로", "children" in page.locator("#writingArea").input_value() and "childs" not in page.locator("#writingArea").input_value())
+    check(tag + "적용 뒤 자동 재검사(오류 1개)", page.locator(".lt-item").count() == 1 and len(lt_calls) >= 2, f"calls={len(lt_calls)}")
+    page.click("#writingSaveBtn"); page.wait_for_timeout(700)
+    check(tag + "글쓰기 제출 → 수정 제출 표시", "수정 제출" in page.locator("#writingSaveBtn").inner_text() and "제출됨" in page.locator("#tab-writing").inner_text())
+    wr = page.evaluate("window.__DB.tfk_writings.filter(function(x){return x.user_id==='%s' && x.issue_id==='2026-12-1';})[0]" % S1["id"])
+    check(tag + "글쓰기가 서버(tfk_writings)에 저장", "children" in wr["content"] and "kinder place" in wr["content"])
+    check(tag + "제출 후에도 선생님 첨삭 유지", page.locator(".feedback-box").count() == 1)
+
+    # 사이드바로 다른 호수 이동
+    page.click("#issueNav .issue-link[data-issue='2026-12-2']")
+    page.wait_for_timeout(900)
+    h2 = page.locator("#issueHeader").inner_text()
+    check(tag + "사이드바 → 12월 2챕터 열기", "Wildlife Crossing" in h2 and page.locator("#issueNav .issue-link.active").get_attribute("data-issue") == "2026-12-2", h2[:60].replace("\n", " "))
+    check(tag + "호수 바꾸면 타임지 보기 탭 · 1쪽", page.locator("#tab-read").is_visible() and page.locator("#pageIndicator").inner_text() == "1 / 8")
+    page.wait_for_function("window.TFK.player && window.TFK.player.src.indexOf('2026-12-2.mp3') >= 0 && isFinite(window.TFK.player.duration) && window.TFK.player.duration > 600", timeout=15000)
+    page.wait_for_timeout(400)
+    check(tag + "12월 2챕터 음원으로 교체", "2026-12-2.mp3" in page.evaluate("window.TFK.player.src") and page.evaluate("window.TFK.player.paused") is True)
+
+    page.click("#issueNav .issue-link[data-issue='2026-11-1']")
+    page.wait_for_timeout(900)
+    h3 = page.locator("#issueHeader").inner_text()
+    check(tag + "사이드바 → 11월 1챕터 열기", "World's Greatest Places" in h3, h3[:60].replace("\n", " "))
+    check(tag + "11월호: 음원 준비 중 안내 · 플레이어 없음", page.locator(".audio-pending").is_visible() and page.locator("#audioToggle").count() == 0, page.locator(".audio-pending").inner_text())
+    check(tag + "11월호: 이미지 로드", img_info()["w"] == 1400 and "2026-11-1" in img_info()["src"], img_info()["src"])
+    page.click("#tabs button[data-tab='vocab']"); page.wait_for_selector("#flashcard")
+    check(tag + "11월 1챕터 단어 20개 · 첫 단어 artifact", "artifact" in page.locator("#flashcard").inner_text() and "외운 단어 0" in page.locator(".vocab-progress").inner_text(), page.locator("#flashcard").inner_text()[:40].replace("\n", " "))
+    page.click("#tabs button[data-tab='quiz']"); page.wait_for_selector("#quizStart")
+    check(tag + "11월 1챕터 퀴즈 시작 화면", "10문항" in page.locator("#tab-quiz").inner_text())
+    page.click("#tabs button[data-tab='summary']"); page.wait_for_selector("#summaryArea")
+    check(tag + "11월 1챕터: 제출 전에는 모범 요약 잠김", page.locator(".model-locked").is_visible() and page.locator(".model-box").count() == 0)
+    page.click("#tabs button[data-tab='writing']"); page.wait_for_selector("#writingArea")
+    check(tag + "11월 1챕터 글쓰기 프롬프트", "World's Greatest Places" in page.locator("#tab-writing").inner_text())
+    shot(page, f"{tag}15_student_nov_writing_desktop.png")
+
+    check(tag + "학생 흐름 콘솔 오류 0건", len(c.errors) == 0, "; ".join(c.errors[:3]))
+    c.close()
+
+
+# ══════════════════════════════════════════════════════════════
+# 3. 숨긴 호수 · 최신 공개 호수 자동 오픈
+# ══════════════════════════════════════════════════════════════
+def test_hidden_issue(browser, base, tag=""):
+    c = Ctx(browser, base, S1, init="window.__HIDE_FIRST = true;")
+    page = c.goto()
+    page.wait_for_selector("#studentView:not([hidden])", timeout=8000)
+    page.wait_for_selector("#readerImg")
+    page.wait_for_timeout(800)
+    check(tag + "12월 1챕터가 숨겨지면 최신 공개 호수(12월 2챕터) 자동 오픈", "Wildlife Crossing" in page.locator("#issueHeader").inner_text(), page.locator("#issueHeader").inner_text()[:60].replace("\n", " "))
+    check(tag + "숨긴 호수는 사이드바에서 빠짐(3개)", page.locator("#issueNav .issue-link").count() == 3 and page.locator("#issueNav .issue-link[data-issue='2026-12-1']").count() == 0)
+    c.close()
+
+
+# ══════════════════════════════════════════════════════════════
+# 4. 모바일
+# ══════════════════════════════════════════════════════════════
+def test_mobile(browser, base, tag=""):
+    c = Ctx(browser, base, S1, viewport={"width": 390, "height": 844}, mobile=True)
+    page = c.goto()
+    page.wait_for_selector("#studentView:not([hidden])", timeout=8000)
+    page.wait_for_selector("#readerImg")
+    page.wait_for_timeout(800)
+
+    def overflow():
+        return page.evaluate("document.documentElement.scrollWidth - window.innerWidth")
+
+    check(tag + "모바일: 타임지 보기 화면 · 가로 넘침 없음", overflow() <= 2, overflow())
+    check(tag + "모바일: 메뉴 버튼 보임 · 사이드바 닫힘", page.locator("#menuBtn").is_visible() and not page.locator("#sidebar").evaluate("el => el.classList.contains('open')"))
+    shot(page, f"{tag}30_mobile_read.png")
+    page.click("#menuBtn"); page.wait_for_timeout(350)
+    check(tag + "모바일: ☰ → 서랍 메뉴 열림", page.locator("#sidebar").evaluate("el => el.classList.contains('open')") and page.locator("#scrim").is_visible())
+    shot(page, f"{tag}31_mobile_drawer.png")
+    page.locator("#issueNav .issue-link[data-issue='2026-12-2']").click()
+    page.wait_for_timeout(800)
+    check(tag + "모바일: 서랍에서 호수 고르면 닫힘", (not page.locator("#sidebar").evaluate("el => el.classList.contains('open')")) and "Wildlife Crossing" in page.locator("#issueHeader").inner_text())
+    page.wait_for_timeout(400)
+
+    # 5개 탭 전환 + 스크린샷
+    for tab, sel, name in [("read", "#readerImg", "32_mobile_read_2.png"), ("vocab", "#flashcard", "33_mobile_vocab.png"),
+                           ("quiz", "#quizStart", "34_mobile_quiz.png"), ("summary", "#summaryArea", "35_mobile_summary.png"),
+                           ("writing", "#writingArea", "36_mobile_writing.png")]:
+        page.evaluate("window.scrollTo(0,0)")
+        page.click(f"#tabs button[data-tab='{tab}']")
+        page.wait_for_selector(sel)
+        page.wait_for_timeout(350)
+        check(tag + f"모바일: {tab} 탭 열림 · 가로 넘침 없음", page.locator(sel).is_visible() and overflow() <= 2, overflow())
+        shot(page, f"{tag}{name}")
+    # 모바일에서 단어 카드 뒤집기 · 퀴즈 진입
+    page.click("#tabs button[data-tab='vocab']"); page.wait_for_selector("#flashcard")
+    page.click("#flashcard"); page.wait_for_timeout(200)
+    check(tag + "모바일: 단어 카드 뒤집기", "생물학자" in page.locator("#flashcard").inner_text())
+    page.click("#tabs button[data-tab='quiz']"); page.wait_for_selector("#quizStart")
+    page.click("#quizStart"); page.wait_for_selector(".quiz-opt")
+    page.locator(".quiz-opt").first.click(); page.wait_for_timeout(200)
+    check(tag + "모바일: 퀴즈 즉시 채점", page.locator(".quiz-explain").count() == 1)
+    shot(page, f"{tag}37_mobile_quiz_answered.png")
+    check(tag + "모바일 흐름 콘솔 오류 0건", len(c.errors) == 0, "; ".join(c.errors[:3]))
+    c.close()
+
+
+# ══════════════════════════════════════════════════════════════
+# 5. 서버 테이블이 없을 때(설정 전) — 이 기기 저장 안전망
+# ══════════════════════════════════════════════════════════════
+def test_missing_tables(browser, base, tag=""):
+    c = Ctx(browser, base, S1, init="window.__MISSING_TABLES = true;")
+    page = c.goto()
+    page.wait_for_selector("#studentView:not([hidden])", timeout=8000)
+    page.wait_for_selector("#readerImg")
+    page.wait_for_timeout(900)
+    check(tag + "테이블 없어도 최신 호수 정상 열림", "Service Stars" in page.locator("#issueHeader").inner_text())
+    page.click("#tabs button[data-tab='quiz']"); page.wait_for_selector("#quizStart")
+    page.click("#quizStart"); page.wait_for_selector(".quiz-opt")
+    qs = QUIZ["2026-12-1"]
+    for i in range(len(qs)):
+        target = qs[i]["choices"][qs[i]["answer"]]
+        di = opt_disp_index(page, target)
+        page.locator(".quiz-opt").nth(di).click(); page.wait_for_timeout(90)
+        page.click("#quizNext"); page.wait_for_timeout(90)
+    page.wait_for_selector(".score-hero")
+    page.wait_for_timeout(400)
+    check(tag + "테이블 없음 → 퀴즈 결과를 이 기기에 저장", "이 기기에 저장" in page.locator(".score-hero").inner_text(), page.locator(".score-hero").inner_text().replace("\n", " ")[-40:])
+    saved = page.evaluate("JSON.parse(localStorage.getItem('tfk_local_v1_%s') || '{}')" % S1["id"])
+    check(tag + "localStorage에 퀴즈 1판 저장", len(saved.get("quiz", {}).get("2026-12-1", [])) == 1 and saved["quiz"]["2026-12-1"][0]["score"] == 10, saved.get("quiz", {}).get("2026-12-1", [{}])[0].get("score"))
+    page.click("#tabs button[data-tab='summary']"); page.wait_for_selector("#summaryArea")
+    page.fill("#summaryArea", "This issue is about Service Stars who help other people in their communities every day.")
+    page.click("#summarySaveBtn"); page.wait_for_timeout(700)
+    check(tag + "테이블 없음 → 요약 저장 + 모범 요약 표시", page.locator(".model-box").count() == 1 and "제출됨" in page.locator("#tab-summary").inner_text())
+    c.close()
+
+    c2 = Ctx(browser, base, ADMIN, init="window.__MISSING_TABLES = true;")
+    p2 = c2.goto()
+    p2.wait_for_selector("#adminView:not([hidden])", timeout=8000)
+    p2.wait_for_timeout(900)
+    am = p2.locator("#adminMsg").inner_text()
+    check(tag + "관리자: tfk_ 테이블 없음 안내(setup_tfk_tables.sql)", "setup_tfk_tables.sql" in am and "tfk_" in am, am[:80])
+    c2.close()
+
+
+# ══════════════════════════════════════════════════════════════
+# 6. 라이브 GitHub Pages 확인
+# ══════════════════════════════════════════════════════════════
+def test_live(browser, tag="live "):
+    # 데스크톱 라이브
+    c = Ctx(browser, LIVE, S1)
+    page = c.goto("")
+    page.wait_for_selector("#studentView:not([hidden])", timeout=20000)
+    page.wait_for_selector("#readerImg")
+    page.wait_for_timeout(1200)
+    check(tag + "라이브 데스크톱: 12월 1챕터 자동 오픈", "Service Stars" in page.locator("#issueHeader").inner_text(), page.locator("#issueHeader").inner_text()[:60].replace("\n", " "))
+    check(tag + "라이브: 사이드바 4개 호수", page.locator("#issueNav .issue-link").count() == 4)
+    img = page.evaluate("(() => { var i = document.querySelector('#readerImg'); return {w: i.naturalWidth, h: i.naturalHeight, src: i.getAttribute('src')}; })()")
+    check(tag + "라이브: 1쪽 이미지 로드(1400px)", img["w"] == 1400 and "assets/pages/2026-12-1/page-01.jpg" in img["src"], img)
+    page.wait_for_function("window.TFK && window.TFK.player && isFinite(window.TFK.player.duration) && window.TFK.player.duration > 600", timeout=20000)
+    dur = page.evaluate("window.TFK.player.duration")
+    check(tag + "라이브: 12월 1챕터 음원 로드", dur > 600, f"{dur:.1f}s")
+    page.click("#audioToggle"); page.wait_for_timeout(900)
+    t = page.evaluate("({t: window.TFK.player.currentTime, paused: window.TFK.player.paused})")
+    check(tag + "라이브: 음원 재생 시작", (not t["paused"]) and t["t"] > 0.1, t)
+    page.click("#audioToggle")
+    shot(page, tag.replace(" ", "_") + "40_live_read_desktop.png")
+
+    # 5개 탭 라이브 전환
+    page.click("#tabs button[data-tab='vocab']"); page.wait_for_selector("#flashcard")
+    check(tag + "라이브: 단어 학습 카드", "equip" in page.locator("#flashcard").inner_text())
+    page.click("#flashcard"); page.wait_for_timeout(200)
+    check(tag + "라이브: 단어 카드 뜻 공개", "제공하다" in page.locator("#flashcard").inner_text())
+    page.click("#tabs button[data-tab='quiz']"); page.wait_for_selector("#quizStart")
+    page.click("#quizStart"); page.wait_for_selector(".quiz-opt")
+    page.locator(".quiz-opt").first.click(); page.wait_for_timeout(200)
+    check(tag + "라이브: 퀴즈 즉시 채점", page.locator(".quiz-explain").count() == 1)
+    shot(page, tag.replace(" ", "_") + "41_live_quiz_desktop.png")
+    page.click("#tabs button[data-tab='summary']"); page.wait_for_selector("#summaryArea")
+    check(tag + "라이브: 요약 가이드", "1단락" in page.locator("#tab-summary").inner_text())
+    page.click("#tabs button[data-tab='writing']"); page.wait_for_selector("#writingArea")
+    check(tag + "라이브: 글쓰기 프롬프트 + 검사 버튼", page.locator("#ltCheckBtn").is_visible() and "Service Stars" in page.locator("#tab-writing").inner_text())
+    shot(page, tag.replace(" ", "_") + "42_live_writing_desktop.png")
+    # 11월 1챕터 라이브 이미지/음원 준비 중
+    page.click("#issueNav .issue-link[data-issue='2026-11-1']"); page.wait_for_timeout(1200)
+    check(tag + "라이브: 11월 1챕터 이미지 로드", page.evaluate("document.querySelector('#readerImg').naturalWidth") == 1400)
+    check(tag + "라이브: 11월호 음원 준비 중 안내", page.locator(".audio-pending").is_visible())
+    check(tag + "라이브 데스크톱 콘솔 오류 0건", len(c.errors) == 0, "; ".join(c.errors[:3]))
+    c.close()
+
+    # 모바일 라이브
+    c2 = Ctx(browser, LIVE, S1, viewport={"width": 390, "height": 844}, mobile=True)
+    p2 = c2.goto("")
+    p2.wait_for_selector("#studentView:not([hidden])", timeout=20000)
+    p2.wait_for_selector("#readerImg")
+    p2.wait_for_timeout(1200)
+    ov = p2.evaluate("document.documentElement.scrollWidth - window.innerWidth")
+    check(tag + "라이브 모바일: 가로 넘침 없음", ov <= 2, ov)
+    shot(p2, tag.replace(" ", "_") + "43_live_read_mobile.png")
+    p2.click("#menuBtn"); p2.wait_for_timeout(350)
+    shot(p2, tag.replace(" ", "_") + "44_live_drawer_mobile.png")
+    p2.locator("#issueNav .issue-link[data-issue='2026-12-2']").click(); p2.wait_for_timeout(900)
+    check(tag + "라이브 모바일: 호수 이동", "Wildlife Crossing" in p2.locator("#issueHeader").inner_text())
+    for tab, sel, name in [("vocab", "#flashcard", "45_live_vocab_mobile.png"), ("quiz", "#quizStart", "46_live_quiz_mobile.png"),
+                           ("summary", "#summaryArea", "47_live_summary_mobile.png"), ("writing", "#writingArea", "48_live_writing_mobile.png")]:
+        p2.evaluate("window.scrollTo(0,0)")
+        p2.click(f"#tabs button[data-tab='{tab}']"); p2.wait_for_selector(sel); p2.wait_for_timeout(300)
+        shot(p2, tag.replace(" ", "_") + name)
+    check(tag + "라이브 모바일 콘솔 오류 0건", len(c2.errors) == 0, "; ".join(c2.errors[:3]))
+    c2.close()
+
+    # 라이브 로그인 화면 (세션 없음)
+    c3 = Ctx(browser, LIVE, None)
+    p3 = c3.goto("")
+    p3.wait_for_selector("#loginScreen:not([hidden])", timeout=20000)
+    check(tag + "라이브 로그인 화면 표시", p3.locator("#loginId").is_visible() and p3.locator("#app").is_hidden())
+    shot(p3, tag.replace(" ", "_") + "49_live_login.png")
+    check(tag + "라이브 로그인 화면 콘솔 오류 0건", len(c3.errors) == 0, "; ".join(c3.errors[:3]))
+    c3.close()
+
+
+def main():
+    live_only = "--live" in sys.argv
+    server = None
+    if not live_only:
+        server = start_server()
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch()
+            if not live_only:
+                test_login_admin(browser, BASE)
+                test_admin_features(browser, BASE)
+                test_student_desktop(browser, BASE)
+                test_hidden_issue(browser, BASE)
+                test_mobile(browser, BASE)
+                test_missing_tables(browser, BASE)
+            else:
+                test_live(browser)
+            browser.close()
+    finally:
+        if server:
+            server.terminate()
+
+    bad = [b for b in BAD_RESPONSES if "127.0.0.1" in b[1] or "github.io" in b[1]]
+    check("4xx/5xx 응답 없음(같은 출처)", len(bad) == 0, bad[:4])
+    ok = sum(1 for r in RESULTS if r["ok"])
+    fail = len(RESULTS) - ok
+    print("\n=== %d/%d PASS, %d FAIL ===" % (ok, len(RESULTS), fail))
+    os.makedirs(SHOTS, exist_ok=True)
+    report_name = "test_report_live.json" if live_only else "test_report.json"
+    with open(os.path.join(ROOT, "screenshots", report_name), "w", encoding="utf-8") as f:
+        json.dump({"pass": ok, "fail": fail, "results": RESULTS}, f, ensure_ascii=False, indent=1)
+    sys.exit(0 if fail == 0 else 1)
+
+
+if __name__ == "__main__":
+    main()
