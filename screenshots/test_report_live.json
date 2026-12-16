@@ -18,14 +18,14 @@
    "detail": "{'w': 1400, 'h': 1871, 'src': 'assets/pages/2026-12-1/page-01.jpg'}"
   },
   {
-   "name": "live 라이브: 12월 1챕터 통음원 로드",
+   "name": "live 라이브: 상단 이어 듣기 플레이어 · 통음원 버튼 없음",
    "ok": true,
-   "detail": "1063.8s"
+   "detail": "{'dur': '17:43', 'mode': '이어 듣기', 'auto': True, 'totalBtn': 0, 'txt': '▶\\n0:00\\n17:43\\n이어 듣기\\n쪽 자동 넘김'}"
   },
   {
-   "name": "live 라이브: 음원 재생 시작",
+   "name": "live 라이브: 상단 ▶ → 1쪽 첫 기사(p01-cover.mp3) 재생 시작",
    "ok": true,
-   "detail": "{'t': 0.829038, 'paused': False, 'rate': 1}"
+   "detail": "{'src': 'https://iboramgimpo4.github.io/TimeForKids/assets/audio/2026-12-1/p01-cover.mp3', 't': 0.861899, 'paused': False, 'rate': 1, 'mode': 'chain'}"
   },
   {
    "name": "live 라이브: 배속 1.0× 고정 · 배속 버튼 없음",
@@ -128,14 +128,14 @@
    "detail": ""
   },
   {
-   "name": "live 라이브: 11월호도 통음원·기사별 버튼 표시",
+   "name": "live 라이브: 11월호도 이어 듣기 플레이어·기사별 버튼 표시",
    "ok": true,
    "detail": ""
   },
   {
    "name": "live 라이브: 11월호 기사 버튼 → 기사 음원 재생",
    "ok": true,
-   "detail": "{'src': 'https://iboramgimpo4.github.io/TimeForKids/assets/audio/2026-11-1/p01-cover.mp3', 't': 1.286264, 'paused': False, 'dur': 35.004082, 'mode': 'article', 'idx': 0, 'page': 1, 'ended': False}"
+   "detail": "{'src': 'https://iboramgimpo4.github.io/TimeForKids/assets/audio/2026-11-1/p01-cover.mp3', 't': 1.43188, 'paused': False, 'dur': 35.004082, 'mode': 'article', 'idx': 0, 'page': 1, 'ended': False}"
   },
   {
    "name": "live 라이브 단어장 2026-12-1: 133개 · 섹션 7개 · 첫 단어 aquarium",
