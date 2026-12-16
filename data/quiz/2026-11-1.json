@@ -2,15 +2,15 @@
  "questions": [
   {
    "page": 2,
-   "question": "How often does El Niño occur on average?",
+   "question": "How does El Niño usually change winter weather in the United States?",
    "choices": [
-    "Every two to seven years",
-    "Every five to ten years",
-    "Every ten to fifteen years",
-    "Every twenty to thirty years"
+    "Colder winters in the north and less rain in the south",
+    "The same weather in every part of the country",
+    "Warmer winters in the north and more rain in the south",
+    "Dry winters in the north and colder summers in the south"
    ],
-   "answer": 0,
-   "explain": "엘니뇨는 평균적으로 2년에서 7년마다 일어나는 거대한 자연 날씨 패턴입니다. (2쪽)"
+   "answer": 2,
+   "explain": "미국에서 엘니뇨는 보통 북부 주에 따뜻한 겨울을, 남부 주에는 비와 눈을 더 많이 가져오며 심한 날씨의 위험도 높입니다. (2쪽)"
   },
   {
    "page": 2,
@@ -26,24 +26,24 @@
   },
   {
    "page": 2,
-   "question": "How long do the effects of El Niño typically last?",
+   "question": "What makes this year's El Niño a 'Super El Niño'?",
    "choices": [
-    "One to three months",
-    "Three to six months",
-    "Nine to twelve months",
-    "Three to four years"
+    "It started later than any El Niño on record",
+    "It is getting stronger unusually fast",
+    "It will last for more than five years",
+    "It brought more rain than any El Niño before"
    ],
-   "answer": 2,
-   "explain": "엘니뇨의 영향은 보통 9~12개월 이어지며 때로는 더 오래갑니다. (2쪽)"
+   "answer": 1,
+   "explain": "올해 엘니뇨는 빠르게 강해지고 있어 전문가들은 그 영향이 평소보다 클 수 있다고 봅니다. 터프츠 대학의 에린 코클런 데 페레스는 기록적인 사건이 될 수 있다고 말합니다. (2쪽)"
   },
   {
    "page": 3,
    "question": "What can the Nancy Grace Roman Space Telescope do?",
    "choices": [
-    "It can see an area of sky 100 times larger than Hubble or James Webb",
+    "It can see 100 times more sky than Hubble or Webb",
     "It can travel to Mars and bring samples back to Earth",
     "It can take pictures of Earth from the Moon",
-    "It can send astronauts to the International Space Station"
+    "It can send astronauts to the space station"
    ],
    "answer": 0,
    "explain": "허블이나 제임스 웹보다 100배 넓은 하늘을 볼 수 있습니다. (3쪽)"
@@ -62,46 +62,46 @@
   },
   {
    "page": 4,
-   "question": "How long is the El Camino de Costa Rica trail?",
+   "question": "What can visitors see along the El Camino de Costa Rica?",
    "choices": [
-    "74 miles",
-    "114 miles",
-    "174 miles",
-    "274 miles"
-   ],
-   "answer": 2,
-   "explain": "엘 카미노 데 코스타리카는 174마일 길이의 등산로입니다. (4쪽)"
-  },
-  {
-   "page": 5,
-   "question": "How high is the Huajiang Canyon Bridge in the air?",
-   "choices": [
-    "250 feet",
-    "2,050 feet",
-    "5,200 feet",
-    "20,500 feet"
+    "Ancient rock carvings and extinct animals",
+    "Rivers, rainforests, monkeys, and iguanas",
+    "Glass paths, a sky cafe, and an elevator",
+    "Underwater sculptures and a snorkel trail"
    ],
    "answer": 1,
-   "explain": "화장 협곡 다리는 지상에서 2,050피트 높이에 있습니다. (5쪽)"
+   "explain": "코스타리카를 가로지르는 174마일 등산로 '엘 카미노 데 코스타리카'에서는 강과 열대우림, 원숭이·이구아나 같은 동물을 볼 수 있습니다. (4쪽)"
   },
   {
    "page": 5,
-   "question": "How old are the rock carvings in the Murujuga Cultural Landscape?",
+   "question": "What can visitors do at the Huajiang Canyon Bridge?",
    "choices": [
-    "Up to 5,000 years old",
-    "Up to 15,000 years old",
-    "Up to 50,000 years old",
-    "Up to 500,000 years old"
+    "Swim through an underwater sculpture park",
+    "Walk from the bridge to the Pyramids of Giza",
+    "Hike a rainforest trail to see wild monkeys",
+    "Walk on a glass path and ride a glass elevator"
+   ],
+   "answer": 3,
+   "explain": "중국 구이저우성의 화장 협곡 다리에서는 두 산을 잇는 유리 길을 걸을 수 있고, 유리 엘리베이터를 타고 올라가 하늘 카페에서 식사할 수도 있습니다. (5쪽)"
+  },
+  {
+   "page": 5,
+   "question": "What is special about the rock carvings in Murujuga?",
+   "choices": [
+    "They were made by visitors in the last few years",
+    "They are underwater and can only be seen by divers",
+    "They are very old and show animals that no longer exist",
+    "They show the first people who lived in ancient Egypt"
    ],
    "answer": 2,
-   "explain": "이곳의 고대 암각화는 최대 5만 년 전의 것입니다. (5쪽)"
+   "explain": "서호주 무루주가 문화 경관에는 수천 마일에 걸친 고대 암각화가 있고, 최대 5만 년 전의 것도 있습니다. 그중에는 타이스메니아 호랑이처럼 지금은 멸종한 동물을 새긴 것도 있습니다. (5쪽)"
   },
   {
    "page": 6,
    "question": "Who leads classrooms at an Alpha School?",
    "choices": [
     "Adult guides, not teachers",
-    "Only AI robots",
+    "Only AI robots that teach all subjects",
     "Traditional subject teachers",
     "Older students from other schools"
    ],

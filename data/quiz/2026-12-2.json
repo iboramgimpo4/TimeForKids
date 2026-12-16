@@ -2,51 +2,51 @@
  "questions": [
   {
    "page": 2,
-   "question": "What is Election Day for this year's midterm elections?",
+   "question": "Why are the midterm elections held?",
    "choices": [
-    "October 5",
-    "November 3",
-    "November 11",
-    "December 2"
+    "To elect the president of the United States",
+    "To elect members of the U.S. Congress",
+    "To choose the members of the Supreme Court",
+    "To decide how long a president serves"
    ],
    "answer": 1,
-   "explain": "이번 중간선거의 투표일은 11월 3일입니다. (2쪽)"
+   "explain": "중간선거는 대통령 임기의 중간쯤에 열리며 미국 의회 의원을 뽑는 선거입니다. 올해는 하원 435석 전부와 상원 100석 중 35석, 모두 470석이 걸려 있었고 여러 주에서는 주지사도 뽑았습니다. (2쪽)"
   },
   {
    "page": 2,
-   "question": "How many seats in Congress are up for election this year?",
+   "question": "Why does having the most seats in Congress matter?",
    "choices": [
-    "35 seats",
-    "100 seats",
-    "435 seats",
-    "470 seats"
-   ],
-   "answer": 3,
-   "explain": "이번 해에는 하원 435석 전부와 상원 100석 중 35석, 모두 470석이 선출 대상입니다. (2쪽)"
-  },
-  {
-   "page": 2,
-   "question": "About what percentage of voters turned out in the 2022 midterms?",
-   "choices": [
-    "About 46%",
-    "About 56%",
-    "About 64%",
-    "About 84%"
-   ],
-   "answer": 0,
-   "explain": "2022년 중간선거 투표율은 약 46%였고, 2024년 대통령 선거는 약 64%였습니다. (2쪽)"
-  },
-  {
-   "page": 2,
-   "question": "According to an October Pew Research Center survey, what percentage of registered voters said economic issues are 'very important'?",
-   "choices": [
-    "64%",
-    "74%",
-    "84%",
-    "94%"
+    "That party chooses the president's cabinet members",
+    "That party sets the date of the next election",
+    "That party decides which bills are considered",
+    "That party controls every state government budget"
    ],
    "answer": 2,
-   "explain": "10월 퓨 리서치 센터 조사에서 등록 유권자의 84%가 경제 문제를 '매우 중요하다'고 답했습니다. (2쪽)"
+   "explain": "하원이나 상원에서 의석이 가장 많은 정당은 어떤 법안을 다룰지, 통과시킬지를 정하는 데 유리합니다. 지금은 공화당이 양원을 장악하고 있고 민주당은 이를 바꾸려 합니다. (2쪽)"
+  },
+  {
+   "page": 2,
+   "question": "Why is early voting helpful to voters?",
+   "choices": [
+    "It lets them vote more than once in an election",
+    "It lets them skip registering before they vote",
+    "It gives them a longer ballot than voting in person",
+    "It gives voters flexibility and shorter lines"
+   ],
+   "answer": 3,
+   "explain": "대부분의 주에서는 투표일인 11월 3일 전에 직접 또는 우편으로 미리 투표할 수 있습니다. 사전 투표는 유권자에게 시간을 벌어 주고 투표일의 긴 줄을 줄여 줍니다. (2쪽)"
+  },
+  {
+   "page": 2,
+   "question": "What do polls say is the biggest issue for voters this year?",
+   "choices": [
+    "Health care and the price of medicine",
+    "The economy and the cost of food and gas",
+    "Climate change and extreme weather",
+    "Immigration and border security"
+   ],
+   "answer": 1,
+   "explain": "올해 가장 큰 쟁점은 경제였습니다. 10월 퓨 리서치 센터 조사에서 등록 유권자의 84%가 경제 문제를 '매우 중요하다'고 답했고, 양당 유권자 모두에게 1위 쟁점이었습니다. (2쪽)"
   },
   {
    "page": 5,
@@ -62,27 +62,27 @@
   },
   {
    "page": 5,
-   "question": "How much does the wildlife crossing project cost?",
+   "question": "Why is U.S. 101 a problem for mountain lions?",
    "choices": [
-    "$14 million",
-    "$44 million",
-    "$114 million",
-    "$114 billion"
+    "It carries too much noise for them to hunt at night",
+    "It gives them too little space to raise their cubs",
+    "It keeps them from finding mates in other areas",
+    "It brings food that is not healthy for them"
    ],
    "answer": 2,
-   "explain": "4년 넘게 시작된 이 공사는 1억 1,400만 달러 규모의 프로젝트입니다. (5쪽)"
+   "explain": "생물학자 제프 시키치는 101번 국도가 퓨마에게 '큰 장벽'이라고 말합니다. 무리가 오래 떨어져 지내면 다른 지역의 짝을 만날 기회가 줄어 개체군 전체가 약해집니다. (5쪽)"
   },
   {
    "page": 5,
-   "question": "When will the wildlife crossing open?",
+   "question": "Why is the wildlife crossing covered with soil, plants, and rock piles?",
    "choices": [
-    "October 23",
-    "November 6",
-    "December 2",
-    "August 2027"
+    "To keep the bridge cool during hot California summers",
+    "To stop people from walking on the bridge at night",
+    "To help the plants grow on the bridge more quickly",
+    "To look natural and give small animals hiding places"
    ],
-   "answer": 2,
-   "explain": "월리스 애넌버그 야생동물 통로는 12월 2일에 개장합니다. (5쪽)"
+   "answer": 3,
+   "explain": "1억 1,400만 달러를 들인 이 다리는 12월 2일 문을 연 뒤 주변 땅과 똑같이 보이고 느껴지도록 흙과 식물로 덮여 있습니다. 작은 돌무터기는 코요테·도마뱀·곤충의 숨을 곳이 됩니다. (5쪽)"
   },
   {
    "page": 6,
@@ -100,7 +100,7 @@
    "page": 5,
    "question": "Who was P-22?",
    "choices": [
-    "A famous mountain lion that lived in Griffith Park",
+    "A famous mountain lion from Griffith Park",
     "A scientist who studied coyotes in the city",
     "A small fence lizard found on the bridge",
     "A builder who led the crossing project"

@@ -2,15 +2,15 @@
  "questions": [
   {
    "page": 2,
-   "question": "How many signatures did Alexa collect on her petition?",
+   "question": "Why did Alexa collect signatures on a petition?",
    "choices": [
-    "59 signatures",
-    "159 signatures",
-    "259 signatures",
-    "359 signatures"
+    "To raise money to build a new library",
+    "To save a local library from budget cuts",
+    "To get more books for her school library",
+    "To ask the city to hire more librarians"
    ],
    "answer": 1,
-   "explain": "캘리포니아의 11세 알렉사는 예산 삭감에 맞서 도서관을 구하려고 청원서에 159개의 서명을 받아 시의회 예산 회의에서 발표했습니다. (2쪽)"
+   "explain": "캘리포니아의 11세 알렉사는 예산 삭감으로 위기에 놓인 동네 도서관을 구하려고 청원서에 서명을 받아 시의회 예산 회의에서 발표했습니다. (2쪽)"
   },
   {
    "page": 2,
@@ -38,15 +38,15 @@
   },
   {
    "page": 3,
-   "question": "How much money has Declan Chang raised through Kicking for Miracles?",
+   "question": "What is Kicking for Miracles?",
    "choices": [
-    "More than $1,000",
-    "More than $10,000",
-    "More than $100,000",
-    "More than $1 million"
+    "A soccer club for young athletes",
+    "A reading program for kids",
+    "A tae kwon do charity event",
+    "A bracelet sale for rescue pets"
    ],
    "answer": 2,
-   "explain": "데클란은 9년째 태권도 자선 행사 Kicking for Miracles에 참여하며 보건 단체를 위해 10만 달러가 넘는 돈을 모았습니다. (3쪽)"
+   "explain": "데클란 창은 9년째 태권도 자선 행사 'Kicking for Miracles'에 참여하며 보건 단체를 돕고 있습니다. 이 행사로 모은 돈은 10만 달러가 넘습니다. (3쪽)"
   },
   {
    "page": 4,
@@ -74,27 +74,27 @@
   },
   {
    "page": 5,
-   "question": "How many LGM bags has Ledger packed and distributed?",
+   "question": "What led Ledger to create the LGM bags?",
    "choices": [
-    "More than 45 bags",
-    "More than 150 bags",
-    "More than 450 bags",
-    "More than 4,500 bags"
+    "His school asked him to start a service project",
+    "He read a book about children with autism",
+    "His father told him about a lost autistic child",
+    "He wanted to help his mother at the hospital"
    ],
    "answer": 2,
-   "explain": "레저는 지금까지 450개가 넘는 가방을 싸서 배포했습니다. (5쪽)"
+   "explain": "경찰관인 아버지 J.T. 맨이 실종된 자폐 아동 신고를 받았다는 이야기를 해 주자 레저는 가방 아이디어를 떠올렸습니다. 그 아동은 몇 시간 뒤 무사히 발견되었습니다. 레저 자신도 자폐가 있습니다. (5쪽)"
   },
   {
    "page": 5,
-   "question": "According to the article, how many children in the United States have been diagnosed with autism spectrum disorder?",
+   "question": "Why do LGM bags include headphones, sunglasses, and blankets?",
    "choices": [
-    "One in 13 children",
-    "One in 31 children",
-    "One in 50 children",
-    "One in 100 children"
+    "First responders need them during long night shifts",
+    "They are the easiest items for families to donate",
+    "They help children practice reading in the car",
+    "Some children are sensitive to noise, light, and touch"
    ],
-   "answer": 1,
-   "explain": "기사에 따르면 미국에서는 아이 31명 중 1명이 자폐 스펙트럼 장애 진단을 받았습니다. (5쪽)"
+   "answer": 3,
+   "explain": "자폐 아동은 큰 소리, 밝은 빛, 손길에 예민할 수 있어서 헤드폰·선글라스·담요를 넣습니다. 말을 하지 못하는 아동을 위해서는 지우개 보드도 함께 넣습니다. (5쪽)"
   },
   {
    "page": 6,
