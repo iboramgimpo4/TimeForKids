@@ -1529,6 +1529,21 @@ def test_audio_articles(browser, base, tag=""):
     first = article_for("2026-12-1", 1)[0]
     check(tag + "1쪽: 기사 버튼 1개 · 제목·한글 제목·길이", chips.count() == 1 and "COMFORT KITS" in chips.first.inner_text()
           and "표지" in chips.first.inner_text() and "0:39" in chips.first.inner_text(), chips.first.inner_text().replace("\n", " ")[:70])
+    check(tag + "이 호 기사 전체 보기 버튼(9개)", "9" in page.locator("#toggleAllArticles").inner_text(), page.locator("#toggleAllArticles").inner_text())
+    page.click("#toggleAllArticles")
+    page.wait_for_timeout(250)
+    check(tag + "전체 목차: 기사 9줄 · 다른 쪽 기사까지 보임", page.locator("#allArticles .all-row").count() == 9
+          and "CYCLING FOR GOOD" in page.locator("#allArticles").inner_text(), page.locator("#allArticles .all-row").count())
+    page.locator("#allArticles .all-row[data-art='6']").click()
+    page.wait_for_timeout(1400)
+    st_all = player_state(page)
+    check(tag + "목차에서 기사를 누르면 그 쪽으로 가서 재생(6쪽 CYCLING FOR GOOD)", st_all["page"] == 6
+          and "2026-12-1/p06.mp3" in st_all["src"] and not st_all["paused"], st_all)
+    page.click("#toggleAllArticles")
+    page.wait_for_timeout(200)
+    page.evaluate("window.TFK.player.pause()")
+    page.evaluate("window.TFK.setPage(1)")
+    page.wait_for_timeout(250)
     chips.first.click()
     page.wait_for_timeout(1400)
     st = player_state(page)

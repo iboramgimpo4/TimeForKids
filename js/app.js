@@ -114,7 +114,7 @@
     quiz: null,             // 현재 챕터 퀴즈 세션
     page: 1, zoom: 1,
     audioUrl: null,
-    audioSrcAbs: null, audioMode: 'total', artIdx: null, autoTurn: true, syncLock: 0, artEnded: false,
+    audioSrcAbs: null, audioMode: 'total', artIdx: null, autoTurn: true, syncLock: 0, artEnded: false, showAllArticles: false,
     vocabMode: 'list', vocabFilter: 'all', vocabSection: 'all', vocabIndex: 0, vocabFlipped: false,
     vocabSpeakNext: false, vocabStudyDone: 0, vocabQueue: [], vocabFocus: [], vocabQuiz: null,
     lt: { loading: false, error: '', matches: null, checkedText: '' },
@@ -769,23 +769,40 @@
     if (!box || !issue) return;
     if (!issue.audioReady || !issueArticles(issue).length) { box.innerHTML = ''; box.hidden = true; return; }
     box.hidden = false;
+    var list = issueArticles(issue);
     var idxs = pageArticleIndexes(issue, State.page);
-    if (!idxs.length) {
-      box.innerHTML = '<div class="pa-head"><b>' + State.page + '쪽 기사</b><span class="pa-none">이 쪽은 기사별 음원이 없어요. 아래 ‘전체 통음원 듣기’로 들을 수 있어요.</span></div>';
-      return;
+    var head = '<div class="pa-head"><b>' + State.page + '쪽 기사</b>' +
+      (idxs.length ? '<span>' + idxs.length + '개 · 스피커를 누르면 바로 들려요</span>' : '<span class="pa-none">이 쪽은 기사별 음원이 없어요.</span>') +
+      '<button type="button" class="pa-all-btn" id="toggleAllArticles" aria-expanded="' + (State.showAllArticles ? 'true' : 'false') + '">' +
+      (State.showAllArticles ? '이 쪽 기사만 보기' : '이 호 기사 전체 보기 (' + list.length + ')') + '</button></div>';
+    var html = head;
+    if (idxs.length) {
+      html += '<div class="pa-list">';
+      idxs.forEach(function (i) { html += chipHtml(list[i], i); });
+      html += '</div>';
     }
-    var html = '<div class="pa-head"><b>' + State.page + '쪽 기사</b><span>' + idxs.length + '개 · 스피커를 누르면 바로 들려요</span></div><div class="pa-list">';
-    idxs.forEach(function (i) {
-      var a = issueArticles(issue)[i];
-      html += '<button type="button" class="art-chip" data-art="' + i + '" aria-label="' + esc(a.title) + ' 음원 재생">' +
-        '<span class="ac-ico" aria-hidden="true">🔊</span>' +
-        '<span class="ac-body"><span class="ac-title">' + esc(a.title) + '</span>' +
-        '<span class="ac-ko">' + esc(a.titleKo) + ' · ' + fmtClock(a.duration) + '</span></span>' +
-        '<span class="ac-bar"><i></i></span>' +
-      '</button>';
-    });
-    box.innerHTML = html + '</div>';
+    if (State.showAllArticles) {
+      html += '<div class="pa-all" id="allArticles">';
+      list.forEach(function (a, i) {
+        html += '<button type="button" class="all-row" data-art="' + i + '" aria-label="' + esc(a.title) + ' 음원 재생">' +
+          '<span class="ar-page">' + a.page + '쪽</span>' +
+          '<span class="ar-title">' + esc(a.title) + '</span>' +
+          '<span class="ar-ko">' + esc(a.titleKo) + '</span>' +
+          '<span class="ar-time">' + fmtClock(a.duration) + '</span>' +
+        '</button>';
+      });
+      html += '</div>';
+    }
+    box.innerHTML = html;
     updateArticleUI();
+  }
+  function chipHtml(a, i) {
+    return '<button type="button" class="art-chip" data-art="' + i + '" aria-label="' + esc(a.title) + ' 음원 재생">' +
+      '<span class="ac-ico" aria-hidden="true">🔊</span>' +
+      '<span class="ac-body"><span class="ac-title">' + esc(a.title) + '</span>' +
+      '<span class="ac-ko">' + esc(a.titleKo) + ' · ' + fmtClock(a.duration) + '</span></span>' +
+      '<span class="ac-bar"><i></i></span>' +
+    '</button>';
   }
   function updateArticleUI() {
     var box = $('#pageArticles');
@@ -813,6 +830,9 @@
       $('#audioModeLabel').classList.toggle('article', State.audioMode === 'article');
       $('#audioModeLabel').textContent = State.audioMode === 'article' ? '기사별 음원' : '전체 통음원';
     }
+    $$('#pageArticles .all-row').forEach(function (btn) {
+      btn.classList.toggle('on', Number(btn.getAttribute('data-art')) === act);
+    });
   }
 
   function wireReader(issue) {
@@ -834,9 +854,19 @@
     });
     var box = $('#pageArticles');
     if (box) box.addEventListener('click', function (e) {
-      var b = e.target.closest('.art-chip');
-      if (!b) return;
-      playArticleAt(Number(b.getAttribute('data-art')));
+      var b = e.target.closest('.art-chip, .all-row');
+      if (b) {
+        var i = Number(b.getAttribute('data-art'));
+        var issue2 = curIssue();
+        var art = issueArticles(issue2)[i];
+        if (art && b.classList.contains('all-row') && State.page !== art.page) setPage(art.page, { fromAudio: true });
+        playArticleAt(i);
+        return;
+      }
+      if (e.target.closest('#toggleAllArticles')) {
+        State.showAllArticles = !State.showAllArticles;
+        refreshArticles();
+      }
     });
     var seek = $('#audioSeek');
     if (seek) seek.addEventListener('input', function () {
