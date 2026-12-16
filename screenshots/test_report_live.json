@@ -1,5 +1,5 @@
 {
- "pass": 19,
+ "pass": 23,
  "fail": 0,
  "results": [
   {
@@ -25,7 +25,7 @@
   {
    "name": "live 라이브: 음원 재생 시작",
    "ok": true,
-   "detail": "{'t': 0.676586, 'paused': False}"
+   "detail": "{'t': 0.674475, 'paused': False}"
   },
   {
    "name": "live 라이브: 단어 학습 카드",
@@ -61,6 +61,26 @@
    "name": "live 라이브: 11월호 음원 준비 중 안내",
    "ok": true,
    "detail": ""
+  },
+  {
+   "name": "live 라이브 단어장 2026-12-1: 133개 · 섹션 7개 · 첫 단어 aquarium",
+   "ok": true,
+   "detail": "외운 단어 1 / 133 / opts=8 / '1 / 133\\naquarium\\nSTARS IN ACTI'"
+  },
+  {
+   "name": "live 라이브 단어장 2026-12-2: 244개 · 섹션 11개 · 첫 단어 author",
+   "ok": true,
+   "detail": "외운 단어 0 / 244 / opts=12 / '1 / 244\\nauthor\\nMIDTERM ELECTIO'"
+  },
+  {
+   "name": "live 라이브 단어장 2026-11-1: 171개 · 섹션 8개 · 첫 단어 affect",
+   "ok": true,
+   "detail": "외운 단어 0 / 171 / opts=9 / '1 / 171\\naffect\\nEL NIÑO · 2-3쪽\\n'"
+  },
+  {
+   "name": "live 라이브 단어장 2026-11-2: 170개 · 섹션 11개 · 첫 단어 assume",
+   "ok": true,
+   "detail": "외운 단어 0 / 170 / opts=12 / '1 / 170\\nassume\\nSMALL BUT FIERC'"
   },
   {
    "name": "live 라이브 데스크톱 콘솔 오류 0건",
