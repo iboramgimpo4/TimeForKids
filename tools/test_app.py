@@ -206,9 +206,15 @@ def session_js(user):
 SPEECH_STUB = r"""
 (function () {
   window.__SAY = [];
+  window.__SAY_META = [];
+  window.__SAY_CANCEL = 0;
   var stub = {
-    speak: function (u) { window.__SAY.push(String(u && u.text)); },
-    cancel: function () {},
+    speak: function (u) {
+      var t = String(u && u.text);
+      window.__SAY.push(t);
+      window.__SAY_META.push({ text: t, lang: String((u && u.lang) || ''), rate: Number((u && u.rate) || 0) });
+    },
+    cancel: function () { window.__SAY_CANCEL += 1; },
     pause: function () {},
     resume: function () {},
     getVoices: function () { return []; },
@@ -986,6 +992,150 @@ def test_student_desktop(browser, base, tag=""):
 
     check(tag + "학생 흐름 콘솔 오류 0건", len(c.errors) == 0, "; ".join(c.errors[:3]))
     c.close()
+
+
+# ══════════════════════════════════════════════════════════════
+# 2c. 내용 퀴즈 — 질문 자동 발음 · 다시 듣기 · 이동 시 정지
+# ══════════════════════════════════════════════════════════════
+def test_quiz_autospeak(browser, base, tag=""):
+    c = Ctx(browser, base, S1)
+    page = c.goto()
+    page.wait_for_selector("#studentView:not([hidden])", timeout=8000)
+    page.wait_for_selector("#readerImg")
+    page.wait_for_timeout(700)
+    qs = QUIZ["2026-12-1"]
+    qs2 = QUIZ["2026-12-2"]
+
+    def say_n():
+        return page.evaluate("window.__SAY.length")
+
+    def last_say():
+        return page.evaluate("window.__SAY.length ? window.__SAY[window.__SAY.length - 1] : ''")
+
+    def say_cancels():
+        return page.evaluate("window.__SAY_CANCEL")
+
+    def wait_say(n, timeout=4000):
+        try:
+            page.wait_for_function("n => window.__SAY.length >= n", arg=n, timeout=timeout)
+        except Exception:
+            pass
+
+    # 시작 화면에서는 아직 읽지 않는다
+    page.click("#tabs button[data-tab='quiz']"); page.wait_for_selector("#quizStart")
+    page.wait_for_timeout(450)
+    check(tag + "내용 퀴즈 시작 화면에서는 읽지 않음", say_n() == 0, page.evaluate("window.__SAY"))
+
+    # 퀴즈 시작 → 첫 문제 질문이 화면에 뜨자마자 발음
+    page.click("#quizStart"); page.wait_for_selector(".quiz-opt")
+    wait_say(1)
+    meta = page.evaluate("window.__SAY_META.slice(-1)[0]") or {}
+    check(tag + "퀴즈를 시작하자마자 첫 문제 질문을 읽어 줌", last_say() == qs[0]["question"], last_say())
+    check(tag + "질문을 영어(en-US) 음성으로 읽음", meta.get("lang") == "en-US" and 0.85 <= meta.get("rate", 0) <= 1.0, meta)
+    check(tag + "질문 바로 옆에 🔊 다시 듣기 버튼", page.locator(".quiz-question-row #quizSay").count() == 1 and page.locator("#quizSay").is_visible()
+          and page.locator("#quizSay").get_attribute("data-say") == qs[0]["question"], page.locator("#quizSay").get_attribute("aria-label"))
+    qrow = page.evaluate("""() => {
+      var q = document.querySelector('.quiz-question-row .quiz-question').getBoundingClientRect();
+      var b = document.querySelector('#quizSay').getBoundingClientRect();
+      return { qRight: q.right, bLeft: b.left, bW: b.width, bH: b.height, sameLine: Math.abs((q.top + q.height / 2) - (b.top + b.height / 2)) < 40 };
+    }""")
+    check(tag + "🔊 버튼은 질문 글자 오른쪽에 나란히", qrow["bLeft"] >= qrow["qRight"] - 2 and qrow["bW"] >= 30 and qrow["sameLine"], qrow)
+    shot(page, f"{tag}16_quiz_autospeak_desktop.png")
+
+    # 🔊 다시 듣기
+    n = say_n()
+    page.click("#quizSay"); page.wait_for_timeout(400)
+    check(tag + "🔊 버튼 → 같은 질문을 다시 읽음", say_n() == n + 1 and last_say() == qs[0]["question"], page.evaluate("window.__SAY"))
+    check(tag + "🔊 버튼을 눌러도 답을 고르지 않음(채점 전 그대로)", page.locator(".quiz-explain").count() == 0
+          and page.locator("#tab-quiz .quiz-opt:not([disabled])").count() == 4)
+
+    # 채점으로 다시 그릴 때는 다시 읽지 않는다(소리 겹칩 방지)
+    n = say_n()
+    page.locator(".quiz-opt").first.click(); page.wait_for_timeout(450)
+    check(tag + "답을 골라 채점될 때는 질문을 다시 읽지 않음", page.locator(".quiz-explain").count() == 1 and say_n() == n, f"{say_n()} vs {n}")
+
+    # 다음 문제 → 새 질문 자동 발음
+    n = say_n()
+    page.click("#quizNext"); page.wait_for_selector(".quiz-question")
+    wait_say(n + 1)
+    check(tag + "다음 문제로 넘기면 새 질문을 바로 읽음", last_say() == qs[1]["question"] and "2 / 10" in page.locator(".quiz-meta").inner_text(), last_say())
+
+    # 다른 탭으로 나가면 읽던 소리를 멈춘다
+    page.wait_for_timeout(300)
+    n = say_n(); nc = say_cancels()
+    page.click("#tabs button[data-tab='read']"); page.wait_for_timeout(600)
+    check(tag + "다른 탭으로 나가면 읽던 질문 소리를 멈춤", say_cancels() > nc and say_n() == n, f"cancel {nc}→{say_cancels()}")
+
+    # 퀴즈 탭으로 돌아오면 지금 문제를 다시 읽는다
+    n = say_n()
+    page.click("#tabs button[data-tab='quiz']"); page.wait_for_selector(".quiz-question")
+    wait_say(n + 1)
+    check(tag + "퀴즈 탭으로 돌아오면 지금 문제를 다시 읽음", say_n() == n + 1 and last_say() == qs[1]["question"], last_say())
+
+    # 호수 전환 → 읽던 소리 정지 + 그 호수는 시작 화면부터
+    page.wait_for_timeout(300)
+    n = say_n(); nc = say_cancels()
+    page.click("#issueNav .issue-link[data-issue='2026-12-2']")
+    page.wait_for_selector("#readerImg")
+    page.wait_for_timeout(1000)
+    check(tag + "호수를 바꾸면 읽던 소리를 멈추고 새 호수는 조용함", say_cancels() > nc and say_n() == n
+          and "Wildlife Crossing" in page.locator("#issueHeader").inner_text(), f"cancel {nc}→{say_cancels()}")
+    page.click("#tabs button[data-tab='quiz']"); page.wait_for_selector("#quizStart")
+    check(tag + "새 호수 퀴즈는 시작 화면(자동 발음 없음)", "10문항" in page.locator("#tab-quiz").inner_text() and say_n() == n)
+
+    # 마지막 문제를 풀고 결과 화면까지 — 결과 화면에서는 읽지 않는다
+    page.click("#quizStart"); page.wait_for_selector(".quiz-opt")
+    wait_say(n + 1)
+    check(tag + "새 호수 첫 문제도 바로 읽음", last_say() == qs2[0]["question"], last_say())
+    for i in range(len(qs2)):
+        q = qs2[i]
+        di = opt_disp_index(page, q["choices"][q["answer"]])
+        page.locator("#tab-quiz .quiz-opt").nth(di).click()
+        page.wait_for_timeout(150)
+        if i < len(qs2) - 1:
+            m = say_n()
+            page.click("#quizNext"); page.wait_for_selector(".quiz-question")
+            wait_say(m + 1)
+            if i + 1 == len(qs2) - 1:
+                check(tag + "마지막 문제도 자동 발음", last_say() == qs2[-1]["question"], last_say())
+        else:
+            m = say_n()
+            page.click("#quizNext")
+    page.wait_for_selector(".score-hero", timeout=8000)
+    page.wait_for_timeout(600)
+    check(tag + "결과 화면에서는 질문을 다시 읽지 않음", page.locator(".score-hero").count() == 1 and say_n() == m, f"{say_n()} vs {m}")
+    check(tag + "결과: 10 / 10", "10" in page.locator(".score-big").inner_text() and "/ 10" in page.locator(".score-big").inner_text(), page.locator(".score-big").inner_text().replace("\n", " "))
+    check(tag + "자동 발음 흐름 콘솔 오류 0건", len(c.errors) == 0, "; ".join(c.errors[:3]))
+    c.close()
+
+    # 모바일 — 질문 줄과 🔊 버튼이 한 줄에 들어가고 넘치지 않는다
+    c2 = Ctx(browser, base, S1, viewport={"width": 390, "height": 844}, mobile=True)
+    mp = c2.goto()
+    mp.wait_for_selector("#studentView:not([hidden])", timeout=8000)
+    mp.wait_for_selector("#readerImg")
+    mp.wait_for_timeout(700)
+    mp.click("#tabs button[data-tab='quiz']"); mp.wait_for_selector("#quizStart")
+    mp.click("#quizStart"); mp.wait_for_selector(".quiz-opt")
+    try:
+        mp.wait_for_function("window.__SAY.length >= 1", timeout=4000)
+    except Exception:
+        pass
+    msay = mp.evaluate("window.__SAY.length ? window.__SAY[window.__SAY.length - 1] : ''")
+    check(tag + "모바일: 첫 문제 질문 자동 발음", msay == qs[0]["question"], msay)
+    mrow = mp.evaluate("""() => {
+      var row = document.querySelector('.quiz-question-row');
+      var q = document.querySelector('.quiz-question-row .quiz-question').getBoundingClientRect();
+      var b = document.querySelector('#quizSay').getBoundingClientRect();
+      return { overflow: document.documentElement.scrollWidth - window.innerWidth, btn: b.width, btnRight: b.right,
+               rowRight: row.getBoundingClientRect().right, qRight: q.right, inView: b.right <= window.innerWidth + 1 };
+    }""")
+    check(tag + "모바일: 가로 넘침 없이 질문 + 🔊 버튼 배치", mrow["overflow"] <= 2 and mrow["inView"] and mrow["btn"] >= 30, mrow)
+    mp.click("#quizSay"); mp.wait_for_timeout(300)
+    msay2 = mp.evaluate("window.__SAY.slice(-1)[0]")
+    check(tag + "모바일: 🔊 탭으로 다시 듣기", msay2 == qs[0]["question"], msay2)
+    shot(mp, f"{tag}17_quiz_autospeak_mobile.png")
+    check(tag + "모바일 자동 발음 콘솔 오류 0건", len(c2.errors) == 0, "; ".join(c2.errors[:3]))
+    c2.close()
 
 
 # ══════════════════════════════════════════════════════════════
@@ -1833,6 +1983,16 @@ def test_live(browser, tag="live "):
     page.click("#vocabBack"); page.wait_for_selector("#vocabBody .word-row"); page.wait_for_timeout(300)
     page.click("#tabs button[data-tab='quiz']"); page.wait_for_selector("#quizStart")
     page.click("#quizStart"); page.wait_for_selector(".quiz-opt")
+    try:
+        page.wait_for_function("window.__SAY.length >= 1", timeout=5000)
+    except Exception:
+        pass
+    live_say = page.evaluate("window.__SAY.length ? window.__SAY[window.__SAY.length - 1] : ''")
+    check(tag + "라이브: 내용 퀴즈 첫 문제 질문 자동 발음", live_say == QUIZ["2026-12-1"][0]["question"], live_say)
+    check(tag + "라이브: 질문 옆 🔊 다시 듣기 버튼", page.locator(".quiz-question-row #quizSay").count() == 1 and page.locator("#quizSay").is_visible()
+          and page.locator("#quizSay").get_attribute("data-say") == live_say)
+    page.click("#quizSay"); page.wait_for_timeout(400)
+    check(tag + "라이브: 🔊 버튼으로 질문 다시 듣기", page.evaluate("window.__SAY.slice(-1)[0]") == live_say, page.evaluate("window.__SAY.slice(-1)[0]"))
     page.locator(".quiz-opt").first.click(); page.wait_for_timeout(200)
     check(tag + "라이브: 퀴즈 즉시 채점", page.locator(".quiz-explain").count() == 1)
     shot(page, tag.replace(" ", "_") + "41_live_quiz_desktop.png")
@@ -1881,6 +2041,24 @@ def test_live(browser, tag="live "):
         p2.evaluate("window.scrollTo(0,0)")
         p2.click(f"#tabs button[data-tab='{tab}']"); p2.wait_for_selector(sel); p2.wait_for_timeout(300)
         shot(p2, tag.replace(" ", "_") + name)
+    # 라이브 모바일: 퀴즈 질문 자동 발음 + 질문 줄 배치
+    p2.evaluate("window.scrollTo(0,0)")
+    p2.click("#tabs button[data-tab='quiz']"); p2.wait_for_selector("#quizStart")
+    p2.click("#quizStart"); p2.wait_for_selector(".quiz-opt")
+    try:
+        p2.wait_for_function("window.__SAY.length >= 1", timeout=5000)
+    except Exception:
+        pass
+    m_say = p2.evaluate("window.__SAY.length ? window.__SAY[window.__SAY.length - 1] : ''")
+    check(tag + "라이브 모바일: 퀴즈 질문 자동 발음", m_say == QUIZ["2026-12-2"][0]["question"], m_say)
+    m_row = p2.evaluate("""() => {
+      var q = document.querySelector('.quiz-question-row .quiz-question');
+      var b = document.querySelector('#quizSay');
+      return { overflow: document.documentElement.scrollWidth - window.innerWidth,
+               btn: b ? b.getBoundingClientRect().width : 0, inView: b ? b.getBoundingClientRect().right <= window.innerWidth + 1 : false };
+    }""")
+    check(tag + "라이브 모바일: 질문 + 🔊 버튼 한 줄 · 넘침 없음", m_row["btn"] >= 30 and m_row["inView"] and m_row["overflow"] <= 2, m_row)
+    shot(p2, tag.replace(" ", "_") + "46b_live_quiz_autospeak_mobile.png")
     check(tag + "라이브 모바일 콘솔 오류 0건", len(c2.errors) == 0, "; ".join(c2.errors[:3]))
     c2.close()
 
@@ -1937,6 +2115,7 @@ def main():
                 test_admin_features(browser, BASE)
                 test_withdraw_rejoin(browser, BASE)
                 test_student_desktop(browser, BASE)
+                test_quiz_autospeak(browser, BASE)
                 test_audio_articles(browser, BASE)
                 test_vocab_swipe(browser, BASE)
                 test_hidden_issue(browser, BASE)

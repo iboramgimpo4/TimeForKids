@@ -715,6 +715,7 @@
     if (!issue || !isVisible(id)) return;
     if (State.currentId !== id) {
       stopAudio();
+      stopSpeak();
       State.currentId = id;
       State.page = 1;
       State.zoom = 1;
@@ -768,6 +769,9 @@
   function switchTab(tab) {
     if (!State.currentId) return;
     if (tab !== 'read') stopAudio();
+    stopSpeak();
+    /* 내용 퀴즈로 들어오면 지금 문제를 다시 읽어 준다 */
+    if (tab === 'quiz' && State.quiz && !State.quiz.done) State.quiz.speak = true;
     State.tab = tab;
     setActiveTab(tab);
     renderTab(tab);
@@ -1087,6 +1091,21 @@
       if (v) u.voice = v;
       window.speechSynthesis.speak(u);
     } catch (e) { toast('발음 듣기를 재생하지 못했어요.'); }
+  }
+
+  /* 화면을 그린 직후 자동으로 읽어 줄 때 쓴다.
+     cancel() 바로 뒤에 speak()를 부르면 소리가 나지 않는 브라우저가 있어 아주 짧게 미룬다. */
+  var speakTimer = null;
+  function speakSoon(text, rate) {
+    if (!text) return;
+    clearTimeout(speakTimer);
+    speakTimer = setTimeout(function () { speakTimer = null; speak(text, rate); }, 80);
+  }
+  /* 탭 이동·호수 전환처럼 화면이 바뀔 때 읽던 소리를 곧바로 멈춘다 */
+  function stopSpeak() {
+    clearTimeout(speakTimer);
+    speakTimer = null;
+    try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) { /* 무시 */ }
   }
 
   /* ── 본문 예문 표시·발음 도우미 ───────────────────── */
@@ -1961,16 +1980,27 @@
         '<div class="quiz-progress"><i style="width:' + pct + '%"></i></div>' +
         '<div class="quiz-meta"><span>문제 ' + (idx + 1) + ' / ' + qs.length + '</span><span>' + (session.answers.filter(Boolean).filter(function (a) { return a.correct; }).length) + '개 맞힘</span></div>' +
         '<span class="quiz-page-tag">📄 ' + q.page + '쪽 기사에서</span>' +
-        '<div class="quiz-question">' + esc(q.question) + '</div>' +
+        '<div class="quiz-question-row">' +
+          '<div class="quiz-question">' + esc(q.question) + '</div>' +
+          '<button type="button" class="speak-btn quiz-say" id="quizSay" data-say="' + esc(q.question) + '" ' +
+            'aria-label="질문 다시 듣기" title="질문 다시 듣기">🔊</button>' +
+        '</div>' +
         '<div class="quiz-options">' + opts + '</div>' + explainHtml +
       '</div></div>';
     $$('.quiz-opt', panel).forEach(function (b) {
       b.addEventListener('click', function () { answerQuiz(Number(b.getAttribute('data-disp'))); });
     });
+    var sayBtn = $('#quizSay');
+    if (sayBtn) sayBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      speak(sayBtn.getAttribute('data-say'), 0.95);
+    });
     if ($('#quizNext')) $('#quizNext').addEventListener('click', function () {
-      if (session.index + 1 < qs.length) { session.index += 1; renderQuiz(); }
+      if (session.index + 1 < qs.length) { session.index += 1; session.speak = true; renderQuiz(); }
       else finishQuiz();
     });
+    /* 문제가 화면에 뜨면 질문을 바로 읽어 준다(채점으로 다시 그릴 때는 읽지 않는다) */
+    if (session.speak) { session.speak = false; speakSoon(q.question, 0.95); }
   }
 
   function startQuiz() {
@@ -1978,7 +2008,7 @@
     var qs = cd.quiz.questions;
     State.quiz = {
       items: qs.map(function (q) { return { q: q, order: shuffle([0, 1, 2, 3]) }; }),
-      index: 0, answers: [], done: false, saved: false, saveNote: ''
+      index: 0, answers: [], done: false, saved: false, saveNote: '', speak: true
     };
     renderQuiz();
   }
@@ -1998,6 +2028,8 @@
     var qs = State.chapterData[State.currentId].quiz.questions;
     var score = session.answers.filter(function (a) { return a && a.correct; }).length;
     session.done = true;
+    session.speak = false;
+    stopSpeak();
     session.score = score;
     session.total = qs.length;
     session.saveNote = canWrite() ? '저장 중…' : '미리보기에서는 기록을 저장하지 않아요.';
