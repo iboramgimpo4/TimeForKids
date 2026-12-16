@@ -379,7 +379,7 @@ def test_admin_features(browser, base, tag=""):
     page.wait_for_selector("#readerImg")
     page.wait_for_timeout(800)
     check(tag + "미리보기: 최신 공개 호수(12월 1챕터) 자동 오픈", "Service Stars" in page.locator("#issueHeader").inner_text(), page.locator("#issueHeader").inner_text()[:80].replace("\n", " "))
-    check(tag + "미리보기: 헤더에 미리보기 표시", page.locator("#previewBadge").is_visible() and page.locator("#adminBtn").inner_text() == "관리자로 돌아가기")
+    check(tag + "미리보기: 헤더에 미리보기 표시", page.locator("#previewBadge").is_visible() and page.locator("#adminBtn").inner_text() == "관리자 화면")
     before = page.evaluate("window.__CALLS.writes.length")
     page.click("#tabs button[data-tab='quiz']"); page.wait_for_selector("#quizStart")
     page.click("#quizStart"); page.wait_for_selector(".quiz-opt")
@@ -654,6 +654,40 @@ def test_student_desktop(browser, base, tag=""):
     check(tag + "가림막 탭 → 뜻 보기 + 아는 단어", page.locator("#vCover").get_attribute("aria-expanded") == "true" and "아는 단어" in page.locator("#vBadge").inner_text())
     page.locator("#vHandle").click(); page.wait_for_timeout(400)
     check(tag + "손잡이를 다시 탭 → 덮기 + 모르는 단어", page.locator("#vCover").get_attribute("aria-expanded") == "false" and "모르는 단어" in page.locator("#vBadge").inner_text() and "뜻 보기" in page.locator("#vHandle").inner_text())
+
+    # 열린 가림막: 한글 뜻 영역(가운데)에서 위로 드래그하면 덮이고 모르는 단어로 저장
+    def drag_up_from(sel, frac=0.5):
+        b = page.locator(sel).bounding_box()
+        x = b["x"] + b["width"] / 2
+        y = b["y"] + b["height"] * frac
+        page.mouse.move(x, y); page.mouse.down()
+        for i in range(1, 13):
+            page.mouse.move(x, y - (travel + 30) * i / 12)
+            page.wait_for_timeout(12)
+        page.mouse.up(); page.wait_for_timeout(450)
+
+    page.click("#vToggle"); page.wait_for_timeout(400)   # 열기
+    drag_up_from("#vReveal .v-body", 0.55)
+    am = page.evaluate("window.__DB.tfk_vocab_progress.filter(function(x){return x.word_id==='athlete';})[0]")
+    check(tag + "뜻 영역에서 위로 드래그 → 다시 덮임 + 모르는 단어로 저장", page.locator("#vCover").get_attribute("aria-expanded") == "false" and "모르는 단어" in page.locator("#vBadge").inner_text() and am and am["status"] == "learning", am)
+
+    # 열린 상태에서 짧고 빠른 위로 플릭(dy <= -30)도 덮는다
+    page.click("#vToggle"); page.wait_for_timeout(400)
+    fb = page.locator("#vReveal .v-body").bounding_box()
+    fx = fb["x"] + fb["width"] / 2; fy = fb["y"] + fb["height"] * 0.5
+    page.mouse.move(fx, fy); page.mouse.down(); page.mouse.move(fx, fy - 45, steps=2); page.mouse.up(); page.wait_for_timeout(450)
+    check(tag + "뜻 영역에서 빠른 위로 플릭 → 덮임", page.locator("#vCover").get_attribute("aria-expanded") == "false" and "모르는 단어" in page.locator("#vBadge").inner_text())
+
+    # 열린 상태에서 뜻 영역을 단순히 탭하면 덮이지 않는다(오작동 방지)
+    page.click("#vToggle"); page.wait_for_timeout(400)
+    page.locator("#vReveal .v-body").click(position={"x": 40, "y": 30}); page.wait_for_timeout(350)
+    check(tag + "뜻 영역 단순 탭은 덮지 않음(열림 유지)", page.locator("#vCover").get_attribute("aria-expanded") == "true")
+
+    # 발음 버튼은 카드 위에서도 그대로 동작(가림막 드래그에 먹히지 않음)
+    n_say = page.evaluate("window.__SAY.length")
+    page.locator("#flashcard .fc-say").click(); page.wait_for_timeout(300)
+    check(tag + "카드 안 발음 버튼은 그대로 동작(상태 유지)", page.evaluate("window.__SAY.length") > n_say and page.locator("#vCover").get_attribute("aria-expanded") == "true")
+    page.locator("#vHandle").click(); page.wait_for_timeout(350)   # 닫기(학습 상태로 복귀)
 
     page.click("#vToggle"); page.wait_for_timeout(450)
     check(tag + "보조 버튼 '뜻 끝까지 내리기' → 아는 단어", page.locator("#vCover").get_attribute("aria-expanded") == "true" and "아는 단어" in page.locator("#vBadge").inner_text())
@@ -944,12 +978,97 @@ def test_mobile(browser, base, tag=""):
     check(tag + "모바일: 손가락 드래그로 끝까지 내리면 아는 단어", page.locator("#vCover").get_attribute("aria-expanded") == "true" and "아는 단어" in page.locator("#vBadge").inner_text(), page.locator("#vBadge").inner_text())
     check(tag + "모바일: 모르는 단어 0개 → 퀴즈 버튼", page.locator("#vocabDoneCallout").is_visible() and "퀴즈 1문제" in page.locator("#vocabDoneCallout").inner_text(), page.locator("#vocabDoneCallout").inner_text()[:50].replace("\n", " "))
     shot(page, f"{tag}33c_mobile_vocab_cover_open.png")
+
+    # CDP 실터치: 열린 가림막의 한글 뜻 영역 가운데에서 위로 스와이프 → 다시 덮임 + 모르는 단어
+    def touch_swipe(x0, y0, dy, steps=12):
+        cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x0, "y": y0}]})
+        for k in range(1, steps + 1):
+            cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": x0, "y": y0 + dy * k / steps}]})
+            page.wait_for_timeout(16)
+        cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+        page.wait_for_timeout(500)
+
+    def center_of_px(sel, fy=0.5):
+        b = page.locator(sel).bounding_box()
+        return b["x"] + b["width"] / 2, b["y"] + b["height"] * fy
+
+    page.evaluate("document.querySelector('#flashcard').scrollIntoView({block:'center'})")
+    page.wait_for_timeout(200)
+    bx, by = center_of_px("#vReveal .v-body", 0.55)
+    touch_swipe(bx, by, -(touch_travel + 24))
+    sw = page.evaluate("window.__DB.tfk_vocab_progress.filter(function(x){return x.word_id==='author';})[0]")
+    check(tag + "모바일: 뜻 영역 가운데 위로 터치 스와이프 → 가림막 다시 덮임", page.locator("#vCover").get_attribute("aria-expanded") == "false" and "모르는 단어" in page.locator("#vBadge").inner_text(), page.locator("#vBadge").inner_text())
+    check(tag + "모바일: 위로 스와이프 → 'learning'으로 저장", bool(sw) and sw["status"] == "learning", sw)
+    shot(page, f"{tag}33d_mobile_vocab_cover_swiped_up.png")
+
+    # 다시 손가락으로 내려 열고, 카드 하단 여백(버튼 아닌 카드 영역)에서 위로 스와이프해도 덮임
+    cx, cy = center_of_px("#vCover")
+    touch_swipe(cx, cy, touch_travel + 24)
+    check(tag + "모바일: 다시 손가락으로 내려 열기(아는 단어)", page.locator("#vCover").get_attribute("aria-expanded") == "true" and "아는 단어" in page.locator("#vBadge").inner_text(), page.locator("#vBadge").inner_text())
+    card_box = page.locator("#flashcard").bounding_box()
+    touch_swipe(card_box["x"] + card_box["width"] / 2, card_box["y"] + card_box["height"] - 8, -(touch_travel + 24))
+    sw2 = page.evaluate("window.__DB.tfk_vocab_progress.filter(function(x){return x.word_id==='author';})[0]")
+    check(tag + "모바일: 카드 하단 여백에서 위로 스와이프해도 덮임", page.locator("#vCover").get_attribute("aria-expanded") == "false" and "모르는 단어" in page.locator("#vBadge").inner_text() and sw2 and sw2["status"] == "learning", sw2)
+
     page.click("#tabs button[data-tab='quiz']"); page.wait_for_selector("#quizStart")
     page.click("#quizStart"); page.wait_for_selector(".quiz-opt")
     page.locator(".quiz-opt").first.click(); page.wait_for_timeout(200)
     check(tag + "모바일: 퀴즈 즉시 채점", page.locator(".quiz-explain").count() == 1)
     shot(page, f"{tag}37_mobile_quiz_answered.png")
     check(tag + "모바일 흐름 콘솔 오류 0건", len(c.errors) == 0, "; ".join(c.errors[:3]))
+    c.close()
+
+
+# ══════════════════════════════════════════════════════════════
+# 4b. 모바일 관리자 미리보기 헤더
+# ══════════════════════════════════════════════════════════════
+def test_mobile_preview(browser, base, tag=""):
+    c = Ctx(browser, base, ADMIN, viewport={"width": 390, "height": 844}, mobile=True)
+    page = c.goto()
+    page.wait_for_selector("#adminView:not([hidden])", timeout=8000)
+    page.wait_for_selector("#adminRows .admin-row")
+    page.click("#adminPreview")
+    page.wait_for_selector("#studentView:not([hidden])")
+    page.wait_for_selector("#readerImg")
+    page.wait_for_timeout(700)
+
+    info = page.evaluate("""() => {
+      const box = el => { const r = el.getBoundingClientRect(); return {x:r.x, y:r.y, w:r.width, h:r.height, right:r.right, bottom:r.bottom}; };
+      const q = s => document.querySelector(s);
+      const badge = q('#previewBadge'), adminBtn = q('#adminBtn'), brandStrong = q('.brand-text strong');
+      return {
+        topbar: box(q('.topbar')), menu: box(q('#menuBtn')), brand: box(q('.brand')), brandStrong: box(brandStrong),
+        brandRects: brandStrong.getClientRects().length,
+        badge: box(badge), badgeRects: badge.getClientRects().length, badgeText: badge.innerText.trim(),
+        badgeWhiteSpace: getComputedStyle(badge).whiteSpace,
+        adminBtn: box(adminBtn), adminText: adminBtn.innerText.trim(), adminRects: adminBtn.getClientRects().length,
+        userChip: box(q('.user-chip')), logout: box(q('#logoutBtn')),
+        overflow: document.documentElement.scrollWidth - window.innerWidth
+      };
+    }""")
+    bd, ab, br, tb = info["badge"], info["adminBtn"], info["brandStrong"], info["topbar"]
+    check(tag + "모바일 미리보기: 배지가 한 줄(세로 4줄 찌그러짐 없음)", info["badgeRects"] == 1 and info["badgeText"] == "미리보기" and bd["h"] <= 32 and bd["w"] > bd["h"] * 2 and info["badgeWhiteSpace"] == "nowrap", (info["badgeRects"], bd, info["badgeWhiteSpace"]))
+    check(tag + "모바일 미리보기: 'Time for Kids' 제목이 한 줄로 유지", info["brandRects"] == 1 and br["h"] <= 24 and br["w"] > br["h"] * 2, br)
+    check(tag + "모바일 미리보기: 버튼 문구는 '관리자 화면' · 한 줄", info["adminText"] == "관리자 화면" and info["adminRects"] == 1 and ab["h"] <= 32, (info["adminText"], ab))
+    check(tag + "모바일 미리보기: 헤더 항목 겹침 없음", ab["x"] >= bd["right"] - 1 and bd["y"] >= max(info["menu"]["bottom"], info["brand"]["bottom"], info["logout"]["bottom"]) - 1 and info["userChip"]["right"] <= info["logout"]["x"] + 1 and max(ab["right"], bd["right"], info["logout"]["right"]) <= tb["right"] + 1 and ab["bottom"] <= tb["bottom"] + 1 and bd["bottom"] <= tb["bottom"] + 1, (bd, ab, tb))
+    check(tag + "모바일 미리보기: 가로 넘침 없음", info["overflow"] <= 2, info["overflow"])
+    shot(page, f"{tag}38_mobile_preview_header.png")
+
+    # 스크롤해도 탭이 헤더(2줄)에 가리지 않는다
+    page.evaluate("window.scrollTo(0, 520)")
+    page.wait_for_timeout(250)
+    st = page.evaluate("""() => {
+      const t = document.querySelector('.tabs').getBoundingClientRect();
+      const h = document.querySelector('.topbar').getBoundingClientRect();
+      return {tabsTop: t.top, topbarBottom: h.bottom, scrolled: window.scrollY};
+    }""")
+    check(tag + "모바일 미리보기: 스크롤 시 탭이 헤더 아래에 고정", st["scrolled"] > 100 and st["tabsTop"] >= st["topbarBottom"] - 1 and st["tabsTop"] <= st["topbarBottom"] + 4, st)
+    page.evaluate("window.scrollTo(0, 0)"); page.wait_for_timeout(200)
+
+    page.click("#adminBtn")
+    page.wait_for_selector("#adminView:not([hidden])")
+    check(tag + "모바일 미리보기: '관리자 화면' → 관리자로 복귀", page.locator("#adminView").is_visible() and page.locator("#adminBtn").inner_text().strip() == "관리자")
+    console_clean(page, tag + "모바일 미리보기")
     c.close()
 
 
@@ -1004,7 +1123,7 @@ def test_live(browser, tag="live "):
     check(tag + "라이브 데스크톱: 12월 1챕터 자동 오픈", "Service Stars" in page.locator("#issueHeader").inner_text(), page.locator("#issueHeader").inner_text()[:60].replace("\n", " "))
     check(tag + "라이브: 사이드바 4개 호수", page.locator("#issueNav .issue-link").count() == 4)
     img = page.evaluate("(() => { var i = document.querySelector('#readerImg'); return {w: i.naturalWidth, h: i.naturalHeight, src: i.getAttribute('src')}; })()")
-    check(tag + "라이브: 1쪽 이미지 로드(1400px)", img["w"] == 1400 and "assets/pages/2026-12-1/page-01.jpg" in img["src"], img)
+    check(tag + "라이브: 1쪽 이미지 로드(1400px 스캔 여백 크롭)", img["w"] == 1400 and 1800 <= img["h"] <= 1920 and "assets/pages/2026-12-1/page-01.jpg" in img["src"], img)
     page.wait_for_function("window.TFK && window.TFK.player && isFinite(window.TFK.player.duration) && window.TFK.player.duration > 600", timeout=20000)
     dur = page.evaluate("window.TFK.player.duration")
     check(tag + "라이브: 12월 1챕터 음원 로드", dur > 600, f"{dur:.1f}s")
@@ -1109,6 +1228,36 @@ def test_live(browser, tag="live "):
     check(tag + "라이브 로그인 화면 콘솔 오류 0건", len(c3.errors) == 0, "; ".join(c3.errors[:3]))
     c3.close()
 
+    # 라이브 모바일 관리자 미리보기 헤더
+    c4 = Ctx(browser, LIVE, ADMIN, viewport={"width": 390, "height": 844}, mobile=True)
+    p4 = c4.goto("")
+    p4.wait_for_selector("#adminView:not([hidden])", timeout=20000)
+    p4.wait_for_selector("#adminRows .admin-row")
+    p4.click("#adminPreview")
+    p4.wait_for_selector("#studentView:not([hidden])")
+    p4.wait_for_selector("#readerImg")
+    p4.wait_for_timeout(1200)
+    lv = p4.evaluate("""() => {
+      const box = el => { const r = el.getBoundingClientRect(); return {w:r.width, h:r.height, right:r.right, x:r.x, y:r.y, bottom:r.bottom}; };
+      const q = s => document.querySelector(s);
+      const badge = q('#previewBadge'), adminBtn = q('#adminBtn'), brandStrong = q('.brand-text strong');
+      const hist = document.querySelector('#readerImg');
+      return { badge: box(badge), badgeRects: badge.getClientRects().length, badgeText: badge.innerText.trim(),
+               adminText: adminBtn.innerText.trim(), adminRects: adminBtn.getClientRects().length, adminBtn: box(adminBtn),
+               brandRects: brandStrong.getClientRects().length, brandStrong: box(brandStrong),
+               overflow: document.documentElement.scrollWidth - window.innerWidth,
+               imgH: hist.naturalHeight, imgW: hist.naturalWidth };
+    }""")
+    check(tag + "라이브 모바일 미리보기: 배지 한 줄 · '관리자 화면' 버튼 · 제목 한 줄 · 넘침 없음",
+          lv["badgeRects"] == 1 and lv["badgeText"] == "미리보기" and lv["badge"]["h"] <= 32 and lv["badge"]["w"] > lv["badge"]["h"] * 2
+          and lv["adminText"] == "관리자 화면" and lv["adminRects"] == 1 and lv["adminRects"] == 1
+          and lv["brandRects"] == 1 and lv["brandStrong"]["h"] <= 24 and lv["overflow"] <= 2
+          and lv["adminBtn"]["x"] >= lv["badge"]["right"] - 1, lv)
+    check(tag + "라이브: 크롭된 쪽 이미지 높이(1400×약 1871)", lv["imgW"] == 1400 and lv["imgH"] < 1920, (lv["imgW"], lv["imgH"]))
+    shot(p4, tag.replace(" ", "_") + "50_live_preview_mobile.png")
+    check(tag + "라이브 모바일 미리보기 콘솔 오류 0건", len(c4.errors) == 0, "; ".join(c4.errors[:3]))
+    c4.close()
+
 
 def main():
     live_only = "--live" in sys.argv
@@ -1125,6 +1274,7 @@ def main():
                 test_student_desktop(browser, BASE)
                 test_hidden_issue(browser, BASE)
                 test_mobile(browser, BASE)
+                test_mobile_preview(browser, BASE)
                 test_missing_tables(browser, BASE)
             else:
                 test_live(browser)

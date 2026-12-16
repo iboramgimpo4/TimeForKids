@@ -1,5 +1,5 @@
 {
- "pass": 30,
+ "pass": 33,
  "fail": 0,
  "results": [
   {
@@ -25,7 +25,12 @@
   {
    "name": "live 라이브: 음원 재생 시작",
    "ok": true,
-   "detail": "{'t': 0.663882, 'paused': False}"
+   "detail": "{'t': 0.821058, 'paused': False, 'rate': 1}"
+  },
+  {
+   "name": "live 라이브: 배속 1.0× 고정 · 배속 버튼 없음",
+   "ok": true,
+   "detail": "{'rate': 1, 'btns': 0}"
   },
   {
    "name": "live 라이브: 단어장이 목록으로 열림(aquarium 첫 줄)",
@@ -33,7 +38,17 @@
    "detail": "133"
   },
   {
+   "name": "live 라이브: 맨 아래 학습 버튼 (0개 잠김)",
+   "ok": true,
+   "detail": ""
+  },
+  {
    "name": "live 라이브: 모르는 단어 체크 → 학습 버튼 (1개)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "live 라이브: 하단 학습 버튼도 (1개) 활성",
    "ok": true,
    "detail": ""
   },

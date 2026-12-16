@@ -111,12 +111,12 @@ p { margin: 0 0 10px; }
 .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .brand img { width: 36px; height: 36px; border-radius: 9px; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
-.brand-text strong { font-family: var(--serif); font-size: 18px; letter-spacing: -.01em; }
+.brand-text strong { font-family: var(--serif); font-size: 18px; letter-spacing: -.01em; white-space: nowrap; }
 .brand-text small { font-size: 11px; color: var(--muted); font-weight: 700; }
 .top-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
 .user-chip { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 700; padding: 3px 10px 3px 4px; background: var(--paper); border-radius: 999px; }
 .avatar { width: 28px; height: 28px; border-radius: 50%; background: var(--red); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; }
-.preview-badge { background: var(--yellow); color: #4A3600; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+.preview-badge { background: var(--yellow); color: #4A3600; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; white-space: nowrap; flex: 0 0 auto; }
 
 /* ── 레이아웃 ─────────────────────────────────────────── */
 .layout { display: flex; min-height: calc(100vh - var(--topbar-h)); }
@@ -241,8 +241,9 @@ body.admin-mode .main { max-width: 1120px; margin: 0 auto; }
 .vocab-cta-2nd { border-color: #B9E1C9; background: var(--green-soft); color: var(--green); font-weight: 800; }
 .vocab-cta-2nd:hover { background: #D8F0E2; border-color: #9FD4B6; }
 /* 클래스카드식 가림막 */
-.vocab-card { cursor: default; justify-content: flex-start; text-align: center; padding: 34px 22px 22px; }
+.vocab-card { cursor: default; justify-content: flex-start; text-align: center; padding: 34px 22px 22px; touch-action: none; user-select: none; -webkit-user-select: none; }
 .vocab-card .fc-word { font-size: clamp(28px, 4.6vw, 40px); }
+.v-reveal.open .v-body { cursor: grab; }
 .v-reveal { position: relative; width: 100%; margin-top: 16px; border-radius: 14px; overflow: hidden; background: var(--paper); text-align: left; }
 .v-reveal .v-body { padding: 13px 15px 60px; }
 .v-reveal .v-label { font-size: 11.5px; font-weight: 800; color: var(--muted); letter-spacing: .02em; margin-bottom: 3px; }
@@ -533,6 +534,19 @@ textarea.answer:focus { border-color: var(--red); }
   .admin-head h2 { font-size: 21px; }
 }
 @media (max-width: 600px) {
+  /* 모바일 헤더: 미리보기 모드에서는 배지와 '관리자 화면' 버튼이 헤더 아래 얇은 띠 한 줄로 내려간다 */
+  .topbar { flex-wrap: wrap; height: auto; min-height: var(--topbar-h); padding: 6px 10px; gap: 4px 6px; }
+  .topbar > .brand { margin-right: auto; }
+  .brand img { width: 28px; height: 28px; }
+  .brand-text strong { font-size: 15px; }
+  .top-right { display: contents; }
+  #adminBtn { order: 2; }
+  .user-chip { order: 3; }
+  #logoutBtn { order: 4; }
+  #adminBtn, #logoutBtn { font-size: 12.5px; padding: 5px 9px; }
+  body.preview-mode { --topbar-h: 82px; }
+  body.preview-mode .preview-badge { order: 9; flex: 1 1 calc(100% - 98px); text-align: center; padding: 4px 10px; border-radius: 8px; }
+  body.preview-mode #adminBtn { order: 10; }
   .vocab-cta { width: 100%; }
   .vocab-study-bar .vocab-progress { margin-left: 0; }
   .study-meta { margin-left: 0; width: 100%; }

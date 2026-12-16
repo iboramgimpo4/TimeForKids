@@ -1,5 +1,5 @@
 {
- "pass": 186,
+ "pass": 202,
  "fail": 0,
  "results": [
   {
@@ -70,7 +70,7 @@
   {
    "name": "숨김 토글 → tfk_issue_visibility 저장",
    "ok": true,
-   "detail": "[{'issue_id': '2026-11-2', 'visible': False, 'updated_at': '2026-12-16T09:42:54.944Z', 'id': 101, 'created_at': '2026-12-16T09:42:54.949Z'}]"
+   "detail": "[{'issue_id': '2026-11-2', 'visible': False, 'updated_at': '2026-12-16T10:05:23.138Z', 'id': 101, 'created_at': '2026-12-16T10:05:23.141Z'}]"
   },
   {
    "name": "숨김 상태 표시",
@@ -80,7 +80,7 @@
   {
    "name": "다시 공개로 되돌리기",
    "ok": true,
-   "detail": "[{'issue_id': '2026-11-2', 'visible': True, 'updated_at': '2026-12-16T09:42:55.891Z', 'id': 101, 'created_at': '2026-12-16T09:42:54.949Z'}]"
+   "detail": "[{'issue_id': '2026-11-2', 'visible': True, 'updated_at': '2026-12-16T10:05:24.070Z', 'id': 101, 'created_at': '2026-12-16T10:05:23.141Z'}]"
   },
   {
    "name": "제출물: 퀴즈 기록(8 / 10)",
@@ -165,7 +165,7 @@
   {
    "name": "프로필 is_active=false · withdrawn_at 기록",
    "ok": true,
-   "detail": "{'id': '33333333-3333-4333-8333-333333333333', 'username': 'junho2', 'display_name': '박준호', 'name': '박준호', 'is_admin': False, 'is_active': False, 'withdrawn_at': '2026-12-16T09:43:01.654Z'}"
+   "detail": "{'id': '33333333-3333-4333-8333-333333333333', 'username': 'junho2', 'display_name': '박준호', 'name': '박준호', 'is_admin': False, 'is_active': False, 'withdrawn_at': '2026-12-16T10:05:29.824Z'}"
   },
   {
    "name": "목록에 흐린 탈퇴 표시 · 탈퇴 배지 · 재가입 버튼",
@@ -280,7 +280,7 @@
   {
    "name": "1쪽 이미지 로드",
    "ok": true,
-   "detail": "{'src': 'assets/pages/2026-12-1/page-01.jpg', 'w': 1400, 'h': 1985, 'cw': 1000}"
+   "detail": "{'src': 'assets/pages/2026-12-1/page-01.jpg', 'w': 1400, 'h': 1871, 'cw': 1000}"
   },
   {
    "name": "쪽 표시 1 / 8",
@@ -345,7 +345,7 @@
   {
    "name": "▶ 재생 → 재생 중 · 시간 진행",
    "ok": true,
-   "detail": "{'paused': False, 't': 0.830852, 'rate': 1}"
+   "detail": "{'paused': False, 't': 0.826337, 'rate': 1}"
   },
   {
    "name": "재생 중에도 배속 1.0× 유지",
@@ -415,7 +415,7 @@
   {
    "name": "체크가 tfk_vocab_progress 'learning'으로 저장",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T09:43:13.259Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T10:05:41.320Z'}"
   },
   {
    "name": "두 번째 체크 → (2개)",
@@ -480,7 +480,7 @@
   {
    "name": "끝까지 내리면 '아는 단어'로 인식·저장(✓ 아는 단어 배지)",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'known', 'id': 101, 'created_at': '2026-12-16T09:43:13.259Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'known', 'id': 101, 'created_at': '2026-12-16T10:05:41.320Z'}"
   },
   {
    "name": "아직 모르는 단어가 남아 0개 안내는 숨김",
@@ -490,7 +490,7 @@
   {
    "name": "다시 위로 덮으면 '모르는 단어'로 되돌림(🔁 모르는 단어)",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T09:43:13.259Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T10:05:41.320Z'}"
   },
   {
    "name": "다시 덮으면 뜻이 가려짐",
@@ -508,6 +508,26 @@
    "detail": ""
   },
   {
+   "name": "뜻 영역에서 위로 드래그 → 다시 덮임 + 모르는 단어로 저장",
+   "ok": true,
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T10:05:41.320Z'}"
+  },
+  {
+   "name": "뜻 영역에서 빠른 위로 플릭 → 덮임",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "뜻 영역 단순 탭은 덮지 않음(열림 유지)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "카드 안 발음 버튼은 그대로 동작(상태 유지)",
+   "ok": true,
+   "detail": ""
+  },
+  {
    "name": "보조 버튼 '뜻 끝까지 내리기' → 아는 단어",
    "ok": true,
    "detail": ""
@@ -515,7 +535,7 @@
   {
    "name": "다음 → benefit 카드 · 가림막 다시 덮임 · 자동 발음",
    "ok": true,
-   "detail": "['aquarium', 'athlete', 'benefit']"
+   "detail": "['aquarium', 'athlete', 'athlete', 'benefit']"
   },
   {
    "name": "학습 머리글: 외운 1개",
@@ -535,7 +555,7 @@
   {
    "name": "퀴즈 1번 단어는 체크한 단어(athlete/benefit)",
    "ok": true,
-   "detail": "athlete"
+   "detail": "benefit"
   },
   {
    "name": "퀴즈 선택지 4개(같은 챕터 뜻으로 채움)",
@@ -545,7 +565,7 @@
   {
    "name": "퀴즈 문항 자동 발음",
    "ok": true,
-   "detail": "['aquarium', 'athlete', 'benefit', 'athlete']"
+   "detail": "['aquarium', 'athlete', 'athlete', 'benefit', 'benefit']"
   },
   {
    "name": "퀴즈 🔊 버튼",
@@ -560,7 +580,7 @@
   {
    "name": "2번 단어도 체크한 단어",
    "ok": true,
-   "detail": "benefit"
+   "detail": "athlete"
   },
   {
    "name": "맞힌 답 → 정답 피드백",
@@ -575,7 +595,7 @@
   {
    "name": "틀린 단어 다시 모르는 단어로 체크 → 목록 1개",
    "ok": true,
-   "detail": "['athlete']"
+   "detail": "['benefit']"
   },
   {
    "name": "22개 더 체크 → 학습 버튼 개수 증가",
@@ -893,12 +913,72 @@
    "detail": "🎉 모르는 단어 0개! 🎯 단어 퀴즈 1문제 풀기"
   },
   {
+   "name": "모바일: 뜻 영역 가운데 위로 터치 스와이프 → 가림막 다시 덮임",
+   "ok": true,
+   "detail": "🔁 모르는 단어"
+  },
+  {
+   "name": "모바일: 위로 스와이프 → 'learning'으로 저장",
+   "ok": true,
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-2', 'word_id': 'author', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T10:06:28.452Z'}"
+  },
+  {
+   "name": "모바일: 다시 손가락으로 내려 열기(아는 단어)",
+   "ok": true,
+   "detail": "✓ 아는 단어"
+  },
+  {
+   "name": "모바일: 카드 하단 여백에서 위로 스와이프해도 덮임",
+   "ok": true,
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-2', 'word_id': 'author', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T10:06:28.452Z'}"
+  },
+  {
    "name": "모바일: 퀴즈 즉시 채점",
    "ok": true,
    "detail": ""
   },
   {
    "name": "모바일 흐름 콘솔 오류 0건",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "모바일 미리보기: 배지가 한 줄(세로 4줄 찌그러짐 없음)",
+   "ok": true,
+   "detail": "(1, {'x': 10, 'y': 48.203125, 'w': 275, 'h': 26.59375, 'right': 285, 'bottom': 74.796875}, 'nowrap')"
+  },
+  {
+   "name": "모바일 미리보기: 'Time for Kids' 제목이 한 줄로 유지",
+   "ok": true,
+   "detail": "{'x': 92, 'y': 16.375, 'w': 88.0625, 'h': 17.25, 'right': 180.0625, 'bottom': 33.625}"
+  },
+  {
+   "name": "모바일 미리보기: 버튼 문구는 '관리자 화면' · 한 줄",
+   "ok": true,
+   "detail": "('관리자 화면', {'x': 291, 'y': 48, 'w': 89, 'h': 27, 'right': 380, 'bottom': 75})"
+  },
+  {
+   "name": "모바일 미리보기: 헤더 항목 겹침 없음",
+   "ok": true,
+   "detail": "({'x': 10, 'y': 48.203125, 'w': 275, 'h': 26.59375, 'right': 285, 'bottom': 74.796875}, {'x': 291, 'y': 48, 'w': 89, 'h': 27, 'right': 380, 'bottom': 75}, {'x': 0, 'y': 0, 'w': 390, 'h': 82, 'right': 390, 'bottom': 82})"
+  },
+  {
+   "name": "모바일 미리보기: 가로 넘침 없음",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "모바일 미리보기: 스크롤 시 탭이 헤더 아래에 고정",
+   "ok": true,
+   "detail": "{'tabsTop': 82, 'topbarBottom': 82, 'scrolled': 197}"
+  },
+  {
+   "name": "모바일 미리보기: '관리자 화면' → 관리자로 복귀",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "모바일 미리보기: 콘솔 오류 0건",
    "ok": true,
    "detail": ""
   },

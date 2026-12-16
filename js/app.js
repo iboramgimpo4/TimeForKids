@@ -349,9 +349,10 @@
     var adminBtn = $('#adminBtn');
     if (adminBtn) {
       adminBtn.hidden = !admin;
-      adminBtn.textContent = State.preview ? '관리자로 돌아가기' : '관리자';
+      adminBtn.textContent = State.preview ? '관리자 화면' : '관리자';
     }
     if ($('#previewBadge')) $('#previewBadge').hidden = !State.preview;
+    document.body.classList.toggle('preview-mode', !!State.preview);
   }
 
   function enter() {
@@ -995,14 +996,16 @@
     }
   }
 
-  /* 클래스카드식 가림막: 아래로 내리면 뜻이 드러나고, 끝까지 내리면 아는 단어 */
+  /* 클래스카드식 가림막: 아래로 내리면 뜻이 드러나고, 위로 쓸어 올리면 다시 덮여 모르는 단어가 된다.
+     제스처는 버튼을 뺀 플래시카드 전체(뜻 보기/뜻 영역/손잡이/단어 위 여백)에서 받는다. */
   function wireVocabCover(panel, w) {
+    var card = $('#flashcard', panel);
     var reveal = $('#vReveal', panel);
     var cover = $('#vCover', panel);
     var handle = $('#vHandle', panel);
-    if (!reveal || !cover) return;
+    if (!card || !reveal || !cover) return;
     var H = Math.max(60, reveal.clientHeight || cover.offsetHeight || 0);
-    var open = false, dragging = false, startY = 0, startOffset = 0, moved = 0;
+    var open = false, dragging = false, startY = 0, startX = 0, startOffset = 0, moved = 0, startT = 0, onHandle = false, onCover = false;
     var toggleBtn = $('#vToggle', panel);
     var handleText = $('#vHandleText', panel);
     var handleIcon = $('#vHandleIcon', panel);
@@ -1019,6 +1022,7 @@
       open = !!next;
       cover.classList.toggle('open', open);
       cover.setAttribute('aria-expanded', open ? 'true' : 'false');
+      reveal.classList.toggle('open', open);
       paint(open ? H : 0);
       label();
       setWordStatus(w, open ? 'known' : 'learning');
@@ -1028,42 +1032,69 @@
       }
     }
 
-    function bind(el) {
-      if (!el) return;
-      el.addEventListener('pointerdown', function (e) {
-        dragging = true; moved = 0; startY = e.clientY; startOffset = open ? H : 0;
-        cover.classList.add('dragging');
-        try { el.setPointerCapture(e.pointerId); } catch (err) { /* 무시 */ }
-        e.preventDefault();
-      });
-      el.addEventListener('pointermove', function (e) {
-        if (!dragging) return;
-        var dy = e.clientY - startY;
-        if (Math.abs(dy) > moved) moved = Math.abs(dy);
-        paint(Math.min(H, Math.max(0, startOffset + dy)));
-        e.preventDefault();
-      });
-      el.addEventListener('pointerup', function (e) {
-        if (!dragging) return;
-        dragging = false;
-        cover.classList.remove('dragging');
-        var dy = e.clientY - startY;
-        var px = Math.min(H, Math.max(0, startOffset + dy));
-        if (moved < 6) { setOpen(!open); return; }   /* 탭 → 열고 닫기 */
-        setOpen(px > H * 0.5);                       /* 절반 넘게 내리면 아는 단어 */
-      });
-      el.addEventListener('pointercancel', function () {
-        if (!dragging) return;
-        dragging = false;
-        cover.classList.remove('dragging');
-        paint(open ? H : 0);
-      });
-      el.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(!open); }
-      });
+    function onDown(e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (e.target.closest && e.target.closest('button')) return;  /* 발음 버튼 등은 그대로 누르게 */
+      dragging = true; moved = 0; startY = e.clientY; startX = e.clientX;
+      startOffset = open ? H : 0; startT = Date.now();
+      onHandle = !!(handle && (e.target === handle || handle.contains(e.target)));
+      onCover = !!(e.target === cover || (cover.contains && cover.contains(e.target)));
+      cover.classList.add('dragging');
+      if (handle) handle.classList.toggle('dragging', onHandle);
+      try { card.setPointerCapture(e.pointerId); } catch (err) { /* 무시 */ }
+      e.preventDefault();
     }
-    bind(cover);
-    bind(handle);
+    function onMove(e) {
+      if (!dragging) return;
+      var dy = e.clientY - startY;
+      if (Math.abs(dy) > moved) moved = Math.abs(dy);
+      paint(Math.min(H, Math.max(0, startOffset + dy)));
+      e.preventDefault();
+    }
+    function onUp(e) {
+      if (!dragging) return;
+      dragging = false;
+      cover.classList.remove('dragging');
+      if (handle) handle.classList.remove('dragging');
+      var dy = e.clientY - startY;
+      var dt = Date.now() - startT;
+      var px = Math.min(H, Math.max(0, startOffset + dy));
+      if (moved < 8) {  /* 탭 */
+        if (onHandle) { setOpen(!open); return; }
+        if (!open && onCover) { setOpen(true); return; }  /* 닫힌 가림막을 탭 → 뜻 보기 */
+        paint(open ? H : 0);  /* 열린 뜻 영역 탭은 아무 일도 하지 않음 */
+        return;
+      }
+      if (open) {
+        /* 위로 올린 거리: 절반을 넘거나 빠르게 위로 쓱 밀면 덮는다 */
+        var up = startOffset - px;
+        var flickUp = dy <= -30 && dt <= 500;
+        if (up >= H * 0.33 || flickUp) setOpen(false);
+        else paint(H);
+      } else {
+        var flickDown = dy >= 30 && dt <= 500;
+        if (px >= H * 0.5 || flickDown) setOpen(true);
+        else paint(0);
+      }
+    }
+    function onCancel() {
+      if (!dragging) return;
+      dragging = false;
+      cover.classList.remove('dragging');
+      if (handle) handle.classList.remove('dragging');
+      paint(open ? H : 0);
+    }
+
+    card.addEventListener('pointerdown', onDown);
+    card.addEventListener('pointermove', onMove);
+    card.addEventListener('pointerup', onUp);
+    card.addEventListener('pointercancel', onCancel);
+
+    function onKey(e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(!open); }
+    }
+    cover.addEventListener('keydown', onKey);
+    if (handle) handle.addEventListener('keydown', onKey);
     if (toggleBtn) toggleBtn.addEventListener('click', function (e) { e.stopPropagation(); setOpen(!open); });
   }
 
