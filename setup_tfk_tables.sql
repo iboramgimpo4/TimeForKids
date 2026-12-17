@@ -278,13 +278,48 @@ $$;
 grant execute on function public.admin_set_student_active(uuid, boolean) to authenticated;
 revoke all on function public.admin_set_student_active(uuid, boolean) from anon;
 
+-- ── 12. 타임지 전용 학생 명단(tfk_members) ─────────────────────
+--      타임지는 다른 앱과 학생 명단을 공유하지 않는다. 이 표에 있는 사람만 들어온다.
+--      (자세한 설명은 setup_tfk_members.sql 참고)
+create table if not exists public.tfk_members (
+  user_id      uuid primary key references auth.users(id) on delete cascade,
+  is_active    boolean not null default true,       -- false = 타임지에서 탈퇴
+  added_at     timestamptz not null default now(),
+  withdrawn_at timestamptz
+);
+create index if not exists tfk_members_active_idx on public.tfk_members (is_active);
+
+alter table public.tfk_members enable row level security;
+
+drop policy if exists tfk_members_own_read on public.tfk_members;
+create policy tfk_members_own_read on public.tfk_members
+  for select to authenticated
+  using (user_id = auth.uid() or public.tfk_is_admin());
+
+drop policy if exists tfk_members_admin_all on public.tfk_members;
+create policy tfk_members_admin_all on public.tfk_members
+  for all to authenticated
+  using (public.tfk_is_admin())
+  with check (public.tfk_is_admin());
+
+grant select, insert, update, delete on public.tfk_members to authenticated;
+revoke all on public.tfk_members from anon;
+
+-- 초기 명단: 관리자와 'test' 학생만. 기존 단어장·회화·문법 학생은 넣지 않는다.
+insert into public.tfk_members (user_id, is_active)
+select p.id, true
+  from public.profiles p
+ where p.is_admin = true
+    or lower(p.username) = 'test'
+on conflict (user_id) do nothing;
+
 commit;
 
 -- ============================================================
 -- 적용 후 확인
--- 1) 이 앱은 기존 단어장의 profiles / is_admin 과
---    학생 계정 만들기 함수 admin_create_student 를 그대로 씁니다.
---    (말하기 영어 67 앱과 같은 계정·같은 관리자 화면 방식)
+-- 1) 계정 로그인(profiles)과 학생 계정 만들기 함수 admin_create_student 는
+--    기존 단어장과 같은 것을 쓰지만, 타임지에 들어올 수 있는 사람은
+--    tfk_members(타임지 전용 명단)에 등록된 학생뿐입니다.
 -- 2) 관리자 화면 → '호수 공개/숨김' 에서 오래된 호수를 숨길 수 있습니다.
 -- 3) 처음에는 아무 행도 없으므로 모든 호수가 공개 상태로 보입니다.
 -- ============================================================

@@ -46,15 +46,24 @@ for _w in VOCAB["2026-12-1"]:
 ADMIN = {"id": "11111111-1111-4111-8111-111111111111", "username": "admin", "name": "선생님", "is_admin": True}
 S1 = {"id": "22222222-2222-4222-8222-222222222222", "username": "minji1", "name": "김민지", "is_admin": False}
 S2 = {"id": "33333333-3333-4333-8333-333333333333", "username": "junho2", "name": "박준호", "is_admin": False}
+# 타임지 명단에 등록된 시험용 학생(실제 서비스의 'test' 학생 자리) = S1·S2
+# 다른 앱(단어장)에서만 쓰는 학생 — 타임지 명단에 없다
+S3 = {"id": "55555555-5555-4555-8555-555555555555", "username": "wordbook7", "name": "김하늘", "is_admin": False}
 
 MOCK_JS = r"""
 (function () {
-  var S1 = "%(s1_id)s", S2 = "%(s2_id)s", ADMIN = "%(admin_id)s";
+  var S1 = "%(s1_id)s", S2 = "%(s2_id)s", ADMIN = "%(admin_id)s", S3 = "%(s3_id)s";
   window.__DB = {
     profiles: [
       { id: ADMIN, username: "admin", display_name: "선생님", name: "선생님", is_admin: true },
       { id: S1, username: "minji1", display_name: "김민지", name: "김민지", is_admin: false },
-      { id: S2, username: "junho2", display_name: "박준호", name: "박준호", is_admin: false }
+      { id: S2, username: "junho2", display_name: "박준호", name: "박준호", is_admin: false },
+      { id: S3, username: "wordbook7", display_name: "김하늘", name: "김하늘", is_admin: false }
+    ],
+    tfk_members: [
+      { user_id: ADMIN, is_active: true, added_at: "2026-12-16T00:00:00+00:00" },
+      { user_id: S1, is_active: true, added_at: "2026-12-16T00:00:00+00:00" },
+      { user_id: S2, is_active: true, added_at: "2026-12-16T00:00:00+00:00" }
     ],
     tfk_issue_visibility: [],
     tfk_quiz_attempts: [
@@ -89,6 +98,18 @@ MOCK_JS = r"""
       if (p.id === id) { p.is_active = false; p.withdrawn_at = "2026-12-16T08:00:00+00:00"; }
     });
   });
+  /* 타임지 관리자 화면에서 막 만든 학생(다른 화면 = 새 기기 상황) */
+  if (window.__ADD_STUDENT) {
+    var nu = window.__ADD_STUDENT, nid = "77777777-7777-4777-8777-777777777777";
+    window.__DB.profiles.push({ id: nid, username: nu.u, display_name: nu.n, name: nu.n, is_admin: false });
+    window.__DB.tfk_members.push({ user_id: nid, is_active: true, added_at: new Date().toISOString() });
+  }
+  /* 타임지 명단에서 탈퇴시킨 학생(profiles 는 그대로) */
+  (window.__TFK_WITHDRAWN_IDS || []).forEach(function (id) {
+    window.__DB.tfk_members.forEach(function (m) {
+      if (m.user_id === id) { m.is_active = false; m.withdrawn_at = "2026-12-16T09:00:00+00:00"; }
+    });
+  });
 
   window.__CALLS = { signIn: [], rpc: [], writes: [] };
   var S = window.__SESSION || null;
@@ -113,6 +134,9 @@ MOCK_JS = r"""
     function exec() {
       if (window.__MISSING_TABLES && table.indexOf("tfk_") === 0) {
         return { data: null, error: { code: "PGRST205", message: "Could not find the table 'public." + table + "' in the schema cache" } };
+      }
+      if (window.__NO_MEMBERS && table === "tfk_members") {
+        return { data: null, error: { code: "PGRST205", message: "Could not find the table 'public.tfk_members' in the schema cache" } };
       }
       var rows = window.__DB[table] || (window.__DB[table] = []);
       var res = [];
@@ -197,7 +221,7 @@ MOCK_JS = r"""
     }
   };
 })();
-""" % {"admin_id": ADMIN["id"], "s1_id": S1["id"], "s2_id": S2["id"]}
+""" % {"admin_id": ADMIN["id"], "s1_id": S1["id"], "s2_id": S2["id"], "s3_id": S3["id"]}
 
 
 def session_js(user):
@@ -421,7 +445,7 @@ def test_admin_features(browser, base, tag=""):
     # 학생 계정 만들기
     page.fill("#newUsername", "sujin3"); page.fill("#newName", "이수진"); page.fill("#newPassword", "pw1234")
     page.click("#newStudentBtn"); page.wait_for_timeout(600)
-    check(tag + "학생 계정 만들기 성공 안내", "만들었어요" in page.locator("#newStudentMsg").inner_text(), page.locator("#newStudentMsg").inner_text())
+    check(tag + "학생 계정 만들기 성공 안내(만들기 + 명단 등록)", "만들고 타임지 명단에 등록했어요" in page.locator("#newStudentMsg").inner_text(), page.locator("#newStudentMsg").inner_text())
     rpc = page.evaluate("window.__CALLS.rpc[0]")
     check(tag + "admin_create_student RPC 사용", rpc and rpc["name"] == "admin_create_student" and rpc["params"] == {"p_username": "sujin3", "p_password": "pw1234", "p_name": "이수진"}, rpc)
     page.wait_for_timeout(300)
@@ -520,8 +544,116 @@ def test_admin_features(browser, base, tag=""):
     c.close()
 
 
+# ═════════════════════════════════════════
+# 1a. 타임지 명단(tfk_members) — 독자 운영
+# ═════════════════════════════════════════
+def test_tfk_members(browser, base, tag=""):
+    """타임지 명단: 등록된 사람만 입장 · 다른 앱 학생은 차단 · 관리자 목록은 명단만"""
+    # 1) 명단에 없는 다른 앱 학생 → 로그인 차단
+    c1 = Ctx(browser, base, None)
+    p1 = c1.goto()
+    p1.wait_for_selector("#loginScreen:not([hidden])")
+    p1.fill("#loginId", "wordbook7"); p1.fill("#loginPw", "pw1234"); p1.click("#loginBtn")
+    p1.wait_for_timeout(1200)
+    lm = p1.locator("#loginMsg").inner_text()
+    check(tag + "명단에 없는 다른 앱 학생 → 입장 차단 안내", "타임지 수업에 등록된 학생만 사용할 수 있어요. 선생님께 등록을 요청해 주세요." in lm, lm)
+    check(tag + "차단 시 즉시 로그아웃 · 앱 화면 감춤", p1.locator("#loginScreen").is_visible() and p1.locator("#app").is_hidden() and p1.evaluate("window.__AUTH.signedIn") is False)
+    check(tag + "차단은 명단 확인 후(profiles 는 그대로)", p1.evaluate("window.__DB.profiles.filter(function(p){return p.username==='wordbook7';})[0].is_active") in (None, True))
+    shot(p1, tag + "27_tfk_not_member_blocked.png")
+    c1.close()
+
+    # 2) 명단에 등록된 학생 → 입장
+    c2 = Ctx(browser, base, None)
+    p2 = c2.goto()
+    p2.wait_for_selector("#loginScreen:not([hidden])")
+    p2.fill("#loginId", "minji1"); p2.fill("#loginPw", "pw1234"); p2.click("#loginBtn")
+    p2.wait_for_selector("#studentView:not([hidden])", timeout=8000)
+    p2.wait_for_selector("#readerImg"); p2.wait_for_timeout(500)
+    check(tag + "명단에 등록된 학생(김민지) → 정상 입장", p2.locator("#studentView").is_visible() and p2.locator("#userName").inner_text() == "김민지" and p2.evaluate("window.__AUTH.signedIn") is True)
+    check(tag + "학생은 명단 자기 행을 확인함(tfk_members)", p2.evaluate("window.__DB.tfk_members.filter(function(m){return m.user_id==='%s';}).length" % S1["id"]) == 1)
+    shot(p2, tag + "28_tfk_member_login.png")
+    console_clean(p2, tag + "명단 학생 입장")
+    c2.close()
+
+    # 3) 관리자 목록에는 명단에 있는 학생만 (다른 앱 학생 김하늘은 안 보임)
+    c3 = Ctx(browser, base, ADMIN)
+    p3 = c3.goto()
+    p3.wait_for_selector("#adminView:not([hidden])", timeout=8000)
+    p3.wait_for_selector("#adminRows .admin-row")
+    names = p3.locator("#adminRows").inner_text()
+    check(tag + "관리자 학생 목록 = 타임지 명단 학생만(2명)", p3.locator("#adminRows .admin-row").count() == 2, p3.locator("#adminRows .admin-row").count())
+    check(tag + "다른 앱 학생(wordbook7·김하늘)은 목록에 없음", "wordbook7" not in names and "김하늘" not in names, names.replace("\n", " ")[:120])
+    check(tag + "관리자 화면에 '타임지 전용 명단' 안내", "타임지 전용 명단" in p3.locator("#admin-students").inner_text())
+    shot(p3, tag + "29_admin_tfk_roster.png")
+    c3.close()
+
+    # 4) 새 학생 만들기 → 계정 생성 + tfk_members 자동 등록
+    c4 = Ctx(browser, base, ADMIN)
+    p4 = c4.goto()
+    p4.wait_for_selector("#adminView:not([hidden])", timeout=8000)
+    p4.wait_for_selector("#adminRows .admin-row")
+    p4.fill("#newUsername", "sujin3"); p4.fill("#newName", "이수진"); p4.fill("#newPassword", "pw1234")
+    p4.click("#newStudentBtn"); p4.wait_for_timeout(900)
+    msg4 = p4.locator("#newStudentMsg").inner_text()
+    check(tag + "새 학생 만들기 → 만들고 명단에 등록 안내", "만들고 타임지 명단에 등록했어요" in msg4, msg4)
+    newp = p4.evaluate("window.__DB.profiles.filter(function(p){return p.username==='sujin3';})[0]")
+    newm = p4.evaluate("window.__DB.tfk_members.filter(function(m){return m.user_id==='%s';})[0]" % (newp or {}).get("id", ""))
+    check(tag + "tfk_members 에 자동 등록(is_active=true)", bool(newm) and newm.get("is_active") is True, newm)
+    check(tag + "목록 3명으로 늘어남", p4.locator("#adminRows .admin-row").count() == 3, p4.locator("#adminRows .admin-row").count())
+    shot(p4, tag + "29a_admin_new_tfk_member.png")
+    console_clean(p4, tag + "새 학생 만들기")
+    c4.close()
+
+    # 4b) 만든 학생은 바로 로그인할 수 있다(다른 기기 = 명단에 들어간 상태)
+    c4b = Ctx(browser, base, None, init='window.__ADD_STUDENT = {u: "sujin3", n: "이수진"};')
+    p4b = c4b.goto()
+    p4b.wait_for_selector("#loginScreen:not([hidden])")
+    p4b.fill("#loginId", "sujin3"); p4b.fill("#loginPw", "pw1234"); p4b.click("#loginBtn")
+    p4b.wait_for_selector("#studentView:not([hidden])", timeout=8000)
+    check(tag + "새로 만든 학생(sujin3) 타임지 로그인 성공", p4b.locator("#userName").inner_text() == "이수진", p4b.locator("#userName").inner_text())
+    c4b.close()
+
+    # 5) 이미 다른 앱에서 쓰는 아이디 → 그 계정을 명단에 넣을지 확인 후 등록
+    c5 = Ctx(browser, base, ADMIN)
+    p5 = c5.goto()
+    p5.wait_for_selector("#adminView:not([hidden])", timeout=8000)
+    p5.wait_for_selector("#adminRows .admin-row")
+    dlg = []
+    p5.on("dialog", lambda d: (dlg.append(d.message), d.accept()))
+    p5.fill("#newUsername", "wordbook7"); p5.fill("#newName", "김하늘"); p5.fill("#newPassword", "pw1234")
+    p5.click("#newStudentBtn"); p5.wait_for_timeout(900)
+    check(tag + "이미 있는 아이디 → '기존 계정을 명단에 등록할까요' 확인", len(dlg) == 1 and "김하늘 (wordbook7)" in dlg[0] and "타임지 명단에 등록" in dlg[0], dlg)
+    mem5 = p5.evaluate("window.__DB.tfk_members.filter(function(m){return m.user_id==='%s';})[0]" % S3["id"])
+    check(tag + "확인하면 그 계정이 명단에 들어감(계정 중복 생성 없음)", bool(mem5) and mem5.get("is_active") is True and p5.evaluate("window.__DB.profiles.filter(function(p){return p.username==='wordbook7';}).length") == 1, mem5)
+    check(tag + "들어간 뒤 목록에도 표시(3명)", p5.locator("#adminRows .admin-row").count() == 3, p5.locator("#adminRows .admin-row").count())
+    p5.fill("#newUsername", "wordbook7"); p5.fill("#newName", "김하늘"); p5.fill("#newPassword", "pw1234")
+    p5.click("#newStudentBtn"); p5.wait_for_timeout(700)
+    check(tag + "이미 명단에 있는 아이디 → 안내만 · 확인창 없음", len(dlg) == 1 and "이미 타임지 명단에 등록된 아이디" in p5.locator("#newStudentMsg").inner_text(), (len(dlg), p5.locator("#newStudentMsg").inner_text()))
+    shot(p5, tag + "29b_admin_add_existing.png")
+    console_clean(p5, tag + "기존 계정 명단 등록")
+    c5.close()
+
+    # 6) tfk_members 표가 아직 없을 때(SQL 전) — 학생은 예전처럼 들어오고, 관리자는 SQL 안내
+    c6 = Ctx(browser, base, None, init="window.__NO_MEMBERS = true;")
+    p6 = c6.goto()
+    p6.wait_for_selector("#loginScreen:not([hidden])")
+    p6.fill("#loginId", "wordbook7"); p6.fill("#loginPw", "pw1234"); p6.click("#loginBtn")
+    p6.wait_for_selector("#studentView:not([hidden])", timeout=8000)
+    check(tag + "명단 표 없음(SQL 전) → 앱을 잠그지 않고 그대로 입장", p6.locator("#studentView").is_visible())
+    c6.close()
+
+    c7 = Ctx(browser, base, ADMIN, init="window.__NO_MEMBERS = true;")
+    p7 = c7.goto()
+    p7.wait_for_selector("#adminView:not([hidden])", timeout=8000)
+    p7.wait_for_timeout(800)
+    am = p7.locator("#adminMsg").inner_text()
+    check(tag + "명단 표 없음 → 관리자에게 setup_tfk_members.sql 안내", "setup_tfk_members.sql" in am, am[:100])
+    check(tag + "명단 표 없음 → 학생 목록은 비워 둠(다른 앱 학생을 끌어오지 않음)", p7.locator("#adminRows .admin-row").count() == 0, p7.locator("#adminRows .admin-row").count())
+    c7.close()
+
+
 # ══════════════════════════════════════════════════════════════
-# 1b. 학생 탈퇴 · 재가입
+# 1b. 학생 탈퇴 · 재가입(타임지 명단만 바꿈)
 # ══════════════════════════════════════════════════════════════
 def test_withdraw_rejoin(browser, base, tag=""):
     row_sel = "#adminRows .admin-row[data-uid='%s']" % S2["id"]
@@ -536,33 +668,34 @@ def test_withdraw_rejoin(browser, base, tag=""):
     page.on("dialog", lambda d: (msgs.append(d.message), d.accept()))
     page.click(row_sel + " button[data-act='withdraw']")
     page.wait_for_timeout(600)
-    check(tag + "탈퇴 confirm 문구", len(msgs) == 1 and "박준호 학생을 탈퇴 처리할까요?" in msgs[0] and "기존 학습 기록은 남고 로그인만 막히며" in msgs[0] and "재가입" in msgs[0], msgs)
-    rpc = [r for r in page.evaluate("window.__CALLS.rpc") if r["name"] == "admin_set_student_active"]
-    check(tag + "admin_set_student_active(p_active=false) 호출", bool(rpc) and rpc[-1]["params"] == {"p_user_id": S2["id"], "p_active": False}, rpc[-1] if rpc else None)
+    check(tag + "탈퇴 confirm 문구(타임지만 · 다른 앱은 그대로)", len(msgs) == 1 and "박준호 학생을 타임지에서 탈퇴 처리할까요?" in msgs[0] and "단어장·회화 앱은 그대로" in msgs[0] and "다시 등록" in msgs[0], msgs)
+    mem = page.evaluate("window.__DB.tfk_members.filter(function(m){return m.user_id==='%s';})[0]" % S2["id"])
+    check(tag + "탈퇴는 tfk_members.is_active=false · withdrawn_at 기록", mem.get("is_active") is False and bool(mem.get("withdrawn_at")), mem)
     prof = page.evaluate("window.__DB.profiles.filter(function(p){return p.id==='%s';})[0]" % S2["id"])
-    check(tag + "프로필 is_active=false · withdrawn_at 기록", prof.get("is_active") is False and bool(prof.get("withdrawn_at")), prof)
+    check(tag + "다른 앱(profiles)은 건드리지 않음", prof.get("is_active") is not False and "withdrawn_at" not in prof, prof)
+    check(tag + "로그인 자체를 막는 함수(banned)는 부르지 않음", [r for r in page.evaluate("window.__CALLS.rpc") if r["name"] == "admin_set_student_active"] == [])
     check(tag + "목록에 흐린 탈퇴 표시 · 탈퇴 배지 · 재가입 버튼", page.locator(row_sel + ".withdrawn").count() == 1 and page.locator(row_sel + " .withdrawn-badge").count() == 1 and page.locator(row_sel + " button[data-act='rejoin']").count() == 1 and page.locator(row_sel + " button[data-act='withdraw']").count() == 0)
     check(tag + "탈퇴해도 버튼 클릭은 제출물 탭으로 안 넘어감", page.locator("#admin-students").is_visible())
-    check(tag + "탈퇴 안내 메시지", "탈퇴 처리했어요" in page.locator("#adminMsg").inner_text(), page.locator("#adminMsg").inner_text())
+    check(tag + "탈퇴 안내 메시지", "타임지에서 탈퇴 처리했어요" in page.locator("#adminMsg").inner_text(), page.locator("#adminMsg").inner_text())
     check(tag + "기존 기록 보존(준호 퀴즈 1회 그대로)", page.evaluate("window.__DB.tfk_quiz_attempts.filter(function(x){return x.user_id==='%s';}).length" % S2["id"]) == 1)
     shot(page, f"{tag}24_admin_withdrawn.png")
     console_clean(page, tag + "탈퇴 처리")
     c.close()
 
-    # 2) 탈퇴한 학생 로그인 → 차단
-    c2 = Ctx(browser, base, None, init='window.__INACTIVE_IDS = ["%s"];' % S2["id"])
+    # 2) 타임지에서 탈퇴한 학생 로그인 → 차단
+    c2 = Ctx(browser, base, None, init='window.__TFK_WITHDRAWN_IDS = ["%s"];' % S2["id"])
     p2 = c2.goto()
     p2.wait_for_selector("#loginScreen:not([hidden])")
     p2.fill("#loginId", "junho2"); p2.fill("#loginPw", "pw1234"); p2.click("#loginBtn")
-    p2.wait_for_timeout(1000)
+    p2.wait_for_timeout(1200)
     lm = p2.locator("#loginMsg").inner_text()
-    check(tag + "탈퇴 학생 로그인 차단 안내", "탈퇴 처리된 계정이에요. 선생님께 재가입을 요청해 주세요." in lm, lm)
+    check(tag + "타임지 탈퇴 학생 로그인 차단 안내", "탈퇴 처리된 계정이에요. 선생님께 재가입을 요청해 주세요." in lm, lm)
     check(tag + "탈퇴 학생은 즉시 로그아웃 · 앱 화면 감춤", p2.locator("#loginScreen").is_visible() and p2.locator("#app").is_hidden() and p2.evaluate("window.__AUTH.signedIn") is False)
     shot(p2, f"{tag}25_withdrawn_login_blocked.png")
     c2.close()
 
     # 3) 관리자: 재가입 처리
-    c3 = Ctx(browser, base, ADMIN, init='window.__INACTIVE_IDS = ["%s"];' % S2["id"])
+    c3 = Ctx(browser, base, ADMIN, init='window.__TFK_WITHDRAWN_IDS = ["%s"];' % S2["id"])
     p3 = c3.goto()
     p3.wait_for_selector("#adminView:not([hidden])", timeout=8000)
     p3.wait_for_selector("#adminRows .admin-row")
@@ -571,13 +704,11 @@ def test_withdraw_rejoin(browser, base, tag=""):
     p3.on("dialog", lambda d: (m3.append(d.message), d.accept()))
     p3.click(row_sel + " button[data-act='rejoin']")
     p3.wait_for_timeout(600)
-    check(tag + "재가입 confirm 문구", len(m3) == 1 and "박준호 학생을 다시 가입" in m3[0], m3)
-    rpc3 = [r for r in p3.evaluate("window.__CALLS.rpc") if r["name"] == "admin_set_student_active"]
-    check(tag + "admin_set_student_active(p_active=true) 호출", bool(rpc3) and rpc3[-1]["params"] == {"p_user_id": S2["id"], "p_active": True}, rpc3[-1] if rpc3 else None)
-    prof3 = p3.evaluate("window.__DB.profiles.filter(function(p){return p.id==='%s';})[0]" % S2["id"])
-    check(tag + "재가입 → is_active=true · withdrawn_at null", prof3.get("is_active") is True and prof3.get("withdrawn_at") is None, prof3)
+    check(tag + "재가입 confirm 문구", len(m3) == 1 and "박준호 학생을 타임지에 다시 등록할까요" in m3[0], m3)
+    mem3 = p3.evaluate("window.__DB.tfk_members.filter(function(m){return m.user_id==='%s';})[0]" % S2["id"])
+    check(tag + "재가입 → tfk_members is_active=true · withdrawn_at null", mem3.get("is_active") is True and mem3.get("withdrawn_at") is None, mem3)
     check(tag + "재가입 후 목록에 탈퇴 버튼 복귀", p3.locator(row_sel + " button[data-act='withdraw']").count() == 1 and p3.locator(row_sel + " .withdrawn-badge").count() == 0)
-    check(tag + "재가입 안내 메시지", "재가입 처리했어요" in p3.locator("#adminMsg").inner_text(), p3.locator("#adminMsg").inner_text())
+    check(tag + "재가입 안내 메시지", "타임지에 다시 등록했어요" in p3.locator("#adminMsg").inner_text(), p3.locator("#adminMsg").inner_text())
     shot(p3, f"{tag}26_admin_rejoined.png")
     console_clean(p3, tag + "재가입 처리")
     c3.close()
@@ -593,18 +724,16 @@ def test_withdraw_rejoin(browser, base, tag=""):
     check(tag + "재가입 후 로그인 성공(박준호)", p4.locator("#studentView").is_visible() and p4.locator("#userName").inner_text() == "박준호" and p4.evaluate("window.__AUTH.signedIn") is True, p4.locator("#userName").inner_text())
     c4.close()
 
-    # 5) SQL 미적용(함수 없음) 안내
-    c5 = Ctx(browser, base, ADMIN, init="window.__NO_ACTIVE_RPC = true;")
+    # 5) 명단 표가 없는데 빼려고 할 때 → SQL 안내(상태는 그대로)
+    c5 = Ctx(browser, base, ADMIN, init="window.__NO_MEMBERS = true;")
     p5 = c5.goto()
     p5.wait_for_selector("#adminView:not([hidden])", timeout=8000)
-    p5.wait_for_selector("#adminRows .admin-row")
-    p5.on("dialog", lambda d: d.accept())
-    p5.click(row_sel + " button[data-act='withdraw']")
-    p5.wait_for_timeout(600)
+    p5.wait_for_timeout(700)
     am5 = p5.locator("#adminMsg").inner_text()
-    check(tag + "함수 없음 → admin_set_student_active SQL 안내", "admin_set_student_active" in am5 and "SQL" in am5, am5)
+    check(tag + "명단 표 없음 → setup_tfk_members.sql 안내", "setup_tfk_members.sql" in am5, am5[:90])
+    check(tag + "명단 표 없음 → 목록은 비어 있고 다른 앱 학생을 보여 주지 않음", p5.locator("#adminRows .admin-row").count() == 0)
     prof5 = p5.evaluate("window.__DB.profiles.filter(function(p){return p.id==='%s';})[0]" % S2["id"])
-    check(tag + "함수가 없으면 탈퇴 처리되지 않고 원래 상태 유지", prof5.get("is_active") is not False, prof5)
+    check(tag + "명단 표가 없으면 상태는 건드리지 않음", prof5.get("is_active") is not False, prof5)
     c5.close()
 
 
@@ -1095,7 +1224,21 @@ def test_student_desktop(browser, base, tag=""):
     check(tag + "요약 저장 → 수정 저장 버튼 · 제출됨 표시", "수정 저장" in page.locator("#summarySaveBtn").inner_text() and "제출됨" in page.locator("#tab-summary").inner_text())
     sm = page.evaluate("window.__DB.tfk_summaries.filter(function(x){return x.user_id==='%s' && x.issue_id==='2026-12-1';})[0]" % S1["id"])
     check(tag + "요약이 서버(tfk_summaries)에 저장", "Ulster County" in sm["content"] and "headphones" in sm["content"], sm["content"][:50])
-    check(tag + "제출 후 모범 요약(영어+한국어) 표시", "This article is about Ledger Mann" in page.locator(".model-box").inner_text() and "레저" in page.locator(".model-box").inner_text())
+    check(tag + "제출 후 모범 요약(영어) 표시", "This article is about Ledger Mann" in page.locator(".model-box").inner_text())
+    check(tag + "모범 요약: 한글 해석은 처음엔 접혀 있음 · 버튼 '해석 보기'",
+          page.locator("#summaryKo").is_hidden() and page.locator("#summaryKoToggle").inner_text().strip() == "해석 보기"
+          and page.locator("#summaryKoToggle").get_attribute("aria-expanded") == "false",
+          (page.locator("#summaryKoToggle").inner_text(), page.locator("#summaryKoToggle").get_attribute("aria-expanded")))
+    check(tag + "접힌 상태에서는 한글 해석 글자가 화면에 안 보임", "레저" not in page.locator(".model-box").inner_text())
+    shot(page, f"{tag}13b0_summary_ko_folded.png")
+    page.click("#summaryKoToggle"); page.wait_for_timeout(300)
+    check(tag + "'해석 보기' 누르면 한글 해석 펼침 · 버튼 '해석 숨기기'",
+          page.locator("#summaryKo").is_visible() and "레저" in page.locator("#summaryKo").inner_text()
+          and page.locator("#summaryKoToggle").inner_text().strip() == "해석 숨기기"
+          and page.locator("#summaryKoToggle").get_attribute("aria-expanded") == "true", page.locator("#summaryKo").inner_text()[:40])
+    shot(page, f"{tag}13b1_summary_ko_open.png")
+    page.click("#summaryKoToggle"); page.wait_for_timeout(300)
+    check(tag + "'해석 숨기기' 다시 누르면 접힘", page.locator("#summaryKo").is_hidden() and page.locator("#summaryKoToggle").inner_text().strip() == "해석 보기")
     shot(page, f"{tag}13_student_summary_desktop.png")
 
     # 자기 글쓰기 + 문법 검사
@@ -2052,8 +2195,8 @@ def test_icons(tag="", base=None):
     sw = read("sw.js").decode("utf-8")
     m = re.search(r"TFK_CACHE\s*=\s*'tfk-app-v(\d+)'", sw)
     ver = int(m.group(1)) if m else -1
-    check(tag + "서비스워커 캐시 v21 이상 · 아이콘 프리캐시 포함",
-          ver >= 21 and "icons/icon-512-maskable.png" in sw and "'icons/icon-512.png'" in sw, ver)
+    check(tag + "서비스워커 캐시 v22 이상 · 아이콘 프리캐시 포함",
+          ver >= 22 and "icons/icon-512-maskable.png" in sw and "'icons/icon-512.png'" in sw, ver)
 
 
 def test_missing_tables(browser, base, tag=""):
@@ -2483,6 +2626,16 @@ def test_live(browser, tag="live "):
     check(tag + "라이브: 핵심 단어 4개 → 제출 성공 · 모범 요약 열림",
           "제출됨" in page.locator("#tab-summary").inner_text() and page.locator(".model-box").count() == 1,
           page.locator("#kwUsage").inner_text())
+    check(tag + "라이브: 모범 요약 한글 해석은 처음엔 접힘 · '해석 보기' 버튼",
+          page.locator("#summaryKo").count() == 1 and page.locator("#summaryKo").is_hidden()
+          and page.locator("#summaryKoToggle").inner_text().strip() == "해석 보기")
+    page.click("#summaryKoToggle"); page.wait_for_timeout(300)
+    check(tag + "라이브: '해석 보기' → 한글 해석 펼침 · '해석 숨기기'",
+          page.locator("#summaryKo").is_visible() and len(page.locator("#summaryKo").inner_text().strip()) > 20
+          and page.locator("#summaryKoToggle").inner_text().strip() == "해석 숨기기")
+    shot(page, tag.replace(" ", "_") + "42b0_live_summary_ko_open.png")
+    page.click("#summaryKoToggle"); page.wait_for_timeout(250)
+    check(tag + "라이브: 다시 누르면 해석 접힘", page.locator("#summaryKo").is_hidden())
     shot(page, tag.replace(" ", "_") + "42b_live_summary_desktop.png")
     page.click("#tabs button[data-tab='writing']"); page.wait_for_selector("#writingArea")
     check(tag + "라이브: 글쓰기 프롬프트 + 검사 버튼", page.locator("#ltCheckBtn").is_visible() and "Service Stars" in page.locator("#tab-writing").inner_text())
@@ -2724,6 +2877,7 @@ def main():
             if not live_only:
                 test_login_admin(browser, BASE)
                 test_admin_features(browser, BASE)
+                test_tfk_members(browser, BASE)
                 test_withdraw_rejoin(browser, BASE)
                 test_student_desktop(browser, BASE)
                 test_quiz_autospeak(browser, BASE)

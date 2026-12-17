@@ -1,7 +1,7 @@
 /* Time for Kids 학습 앱 서비스 워커
    - 앱 껍데기와 정적 파일(쪽 이미지·음원·데이터)은 캐시에서 먼저 꺼낸다.
    - Supabase·LanguageTool·CDN 처럼 다른 곳으로 가는 요청은 건드리지 않는다. */
-var TFK_CACHE = 'tfk-app-v21';
+var TFK_CACHE = 'tfk-app-v22';
 var TFK_CORE = [
   './',
   'index.html',

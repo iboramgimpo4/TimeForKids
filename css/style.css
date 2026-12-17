@@ -529,7 +529,8 @@ textarea.answer:focus { border-color: var(--red); }
 .model-box { border: 1.5px dashed #E0B84A; background: #FFFBF0; border-radius: var(--radius); padding: 16px 18px; margin-top: 14px; }
 .model-box h3 { font-size: 16px; margin-bottom: 6px; }
 .model-en { font-size: 15px; line-height: 1.65; background: #fff; border-radius: 12px; padding: 12px 14px; border: 1px solid #F0E3BE; }
-.model-ko { margin-top: 10px; font-size: 13.5px; color: var(--muted); }
+.model-ko { margin-top: 8px; font-size: 13.5px; color: var(--muted); }
+.ko-toggle { margin-top: 10px; }
 .model-locked { border: 1.5px dashed var(--line-strong); background: #fff; border-radius: var(--radius); padding: 14px 16px; margin-top: 14px; text-align: center; color: var(--muted); font-size: 14px; }
 .prompt-en { font-size: 17px; line-height: 1.6; font-weight: 600; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
 .prompt-ko { font-size: 13.5px; color: var(--muted); margin-top: 8px; }

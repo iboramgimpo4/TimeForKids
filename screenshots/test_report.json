@@ -1,5 +1,5 @@
 {
- "pass": 397,
+ "pass": 424,
  "fail": 0,
  "results": [
   {
@@ -78,9 +78,9 @@
    "detail": ""
   },
   {
-   "name": "학생 계정 만들기 성공 안내",
+   "name": "학생 계정 만들기 성공 안내(만들기 + 명단 등록)",
    "ok": true,
-   "detail": "sujin3 (이수진) 계정을 만들었어요. 이 아이디로 로그인하면 돼요."
+   "detail": "sujin3 (이수진) 계정을 만들고 타임지 명단에 등록했어요. 이 아이디로 로그인하면 돼요."
   },
   {
    "name": "admin_create_student RPC 사용",
@@ -95,7 +95,7 @@
   {
    "name": "중복 아이디 안내",
    "ok": true,
-   "detail": "이미 쓰고 있는 아이디예요. 다른 아이디로 해 주세요."
+   "detail": "이미 타임지 명단에 등록된 아이디예요. (이수진) 명단에서 상태를 바꿀 수 있어요."
   },
   {
    "name": "호수 공개/숨김 목록 4개",
@@ -110,7 +110,7 @@
   {
    "name": "숨김 토글 → tfk_issue_visibility 저장",
    "ok": true,
-   "detail": "[{'issue_id': '2026-11-2', 'visible': False, 'updated_at': '2026-12-17T02:04:07.707Z', 'id': 101, 'created_at': '2026-12-17T02:04:07.707Z'}]"
+   "detail": "[{'issue_id': '2026-11-2', 'visible': False, 'updated_at': '2026-12-17T02:18:21.938Z', 'id': 102, 'created_at': '2026-12-17T02:18:21.938Z'}]"
   },
   {
    "name": "숨김 상태 표시",
@@ -120,7 +120,7 @@
   {
    "name": "다시 공개로 되돌리기",
    "ok": true,
-   "detail": "[{'issue_id': '2026-11-2', 'visible': True, 'updated_at': '2026-12-17T02:04:08.641Z', 'id': 101, 'created_at': '2026-12-17T02:04:07.707Z'}]"
+   "detail": "[{'issue_id': '2026-11-2', 'visible': True, 'updated_at': '2026-12-17T02:18:22.870Z', 'id': 102, 'created_at': '2026-12-17T02:18:21.938Z'}]"
   },
   {
    "name": "제출물: 퀴즈 기록(8 / 10)",
@@ -203,24 +203,139 @@
    "detail": ""
   },
   {
+   "name": "명단에 없는 다른 앱 학생 → 입장 차단 안내",
+   "ok": true,
+   "detail": "타임지 수업에 등록된 학생만 사용할 수 있어요. 선생님께 등록을 요청해 주세요."
+  },
+  {
+   "name": "차단 시 즉시 로그아웃 · 앱 화면 감춤",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "차단은 명단 확인 후(profiles 는 그대로)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "명단에 등록된 학생(김민지) → 정상 입장",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "학생은 명단 자기 행을 확인함(tfk_members)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "명단 학생 입장: 콘솔 오류 0건",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "관리자 학생 목록 = 타임지 명단 학생만(2명)",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "name": "다른 앱 학생(wordbook7·김하늘)은 목록에 없음",
+   "ok": true,
+   "detail": "김민지 minji1\t1회 최고 80%\t제출\t첨삭됨\t12. 16. 오후 04:30\t탈퇴 박준호 junho2\t1회 최고 60%\t없음\t제출\t12. 16. 오후 03:30\t탈퇴"
+  },
+  {
+   "name": "관리자 화면에 '타임지 전용 명단' 안내",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "새 학생 만들기 → 만들고 명단에 등록 안내",
+   "ok": true,
+   "detail": "sujin3 (이수진) 계정을 만들고 타임지 명단에 등록했어요. 이 아이디로 로그인하면 돼요."
+  },
+  {
+   "name": "tfk_members 에 자동 등록(is_active=true)",
+   "ok": true,
+   "detail": "{'user_id': '99999999-9999-4999-8999-000000000005', 'is_active': True, 'withdrawn_at': None, 'id': 101, 'created_at': '2026-12-17T02:18:32.254Z'}"
+  },
+  {
+   "name": "목록 3명으로 늘어남",
+   "ok": true,
+   "detail": "3"
+  },
+  {
+   "name": "새 학생 만들기: 콘솔 오류 0건",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "새로 만든 학생(sujin3) 타임지 로그인 성공",
+   "ok": true,
+   "detail": "이수진"
+  },
+  {
+   "name": "이미 있는 아이디 → '기존 계정을 명단에 등록할까요' 확인",
+   "ok": true,
+   "detail": "[\"이미 '김하늘 (wordbook7)' 계정이 있어요.\\n이 계정을 타임지 명단에 등록할까요?\\n타임지에는 이 계정의 기존 비밀번호로 로그인해요.\"]"
+  },
+  {
+   "name": "확인하면 그 계정이 명단에 들어감(계정 중복 생성 없음)",
+   "ok": true,
+   "detail": "{'user_id': '55555555-5555-4555-8555-555555555555', 'is_active': True, 'withdrawn_at': None, 'id': 101, 'created_at': '2026-12-17T02:18:33.823Z'}"
+  },
+  {
+   "name": "들어간 뒤 목록에도 표시(3명)",
+   "ok": true,
+   "detail": "3"
+  },
+  {
+   "name": "이미 명단에 있는 아이디 → 안내만 · 확인창 없음",
+   "ok": true,
+   "detail": "(1, '이미 타임지 명단에 등록된 아이디예요. (김하늘) 명단에서 상태를 바꿀 수 있어요.')"
+  },
+  {
+   "name": "기존 계정 명단 등록: 콘솔 오류 0건",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "명단 표 없음(SQL 전) → 앱을 잠그지 않고 그대로 입장",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "명단 표 없음 → 관리자에게 setup_tfk_members.sql 안내",
+   "ok": true,
+   "detail": "타임지 전용 명단(tfk_members)이 아직 없어요. Supabase SQL 편집기에서 setup_tfk_members.sql 을 실행한 뒤 새로고침해 주세요."
+  },
+  {
+   "name": "명단 표 없음 → 학생 목록은 비워 둠(다른 앱 학생을 끌어오지 않음)",
+   "ok": true,
+   "detail": "0"
+  },
+  {
    "name": "관리자 학생 목록: 관리 열 · 재학생 탈퇴 버튼",
    "ok": true,
    "detail": ""
   },
   {
-   "name": "탈퇴 confirm 문구",
+   "name": "탈퇴 confirm 문구(타임지만 · 다른 앱은 그대로)",
    "ok": true,
-   "detail": "['박준호 학생을 탈퇴 처리할까요? 기존 학습 기록은 남고 로그인만 막히며, 나중에 재가입할 수 있어요.']"
+   "detail": "['박준호 학생을 타임지에서 탈퇴 처리할까요? 타임지 로그인만 막히고, 단어장·회화 앱은 그대로 쓸 수 있어요. 학습 기록은 남고 나중에 다시 등록할 수 있어요.']"
   },
   {
-   "name": "admin_set_student_active(p_active=false) 호출",
+   "name": "탈퇴는 tfk_members.is_active=false · withdrawn_at 기록",
    "ok": true,
-   "detail": "{'name': 'admin_set_student_active', 'params': {'p_user_id': '33333333-3333-4333-8333-333333333333', 'p_active': False}}"
+   "detail": "{'user_id': '33333333-3333-4333-8333-333333333333', 'is_active': False, 'added_at': '2026-12-16T00:00:00+00:00', 'withdrawn_at': '2026-12-17T02:18:37.022Z'}"
   },
   {
-   "name": "프로필 is_active=false · withdrawn_at 기록",
+   "name": "다른 앱(profiles)은 건드리지 않음",
    "ok": true,
-   "detail": "{'id': '33333333-3333-4333-8333-333333333333', 'username': 'junho2', 'display_name': '박준호', 'name': '박준호', 'is_admin': False, 'is_active': False, 'withdrawn_at': '2026-12-17T02:04:14.726Z'}"
+   "detail": "{'id': '33333333-3333-4333-8333-333333333333', 'username': 'junho2', 'display_name': '박준호', 'name': '박준호', 'is_admin': False}"
+  },
+  {
+   "name": "로그인 자체를 막는 함수(banned)는 부르지 않음",
+   "ok": true,
+   "detail": ""
   },
   {
    "name": "목록에 흐린 탈퇴 표시 · 탈퇴 배지 · 재가입 버튼",
@@ -235,7 +350,7 @@
   {
    "name": "탈퇴 안내 메시지",
    "ok": true,
-   "detail": "박준호 학생을 탈퇴 처리했어요. 기존 학습 기록은 그대로 남아 있어요."
+   "detail": "박준호 학생을 타임지에서 탈퇴 처리했어요. 단어장·회화 앱은 그대로 쓸 수 있고, 학습 기록도 남아 있어요."
   },
   {
    "name": "기존 기록 보존(준호 퀴즈 1회 그대로)",
@@ -248,7 +363,7 @@
    "detail": ""
   },
   {
-   "name": "탈퇴 학생 로그인 차단 안내",
+   "name": "타임지 탈퇴 학생 로그인 차단 안내",
    "ok": true,
    "detail": "탈퇴 처리된 계정이에요. 선생님께 재가입을 요청해 주세요."
   },
@@ -265,17 +380,12 @@
   {
    "name": "재가입 confirm 문구",
    "ok": true,
-   "detail": "['박준호 학생을 다시 가입시킬까요? 전에 하던 학습 기록이 그대로 남아 있어요.']"
+   "detail": "['박준호 학생을 타임지에 다시 등록할까요? 전에 하던 학습 기록이 그대로 남아 있어요.']"
   },
   {
-   "name": "admin_set_student_active(p_active=true) 호출",
+   "name": "재가입 → tfk_members is_active=true · withdrawn_at null",
    "ok": true,
-   "detail": "{'name': 'admin_set_student_active', 'params': {'p_user_id': '33333333-3333-4333-8333-333333333333', 'p_active': True}}"
-  },
-  {
-   "name": "재가입 → is_active=true · withdrawn_at null",
-   "ok": true,
-   "detail": "{'id': '33333333-3333-4333-8333-333333333333', 'username': 'junho2', 'display_name': '박준호', 'name': '박준호', 'is_admin': False, 'is_active': True, 'withdrawn_at': None}"
+   "detail": "{'user_id': '33333333-3333-4333-8333-333333333333', 'is_active': True, 'added_at': '2026-12-16T00:00:00+00:00', 'withdrawn_at': None}"
   },
   {
    "name": "재가입 후 목록에 탈퇴 버튼 복귀",
@@ -285,7 +395,7 @@
   {
    "name": "재가입 안내 메시지",
    "ok": true,
-   "detail": "박준호 학생을 재가입 처리했어요. 이제 다시 로그인할 수 있어요."
+   "detail": "박준호 학생을 타임지에 다시 등록했어요. 이제 타임지에 로그인할 수 있어요."
   },
   {
    "name": "재가입 처리: 콘솔 오류 0건",
@@ -298,12 +408,17 @@
    "detail": "박준호"
   },
   {
-   "name": "함수 없음 → admin_set_student_active SQL 안내",
+   "name": "명단 표 없음 → setup_tfk_members.sql 안내",
    "ok": true,
-   "detail": "학생 상태 변경 함수(admin_set_student_active)가 아직 없어요. Supabase SQL 편집기에서 setup_tfk_tables.sql(또는 추가 SQL)을 실행한 뒤 다시 시도해 주세요."
+   "detail": "타임지 전용 명단(tfk_members)이 아직 없어요. Supabase SQL 편집기에서 setup_tfk_members.sql 을 실행한 뒤 새로고침해 주세요"
   },
   {
-   "name": "함수가 없으면 탈퇴 처리되지 않고 원래 상태 유지",
+   "name": "명단 표 없음 → 목록은 비어 있고 다른 앱 학생을 보여 주지 않음",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "명단 표가 없으면 상태는 건드리지 않음",
    "ok": true,
    "detail": "{'id': '33333333-3333-4333-8333-333333333333', 'username': 'junho2', 'display_name': '박준호', 'name': '박준호', 'is_admin': False}"
   },
@@ -400,7 +515,7 @@
   {
    "name": "▶ 재생 → 지금 쪽(5쪽) 첫 기사 음원 0초부터 재생",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p05.mp3', 'paused': False, 't': 0.810799, 'rate': 1, 'mode': 'chain'}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p05.mp3', 'paused': False, 't': 0.744533, 'rate': 1, 'mode': 'chain'}"
   },
   {
    "name": "재생 중에도 배속 1.0× 유지",
@@ -470,7 +585,7 @@
   {
    "name": "체크가 tfk_vocab_progress 'learning'으로 저장",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-17T02:04:25.905Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-17T02:18:48.638Z'}"
   },
   {
    "name": "두 번째 체크 → (1구간 · 2개)",
@@ -590,7 +705,7 @@
   {
    "name": "끝까지 내리면 '아는 단어'로 인식·저장(✓ 아는 단어 배지)",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'known', 'id': 101, 'created_at': '2026-12-17T02:04:25.905Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'known', 'id': 101, 'created_at': '2026-12-17T02:18:48.638Z'}"
   },
   {
    "name": "아직 모르는 단어가 남아 중간 확인 화면 없음",
@@ -600,7 +715,7 @@
   {
    "name": "다시 위로 덮으면 '모르는 단어'로 되돌림(🔁 모르는 단어)",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-17T02:04:25.905Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-17T02:18:48.638Z'}"
   },
   {
    "name": "다시 덮으면 뜻이 가려짐",
@@ -620,7 +735,7 @@
   {
    "name": "뜻 영역에서 위로 드래그 → 다시 덮임 + 모르는 단어로 저장",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-17T02:04:25.905Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-17T02:18:48.638Z'}"
   },
   {
    "name": "뜻 영역에서 빠른 위로 플릭 → 덮임",
@@ -923,7 +1038,27 @@
    "detail": "This article is about Ledger Mann, a nine-year-old"
   },
   {
-   "name": "제출 후 모범 요약(영어+한국어) 표시",
+   "name": "제출 후 모범 요약(영어) 표시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "모범 요약: 한글 해석은 처음엔 접혀 있음 · 버튼 '해석 보기'",
+   "ok": true,
+   "detail": "('해석 보기', 'false')"
+  },
+  {
+   "name": "접힌 상태에서는 한글 해석 글자가 화면에 안 보임",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "'해석 보기' 누르면 한글 해석 펼침 · 버튼 '해석 숨기기'",
+   "ok": true,
+   "detail": "이 기사는 응급 구조 요원을 위해 LGM 가방을 만든 버지니아의 9살 레"
+  },
+  {
+   "name": "'해석 숨기기' 다시 누르면 접힘",
    "ok": true,
    "detail": ""
   },
@@ -1170,12 +1305,12 @@
   {
    "name": "목차에서 기사를 누르면 그 쪽으로 가서 재생(6쪽 CYCLING FOR GOOD)",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p06.mp3', 't': 1.320019, 'paused': False, 'dur': 119.24898, 'mode': 'article', 'idx': 6, 'page': 6, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p06.mp3', 't': 1.325357, 'paused': False, 'dur': 119.24898, 'mode': 'article', 'idx': 6, 'page': 6, 'ended': False}"
   },
   {
    "name": "🔊 누르면 그 기사 음원(p01-cover.mp3)이 바로 재생",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p01-cover.mp3', 't': 1.289913, 'paused': False, 'dur': 39.262041, 'mode': 'article', 'idx': 0, 'page': 1, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p01-cover.mp3', 't': 1.336091, 'paused': False, 'dur': 39.262041, 'mode': 'article', 'idx': 0, 'page': 1, 'ended': False}"
   },
   {
    "name": "재생 중인 기사 칩 강조 + 진행 막대",
@@ -1195,12 +1330,12 @@
   {
    "name": "기사 스피커 단독 재생: 기사가 끝나면 그 자리에서 멈춤",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p01-cover.mp3', 't': 39.118293, 'paused': True, 'dur': 39.262041, 'mode': 'article', 'idx': 0, 'page': 1, 'ended': True}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p01-cover.mp3', 't': 39.262041, 'paused': True, 'dur': 39.262041, 'mode': 'article', 'idx': 0, 'page': 1, 'ended': True}"
   },
   {
    "name": "끝난 기사 스피커를 다시 누르면 처음부터 다시 재생",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p01-cover.mp3', 't': 0.922563, 'paused': False, 'dur': 39.262041, 'mode': 'article', 'idx': 0, 'page': 1, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p01-cover.mp3', 't': 0.934306, 'paused': False, 'dur': 39.262041, 'mode': 'article', 'idx': 0, 'page': 1, 'ended': False}"
   },
   {
    "name": "같은 스피커를 다시 누르면 일시정지",
@@ -1220,12 +1355,12 @@
   {
    "name": "2쪽 STARS IN ACTION ① 은 p02-02.mp3 처음부터",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p02-02.mp3', 't': 0.832834, 'paused': False, 'dur': 124.970862, 'mode': 'article', 'idx': 2, 'page': 2, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p02-02.mp3', 't': 0.789812, 'paused': False, 'dur': 124.970862, 'mode': 'article', 'idx': 2, 'page': 2, 'ended': False}"
   },
   {
    "name": "기사 듣던 중 쪽을 넘기면 3쪽 기사(p03.mp3)로 이어 듣기",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p03.mp3', 't': 1.430466, 'paused': False, 'dur': 135.392449, 'mode': 'article', 'idx': 3, 'page': 3, 'ended': False} / file=2026-12-1/p03.mp3"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p03.mp3', 't': 1.437011, 'paused': False, 'dur': 135.392449, 'mode': 'article', 'idx': 3, 'page': 3, 'ended': False} / file=2026-12-1/p03.mp3"
   },
   {
    "name": "3쪽 기사(STARS IN ACTION ②)도 0초부터 — 2쪽 마지막 문장이 섞이지 않음",
@@ -1240,7 +1375,7 @@
   {
    "name": "상단 ▶ → 지금 쪽(2쪽) 첫 기사 p02-01.mp3 를 0초부터 재생",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p02-01.mp3', 't': 1.039268, 'paused': False, 'dur': 47.098776, 'mode': 'chain', 'idx': 1, 'page': 2, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p02-01.mp3', 't': 1.033274, 'paused': False, 'dur': 47.098776, 'mode': 'chain', 'idx': 1, 'page': 2, 'ended': False}"
   },
   {
    "name": "상단 모드 표시 '이어 듣기'",
@@ -1250,12 +1385,12 @@
   {
    "name": "한 쪽에 기사 2개: 1번 기사가 끝나면 2번 기사(p02-02.mp3)를 0초부터 이어 재생",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p02-02.mp3', 't': 1.113548, 'paused': False, 'dur': 124.970862, 'mode': 'chain', 'idx': 2, 'page': 2, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p02-02.mp3', 't': 1.118493, 'paused': False, 'dur': 124.970862, 'mode': 'chain', 'idx': 2, 'page': 2, 'ended': False}"
   },
   {
    "name": "2쪽 마지막 기사가 끝나면 3쪽으로 자동 넘김 + 3쪽 첫 기사 0초부터 재생",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p03.mp3', 't': 0.92142, 'paused': False, 'dur': 135.392449, 'mode': 'chain', 'idx': 3, 'page': 3, 'ended': False} / expected=2026-12-1/p03.mp3"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p03.mp3', 't': 0.93031, 'paused': False, 'dur': 135.392449, 'mode': 'chain', 'idx': 3, 'page': 3, 'ended': False} / expected=2026-12-1/p03.mp3"
   },
   {
    "name": "자동 넘김 뒤 화면 이미지·기사 버튼도 3쪽",
@@ -1265,7 +1400,7 @@
   {
    "name": "이어 듣기 중 손으로 쪽을 넘기면 그 쪽 첫 기사(p02-01.mp3) 0초부터 재생",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p02-01.mp3', 't': 0.932509, 'paused': False, 'dur': 47.098776, 'mode': 'chain', 'idx': 1, 'page': 2, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p02-01.mp3', 't': 0.937847, 'paused': False, 'dur': 47.098776, 'mode': 'chain', 'idx': 1, 'page': 2, 'ended': False}"
   },
   {
    "name": "쪽 자동 넘김 끄기 → 해제",
@@ -1275,17 +1410,17 @@
   {
    "name": "자동 넘김이 꺼져도 수동으로 넘긴 쪽 기사(p04.mp3)는 0초부터 재생",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p04.mp3', 't': 0.945148, 'paused': False, 'dur': 73.926531, 'mode': 'chain', 'idx': 4, 'page': 4, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p04.mp3', 't': 0.929122, 'paused': False, 'dur': 73.926531, 'mode': 'chain', 'idx': 4, 'page': 4, 'ended': False}"
   },
   {
    "name": "쪽 자동 넘김을 끄면 쪽의 마지막 기사가 끝나도 다음 쪽으로 넘어가지 않고 정지",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p04.mp3', 't': 73.783138, 'paused': True, 'dur': 73.926531, 'mode': 'chain', 'idx': 4, 'page': 4, 'ended': True}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p04.mp3', 't': 73.926531, 'paused': True, 'dur': 73.926531, 'mode': 'chain', 'idx': 4, 'page': 4, 'ended': True}"
   },
   {
    "name": "8쪽에서 상단 ▶ → 8쪽 첫 기사(p08.mp3) 재생",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p08.mp3', 't': 0.930559, 'paused': False, 'dur': 163.84, 'mode': 'chain', 'idx': 8, 'page': 8, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p08.mp3', 't': 0.916919, 'paused': False, 'dur': 163.84, 'mode': 'chain', 'idx': 8, 'page': 8, 'ended': False}"
   },
   {
    "name": "8쪽 마지막 기사가 끝나면 더 넘어가지 않고 정지",
@@ -1315,7 +1450,7 @@
   {
    "name": "4쪽 스피커 → p04.mp3 처음부터 재생",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-11-1/p04.mp3', 't': 1.033919, 'paused': False, 'dur': 102.44, 'mode': 'article', 'idx': 5, 'page': 4, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-11-1/p04.mp3', 't': 0.987448, 'paused': False, 'dur': 102.44, 'mode': 'article', 'idx': 5, 'page': 4, 'ended': False}"
   },
   {
    "name": "11월 1챕터 5쪽: ② 기사가 별도 파일 p05.mp3",
@@ -1360,7 +1495,7 @@
   {
    "name": "모바일: 기사 버튼 탭 → 그 기사 음원 재생",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p02-01.mp3', 't': 1.135393, 'paused': False, 'dur': 47.098776, 'mode': 'article', 'idx': 1, 'page': 2, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p02-01.mp3', 't': 1.137236, 'paused': False, 'dur': 47.098776, 'mode': 'article', 'idx': 1, 'page': 2, 'ended': False}"
   },
   {
    "name": "기사 음원 모바일 콘솔 오류 0건",
@@ -1850,7 +1985,7 @@
   {
    "name": "모바일: 위로 스와이프 → 'learning'으로 저장",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-2', 'word_id': 'author', 'status': 'learning', 'id': 101, 'created_at': '2026-12-17T02:07:03.499Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-2', 'word_id': 'author', 'status': 'learning', 'id': 101, 'created_at': '2026-12-17T02:21:28.431Z'}"
   },
   {
    "name": "모바일: 다시 손가락으로 내려 열기(아는 단어)",
@@ -1860,7 +1995,7 @@
   {
    "name": "모바일: 카드 하단 여백에서 위로 스와이프해도 덮임",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-2', 'word_id': 'author', 'status': 'learning', 'id': 101, 'created_at': '2026-12-17T02:07:03.499Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-2', 'word_id': 'author', 'status': 'learning', 'id': 101, 'created_at': '2026-12-17T02:21:28.431Z'}"
   },
   {
    "name": "모바일: 퀴즈 즉시 채점",
@@ -1935,7 +2070,7 @@
   {
    "name": "관리자: tfk_ 테이블 없음 안내(setup_tfk_tables.sql)",
    "ok": true,
-   "detail": "서버에 tfk_ 테이블이 아직 없어요. Supabase SQL 편집기에서 setup_tfk_tables.sql 을 실행한 뒤 새로고침해 주세요."
+   "detail": "서버에 tfk_ 테이블이 아직 없어요. Supabase SQL 편집기에서 setup_tfk_tables.sql 과 setup_tfk_member"
   },
   {
    "name": "아이콘: 매니페스트 any 192·512 + maskable 512",
@@ -1978,9 +2113,9 @@
    "detail": "(32, 32)"
   },
   {
-   "name": "서비스워커 캐시 v21 이상 · 아이콘 프리캐시 포함",
+   "name": "서비스워커 캐시 v22 이상 · 아이콘 프리캐시 포함",
    "ok": true,
-   "detail": "21"
+   "detail": "22"
   },
   {
    "name": "4xx/5xx 응답 없음(같은 출처)",

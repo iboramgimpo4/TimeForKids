@@ -122,9 +122,10 @@
       summary: { loading: false, error: '', matches: null, checkedText: '' },
       writing: { loading: false, error: '', matches: null, checkedText: '' }
     },
-    admin: { students: [], attempts: [], summaries: [], writings: [], vocab: [], sort: 'recent', loaded: false },
+    admin: { students: [], members: {}, attempts: [], summaries: [], writings: [], vocab: [], sort: 'recent', loaded: false },
     adminTab: 'students',
     serverTablesOk: true,
+    membersMissing: false,
     tablesWarned: false
   };
 
@@ -548,6 +549,14 @@
   }
 
   /* ── 로그인 ──────────────────────────────────────────── */
+  /* 타임지 전용 명단(tfk_members)
+     · 타임지는 다른 앱(단어장·회화·문법)과 학생 명단을 공유하지 않는다.
+     · 여기 등록된 학생만 들어올 수 있고, 관리자는 언제나 들어온다.
+     · 탈퇴는 tfk_members.is_active 만 바꾼다(다른 앱의 profiles 는 건드리지 않는다). */
+  var MSG_NOT_MEMBER = '타임지 수업에 등록된 학생만 사용할 수 있어요. 선생님께 등록을 요청해 주세요.';
+  var MSG_TFK_WITHDRAWN = '탈퇴 처리된 계정이에요. 선생님께 재가입을 요청해 주세요.';
+  var MSG_MEMBERS_SQL = 'Supabase SQL 편집기에서 setup_tfk_members.sql 을 실행한 뒤 다시 시도해 주세요.';
+
   function loginMsg(text, kind) {
     var el = $('#loginMsg');
     if (!el) return;
@@ -619,19 +628,39 @@
     var c = sb();
     if (!c) { showLogin('서버에 연결하지 못했어요.'); return; }
     var blocked = false;
+    /* 명단 확인에 실패해 로그인을 되돌리는 경우: 세션을 닫고 안내 문구를 남긴다 */
+    function blockLogin(msg) {
+      blocked = true;
+      ME = null;
+      var done = function () { showLogin(msg); };
+      return c.auth.signOut().then(done, done);
+    }
+    /* 학생이면 타임지 명단(tfk_members)에 있는지 확인한다. 관리자는 그냥 통과. */
+    function checkMember(uid) {
+      return c.from('tfk_members').select('user_id,is_active').eq('user_id', uid).maybeSingle().then(function (mRes) {
+        if (mRes && mRes.error) {
+          if (isMissingTableErr(mRes.error)) {
+            /* 명단 표를 아직 만들지 않은 상태(SQL 실행 전) — 앱을 잠그지 않고,
+               선생님 화면에 SQL 안내를 띄운다. */
+            State.membersMissing = true;
+            console.info('[tfk] tfk_members 테이블이 없습니다:', mRes.error.message);
+            return;
+          }
+          throw mRes.error;
+        }
+        var row = mRes && mRes.data;
+        if (!row) return blockLogin(MSG_NOT_MEMBER);
+        if (row.is_active === false) return blockLogin(MSG_TFK_WITHDRAWN);
+      });
+    }
     c.auth.getUser().then(function (uRes) {
       var u = uRes && uRes.data ? uRes.data.user : null;
       if (!u) { ME = null; showLogin(); return Promise.resolve(); }
       return c.from('profiles').select('*').eq('id', u.id).single().then(function (pRes) {
         var prof = pRes && pRes.data ? pRes.data : null;
         if (pRes && pRes.error) console.info('[tfk] 프로필을 읽지 못했습니다:', pRes.error.message);
-        /* 탈퇴 처리된 학생은 로그인 직후 다시 로그아웃시킨다 */
-        if (prof && prof.is_active === false) {
-          blocked = true;
-          ME = null;
-          var done = function () { showLogin('탈퇴 처리된 계정이에요. 선생님께 재가입을 요청해 주세요.'); };
-          return c.auth.signOut().then(done, done);
-        }
+        /* 다른 앱에서 탈퇴 처리된 학생은 로그인 직후 다시 로그아웃시킨다 */
+        if (prof && prof.is_active === false) return blockLogin(MSG_TFK_WITHDRAWN);
         var fallback = String(u.email || '').split('@')[0];
         ME = {
           id: u.id,
@@ -641,13 +670,17 @@
         };
         State.preview = false;
         State.serverTablesOk = true;
-        return Promise.all([loadIssues(), loadVisibility()]);
+        State.membersMissing = false;
+        if (ME.is_admin) return;
+        return checkMember(u.id);
       }).then(function () {
         if (blocked || !ME) return;
-        showAppShell();
-        paintHeader();
-        if (ME.is_admin) { openAdmin(); }
-        else { openStudent(latestVisible()); }
+        return Promise.all([loadIssues(), loadVisibility()]).then(function () {
+          showAppShell();
+          paintHeader();
+          if (ME.is_admin) { openAdmin(); }
+          else { openStudent(latestVisible()); }
+        });
       });
     }).catch(function (err) {
       console.info('[tfk] 로그인 처리 중 오류:', err);
@@ -2387,12 +2420,26 @@
           ? '<div class="model-box">' +
               '<h3>🌟 모범 요약 (Model Summary)</h3>' +
               '<div class="model-en">' + esc(guide.model) + '</div>' +
-              '<div class="model-ko">' + esc(guide.modelKo) + '</div>' +
+              (guide.modelKo
+                ? '<button type="button" class="btn small ghost ko-toggle" id="summaryKoToggle" aria-expanded="false" aria-controls="summaryKo">해석 보기</button>' +
+                  '<div class="model-ko" id="summaryKo" hidden>' + esc(guide.modelKo) + '</div>'
+                : '') +
             '</div>'
           : '<div class="model-locked">🔒 요약을 제출하면 <b>모범 요약</b>을 보며 내 글과 비교할 수 있어요.</div>') +
       '</div>';
     panel.innerHTML = html;
     paintSummaryKeywords(text);
+
+    /* 모범 요약의 한글 해석은 처음엔 접어 두고, 버튼을 누를 때만 펼친다. */
+    var koBtn = $('#summaryKoToggle');
+    if (koBtn) koBtn.addEventListener('click', function () {
+      var box = $('#summaryKo');
+      if (!box) return;
+      var open = box.hidden;
+      box.hidden = !open;
+      koBtn.textContent = open ? '해석 숨기기' : '해석 보기';
+      koBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
 
     var ta = $('#summaryArea');
     ta.addEventListener('input', function () {
@@ -2736,6 +2783,7 @@
     adminMsg('불러오는 중…');
     if ($('#adminRows')) $('#adminRows').innerHTML = '<tr><td colspan="6" class="admin-loading">불러오는 중…</td></tr>';
     Promise.all([
+      c.from('tfk_members').select('*'),
       c.from('profiles').select('*').eq('is_admin', false),
       c.from('tfk_quiz_attempts').select('*').order('created_at', { ascending: false }),
       c.from('tfk_summaries').select('*'),
@@ -2743,8 +2791,16 @@
       c.from('tfk_vocab_progress').select('*')
     ]).then(function (res) {
       var errs = res.map(function (r) { return r && r.error ? r.error : null; }).filter(Boolean);
+      var membersErr = res[0] && res[0].error ? res[0].error : null;
+      var otherMissing = res.slice(1).some(function (r) { return r && r.error && isMissingTableErr(r.error); });
       var missing = errs.some(function (e) { return isMissingTableErr(e); });
-      if (missing) {
+      if (membersErr && isMissingTableErr(membersErr)) {
+        State.membersMissing = true;
+        State.serverTablesOk = false;
+        adminMsg(otherMissing
+          ? '서버에 tfk_ 테이블이 아직 없어요. Supabase SQL 편집기에서 setup_tfk_tables.sql 과 setup_tfk_members.sql 을 차례로 실행한 뒤 새로고침해 주세요.'
+          : '타임지 전용 명단(tfk_members)이 아직 없어요. Supabase SQL 편집기에서 setup_tfk_members.sql 을 실행한 뒤 새로고침해 주세요.', 'bad');
+      } else if (missing) {
         State.serverTablesOk = false;
         adminMsg('서버에 tfk_ 테이블이 아직 없어요. Supabase SQL 편집기에서 setup_tfk_tables.sql 을 실행한 뒤 새로고침해 주세요.', 'bad');
       } else if (errs.length) {
@@ -2752,12 +2808,28 @@
       } else {
         adminMsg('');
         State.serverTablesOk = true;
+        State.membersMissing = false;
       }
-      State.admin.students = (res[0] && !res[0].error && res[0].data) || [];
-      State.admin.attempts = (res[1] && !res[1].error && res[1].data) || [];
-      State.admin.summaries = (res[2] && !res[2].error && res[2].data) || [];
-      State.admin.writings = (res[3] && !res[3].error && res[3].data) || [];
-      State.admin.vocab = (res[4] && !res[4].error && res[4].data) || [];
+      /* 학생 목록은 타임지 전용 명단(tfk_members)에 있는 사람만 보여 준다.
+         다른 앱(단어장·회화·문법)의 학생은 명단에 넣기 전까지 나타나지 않는다. */
+      var memberRows = (res[0] && !res[0].error && res[0].data) || [];
+      State.admin.members = {};
+      memberRows.forEach(function (m) { if (m && m.user_id) State.admin.members[m.user_id] = m; });
+      var profRows = (res[1] && !res[1].error && res[1].data) || [];
+      State.admin.students = profRows.filter(function (p) {
+        return !!State.admin.members[p.id];
+      }).map(function (p) {
+        var m = State.admin.members[p.id];
+        var row = {};
+        for (var k in p) if (Object.prototype.hasOwnProperty.call(p, k)) row[k] = p[k];
+        row.is_active = m.is_active !== false;
+        row.withdrawn_at = m.withdrawn_at || null;
+        return row;
+      });
+      State.admin.attempts = (res[2] && !res[2].error && res[2].data) || [];
+      State.admin.summaries = (res[3] && !res[3].error && res[3].data) || [];
+      State.admin.writings = (res[4] && !res[4].error && res[4].data) || [];
+      State.admin.vocab = (res[5] && !res[5].error && res[5].data) || [];
       State.admin.loaded = true;
       renderAdminRows();
       renderAdminNewWritings();
@@ -2880,7 +2952,7 @@
     if (cc) { try { cc.focus({ preventScroll: true }); } catch (e) { cc.focus(); } }
   }
 
-  /* ── 학생 탈퇴 / 재가입 ─────────────────────────────── */
+  /* ── 학생 탈퇴 / 재가입 (타임지 명단만 바꿉니다) ──────────── */
   function handleStudentActive(btn) {
     var uid = btn.getAttribute('data-uid');
     var active = btn.getAttribute('data-act') === 'rejoin';
@@ -2893,32 +2965,89 @@
     var c = sb();
     if (!c) { adminMsg('서버에 연결하지 못했어요.', 'bad'); return; }
     if (!active) {
-      if (!window.confirm(name + ' 학생을 탈퇴 처리할까요? 기존 학습 기록은 남고 로그인만 막히며, 나중에 재가입할 수 있어요.')) return;
+      if (!window.confirm(name + ' 학생을 타임지에서 탈퇴 처리할까요? 타임지 로그인만 막히고, 단어장·회화 앱은 그대로 쓸 수 있어요. 학습 기록은 남고 나중에 다시 등록할 수 있어요.')) return;
     } else {
-      if (!window.confirm(name + ' 학생을 다시 가입시킬까요? 전에 하던 학습 기록이 그대로 남아 있어요.')) return;
+      if (!window.confirm(name + ' 학생을 타임지에 다시 등록할까요? 전에 하던 학습 기록이 그대로 남아 있어요.')) return;
     }
     btn.disabled = true;
     adminMsg('처리 중…');
-    c.rpc('admin_set_student_active', { p_user_id: uid, p_active: !!active }).then(function (res) {
+    /* 타임지 명단(tfk_members)만 바꾼다. profiles 는 건드리지 않으므로
+       다른 앱은 그대로 쓸 수 있고, Supabase 로그인도 막지 않는다. */
+    c.from('tfk_members').update({ is_active: !!active, withdrawn_at: active ? null : new Date().toISOString() }).eq('user_id', uid).then(function (res) {
       if (res && res.error) {
         var msg = res.error.message || '';
-        if (/function .* does not exist|schema cache|Could not find the function/i.test(msg)) {
-          adminMsg('학생 상태 변경 함수(admin_set_student_active)가 아직 없어요. Supabase SQL 편집기에서 setup_tfk_tables.sql(또는 추가 SQL)을 실행한 뒤 다시 시도해 주세요.', 'bad');
-        } else {
-          adminMsg((active ? '재가입' : '탈퇴') + ' 처리하지 못했어요: ' + msg, 'bad');
-        }
+        if (isMissingTableErr(res.error)) adminMsg('타임지 전용 명단(tfk_members)이 아직 없어요. ' + MSG_MEMBERS_SQL, 'bad');
+        else adminMsg((active ? '재가입' : '탈퇴') + ' 처리하지 못했어요: ' + msg, 'bad');
         btn.disabled = false;
         return;
       }
       s.is_active = !!active;
       s.withdrawn_at = active ? null : new Date().toISOString();
-      adminMsg(name + ' 학생을 ' + (active ? '재가입 처리했어요. 이제 다시 로그인할 수 있어요.' : '탈퇴 처리했어요. 기존 학습 기록은 그대로 남아 있어요.'), 'ok');
+      if (State.admin.members[uid]) {
+        State.admin.members[uid].is_active = !!active;
+        State.admin.members[uid].withdrawn_at = s.withdrawn_at;
+      }
+      adminMsg(name + ' 학생을 ' + (active ? '타임지에 다시 등록했어요. 이제 타임지에 로그인할 수 있어요.' : '타임지에서 탈퇴 처리했어요. 단어장·회화 앱은 그대로 쓸 수 있고, 학습 기록도 남아 있어요.'), 'ok');
       renderAdminRows();
       fillSubmissionSelects();
       if (State.adminTab === 'submissions') renderSubmissions();
     }).catch(function () {
       btn.disabled = false;
       adminMsg('서버에 연결하지 못해 처리하지 못했어요.', 'bad');
+    });
+  }
+
+  /* ── 타임지 명단에 학생 넣기 ─────────────────────────── */
+  function memberErrText(err) {
+    if (isMissingTableErr(err)) return '타임지 전용 명단(tfk_members)이 아직 없어요. ' + MSG_MEMBERS_SQL;
+    return '타임지 명단에 등록하지 못했어요: ' + ((err && err.message) || err);
+  }
+  function enrollMember(uid) {
+    var c = sb();
+    if (!c) return Promise.resolve({ error: { message: '서버에 연결하지 못했어요.' } });
+    return c.from('tfk_members')
+      .upsert({ user_id: uid, is_active: true, withdrawn_at: null }, { onConflict: 'user_id' })
+      .then(function (res) { return { error: res && res.error ? res.error : null }; });
+  }
+  function findProfileByUsername(u) {
+    var c = sb();
+    if (!c) return Promise.resolve(null);
+    return c.from('profiles').select('*').eq('username', u).maybeSingle().then(function (res) {
+      if (res && res.error) { console.info('[tfk] 아이디로 프로필을 찾지 못했습니다:', res.error.message); return null; }
+      return res && res.data ? res.data : null;
+    }).catch(function () { return null; });
+  }
+  function clearNewStudentForm() {
+    $('#newUsername').value = ''; $('#newName').value = ''; $('#newPassword').value = '';
+  }
+
+  /* 이미 다른 앱에서 쓰는 아이디면 그 계정을 타임지 명단에 넣을지 물어본다.
+     (아이디 하나로 여러 앱을 쓰는 사용자 방식에 맞춘 길 — 확인을 받고 진행한다.) */
+  function addExistingStudent(u, n) {
+    return findProfileByUsername(u).then(function (p) {
+      if (!p) {
+        studentMsg('이미 전체 시스템에 쓰고 있는 아이디예요. 그 계정을 찾지 못했어요. 다른 아이디(예: tfk_' + u + ')로 만들어 주세요.', 'bad');
+        return;
+      }
+      if (p.is_admin) {
+        studentMsg('관리자 계정은 타임지 학생 명단에 넣을 수 없어요.', 'bad');
+        return;
+      }
+      var pname = p.display_name || p.name || p.username || u;
+      if (State.admin.members[p.id]) {
+        studentMsg('이미 타임지 명단에 등록된 아이디예요. (' + pname + ') 명단에서 상태를 바꿀 수 있어요.', '');
+        return;
+      }
+      if (!window.confirm('이미 \'' + pname + ' (' + u + ')\' 계정이 있어요.\n이 계정을 타임지 명단에 등록할까요?\n타임지에는 이 계정의 기존 비밀번호로 로그인해요.')) {
+        studentMsg('명단에 넣지 않았어요. 다른 아이디로 만들려면 새 아이디(예: tfk_' + u + ')로 다시 시도해 주세요.', '');
+        return;
+      }
+      return enrollMember(p.id).then(function (out) {
+        if (out.error) { studentMsg(memberErrText(out.error), 'bad'); return; }
+        studentMsg(pname + ' (' + u + ') 계정을 타임지 명단에 등록했어요. 이 계정의 기존 비밀번호로 로그인하면 돼요.', 'ok');
+        clearNewStudentForm();
+        loadAdmin();
+      });
     });
   }
 
@@ -2933,20 +3062,32 @@
     if (!c) { studentMsg('서버에 연결하지 못했어요.'); return; }
     var btn = $('#newStudentBtn');
     btn.disabled = true; btn.textContent = '만드는 중…';
+    var finish = function () { btn.disabled = false; btn.textContent = '만들기'; };
     c.rpc('admin_create_student', { p_username: u, p_password: pw, p_name: n }).then(function (res) {
-      btn.disabled = false; btn.textContent = '만들기';
       if (res && res.error) {
         var msg = res.error.message || '';
-        if (/duplicate|already|exists|unique/i.test(msg)) studentMsg('이미 쓰고 있는 아이디예요. 다른 아이디로 해 주세요.', 'bad');
-        else if (/function .* does not exist|schema cache/i.test(msg)) studentMsg('계정 만들기 함수(admin_create_student)가 이 프로젝트에 없어요. 단어장 관리자 화면과 같은 함수가 필요해요.', 'bad');
+        if (/duplicate|already|exists|unique/i.test(msg)) return addExistingStudent(u, n).then(function () { finish(); });
+        finish();
+        if (/function .* does not exist|schema cache/i.test(msg)) studentMsg('계정 만들기 함수(admin_create_student)가 이 프로젝트에 없어요. 단어장 관리자 화면과 같은 함수가 필요해요.', 'bad');
         else studentMsg('만들지 못했어요: ' + msg, 'bad');
         return;
       }
-      studentMsg(u + ' (' + n + ') 계정을 만들었어요. 이 아이디로 로그인하면 돼요.', 'ok');
-      $('#newUsername').value = ''; $('#newName').value = ''; $('#newPassword').value = '';
-      loadAdmin();
+      /* 계정을 만든 뒤에는 타임지 명단(tfk_members)에 반드시 등록해야 들어올 수 있다. */
+      return findProfileByUsername(u).then(function (p) {
+        if (!p) { finish(); studentMsg(u + ' 계정은 만들었지만 타임지 명단에 넣지 못했어요. 새로고침한 뒤 다시 시도해 주세요.', 'bad'); return; }
+        return enrollMember(p.id).then(function (out) {
+          finish();
+          if (out.error) {
+            studentMsg(u + ' 계정은 만들었지만 타임지 명단에 넣지 못했어요. ' + memberErrText(out.error), 'bad');
+            return;
+          }
+          studentMsg(u + ' (' + n + ') 계정을 만들고 타임지 명단에 등록했어요. 이 아이디로 로그인하면 돼요.', 'ok');
+          clearNewStudentForm();
+          loadAdmin();
+        });
+      });
     }).catch(function () {
-      btn.disabled = false; btn.textContent = '만들기';
+      finish();
       studentMsg('서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.', 'bad');
     });
   }
