@@ -242,6 +242,18 @@ def shot(page, name):
     page.screenshot(path=os.path.join(SHOTS, name))
 
 
+def chip_style(page, sel):
+    """구간 칩의 실제 계산된 배경색·글자색·테두리색.
+    선택한 칩이 테두리만이 아니라 배경까지 채워지고 글씨가 흰색인지 확인한다."""
+    return page.evaluate("""(sel) => {
+      var el = document.querySelector(sel);
+      if (!el) return null;
+      var cs = getComputedStyle(el);
+      return {bg: cs.backgroundColor, color: cs.color, border: cs.borderTopColor,
+              shadow: cs.boxShadow, transform: cs.transform};
+    }""", sel)
+
+
 def start_server():
     import http.server
     import socketserver
@@ -1610,6 +1622,12 @@ def test_vocab_chunks(browser, base, tag=""):
     check(tag + "구간 칩 1구간·2구간 · 기본 선택 다음 차례 1구간",
           page.locator(".chunk-chip").all_inner_texts() == ["1구간", "2구간"] and page.locator(".chunk-chip.on").all_inner_texts() == ["1구간"],
           page.locator(".chunk-chip").all_inner_texts())
+    on1 = chip_style(page, ".chunk-chip.on")
+    check(tag + "선택된 칩(미완료 구간)은 진한 빨강 배경 + 흰 글씨",
+          on1 is not None and on1["bg"] == "rgb(213, 38, 31)" and on1["color"] == "rgb(255, 255, 255)", on1)
+    off2 = chip_style(page, ".chunk-chip[data-chunk='1']")
+    check(tag + "선택되지 않은 칩은 흰 배경 + 회색 글씨",
+          off2 is not None and off2["bg"] == "rgb(255, 255, 255)" and off2["color"] == "rgb(110, 101, 93)", off2)
     check(tag + "상·하단 버튼 (1구간 · 10개)", "1구간 · 10개" in cta() and "1구간 · 10개" in bot(), (cta(), bot()))
     check(tag + "안내 문구: 2개 구간 · 다음 차례 1구간", "2개 구간" in page.locator("#vocabReadyNote").inner_text() and "1구간" in page.locator("#vocabReadyNote").inner_text(), page.locator("#vocabReadyNote").inner_text())
     page.evaluate("window.scrollTo(0, 0)"); page.wait_for_timeout(150)
@@ -1680,6 +1698,27 @@ def test_vocab_chunks(browser, base, tag=""):
           page.locator(".chunk-chip").all_inner_texts() == ["1구간 ✓", "2구간", "3구간", "4구간", "5구간"] and page.locator(".chunk-chip.on").all_inner_texts() == ["2구간"],
           (page.locator(".chunk-chip").all_inner_texts(), page.locator(".chunk-chip.on").all_inner_texts()))
     shot(page, f"{tag}12k_vocab_next_turn_2_desktop.png")
+
+    # ── 완료 구간(1구간 ✓)을 선택하면 진한 초록 배경 + 흰 글씨 ──
+    done_off = chip_style(page, ".chunk-chip[data-chunk='0']:not(.on)")
+    page.click(".chunk-chip[data-chunk='0']"); page.wait_for_timeout(250)
+    on_done = chip_style(page, ".chunk-chip.on")
+    check(tag + "완료 구간(1구간 ✓) 선택 → 진한 초록 배경 + 흰 글씨",
+          page.locator(".chunk-chip.on").all_inner_texts() == ["1구간 ✓"] and on_done["bg"] == "rgb(31, 138, 76)" and on_done["color"] == "rgb(255, 255, 255)", on_done)
+    shot(page, f"{tag}12k2_vocab_chip_done_selected_desktop.png")
+    page.click(".chunk-chip[data-chunk='1']"); page.wait_for_timeout(250)
+    check(tag + "선택되지 않은 완료 구간은 연한 초록 배경 유지 · 진한 초록 아님",
+          done_off is not None and done_off["bg"] == "rgb(230, 245, 236)" and done_off["color"] == "rgb(31, 138, 76)", done_off)
+    shot(page, f"{tag}12k3_vocab_chip_selected_desktop.png")
+
+    # 누르는 동안 눌림 효과(작아짐)
+    bb = page.locator(".chunk-chip[data-chunk='2']").bounding_box()
+    page.mouse.move(bb["x"] + bb["width"] / 2, bb["y"] + bb["height"] / 2)
+    page.mouse.down(); page.wait_for_timeout(140)
+    pressed = page.evaluate("getComputedStyle(document.querySelector(\".chunk-chip[data-chunk='2']\")).transform")
+    pressing_cls = page.evaluate("document.querySelector(\".chunk-chip[data-chunk='2']\").classList.contains('pressing')")
+    page.mouse.up(); page.wait_for_timeout(320)
+    check(tag + "칩을 누르는 동안 눌림 효과(scale)", pressed.startswith("matrix(0.93") and pressing_cls, (pressed, pressing_cls))
 
     # ── 완료 후 새 단어 추가 → 기존 구간 유지 · 맨 끝 구간으로 편입 ──
     newrow = page.locator("#vocabBody .word-row").nth(56)
@@ -2458,6 +2497,15 @@ def test_live(browser, tag="live "):
     # 다른 구간 선택(3구간) → 그 구간을 선택·학습할 수 있다
     p5.click(".chunk-chip[data-chunk='2']"); p5.wait_for_timeout(250)
     check(tag + "라이브: 3구간 칩 선택 → 버튼 (3구간 · 11개)", "3구간 · 11개" in p5.locator("#vocabStartStudy").inner_text() and p5.locator(".chunk-chip.on").all_inner_texts() == ["3구간"], p5.locator("#vocabStartStudy").inner_text().replace("\n", " "))
+    live_on = chip_style(p5, ".chunk-chip.on")
+    check(tag + "라이브: 선택된 칩이 진한 빨강 배경 + 흰 글씨로 채워짐",
+          live_on is not None and live_on["bg"] == "rgb(213, 38, 31)" and live_on["color"] == "rgb(255, 255, 255)", live_on)
+    shot(p5, tag.replace(" ", "_") + "54b_live_vocab_chip_selected.png")
+    p5.click(".chunk-chip[data-chunk='0']"); p5.wait_for_timeout(250)
+    live_on_done = chip_style(p5, ".chunk-chip.on")
+    check(tag + "라이브: 완료 구간(1구간 ✓) 선택 → 진한 초록 배경 + 흰 글씨",
+          p5.locator(".chunk-chip.on").all_inner_texts() == ["1구간 ✓"] and live_on_done["bg"] == "rgb(31, 138, 76)" and live_on_done["color"] == "rgb(255, 255, 255)", live_on_done)
+    shot(p5, tag.replace(" ", "_") + "54c_live_vocab_chip_done_selected.png")
     p5.click(".chunk-chip[data-chunk='1']"); p5.wait_for_timeout(250)
 
     # 완료 후 새 단어 추가 → 맨 끝 구간으로 편입

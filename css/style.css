@@ -347,10 +347,30 @@ body.admin-mode .main { max-width: 1120px; margin: 0 auto; }
 /* 모르는 단어 구간(10~19개씩) 선택 칩 */
 .vocab-chunks { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: -4px 0 12px; }
 .vocab-chunks-label { font-size: 12px; font-weight: 800; color: var(--muted); }
-.chunk-chip { border: 1px solid var(--line-strong); background: #fff; border-radius: 999px; padding: 5px 12px; font-size: 12.5px; font-weight: 800; color: var(--muted); font-family: inherit; }
+.chunk-chip {
+  border: 1px solid var(--line-strong); background: #fff; border-radius: 999px; padding: 5px 12px;
+  font-size: 12.5px; font-weight: 800; color: var(--muted); font-family: inherit;
+  transition: background .14s, border-color .14s, color .14s, box-shadow .14s, transform .08s;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.chunk-chip:hover:not(.on) { background: #FBF8F4; border-color: #C5B9AA; }
+.chunk-chip:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 .chunk-chip.done { background: var(--green-soft); border-color: #B9E1C9; color: var(--green); }
-.chunk-chip.on { background: var(--red-soft); border-color: var(--red); color: var(--red-dark); box-shadow: 0 0 0 2px rgba(213, 38, 31, .14); }
-.chunk-chip.on.done { background: var(--green-soft); border-color: var(--green); color: var(--green); box-shadow: 0 0 0 2px rgba(26, 122, 74, .14); }
+/* 선택된 구간: 테두리만 바뀌지 않고 배경이 진하게 채워지고 글씨가 흰색이 된다 */
+.chunk-chip.on {
+  background: var(--red); border-color: var(--red-dark); color: #fff;
+  box-shadow: 0 2px 8px rgba(213, 38, 31, .32), inset 0 -1px 0 rgba(0, 0, 0, .14);
+}
+.chunk-chip.on.done {
+  background: var(--green); border-color: #15703D; color: #fff;
+  box-shadow: 0 2px 8px rgba(31, 138, 76, .32), inset 0 -1px 0 rgba(0, 0, 0, .14);
+}
+/* 누를 때 살짝 눌러지는 반응 (:active + 터치용 .pressing) */
+.chunk-chip:active, .chunk-chip.pressing { transform: scale(.93); }
+.chunk-chip:not(.on):active, .chunk-chip:not(.on).pressing { background: #EFE9E1; }
+.chunk-chip.done:not(.on):active, .chunk-chip.done:not(.on).pressing { background: #D8F0E2; }
+.chunk-chip.on:active, .chunk-chip.on.pressing { background: var(--red-dark); border-color: #7E1310; box-shadow: 0 1px 3px rgba(213, 38, 31, .3); }
+.chunk-chip.on.done:active, .chunk-chip.on.done.pressing { background: #15703D; border-color: #0F5A30; box-shadow: 0 1px 3px rgba(31, 138, 76, .3); }
 .vocab-all-done { text-align: center; font-weight: 800; color: var(--green); margin: 0 0 6px; }
 .seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 999px; overflow: hidden; background: #fff; }
 .seg button { border: 0; background: transparent; padding: 6px 13px; font-size: 13px; font-weight: 700; color: var(--muted); }

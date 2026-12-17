@@ -1464,6 +1464,13 @@
         State.vocabChunkSel = Number(b.getAttribute('data-chunk'));
         renderVocab();
       });
+      /* 누르는 동안 눌림 효과(:active가 터치에서 늦게 뜨는 기기를 위해 class로도 표시) */
+      ['pointerdown', 'touchstart'].forEach(function (ev) {
+        b.addEventListener(ev, function () { b.classList.add('pressing'); }, { passive: true });
+      });
+      ['pointerup', 'pointercancel', 'pointerleave', 'touchend', 'touchcancel'].forEach(function (ev) {
+        b.addEventListener(ev, function () { b.classList.remove('pressing'); }, { passive: true });
+      });
     });
     $$('[data-vfilter]', panel).forEach(function (b) {
       b.addEventListener('click', function () {
