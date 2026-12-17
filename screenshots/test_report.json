@@ -1,5 +1,5 @@
 {
- "pass": 383,
+ "pass": 397,
  "fail": 0,
  "results": [
   {
@@ -110,7 +110,7 @@
   {
    "name": "숨김 토글 → tfk_issue_visibility 저장",
    "ok": true,
-   "detail": "[{'issue_id': '2026-11-2', 'visible': False, 'updated_at': '2026-12-17T01:32:15.016Z', 'id': 101, 'created_at': '2026-12-17T01:32:15.017Z'}]"
+   "detail": "[{'issue_id': '2026-11-2', 'visible': False, 'updated_at': '2026-12-17T01:57:09.373Z', 'id': 101, 'created_at': '2026-12-17T01:57:09.373Z'}]"
   },
   {
    "name": "숨김 상태 표시",
@@ -120,7 +120,7 @@
   {
    "name": "다시 공개로 되돌리기",
    "ok": true,
-   "detail": "[{'issue_id': '2026-11-2', 'visible': True, 'updated_at': '2026-12-17T01:32:15.950Z', 'id': 101, 'created_at': '2026-12-17T01:32:15.017Z'}]"
+   "detail": "[{'issue_id': '2026-11-2', 'visible': True, 'updated_at': '2026-12-17T01:57:10.305Z', 'id': 101, 'created_at': '2026-12-17T01:57:09.373Z'}]"
   },
   {
    "name": "제출물: 퀴즈 기록(8 / 10)",
@@ -220,7 +220,7 @@
   {
    "name": "프로필 is_active=false · withdrawn_at 기록",
    "ok": true,
-   "detail": "{'id': '33333333-3333-4333-8333-333333333333', 'username': 'junho2', 'display_name': '박준호', 'name': '박준호', 'is_admin': False, 'is_active': False, 'withdrawn_at': '2026-12-17T01:32:22.186Z'}"
+   "detail": "{'id': '33333333-3333-4333-8333-333333333333', 'username': 'junho2', 'display_name': '박준호', 'name': '박준호', 'is_admin': False, 'is_active': False, 'withdrawn_at': '2026-12-17T01:57:16.424Z'}"
   },
   {
    "name": "목록에 흐린 탈퇴 표시 · 탈퇴 배지 · 재가입 버튼",
@@ -400,7 +400,7 @@
   {
    "name": "▶ 재생 → 지금 쪽(5쪽) 첫 기사 음원 0초부터 재생",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p05.mp3', 'paused': False, 't': 0.872606, 'rate': 1, 'mode': 'chain'}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p05.mp3', 'paused': False, 't': 0.751037, 'rate': 1, 'mode': 'chain'}"
   },
   {
    "name": "재생 중에도 배속 1.0× 유지",
@@ -470,7 +470,7 @@
   {
    "name": "체크가 tfk_vocab_progress 'learning'으로 저장",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-17T01:32:33.681Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-17T01:57:27.971Z'}"
   },
   {
    "name": "두 번째 체크 → (1구간 · 2개)",
@@ -590,7 +590,7 @@
   {
    "name": "끝까지 내리면 '아는 단어'로 인식·저장(✓ 아는 단어 배지)",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'known', 'id': 101, 'created_at': '2026-12-17T01:32:33.681Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'known', 'id': 101, 'created_at': '2026-12-17T01:57:27.971Z'}"
   },
   {
    "name": "아직 모르는 단어가 남아 중간 확인 화면 없음",
@@ -600,7 +600,7 @@
   {
    "name": "다시 위로 덮으면 '모르는 단어'로 되돌림(🔁 모르는 단어)",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-17T01:32:33.681Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-17T01:57:27.971Z'}"
   },
   {
    "name": "다시 덮으면 뜻이 가려짐",
@@ -620,7 +620,7 @@
   {
    "name": "뜻 영역에서 위로 드래그 → 다시 덮임 + 모르는 단어로 저장",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-17T01:32:33.681Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-17T01:57:27.971Z'}"
   },
   {
    "name": "뜻 영역에서 빠른 위로 플릭 → 덮임",
@@ -670,7 +670,7 @@
   {
    "name": "퀴즈 1번 단어는 체크한 단어(athlete/benefit)",
    "ok": true,
-   "detail": "athlete"
+   "detail": "benefit"
   },
   {
    "name": "퀴즈 선택지 4개(같은 챕터 뜻으로 채움)",
@@ -680,7 +680,7 @@
   {
    "name": "퀴즈 문항 자동 발음",
    "ok": true,
-   "detail": "['aquarium', 'athlete', 'athlete', '\"I love seeing the smiles on the girls\\' faces, and I really enjoy helping other athletes get what they need to thrive,\" Alani says.', 'athlete', 'benefit', 'athlete']"
+   "detail": "['aquarium', 'athlete', 'athlete', '\"I love seeing the smiles on the girls\\' faces, and I really enjoy helping other athletes get what they need to thrive,\" Alani says.', 'athlete', 'benefit', 'benefit']"
   },
   {
    "name": "퀴즈 🔊 버튼",
@@ -695,7 +695,7 @@
   {
    "name": "2번 단어도 체크한 단어",
    "ok": true,
-   "detail": "benefit"
+   "detail": "athlete"
   },
   {
    "name": "맞힌 답 → 정답 피드백",
@@ -715,7 +715,7 @@
   {
    "name": "틀린 단어 다시 모르는 단어로 체크 → 목록 1개 · 1구간 다시 열림",
    "ok": true,
-   "detail": "['athlete']"
+   "detail": "['benefit']"
   },
   {
    "name": "22개 더 체크 → 총 23개 모르는 단어",
@@ -850,7 +850,7 @@
   {
    "name": "요약: 쓰는 동안 핵심 단어 사용 표시",
    "ok": true,
-   "detail": "핵심 단어 1 / 6 사용"
+   "detail": "핵심 단어 1 / 6 사용 · 4개 이상 필수"
   },
   {
    "name": "요약: 문법·철자 검사 버튼 · LanguageTool 호출(en-US)",
@@ -885,12 +885,32 @@
   {
    "name": "요약: 핵심 단어 6개를 모두 넣으면 6 / 6 표시",
    "ok": true,
-   "detail": "핵심 단어 6 / 6 사용"
+   "detail": "핵심 단어 6 / 6 사용 · 4개 이상 필수"
   },
   {
    "name": "요약 단어 수 표시",
    "ok": true,
    "detail": "70 words · 충분해요!"
+  },
+  {
+   "name": "요약: 핵심 단어 3개 → '3 / 6 사용 · 4개 이상 필수' 표시",
+   "ok": true,
+   "detail": "핵심 단어 3 / 6 사용 · 4개 이상 필수"
+  },
+  {
+   "name": "요약: 핵심 단어 3개 → 제출 차단 + 안내 문구",
+   "ok": true,
+   "detail": "핵심 단어를 최소 4개 이상 써야 제출할 수 있어요. (현재 3개 사용)"
+  },
+  {
+   "name": "요약: 차단된 글은 저장되지 않음(서버 내용 그대로)",
+   "ok": true,
+   "detail": "('\"This issue is about young Service Stars', '\"This issue is about young Service Stars')"
+  },
+  {
+   "name": "요약: 핵심 단어 4개 → 기준 충족 표시(4 / 6 · 초록)",
+   "ok": true,
+   "detail": "('핵심 단어 4 / 6 사용 · 4개 이상 필수', 'ab-kw-use ok')"
   },
   {
    "name": "요약 저장 → 수정 저장 버튼 · 제출됨 표시",
@@ -1150,12 +1170,12 @@
   {
    "name": "목차에서 기사를 누르면 그 쪽으로 가서 재생(6쪽 CYCLING FOR GOOD)",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p06.mp3', 't': 1.251508, 'paused': False, 'dur': 119.24898, 'mode': 'article', 'idx': 6, 'page': 6, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p06.mp3', 't': 1.328336, 'paused': False, 'dur': 119.24898, 'mode': 'article', 'idx': 6, 'page': 6, 'ended': False}"
   },
   {
    "name": "🔊 누르면 그 기사 음원(p01-cover.mp3)이 바로 재생",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p01-cover.mp3', 't': 1.333744, 'paused': False, 'dur': 39.262041, 'mode': 'article', 'idx': 0, 'page': 1, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p01-cover.mp3', 't': 1.287836, 'paused': False, 'dur': 39.262041, 'mode': 'article', 'idx': 0, 'page': 1, 'ended': False}"
   },
   {
    "name": "재생 중인 기사 칩 강조 + 진행 막대",
@@ -1180,7 +1200,7 @@
   {
    "name": "끝난 기사 스피커를 다시 누르면 처음부터 다시 재생",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p01-cover.mp3', 't': 0.934325, 'paused': False, 'dur': 39.262041, 'mode': 'article', 'idx': 0, 'page': 1, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p01-cover.mp3', 't': 0.913569, 'paused': False, 'dur': 39.262041, 'mode': 'article', 'idx': 0, 'page': 1, 'ended': False}"
   },
   {
    "name": "같은 스피커를 다시 누르면 일시정지",
@@ -1200,12 +1220,12 @@
   {
    "name": "2쪽 STARS IN ACTION ① 은 p02-02.mp3 처음부터",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p02-02.mp3', 't': 0.783386, 'paused': False, 'dur': 124.970862, 'mode': 'article', 'idx': 2, 'page': 2, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p02-02.mp3', 't': 0.825468, 'paused': False, 'dur': 124.970862, 'mode': 'article', 'idx': 2, 'page': 2, 'ended': False}"
   },
   {
    "name": "기사 듣던 중 쪽을 넘기면 3쪽 기사(p03.mp3)로 이어 듣기",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p03.mp3', 't': 1.434411, 'paused': False, 'dur': 135.392449, 'mode': 'article', 'idx': 3, 'page': 3, 'ended': False} / file=2026-12-1/p03.mp3"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p03.mp3', 't': 1.432537, 'paused': False, 'dur': 135.392449, 'mode': 'article', 'idx': 3, 'page': 3, 'ended': False} / file=2026-12-1/p03.mp3"
   },
   {
    "name": "3쪽 기사(STARS IN ACTION ②)도 0초부터 — 2쪽 마지막 문장이 섞이지 않음",
@@ -1220,7 +1240,7 @@
   {
    "name": "상단 ▶ → 지금 쪽(2쪽) 첫 기사 p02-01.mp3 를 0초부터 재생",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p02-01.mp3', 't': 1.033, 'paused': False, 'dur': 47.098776, 'mode': 'chain', 'idx': 1, 'page': 2, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p02-01.mp3', 't': 1.031945, 'paused': False, 'dur': 47.098776, 'mode': 'chain', 'idx': 1, 'page': 2, 'ended': False}"
   },
   {
    "name": "상단 모드 표시 '이어 듣기'",
@@ -1230,12 +1250,12 @@
   {
    "name": "한 쪽에 기사 2개: 1번 기사가 끝나면 2번 기사(p02-02.mp3)를 0초부터 이어 재생",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p02-02.mp3', 't': 0.966413, 'paused': False, 'dur': 124.970862, 'mode': 'chain', 'idx': 2, 'page': 2, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p02-02.mp3', 't': 0.926111, 'paused': False, 'dur': 124.970862, 'mode': 'chain', 'idx': 2, 'page': 2, 'ended': False}"
   },
   {
    "name": "2쪽 마지막 기사가 끝나면 3쪽으로 자동 넘김 + 3쪽 첫 기사 0초부터 재생",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p03.mp3', 't': 1.113417, 'paused': False, 'dur': 135.392449, 'mode': 'chain', 'idx': 3, 'page': 3, 'ended': False} / expected=2026-12-1/p03.mp3"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p03.mp3', 't': 0.945324, 'paused': False, 'dur': 135.392449, 'mode': 'chain', 'idx': 3, 'page': 3, 'ended': False} / expected=2026-12-1/p03.mp3"
   },
   {
    "name": "자동 넘김 뒤 화면 이미지·기사 버튼도 3쪽",
@@ -1245,7 +1265,7 @@
   {
    "name": "이어 듣기 중 손으로 쪽을 넘기면 그 쪽 첫 기사(p02-01.mp3) 0초부터 재생",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p02-01.mp3', 't': 0.913194, 'paused': False, 'dur': 47.098776, 'mode': 'chain', 'idx': 1, 'page': 2, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p02-01.mp3', 't': 0.937213, 'paused': False, 'dur': 47.098776, 'mode': 'chain', 'idx': 1, 'page': 2, 'ended': False}"
   },
   {
    "name": "쪽 자동 넘김 끄기 → 해제",
@@ -1255,17 +1275,17 @@
   {
    "name": "자동 넘김이 꺼져도 수동으로 넘긴 쪽 기사(p04.mp3)는 0초부터 재생",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p04.mp3', 't': 0.946106, 'paused': False, 'dur': 73.926531, 'mode': 'chain', 'idx': 4, 'page': 4, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p04.mp3', 't': 0.901058, 'paused': False, 'dur': 73.926531, 'mode': 'chain', 'idx': 4, 'page': 4, 'ended': False}"
   },
   {
    "name": "쪽 자동 넘김을 끄면 쪽의 마지막 기사가 끝나도 다음 쪽으로 넘어가지 않고 정지",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p04.mp3', 't': 73.926531, 'paused': True, 'dur': 73.926531, 'mode': 'chain', 'idx': 4, 'page': 4, 'ended': True}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p04.mp3', 't': 73.78786, 'paused': True, 'dur': 73.926531, 'mode': 'chain', 'idx': 4, 'page': 4, 'ended': True}"
   },
   {
    "name": "8쪽에서 상단 ▶ → 8쪽 첫 기사(p08.mp3) 재생",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p08.mp3', 't': 0.91992, 'paused': False, 'dur': 163.84, 'mode': 'chain', 'idx': 8, 'page': 8, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p08.mp3', 't': 0.92852, 'paused': False, 'dur': 163.84, 'mode': 'chain', 'idx': 8, 'page': 8, 'ended': False}"
   },
   {
    "name": "8쪽 마지막 기사가 끝나면 더 넘어가지 않고 정지",
@@ -1295,7 +1315,7 @@
   {
    "name": "4쪽 스피커 → p04.mp3 처음부터 재생",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-11-1/p04.mp3', 't': 1.033872, 'paused': False, 'dur': 102.44, 'mode': 'article', 'idx': 5, 'page': 4, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-11-1/p04.mp3', 't': 1.029745, 'paused': False, 'dur': 102.44, 'mode': 'article', 'idx': 5, 'page': 4, 'ended': False}"
   },
   {
    "name": "11월 1챕터 5쪽: ② 기사가 별도 파일 p05.mp3",
@@ -1310,7 +1330,7 @@
   {
    "name": "5쪽 스피커 → p05.mp3 를 0초부터 재생",
    "ok": true,
-   "detail": "t=1.14 src=http://127.0.0.1:8795/assets/audio/2026-11-1/p05.mp3"
+   "detail": "t=1.13 src=http://127.0.0.1:8795/assets/audio/2026-11-1/p05.mp3"
   },
   {
    "name": "기사별 음원 파일이 모두 assets/audio 에 있고 total.mp3 는 없음",
@@ -1340,7 +1360,7 @@
   {
    "name": "모바일: 기사 버튼 탭 → 그 기사 음원 재생",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p02-01.mp3', 't': 1.139127, 'paused': False, 'dur': 47.098776, 'mode': 'article', 'idx': 1, 'page': 2, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p02-01.mp3', 't': 1.082589, 'paused': False, 'dur': 47.098776, 'mode': 'article', 'idx': 1, 'page': 2, 'ended': False}"
   },
   {
    "name": "기사 음원 모바일 콘솔 오류 0건",
@@ -1765,12 +1785,17 @@
   {
    "name": "모바일 요약: 요약할 기사 배지 · 핵심 단어 6개",
    "ok": true,
-   "detail": "{'kicker': '요약할 기사 · 5쪽 WILDLIFE CROSSING', 'kw': 6, 'btn': True, 'btnIn': True, 'kickerIn': True, 'overflow': 0}"
+   "detail": "{'kicker': '요약할 기사 · 5쪽 WILDLIFE CROSSING', 'kw': 6, 'btn': True, 'btnIn': True, 'kickerIn': True, 'need': '4개 이상 넣어야 제출', 'needIn': True, 'use': '핵심 단어 0 / 6 사용 · 4개 이상 필수', 'useIn': True, 'overflow': 0}"
+  },
+  {
+   "name": "모바일 요약: '4개 이상 넣어야 제출' 배지 · 사용 수 표시가 화면 폭 안",
+   "ok": true,
+   "detail": "('4개 이상 넣어야 제출', True, '핵심 단어 0 / 6 사용 · 4개 이상 필수', True)"
   },
   {
    "name": "모바일 요약: 문법·철자 검사 버튼 · 넘침 없음",
    "ok": true,
-   "detail": "{'kicker': '요약할 기사 · 5쪽 WILDLIFE CROSSING', 'kw': 6, 'btn': True, 'btnIn': True, 'kickerIn': True, 'overflow': 0}"
+   "detail": "{'kicker': '요약할 기사 · 5쪽 WILDLIFE CROSSING', 'kw': 6, 'btn': True, 'btnIn': True, 'kickerIn': True, 'need': '4개 이상 넣어야 제출', 'needIn': True, 'use': '핵심 단어 0 / 6 사용 · 4개 이상 필수', 'useIn': True, 'overflow': 0}"
   },
   {
    "name": "모바일: 줄을 탭해 모르는 단어 체크",
@@ -1825,7 +1850,7 @@
   {
    "name": "모바일: 위로 스와이프 → 'learning'으로 저장",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-2', 'word_id': 'author', 'status': 'learning', 'id': 101, 'created_at': '2026-12-17T01:35:13.026Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-2', 'word_id': 'author', 'status': 'learning', 'id': 101, 'created_at': '2026-12-17T02:00:07.500Z'}"
   },
   {
    "name": "모바일: 다시 손가락으로 내려 열기(아는 단어)",
@@ -1835,7 +1860,7 @@
   {
    "name": "모바일: 카드 하단 여백에서 위로 스와이프해도 덮임",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-2', 'word_id': 'author', 'status': 'learning', 'id': 101, 'created_at': '2026-12-17T01:35:13.026Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-2', 'word_id': 'author', 'status': 'learning', 'id': 101, 'created_at': '2026-12-17T02:00:07.500Z'}"
   },
   {
    "name": "모바일: 퀴즈 즉시 채점",
@@ -1911,6 +1936,51 @@
    "name": "관리자: tfk_ 테이블 없음 안내(setup_tfk_tables.sql)",
    "ok": true,
    "detail": "서버에 tfk_ 테이블이 아직 없어요. Supabase SQL 편집기에서 setup_tfk_tables.sql 을 실행한 뒤 새로고침해 주세요."
+  },
+  {
+   "name": "아이콘: 매니페스트 any 192·512 + maskable 512",
+   "ok": true,
+   "detail": "['icons/icon-192.png', 'icons/icon-512-maskable.png', 'icons/icon-512.png']"
+  },
+  {
+   "name": "아이콘 icons/icon-192.png 192×192 · 28858B",
+   "ok": true,
+   "detail": "(192, 192)"
+  },
+  {
+   "name": "아이콘 icons/icon-512.png 512×512 · 200791B",
+   "ok": true,
+   "detail": "(512, 512)"
+  },
+  {
+   "name": "아이콘 icons/icon-512-maskable.png 512×512 · 138372B",
+   "ok": true,
+   "detail": "(512, 512)"
+  },
+  {
+   "name": "아이콘 icons/icon-192-maskable.png 192×192 · 19880B",
+   "ok": true,
+   "detail": "(192, 192)"
+  },
+  {
+   "name": "아이콘 apple-touch-icon.png 180×180 · 25487B",
+   "ok": true,
+   "detail": "(180, 180)"
+  },
+  {
+   "name": "아이콘 favicon.png 64×64 · 4521B",
+   "ok": true,
+   "detail": "(64, 64)"
+  },
+  {
+   "name": "아이콘 favicon-32.png 32×32 · 1657B",
+   "ok": true,
+   "detail": "(32, 32)"
+  },
+  {
+   "name": "서비스워커 캐시 v21 이상 · 아이콘 프리캐시 포함",
+   "ok": true,
+   "detail": "21"
   },
   {
    "name": "4xx/5xx 응답 없음(같은 출처)",

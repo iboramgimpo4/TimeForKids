@@ -2313,19 +2313,26 @@
     return hay.indexOf(k + 's') >= 0 || hay.indexOf(k + 'es') >= 0;
   }
 
+  /* 이 챕터의 핵심 단어 요구량: 6개 중 최소 4개(단어가 4개 미만이면 전부) */
+  function summaryKeyStats(text) {
+    var cd = State.chapterData[State.currentId];
+    var kws = (cd && cd.summary && cd.summary.keyWords) || [];
+    var used = kws.filter(function (k) { return keyWordUsed(text, k); });
+    return { used: used.length, total: kws.length, req: Math.min(4, kws.length), words: kws };
+  }
+
   function paintSummaryKeywords(text) {
     var box = $('#summaryKeyWords');
     if (!box) return;
-    var chips = $$('.kw', box), used = 0;
+    var chips = $$('.kw', box), st = summaryKeyStats(text);
     chips.forEach(function (c) {
-      var on = keyWordUsed(text, c.getAttribute('data-kw'));
-      c.classList.toggle('used', on);
-      if (on) used++;
+      c.classList.toggle('used', keyWordUsed(text, c.getAttribute('data-kw')));
     });
     var use = $('#kwUsage');
     if (use) {
-      use.textContent = '핵심 단어 ' + used + ' / ' + chips.length + ' 사용';
-      use.className = 'ab-kw-use' + (chips.length && used === chips.length ? ' all' : '');
+      use.textContent = '핵심 단어 ' + st.used + ' / ' + st.total + ' 사용 · ' +
+        (st.req < st.total ? st.req + '개 이상 필수' : '모두 넣어야 제출');
+      use.className = 'ab-kw-use' + (st.used >= st.req ? ' ok' : ' need') + (st.total && st.used === st.total ? ' all' : '');
     }
   }
 
@@ -2342,6 +2349,7 @@
     var wc = countWords(text);
     var submitted = !!(saved && String(saved.content || '').trim());
     var artLabel = (guide.articlePage ? guide.articlePage + '쪽 ' : '') + (guide.articleTitle || guide.title || '');
+    var kwReq = Math.min(4, (guide.keyWords || []).length);
 
     var html =
       '<div class="stack-narrow">' +
@@ -2350,7 +2358,8 @@
           (guide.articleTitleKo ? '<h3 class="ab-title">' + esc(guide.articleTitleKo) + '</h3>' : '') +
           (guide.oneLine ? '<p class="ab-oneline">' + esc(guide.oneLine) + '</p>' : '') +
           '<div class="ab-kw">' +
-            '<span class="ab-kw-label">꼭 넣어야 할 핵심 단어</span>' +
+            '<span class="ab-kw-label">꼭 넣어야 할 핵심 단어' +
+              (kwReq ? ' <span class="ab-kw-need">' + kwReq + '개 이상 넣어야 제출</span>' : '') + '</span>' +
             '<div class="keywords" id="summaryKeyWords">' +
               (guide.keyWords || []).map(function (k) { return '<span class="kw" data-kw="' + esc(k) + '">' + esc(k) + '</span>'; }).join('') +
             '</div>' +
@@ -2400,6 +2409,12 @@
     $('#summarySaveBtn').addEventListener('click', function () {
       var val = ta.value.trim();
       if (val.length < 10) { toast('요약을 먼저 써 주세요.', ''); ta.focus(); return; }
+      var st = summaryKeyStats(val);
+      if (st.used < st.req) {
+        toast('핵심 단어를 최소 ' + st.req + '개 이상 써야 제출할 수 있어요. (현재 ' + st.used + '개 사용)', 'bad');
+        ta.focus();
+        return;
+      }
       saveSummary(val, this);
     });
     renderLT('summary');

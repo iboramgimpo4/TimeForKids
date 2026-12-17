@@ -508,8 +508,11 @@ body.admin-mode .main { max-width: 1120px; margin: 0 auto; }
 .ab-oneline { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
 .ab-kw { margin-top: 12px; padding-top: 11px; border-top: 1px dashed #EBCBC6; }
 .ab-kw-label { display: block; font-size: 12.5px; font-weight: 800; color: #8A3A34; }
+.ab-kw-need { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: #fff; border: 1px solid #EBCBC6; color: #A81913; font-size: 11px; font-weight: 800; vertical-align: 1px; }
 .ab-kw .keywords { margin-top: 7px; }
 .ab-kw-use { display: inline-block; font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 7px; }
+.ab-kw-use.need { color: var(--red-dark); }
+.ab-kw-use.ok { color: var(--green); }
 .ab-kw-use.all { color: var(--green); }
 .textarea-wrap { position: relative; }
 textarea.answer {

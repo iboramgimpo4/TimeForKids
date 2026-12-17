@@ -1064,10 +1064,37 @@ def test_student_desktop(browser, base, tag=""):
     page.fill("#summaryArea", text); page.wait_for_timeout(250)
     check(tag + "요약: 핵심 단어 6개를 모두 넣으면 6 / 6 표시", page.locator("#summaryKeyWords .kw.used").count() == 6 and "6 / 6" in page.locator("#kwUsage").inner_text(), page.locator("#kwUsage").inner_text())
     check(tag + "요약 단어 수 표시", "words" in page.locator("#summaryCount").inner_text() and "충분해요" in page.locator("#summaryCount").inner_text(), page.locator("#summaryCount").inner_text())
+
+    # 핵심 단어 3개만 쓴 요약 → 제출 차단
+    blocked = ("This article is about Ledger Mann, a nine-year-old boy from Virginia who makes LGM bags for first responders. "
+               "The bags help children with autism feel calm. He and his dad have given out more than 450 bags.")
+    page.fill("#summaryArea", blocked); page.wait_for_timeout(250)
+    use3 = page.locator("#kwUsage").inner_text()
+    check(tag + "요약: 핵심 단어 3개 → '3 / 6 사용 · 4개 이상 필수' 표시",
+          page.locator("#summaryKeyWords .kw.used").count() == 3 and "3 / 6" in use3 and "4개 이상 필수" in use3, use3)
+    before_row = page.evaluate("JSON.stringify((window.__DB.tfk_summaries.filter(function(x){return x.user_id==='%s' && x.issue_id==='2026-12-1';})[0]||{}).content||'')" % S1["id"])
+    page.click("#summarySaveBtn"); page.wait_for_timeout(600)
+    toast_txt = page.locator("#toast").inner_text()
+    after_row = page.evaluate("JSON.stringify((window.__DB.tfk_summaries.filter(function(x){return x.user_id==='%s' && x.issue_id==='2026-12-1';})[0]||{}).content||'')" % S1["id"])
+    check(tag + "요약: 핵심 단어 3개 → 제출 차단 + 안내 문구",
+          "최소 4개 이상" in toast_txt and "현재 3개" in toast_txt and "제출할 수 있어요" in toast_txt, toast_txt)
+    check(tag + "요약: 차단된 글은 저장되지 않음(서버 내용 그대로)", before_row == after_row, (before_row[:40], after_row[:40]))
+    shot(page, f"{tag}13c_student_summary_kw_blocked_desktop.png")
+
+    # 핵심 단어 4개 → 기준 충족(초록) · 제출 성공
+    ok4 = ("This article is about Ledger Mann, a nine-year-old boy from Virginia who makes LGM bags for first responders. "
+           "His clear backpacks hold small things like headphones, sunglasses, and stuffed toys that help children with autism "
+           "feel calm in scary moments. He had the idea after his father, a police sergeant, told him about a missing autistic child. "
+           "Ledger and his dad have packed and given out more than 450 bags to police officers, firefighters, and paramedics. "
+           "Now every ambulance in Ulster County, New York has one, and Ledger wants to cover all of America.")
+    page.fill("#summaryArea", ok4); page.wait_for_timeout(250)
+    use4 = page.locator("#kwUsage").inner_text()
+    check(tag + "요약: 핵심 단어 4개 → 기준 충족 표시(4 / 6 · 초록)",
+          page.locator("#summaryKeyWords .kw.used").count() == 4 and "4 / 6" in use4 and "ok" in (page.locator("#kwUsage").get_attribute("class") or ""), (use4, page.locator("#kwUsage").get_attribute("class")))
     page.click("#summarySaveBtn"); page.wait_for_timeout(700)
     check(tag + "요약 저장 → 수정 저장 버튼 · 제출됨 표시", "수정 저장" in page.locator("#summarySaveBtn").inner_text() and "제출됨" in page.locator("#tab-summary").inner_text())
     sm = page.evaluate("window.__DB.tfk_summaries.filter(function(x){return x.user_id==='%s' && x.issue_id==='2026-12-1';})[0]" % S1["id"])
-    check(tag + "요약이 서버(tfk_summaries)에 저장", "Ulster County" in sm["content"], sm["content"][:50])
+    check(tag + "요약이 서버(tfk_summaries)에 저장", "Ulster County" in sm["content"] and "headphones" in sm["content"], sm["content"][:50])
     check(tag + "제출 후 모범 요약(영어+한국어) 표시", "This article is about Ledger Mann" in page.locator(".model-box").inner_text() and "레저" in page.locator(".model-box").inner_text())
     shot(page, f"{tag}13_student_summary_desktop.png")
 
@@ -1850,12 +1877,18 @@ def test_mobile(browser, base, tag=""):
     ms = page.evaluate("""() => {
       const k = document.querySelector('.ab-kicker'), b = document.querySelector('#ltCheckBtnSummary');
       const kb = k ? k.getBoundingClientRect() : null, bb = b ? b.getBoundingClientRect() : null;
+      const need = document.querySelector('.ab-kw-need'), use = document.querySelector('#kwUsage');
+      const nb = need ? need.getBoundingClientRect() : null, ub = use ? use.getBoundingClientRect() : null;
       return { kicker: k ? k.innerText : '', kw: document.querySelectorAll('#summaryKeyWords .kw').length,
                btn: !!b, btnIn: bb ? (bb.left >= -1 && bb.right <= window.innerWidth + 1 && bb.height >= 28) : false,
                kickerIn: kb ? kb.right <= window.innerWidth + 1 : false,
+               need: need ? need.innerText : '', needIn: nb ? (nb.left >= -1 && nb.right <= window.innerWidth + 1) : false,
+               use: use ? use.innerText : '', useIn: ub ? (ub.left >= -1 && ub.right <= window.innerWidth + 1) : false,
                overflow: document.documentElement.scrollWidth - window.innerWidth };
     }""")
     check(tag + "모바일 요약: 요약할 기사 배지 · 핵심 단어 6개", "요약할 기사" in ms["kicker"] and "5쪽 WILDLIFE CROSSING" in ms["kicker"] and ms["kw"] == 6 and ms["kickerIn"], ms)
+    check(tag + "모바일 요약: '4개 이상 넣어야 제출' 배지 · 사용 수 표시가 화면 폭 안",
+          "4개 이상" in ms["need"] and ms["needIn"] and "4개 이상 필수" in ms["use"] and ms["useIn"], (ms["need"], ms["needIn"], ms["use"], ms["useIn"]))
     check(tag + "모바일 요약: 문법·철자 검사 버튼 · 넘침 없음", ms["btn"] and ms["btnIn"] and ms["overflow"] <= 2, ms)
     shot(page, f"{tag}35b_mobile_summary_article.png")
     # 모바일에서 단어 체크 → 가림막 학습 · 퀴즈 진입
@@ -1988,6 +2021,41 @@ def test_mobile_preview(browser, base, tag=""):
 # ══════════════════════════════════════════════════════════════
 # 5. 서버 테이블이 없을 때(설정 전) — 이 기기 저장 안전망
 # ══════════════════════════════════════════════════════════════
+def png_size(data):
+    return int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
+
+
+def test_icons(tag="", base=None):
+    """앱 아이콘(any·maskable)·매니페스트·서비스워커 캐시 버전 — 로컬 파일 또는 라이브"""
+    import urllib.request
+
+    def read(path):
+        if base:
+            with urllib.request.urlopen(base + path, timeout=20) as r:
+                return r.read()
+        with open(os.path.join(ROOT, path), "rb") as f:
+            return f.read()
+
+    man = json.loads(read("manifest.webmanifest").decode("utf-8"))
+    icons = {i["src"]: i for i in man.get("icons", [])}
+    check(tag + "아이콘: 매니페스트 any 192·512 + maskable 512",
+          icons.get("icons/icon-192.png", {}).get("sizes") == "192x192"
+          and icons.get("icons/icon-512.png", {}).get("sizes") == "512x512"
+          and icons.get("icons/icon-512-maskable.png", {}).get("purpose") == "maskable",
+          sorted(icons))
+    for src, size in (("icons/icon-192.png", 192), ("icons/icon-512.png", 512),
+                      ("icons/icon-512-maskable.png", 512), ("icons/icon-192-maskable.png", 192),
+                      ("apple-touch-icon.png", 180), ("favicon.png", 64), ("favicon-32.png", 32)):
+        data = read(src)
+        check(tag + "아이콘 %s %d×%d · %dB" % (src, size, size, len(data)),
+              png_size(data) == (size, size) and len(data) > 500, png_size(data))
+    sw = read("sw.js").decode("utf-8")
+    m = re.search(r"TFK_CACHE\s*=\s*'tfk-app-v(\d+)'", sw)
+    ver = int(m.group(1)) if m else -1
+    check(tag + "서비스워커 캐시 v21 이상 · 아이콘 프리캐시 포함",
+          ver >= 21 and "icons/icon-512-maskable.png" in sw and "'icons/icon-512.png'" in sw, ver)
+
+
 def test_missing_tables(browser, base, tag=""):
     c = Ctx(browser, base, S1, init="window.__MISSING_TABLES = true;")
     page = c.goto()
@@ -2009,7 +2077,7 @@ def test_missing_tables(browser, base, tag=""):
     saved = page.evaluate("JSON.parse(localStorage.getItem('tfk_local_v1_%s') || '{}')" % S1["id"])
     check(tag + "localStorage에 퀴즈 1판 저장", len(saved.get("quiz", {}).get("2026-12-1", [])) == 1 and saved["quiz"]["2026-12-1"][0]["score"] == 10, saved.get("quiz", {}).get("2026-12-1", [{}])[0].get("score"))
     page.click("#tabs button[data-tab='summary']"); page.wait_for_selector("#summaryArea")
-    page.fill("#summaryArea", "This issue is about Service Stars who help other people in their communities every day.")
+    page.fill("#summaryArea", "Ledger makes LGM bags for first responders. The bags hold headphones and help children with autism feel calm, and every ambulance in Ulster County has one.")
     page.click("#summarySaveBtn"); page.wait_for_timeout(700)
     check(tag + "테이블 없음 → 요약 저장 + 모범 요약 표시", page.locator(".model-box").count() == 1 and "제출됨" in page.locator("#tab-summary").inner_text())
     c.close()
@@ -2303,6 +2371,7 @@ def test_audio_articles(browser, base, tag=""):
 # 6. 라이브 GitHub Pages 확인
 # ══════════════════════════════════════════════════════════════
 def test_live(browser, tag="live "):
+    test_icons(tag=tag, base=LIVE)
     # 데스크톱 라이브
     c = Ctx(browser, LIVE, S1)
     page = c.goto("")
@@ -2398,6 +2467,22 @@ def test_live(browser, tag="live "):
           "요약할 기사" in live_kicker and "5쪽 PACKED WITH CARE" in live_kicker and page.locator("#summaryKeyWords .kw").count() == 6, live_kicker)
     check(tag + "라이브: 요약 탭 문법 검사 버튼", page.locator("#ltCheckBtnSummary").is_visible() and "문법" in page.locator("#ltCheckBtnSummary").inner_text())
     check(tag + "라이브: 요약 가이드", "1단락" in page.locator("#tab-summary").inner_text())
+    check(tag + "라이브: 핵심 단어 기준 '4개 이상 필수' 표시", "4개 이상" in page.locator(".ab-kw-label").inner_text(), page.locator(".ab-kw-label").inner_text())
+    page.fill("#summaryArea", "Ledger makes LGM bags for first responders. The bags help children with autism feel calm.")
+    page.wait_for_timeout(300)
+    live_use3 = page.locator("#kwUsage").inner_text()
+    check(tag + "라이브: 요약 핵심 단어 3개 → '3 / 6 사용 · 4개 이상 필수'", "3 / 6" in live_use3 and "4개 이상 필수" in live_use3, live_use3)
+    shot(page, tag.replace(" ", "_") + "42c_live_summary_kw_short.png")
+    page.click("#summarySaveBtn"); page.wait_for_timeout(600)
+    live_toast = page.locator("#toast").inner_text()
+    check(tag + "라이브: 요약 핵심 단어 3개 → 제출 차단 + 안내", "최소 4개 이상" in live_toast and "현재 3개" in live_toast, live_toast)
+    page.fill("#summaryArea", "Ledger makes LGM bags for first responders. The bags hold headphones that help children with autism feel calm in scary moments. "
+                             "He and his dad have given out more than 450 bags, and now every ambulance in Ulster County has one.")
+    page.wait_for_timeout(300)
+    page.click("#summarySaveBtn"); page.wait_for_timeout(900)
+    check(tag + "라이브: 핵심 단어 4개 → 제출 성공 · 모범 요약 열림",
+          "제출됨" in page.locator("#tab-summary").inner_text() and page.locator(".model-box").count() == 1,
+          page.locator("#kwUsage").inner_text())
     shot(page, tag.replace(" ", "_") + "42b_live_summary_desktop.png")
     page.click("#tabs button[data-tab='writing']"); page.wait_for_selector("#writingArea")
     check(tag + "라이브: 글쓰기 프롬프트 + 검사 버튼", page.locator("#ltCheckBtn").is_visible() and "Service Stars" in page.locator("#tab-writing").inner_text())
@@ -2649,6 +2734,7 @@ def main():
                 test_mobile(browser, BASE)
                 test_mobile_preview(browser, BASE)
                 test_missing_tables(browser, BASE)
+                test_icons()
             else:
                 test_live(browser)
             browser.close()

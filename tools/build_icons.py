@@ -76,6 +76,19 @@ def save_all(master):
     return out
 
 
+def save_maskable(master, bg, zone=0.80):
+    """안드로이드 maskable용: 로고를 가운데 80% 안전 영역에 넣고 바깥은 빨강으로 채운다.
+    원형·둥근 사각 마스크로 잘려도 글자가 테두리에 닿지 않는다."""
+    made = []
+    for path, size in (("icons/icon-512-maskable.png", 512), ("icons/icon-192-maskable.png", 192)):
+        inner = int(round(size * zone))
+        canvas = Image.new("RGB", (size, size), bg)
+        canvas.paste(master.resize((inner, inner), Image.LANCZOS), ((size - inner) // 2, (size - inner) // 2))
+        canvas.save(os.path.join(ROOT, path), optimize=True)
+        made.append((path, size))
+    return made
+
+
 def check(path, size):
     im = Image.open(os.path.join(ROOT, path)).convert("RGB")
     a = np.asarray(im).astype(int)
@@ -90,6 +103,7 @@ def main():
     master, bg, radius = build_master()
     print("원본:", SRC, "빨간색(샘플):", bg, "모서리 반경:", radius)
     made = save_all(master)
+    made += save_maskable(master, bg)
     for path, size in made:
         print(path, check(path, size))
     master.resize((256, 256), Image.LANCZOS).save("/workspace/downloads/tfk_icon_preview_256.png")
