@@ -1,5 +1,5 @@
 {
- "pass": 64,
+ "pass": 66,
  "fail": 0,
  "results": [
   {
@@ -25,7 +25,7 @@
   {
    "name": "live 라이브: 상단 ▶ → 1쪽 첫 기사(p01-cover.mp3) 재생 시작",
    "ok": true,
-   "detail": "{'src': 'https://iboramgimpo4.github.io/TimeForKids/assets/audio/2026-12-1/p01-cover.mp3', 't': 0.842384, 'paused': False, 'rate': 1, 'mode': 'chain'}"
+   "detail": "{'src': 'https://iboramgimpo4.github.io/TimeForKids/assets/audio/2026-12-1/p01-cover.mp3', 't': 0.882852, 'paused': False, 'rate': 1, 'mode': 'chain'}"
   },
   {
    "name": "live 라이브: 배속 1.0× 고정 · 배속 버튼 없음",
@@ -165,7 +165,7 @@
   {
    "name": "live 라이브: 11월호 기사 버튼 → 기사 음원 재생",
    "ok": true,
-   "detail": "{'src': 'https://iboramgimpo4.github.io/TimeForKids/assets/audio/2026-11-1/p01-cover.mp3', 't': 1.320292, 'paused': False, 'dur': 35.004082, 'mode': 'article', 'idx': 0, 'page': 1, 'ended': False}"
+   "detail": "{'src': 'https://iboramgimpo4.github.io/TimeForKids/assets/audio/2026-11-1/p01-cover.mp3', 't': 1.341236, 'paused': False, 'dur': 35.004082, 'mode': 'article', 'idx': 0, 'page': 1, 'ended': False}"
   },
   {
    "name": "live 라이브 단어장 2026-12-1: 133개 · 섹션 7개 · 첫 단어 aquarium",
@@ -241,6 +241,16 @@
    "name": "live 라이브: 3구간 칩 선택 → 버튼 (3구간 · 11개)",
    "ok": true,
    "detail": "📖 모르는 단어 학습하기 (3구간 · 11개)"
+  },
+  {
+   "name": "live 라이브: 선택된 칩이 진한 빨강 배경 + 흰 글씨로 채워짐",
+   "ok": true,
+   "detail": "{'bg': 'rgb(213, 38, 31)', 'color': 'rgb(255, 255, 255)', 'border': 'rgb(168, 25, 19)', 'shadow': 'rgba(213, 38, 31, 0.32) 0px 2px 8px 0px, rgba(0, 0, 0, 0.14) 0px -1px 0px 0px inset', 'transform': 'none'}"
+  },
+  {
+   "name": "live 라이브: 완료 구간(1구간 ✓) 선택 → 진한 초록 배경 + 흰 글씨",
+   "ok": true,
+   "detail": "{'bg': 'rgb(31, 138, 76)', 'color': 'rgb(255, 255, 255)', 'border': 'rgb(21, 112, 61)', 'shadow': 'rgba(31, 138, 76, 0.32) 0px 2px 8px 0px, rgba(0, 0, 0, 0.14) 0px -1px 0px 0px inset', 'transform': 'none'}"
   },
   {
    "name": "live 라이브: 완료 후 단어 추가 → 기존 구간 유지 · 맨 끝 구간으로 편입 [11,11,11,11,12]",
