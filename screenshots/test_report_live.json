@@ -1,7 +1,52 @@
 {
- "pass": 66,
+ "pass": 79,
  "fail": 0,
  "results": [
+  {
+   "name": "live 아이콘: 매니페스트 any 192·512 + maskable 512",
+   "ok": true,
+   "detail": "['icons/icon-192.png', 'icons/icon-512-maskable.png', 'icons/icon-512.png']"
+  },
+  {
+   "name": "live 아이콘 icons/icon-192.png 192×192 · 28858B",
+   "ok": true,
+   "detail": "(192, 192)"
+  },
+  {
+   "name": "live 아이콘 icons/icon-512.png 512×512 · 200791B",
+   "ok": true,
+   "detail": "(512, 512)"
+  },
+  {
+   "name": "live 아이콘 icons/icon-512-maskable.png 512×512 · 138372B",
+   "ok": true,
+   "detail": "(512, 512)"
+  },
+  {
+   "name": "live 아이콘 icons/icon-192-maskable.png 192×192 · 19880B",
+   "ok": true,
+   "detail": "(192, 192)"
+  },
+  {
+   "name": "live 아이콘 apple-touch-icon.png 180×180 · 25487B",
+   "ok": true,
+   "detail": "(180, 180)"
+  },
+  {
+   "name": "live 아이콘 favicon.png 64×64 · 4521B",
+   "ok": true,
+   "detail": "(64, 64)"
+  },
+  {
+   "name": "live 아이콘 favicon-32.png 32×32 · 1657B",
+   "ok": true,
+   "detail": "(32, 32)"
+  },
+  {
+   "name": "live 서비스워커 캐시 v21 이상 · 아이콘 프리캐시 포함",
+   "ok": true,
+   "detail": "21"
+  },
   {
    "name": "live 라이브 데스크톱: 12월 1챕터 자동 오픈",
    "ok": true,
@@ -25,7 +70,7 @@
   {
    "name": "live 라이브: 상단 ▶ → 1쪽 첫 기사(p01-cover.mp3) 재생 시작",
    "ok": true,
-   "detail": "{'src': 'https://iboramgimpo4.github.io/TimeForKids/assets/audio/2026-12-1/p01-cover.mp3', 't': 0.882852, 'paused': False, 'rate': 1, 'mode': 'chain'}"
+   "detail": "{'src': 'https://iboramgimpo4.github.io/TimeForKids/assets/audio/2026-12-1/p01-cover.mp3', 't': 0.956673, 'paused': False, 'rate': 1, 'mode': 'chain'}"
   },
   {
    "name": "live 라이브: 배속 1.0× 고정 · 배속 버튼 없음",
@@ -148,6 +193,26 @@
    "detail": ""
   },
   {
+   "name": "live 라이브: 핵심 단어 기준 '4개 이상 필수' 표시",
+   "ok": true,
+   "detail": "꼭 넣어야 할 핵심 단어 4개 이상 넣어야 제출"
+  },
+  {
+   "name": "live 라이브: 요약 핵심 단어 3개 → '3 / 6 사용 · 4개 이상 필수'",
+   "ok": true,
+   "detail": "핵심 단어 3 / 6 사용 · 4개 이상 필수"
+  },
+  {
+   "name": "live 라이브: 요약 핵심 단어 3개 → 제출 차단 + 안내",
+   "ok": true,
+   "detail": "핵심 단어를 최소 4개 이상 써야 제출할 수 있어요. (현재 3개 사용)"
+  },
+  {
+   "name": "live 라이브: 핵심 단어 4개 → 제출 성공 · 모범 요약 열림",
+   "ok": true,
+   "detail": "핵심 단어 4 / 6 사용 · 4개 이상 필수"
+  },
+  {
    "name": "live 라이브: 글쓰기 프롬프트 + 검사 버튼",
    "ok": true,
    "detail": ""
@@ -165,7 +230,7 @@
   {
    "name": "live 라이브: 11월호 기사 버튼 → 기사 음원 재생",
    "ok": true,
-   "detail": "{'src': 'https://iboramgimpo4.github.io/TimeForKids/assets/audio/2026-11-1/p01-cover.mp3', 't': 1.341236, 'paused': False, 'dur': 35.004082, 'mode': 'article', 'idx': 0, 'page': 1, 'ended': False}"
+   "detail": "{'src': 'https://iboramgimpo4.github.io/TimeForKids/assets/audio/2026-11-1/p01-cover.mp3', 't': 1.39437, 'paused': False, 'dur': 35.004082, 'mode': 'article', 'idx': 0, 'page': 1, 'ended': False}"
   },
   {
    "name": "live 라이브 단어장 2026-12-1: 133개 · 섹션 7개 · 첫 단어 aquarium",
