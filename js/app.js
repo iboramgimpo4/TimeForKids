@@ -117,6 +117,7 @@
     audioSrcAbs: null, audioMode: null, artIdx: null, autoTurn: true, artEnded: false, showAllArticles: false,
     vocabMode: 'list', vocabFilter: 'all', vocabSection: 'all', vocabIndex: 0, vocabFlipped: false,
     vocabSpeakNext: false, vocabStudyDone: 0, vocabQueue: [], vocabFocus: [], vocabQuiz: null,
+    vocabChunk: null, vocabChunkSel: null,
     lt: {                   // 탭별 문법 검사 상태(내용 요약 · 자기 글쓰기)
       summary: { loading: false, error: '', matches: null, checkedText: '' },
       writing: { loading: false, error: '', matches: null, checkedText: '' }
@@ -732,6 +733,8 @@
       State.vocabQueue = [];
       State.vocabFocus = [];
       State.vocabQuiz = null;
+      State.vocabChunk = null;
+      State.vocabChunkSel = null;
       State.vocabSection = 'all';
       State.lt = {
         summary: { loading: false, error: '', matches: null, checkedText: '' },
@@ -1179,23 +1182,120 @@
     if (!State.vocabSection || State.vocabSection === 'all') return words;
     return words.filter(function (w) { return w.section === State.vocabSection; });
   }
-  function learningVocab() {
-    var st = vocabStatusMap();
-    return sectionVocab().filter(function (w) { return st[wordKey(w)] === 'learning'; });
-  }
   /* 기사 전체(섹션 필터 밖 포함)에서 아직 가림막을 덮고 있는 모르는 단어 */
   function learningVocabAll() {
     var st = vocabStatusMap();
     return vocabWords().filter(function (w) { return st[wordKey(w)] === 'learning'; });
   }
-  /* 학습 세트(큐) 중 아직 가림막을 다시 덮은 단어 수 — 0이 되아야 다 이해한 것으로 본다 */
-  function vocabSetLeft() {
-    var st = vocabStatusMap();
-    return (State.vocabQueue || []).filter(function (id) { return st[id] !== 'known'; }).length;
+
+  /* ── 모르는 단어 구간(10~19개씩) ────────────────────────
+     체크한 모르는 단어를 10~19개 크기의 구간(1구간, 2구간, …)으로 자동 분배한다.
+     · 아직 학습을 시작하지 않은 초기 체크 단계: 체크/해제할 때마다 규칙대로 다시 균등 분배
+     · 학습을 시작한 뒤(완료된 구간이 있거나 학습 중): 기존 구간을 섞지 않고
+       새로 체크한 단어는 맨 끝 구간에 넣는다(맨 끝 구간이 완료 상태면 새 구간을 만든다)
+     · 구간과 완료 여부는 localStorage(tfk_vocab_chunks_v1_{userId})에 저장해 다음 날에도 이어진다 */
+  function chunksStoreKey() { return 'tfk_vocab_chunks_v1_' + (ME && ME.id ? ME.id : 'anon'); }
+  var chunkCache = { uid: null, preview: null, data: null };
+  function chunkStoreLoad() {
+    var uid = (ME && ME.id) ? ME.id : 'anon';
+    var prev = !!State.preview;
+    if (!chunkCache.data || chunkCache.uid !== uid || chunkCache.preview !== prev) {
+      chunkCache = { uid: uid, preview: prev, data: {} };
+      if (!prev && canWrite()) {
+        try {
+          var d = JSON.parse(localStorage.getItem(chunksStoreKey()) || '{}');
+          if (d && typeof d === 'object' && !Array.isArray(d)) chunkCache.data = d;
+        } catch (e) { chunkCache.data = {}; }
+      }
+    }
+    return chunkCache.data;
   }
-  /* 단어 퀴즈는 학습 세트를 전부 내리고 기사의 모르는 단어도 0개일 때만 나온다 */
-  function vocabQuizReady() {
-    return quizTotal() > 0 && vocabSetLeft() === 0 && learningVocabAll().length === 0;
+  function chunkStoreSave() {
+    if (!chunkCache.data || State.preview || !canWrite()) return;
+    try { localStorage.setItem(chunksStoreKey(), JSON.stringify(chunkCache.data)); } catch (e) { /* 무시 */ }
+  }
+
+  /* n개 → 구간 크기 배열. 1~19개면 1구간(n개). 20개 이상이면 k=floor(n/10)구간으로 균등 분배:
+     base=floor(n/k), rem=n%k 일 때 앞 k-rem개 구간은 base개, 뒤 rem개 구간은 base+1개 */
+  function splitChunkSizes(n) {
+    if (n <= 0) return [];
+    if (n <= 19) return [n];
+    var k = Math.floor(n / 10);
+    var base = Math.floor(n / k), rem = n % k;
+    var out = [];
+    for (var i = 0; i < k; i++) out.push(i < k - rem ? base : base + 1);
+    return out;
+  }
+  function vocabLearningIdsAll() {
+    var st = vocabStatusMap();
+    return vocabWords().filter(function (w) { return st[wordKey(w)] === 'learning'; }).map(wordKey);
+  }
+  /* 저장된 구간을 지금 체크 상태(learning/known)와 맞춘다 */
+  function syncChunks(issueId) {
+    issueId = issueId || State.currentId;
+    var store = chunkStoreLoad();
+    var data = store[issueId];
+    if (!data || !Array.isArray(data.chunks)) data = { chunks: [], started: false };
+    var st = vocabStatusMap();
+    data.chunks.forEach(function (c) {
+      if (!Array.isArray(c.ids)) c.ids = [];
+      c.ids = c.ids.filter(function (id) { return st[id] === 'learning' || st[id] === 'known'; });
+    });
+    data.chunks = data.chunks.filter(function (c) { return c.ids.length > 0; });
+    var locked = !!data.started || data.chunks.some(function (c) { return !!c.done; });
+    if (!locked) {
+      var ids = vocabLearningIdsAll();
+      var sizes = splitChunkSizes(ids.length);
+      var chunks = [], p = 0;
+      sizes.forEach(function (sz) {
+        chunks.push({ ids: ids.slice(p, p + sz), done: false });
+        p += sz;
+      });
+      data.chunks = chunks;
+    } else {
+      /* 이미 나눠져 학습 중: 기존 구간은 그대로 두고 새로 체크한 단어만 맨 끝 구간으로 */
+      var inChunk = {};
+      data.chunks.forEach(function (c) { c.ids.forEach(function (id) { inChunk[id] = true; }); });
+      var newIds = vocabLearningIdsAll().filter(function (id) { return !inChunk[id]; });
+      if (newIds.length) {
+        var last = data.chunks[data.chunks.length - 1];
+        if (last && !last.done) last.ids = last.ids.concat(newIds);
+        else data.chunks.push({ ids: newIds.slice(), done: false });
+      }
+      /* 모르는 단어가 다시 생긴 구간은 아직 완료가 아니다 */
+      data.chunks.forEach(function (c) {
+        if (c.done && c.ids.some(function (id) { return st[id] === 'learning'; })) c.done = false;
+      });
+    }
+    store[issueId] = data;
+    chunkStoreSave();
+    return data;
+  }
+  function nextChunkIndex(data) {
+    if (!data || !Array.isArray(data.chunks)) return -1;
+    for (var i = 0; i < data.chunks.length; i++) if (!data.chunks[i].done) return i;
+    return -1;
+  }
+  function chunkLearningIds(chunk) {
+    var st = vocabStatusMap();
+    return (chunk && Array.isArray(chunk.ids) ? chunk.ids : []).filter(function (id) { return st[id] === 'learning'; });
+  }
+  function chunkQuizWords(chunk) {
+    if (!chunk || !Array.isArray(chunk.ids)) return [];
+    var out = [];
+    chunk.ids.forEach(function (id) {
+      var w = wordById(id);
+      if (w && w.word && w.meaning && String(w.meaning).trim()) out.push(w);
+    });
+    return out;
+  }
+  /* 목록에서 선택된 구간. 따로 고르지 않았으면 다음 학습 차례(첫 번째 미완료 구간) */
+  function selectedChunkIndex(data) {
+    var n = data && Array.isArray(data.chunks) ? data.chunks.length : 0;
+    if (!n) return -1;
+    var sel = State.vocabChunkSel;
+    if (typeof sel === 'number' && sel >= 0 && sel < n) return sel;
+    return nextChunkIndex(data);
   }
   function filteredVocab() {
     var words = sectionVocab();
@@ -1262,11 +1362,55 @@
     var st = vocabStatusMap();
     var known = words.filter(function (w) { return st[wordKey(w)] === 'known'; }).length;
     var learning = words.filter(function (w) { return st[wordKey(w)] === 'learning'; }).length;
+    var learningAll = vocabWords().filter(function (w) { return st[wordKey(w)] === 'learning'; }).length;
     var powerN = words.filter(wordIsPower).length;
     var list = filteredVocab();
     var poolN = quizPoolWords().length;
     /* 단어 퀴즈는 기사의 모르는 단어를 모두 내려야 나온다(섹션 필터 밖 단어 포함) */
-    var quizOk = !learning && !learningVocabAll().length;
+    var quizOk = learningAll === 0;
+
+    /* 구간(10~19개씩) — 체크 상태가 바뀔 때마다 여기서 최신으로 맞춘다 */
+    var chunkData = syncChunks(State.currentId);
+    var chunks = chunkData.chunks || [];
+    if (State.vocabChunkSel != null && (State.vocabChunkSel < 0 || State.vocabChunkSel >= chunks.length)) State.vocabChunkSel = null;
+    var nextIdx = nextChunkIndex(chunkData);
+    var selIdx = selectedChunkIndex(chunkData);
+    var selChunk = selIdx >= 0 ? chunks[selIdx] : null;
+    var selLearn = selChunk ? chunkLearningIds(selChunk).length : 0;
+    var selQuizReady = !!(selChunk && !selChunk.done && selLearn === 0);
+    var selQuizN = selQuizReady ? Math.min(10, chunkQuizWords(selChunk).length) : 0;
+    var nextN = nextIdx >= 0 ? chunkLearningIds(chunks[nextIdx]).length : 0;
+    var selLabel = selChunk && selLearn > 0 ? '(' + (selIdx + 1) + '구간 · ' + selLearn + '개)' : '(0개)';
+    function ctaHtml(btnId) {
+      if (selQuizReady) {
+        return '<button type="button" class="btn primary vocab-cta" id="' + btnId + '">🎯 ' + (selIdx + 1) + '구간 단어 퀴즈 ' + selQuizN + '문제 풀기</button>';
+      }
+      return '<button type="button" class="btn primary vocab-cta" id="' + btnId + '"' + (selChunk && selLearn > 0 ? '' : ' disabled') + '>' +
+        '📖 모르는 단어 학습하기 <span class="cta-n">' + selLabel + '</span></button>';
+    }
+    function onStartCta() {
+      if (selQuizReady) { startChunkQuiz(selIdx); return; }
+      startVocabStudy(selIdx);
+    }
+    var noteText;
+    if (learningAll) {
+      noteText = chunks.length > 1
+        ? '체크한 모르는 단어 ' + learningAll + '개를 ' + chunks.length + '개 구간으로 나눴어요. 다음 차례는 ' + (nextIdx + 1) + '구간(' + nextN + '개)이에요.'
+        : '체크한 ' + learningAll + '개 단어만 모아서 학습해요.';
+    } else {
+      noteText = '아직 체크한 단어가 없어요. 먼저 리스트에서 모르는 단어를 눌러 체크해 주세요.';
+    }
+    var chunksHtml = '';
+    if (chunks.length > 1) {
+      chunksHtml = '<div class="vocab-chunks" id="vocabChunks" aria-label="학습 구간 선택">' +
+        '<span class="vocab-chunks-label">학습 구간</span>' +
+        chunks.map(function (c, i) {
+          var on = i === selIdx;
+          return '<button type="button" class="chunk-chip' + (on ? ' on' : '') + (c.done ? ' done' : '') + '" data-chunk="' + i + '"' +
+            ' aria-pressed="' + (on ? 'true' : 'false') + '">' + (i + 1) + '구간' + (c.done ? ' ✓' : '') + '</button>';
+        }).join('') +
+        '</div>';
+    }
 
     var secCounts = {};
     allWords.forEach(function (w) { secCounts[w.section] = (secCounts[w.section] || 0) + 1; });
@@ -1277,16 +1421,15 @@
 
     var html =
       '<div class="vocab-study-bar">' +
-        '<button type="button" class="btn primary vocab-cta" id="vocabStartStudy"' + (learning ? '' : ' disabled') + '>' +
-          '📖 모르는 단어 학습하기 <span class="cta-n">(' + learning + '개)</span></button>' +
+        ctaHtml('vocabStartStudy') +
         (quizOk && poolN
           ? '<button type="button" class="btn vocab-cta-2nd" id="vocabQuizStart">🎯 단어 퀴즈 ' + quizTotal() + '문제 풀기</button>'
           : '') +
         '<span class="vocab-progress"><b>외운 단어 ' + known + '</b> / ' + words.length + '</span>' +
       '</div>' +
-      (learning
-        ? '<p class="vocab-note" id="vocabReadyNote">체크한 ' + learning + '개 단어만 모아서 학습해요.</p>'
-        : '<p class="vocab-empty-note" id="vocabEmptyNote">아직 체크한 단어가 없어요. 먼저 리스트에서 모르는 단어를 눌러 체크해 주세요.</p>') +
+      (learningAll
+        ? '<p class="vocab-note" id="vocabReadyNote">' + esc(noteText) + '</p>'
+        : '<p class="vocab-empty-note" id="vocabEmptyNote">' + esc(noteText) + '</p>') +
       '<div class="vocab-bar">' +
         '<select id="vocabSection" class="vocab-select" aria-label="기사 섹션 선택">' + options + '</select>' +
         '<button type="button" class="chip' + (State.vocabFilter === 'all' ? ' on' : '') + '" data-vfilter="all">전체 ' + words.length + '</button>' +
@@ -1294,28 +1437,34 @@
         '<button type="button" class="chip' + (State.vocabFilter === 'need' ? ' on' : '') + '" data-vfilter="need">🔁 모르는 단어 ' + learning + '</button>' +
         '<span class="vocab-hint">' + (State.vocabFilter === 'need' ? '체크한 모르는 단어만 보여요' : '모르는 단어를 누르면 체크돼요') + '</span>' +
       '</div>' +
+      chunksHtml +
       '<div id="vocabBody"></div>' +
       '<div class="vocab-study-bar vocab-study-bar-bottom" id="vocabBottomBar">' +
-        '<button type="button" class="btn primary vocab-cta" id="vocabStartStudyBottom"' + (learning ? '' : ' disabled') + '>' +
-          '📖 모르는 단어 학습하기 <span class="cta-n">(' + learning + '개)</span></button>' +
+        ctaHtml('vocabStartStudyBottom') +
         (quizOk && poolN
           ? '<button type="button" class="btn vocab-cta-2nd" id="vocabQuizStartBottom">🎯 단어 퀴즈 ' + quizTotal() + '문제 풀기</button>'
           : '') +
-        (learning
-          ? '<span class="vocab-bottom-note" id="vocabBottomNote">체크한 ' + learning + '개 단어만 모아서 학습해요.</span>'
-          : '<span class="vocab-bottom-note" id="vocabEmptyNoteBottom">아직 체크한 단어가 없어요. 먼저 리스트에서 모르는 단어를 눌러 체크해 주세요.</span>') +
+        (learningAll
+          ? '<span class="vocab-bottom-note" id="vocabBottomNote">' + esc(noteText) + '</span>'
+          : '<span class="vocab-bottom-note" id="vocabEmptyNoteBottom">' + esc(noteText) + '</span>') +
       '</div>';
     panel.innerHTML = html;
     panel.onclick = null;
 
     var startBtn = $('#vocabStartStudy', panel);
-    if (startBtn) startBtn.addEventListener('click', startVocabStudy);
+    if (startBtn) startBtn.addEventListener('click', onStartCta);
     var startBtnBottom = $('#vocabStartStudyBottom', panel);
-    if (startBtnBottom) startBtnBottom.addEventListener('click', startVocabStudy);
+    if (startBtnBottom) startBtnBottom.addEventListener('click', onStartCta);
     var quizBtn = $('#vocabQuizStart', panel);
     if (quizBtn) quizBtn.addEventListener('click', startVocabQuiz);
     var quizBtnBottom = $('#vocabQuizStartBottom', panel);
     if (quizBtnBottom) quizBtnBottom.addEventListener('click', startVocabQuiz);
+    $$('.chunk-chip', panel).forEach(function (b) {
+      b.addEventListener('click', function () {
+        State.vocabChunkSel = Number(b.getAttribute('data-chunk'));
+        renderVocab();
+      });
+    });
     $$('[data-vfilter]', panel).forEach(function (b) {
       b.addEventListener('click', function () {
         State.vocabFilter = b.getAttribute('data-vfilter');
@@ -1376,15 +1525,27 @@
     if (!w) return;
     var st = vocabStatusMap();
     setWordStatus(w, st[wordId] === 'learning' ? null : 'learning');
+    State.vocabChunkSel = null;   /* 목록에서 체크를 바꿨으면 다시 '다음 차례' 구간이 기본 선택 */
     renderVocab();
   }
 
-  /* ── 2단계: 체크한 모르는 단어만 클래스카드식 가림막 학습 ── */
-  function startVocabStudy() {
-    var words = learningVocab();
-    if (!words.length) { toast('먼저 리스트에서 모르는 단어를 체크해 주세요.', ''); return; }
+  /* ── 2단계: 체크한 모르는 단어만 클래스카드식 가림막 학습 ──
+     구간(1구간, 2구간, …)별로 따로 학습한다. 지정하지 않으면 다음 차례(첫 번째 미완료) 구간. */
+  function startVocabStudy(chunkIdx) {
+    var data = syncChunks(State.currentId);
+    var chunks = data.chunks || [];
+    if (!chunks.length) { toast('먼저 리스트에서 모르는 단어를 체크해 주세요.', ''); return; }
+    var idx = (typeof chunkIdx === 'number' && chunkIdx >= 0 && chunkIdx < chunks.length) ? chunkIdx : selectedChunkIndex(data);
+    if (idx < 0 || idx >= chunks.length) { toast('먼저 리스트에서 모르는 단어를 체크해 주세요.', ''); return; }
+    var chunk = chunks[idx];
+    var ids = chunkLearningIds(chunk);
+    /* 이 구간의 모르는 단어가 이미 0개면 바로 구간 퀴즈로 */
+    if (!ids.length) { startChunkQuiz(idx); return; }
+    if (!data.started) { data.started = true; chunkStoreSave(); }
+    State.vocabChunk = idx;
+    State.vocabChunkSel = idx;
     State.vocabMode = 'card';
-    State.vocabQueue = words.map(wordKey).filter(function (id, i, arr) { return arr.indexOf(id) === i; });
+    State.vocabQueue = ids.filter(function (id, i, arr) { return arr.indexOf(id) === i; });
     State.vocabQueue.forEach(function (id) { rememberChecked(State.currentId, id); });
     State.vocabIndex = 0;
     State.vocabStudyDone = 0;
@@ -1396,12 +1557,30 @@
   function leaveVocabStudy() {
     State.vocabMode = 'list';
     State.vocabSpeakNext = false;
+    State.vocabChunkSel = null;   /* 목록으로 돌아오면 다시 '다음 차례' 구간이 기본 선택 */
     renderVocab();
   }
 
   function renderVocabStudy(panel) {
     var queue = State.vocabQueue || [];
-    if (State.vocabIndex >= queue.length) { renderVocabStudyDone(panel); return; }
+    if (State.vocabIndex >= queue.length) {
+      if (!queue.length) { leaveVocabStudy(); return; }
+      /* 한 바퀴를 다 돌았다. 이 구간에 아직 모르는(learning) 단어가 남아 있으면
+         확인 창 없이 바로 그 단어들만 다시 큐로 묶어 이어서 학습한다. */
+      var data = syncChunks(State.currentId);
+      var chunk = (typeof State.vocabChunk === 'number') ? data.chunks[State.vocabChunk] : null;
+      var rest = chunkLearningIds(chunk);
+      if (rest.length) {
+        State.vocabQueue = rest;
+        State.vocabIndex = 0;
+        State.vocabSpeakNext = true;
+        renderVocabStudy(panel);
+        return;
+      }
+      /* 모르는 단어가 0개가 되었으면 확인 창 없이 바로 이 구간의 단어 퀴즈(최대 10문항) */
+      startChunkQuiz(State.vocabChunk);
+      return;
+    }
     var w = wordById(queue[State.vocabIndex]);
     if (!w) { State.vocabIndex += 1; renderVocabStudy(panel); return; }
 
@@ -1409,12 +1588,12 @@
     var known = st[wordKey(w)] === 'known';
     var meta = wordMeta(w);
     var pos = posKo(w.pos);
-    var ready = vocabQuizReady();
+    var chunkLabel = (typeof State.vocabChunk === 'number') ? ' · ' + (State.vocabChunk + 1) + '구간' : '';
 
     panel.innerHTML =
       '<div class="study-head">' +
         '<button type="button" class="btn small ghost" id="vocabBack">← 목록으로 돌아가기</button>' +
-        '<span class="study-title">📖 모르는 단어 학습</span>' +
+        '<span class="study-title" id="vocabStudyTitle">📖 모르는 단어 학습' + chunkLabel + '</span>' +
         '<span class="study-meta" id="vocabStudyMeta">' + (State.vocabIndex + 1) + ' / ' + queue.length + ' · ✓ 외운 ' + State.vocabStudyDone + '개</span>' +
       '</div>' +
       '<div class="flashcard-wrap">' +
@@ -1455,10 +1634,6 @@
           '<button type="button" class="btn primary" id="fcNext">다음 ▶</button>' +
         '</div>' +
         '<p class="fc-swipe-hint" id="fcSwipeHint">👈 카드를 왼쪽으로 밀면 다음 단어 · 오른쪽으로 밀면 이전 단어</p>' +
-        '<div class="vocab-callout" id="vocabDoneCallout"' + (ready ? '' : ' hidden') + '>' +
-          '<span>🎉 모르는 단어 0개!</span>' +
-          '<button type="button" class="btn primary" id="vocabQuizStart">🎯 단어 퀴즈 ' + quizTotal() + '문제 풀기</button>' +
-        '</div>' +
       '</div>';
 
     panel.onclick = function (e) {
@@ -1469,7 +1644,6 @@
       if (id === 'fcPrev') { stepVocab(-1); return; }
       if (id === 'fcNext') { stepVocab(1); return; }
       if (id === 'fcKnown') { setWordStatus(w, 'known'); stepVocab(1); return; }
-      if (id === 'vocabQuizStart') { startVocabQuiz(); return; }
     };
 
     wireVocabCover(panel, w);
@@ -1652,14 +1826,6 @@
     }
     var m = $('#vocabStudyMeta');
     if (m) m.textContent = (State.vocabIndex + 1) + ' / ' + (State.vocabQueue || []).length + ' · ✓ 외운 ' + State.vocabStudyDone + '개';
-    updateVocabCallout();
-  }
-
-  function updateVocabCallout() {
-    var el = $('#vocabDoneCallout');
-    if (!el) return;
-    /* 하나라도 다시 덮었으면(=learning) 아직 다 이해하지 못한 것이므로 퀴즈 버튼도 감춘다 */
-    el.hidden = !vocabQuizReady();
   }
 
   function stepVocab(delta) {
@@ -1671,49 +1837,51 @@
     renderVocab();
   }
 
-  function renderVocabStudyDone(panel) {
-    var setLeft = vocabSetLeft();
-    var allLeft = learningVocabAll().length;
-    var remaining = Math.max(setLeft, allLeft);  /* 아직 다 내리지 못한(다시 덮은) 단어 */
-    var qn = quizTotal();
-    var ready = remaining === 0 && qn > 0;
-    panel.innerHTML =
-      '<div class="study-head">' +
-        '<button type="button" class="btn small ghost" id="vocabBack">← 목록으로 돌아가기</button>' +
-        '<span class="study-title">📖 모르는 단어 학습</span>' +
-      '</div>' +
-      '<div class="vocab-done card">' +
-        '<div class="done-emoji">' + (ready ? '🎉' : '💪') + '</div>' +
-        '<h3' + (ready ? '' : ' id="vocabRemainTitle"') + '>' + (ready
-          ? '모르는 단어를 모두 외웠어요!'
-          : '아직 모르는 단어 ' + remaining + '개가 남아 있어요') + '</h3>' +
-        '<p class="muted">' + (ready
-          ? '체크한 ' + (State.vocabQueue || []).length + '개 단어를 모두 아는 단어로 바꿨어요. 이제 단어 퀴즈로 확인해 볼까요?'
-          : '가림막을 다시 덮은 단어는 아직 이해하지 못한 단어예요. 남은 단어를 모두 내리면 단어 퀴즈가 나와요.') + '</p>' +
-        '<div class="btn-row" style="justify-content:center">' +
-          (ready ? '' : '<button type="button" class="btn primary" id="vocabRestart">🔁 남은 ' + remaining + '개만 다시 학습하기</button>') +
-          (ready ? '<button type="button" class="btn primary" id="vocabQuizStart">🎯 단어 퀴즈 ' + qn + '문제 풀기</button>' : '') +
-        '</div>' +
-      '</div>';
-
-    panel.onclick = function (e) {
-      var id = e.target.closest('button') ? e.target.closest('button').id : '';
-      if (id === 'vocabBack') { leaveVocabStudy(); return; }
-      if (id === 'vocabRestart') {
-        var rest = learningVocabAll();
-        if (!rest.length) rest = learningVocab();
-        State.vocabQueue = rest.map(wordKey);
-        State.vocabIndex = 0;
-        State.vocabStudyDone = 0;
-        State.vocabSpeakNext = true;
-        renderVocab();
-        return;
-      }
-      if (id === 'vocabQuizStart') { startVocabQuiz(); return; }
-    };
+  /* ── 3단계: 구간 단어 확인 퀴즈 (구간당 최대 10문항) ──
+     그 구간 단어에서만 출제하고, 구간 단어가 10개 미만이면 있는 개수만큼 낸다.
+     오답 보기 3개는 같은 챕터 단어 풀에서 채워 4지선다를 유지한다. */
+  function buildChunkQuiz(chunkIdx) {
+    var data = syncChunks(State.currentId);
+    var chunk = data.chunks[chunkIdx];
+    var words = shuffle(chunkQuizWords(chunk));
+    var chosen = words.slice(0, Math.min(10, words.length));
+    var meanings = [];
+    quizWordPool().forEach(function (w) { if (meanings.indexOf(w.meaning) < 0) meanings.push(w.meaning); });
+    return chosen.map(function (w) {
+      var distract = shuffle(meanings.filter(function (m) { return m !== w.meaning; })).slice(0, 3);
+      var choices = shuffle([w.meaning].concat(distract));
+      return { id: wordKey(w), word: w.word, meaning: w.meaning, choices: choices, answer: choices.indexOf(w.meaning) };
+    });
   }
 
-  /* ── 3단계: 체크했던 단어로만 내는 단어 퀴즈 (최대 20문항) ── */
+  function startChunkQuiz(chunkIdx) {
+    var data = syncChunks(State.currentId);
+    var idx = typeof chunkIdx === 'number' ? chunkIdx : State.vocabChunk;
+    if (idx == null || idx < 0 || idx >= (data.chunks || []).length) { State.vocabMode = 'list'; renderVocab(); return; }
+    var items = buildChunkQuiz(idx);
+    if (!items.length) {
+      toast('이 구간에는 퀴즈로 낼 단어가 없어요.', 'bad');
+      State.vocabMode = 'list';
+      renderVocab();
+      return;
+    }
+    if (!data.started) { data.started = true; chunkStoreSave(); }
+    State.vocabChunk = idx;
+    State.vocabMode = 'quiz';
+    State.vocabQuiz = { items: items, index: 0, answers: [], done: false, speak: true, chunk: idx, chunkQuiz: true };
+    renderVocab();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  function finishChunkQuiz(q) {
+    if (!q || !q.chunkQuiz) return;
+    var data = syncChunks(State.currentId);
+    var ch = data.chunks[q.chunk];
+    if (ch) { ch.done = true; chunkStoreSave(); }
+    State.vocabChunkSel = null;   /* 목록에서는 다음 미완료 구간이 기본 선택 */
+  }
+
+  /* ── 체크했던 단어 전체로 내는 단어 퀴즈 (최대 20문항) ── */
   function buildVocabQuiz() {
     var pool = quizPoolWords();
     if (!pool.length) return [];
@@ -1780,7 +1948,7 @@
     panel.innerHTML =
       '<div class="study-head">' +
         '<button type="button" class="btn small ghost" id="vocabBack">← 목록으로 돌아가기</button>' +
-        '<span class="study-title">🎯 단어 퀴즈</span>' +
+        '<span class="study-title" id="vocabQuizTitle">' + (q.chunkQuiz ? '🎯 ' + (q.chunk + 1) + '구간 단어 퀴즈' : '🎯 단어 퀴즈') + '</span>' +
         '<span class="study-meta">' + total + '문항 · 맞힌 ' + score + '개</span>' +
       '</div>' +
       '<div class="quiz-wrap"><div class="card">' +
@@ -1805,7 +1973,7 @@
       if (id === 'vocabBack') { leaveVocabStudy(); return; }
       if (id === 'vqNext') {
         if (q.index + 1 < total) { q.index += 1; q.speak = true; renderVocab(); }
-        else { q.done = true; renderVocab(); }
+        else { q.done = true; finishChunkQuiz(q); renderVocab(); }
       }
     };
 
@@ -1831,18 +1999,36 @@
       : pct >= 50 ? '잘했어요. 틀린 단어를 다시 체크해 보세요.'
       : '틀린 단어를 다시 모르는 단어로 체크해 두고 학습해 보세요.';
 
+    /* 구간 퀴즈를 마쳤으면 그 구간은 완료(done)로 기록되고 다음 차례는 첫 번째 미완료 구간이 된다 */
+    var nextBtn = '';
+    var allDoneNote = '';
+    if (q.chunkQuiz) {
+      var cdata = syncChunks(State.currentId);
+      var ni = nextChunkIndex(cdata);
+      if (ni >= 0) {
+        var nch = cdata.chunks[ni];
+        var nl = chunkLearningIds(nch).length;
+        if (nl > 0) nextBtn = '<button type="button" class="btn primary" id="vocabNextChunk" data-chunk="' + ni + '">📖 다음 구간 학습하기 (' + (ni + 1) + '구간 · ' + nl + '개)</button>';
+        else nextBtn = '<button type="button" class="btn primary" id="vocabNextChunk" data-chunk="' + ni + '">🎯 ' + (ni + 1) + '구간 단어 퀴즈 ' + Math.min(10, chunkQuizWords(nch).length) + '문제 풀기</button>';
+      } else {
+        allDoneNote = '<p class="vocab-all-done" id="vocabAllDone">🎉 모든 구간을 마쳤어요!</p>';
+      }
+    }
+
     panel.innerHTML =
       '<div class="study-head">' +
         '<button type="button" class="btn small ghost" id="vocabBack">← 목록으로 돌아가기</button>' +
-        '<span class="study-title">🎯 단어 퀴즈 결과</span>' +
+        '<span class="study-title">' + (q.chunkQuiz ? '🎯 ' + (q.chunk + 1) + '구간 단어 퀴즈 결과' : '🎯 단어 퀴즈 결과') + '</span>' +
       '</div>' +
       '<div class="quiz-wrap">' +
         '<div class="card"><div class="score-hero">' +
           '<div class="score-big">' + score + '<small> / ' + total + '</small></div>' +
           '<div class="score-msg">' + msg + '</div>' +
         '</div>' +
+        allDoneNote +
         '<div class="btn-row" style="justify-content:center">' +
-          '<button type="button" class="btn primary" id="vqAgain">새 ' + total + '문제 풀기</button>' +
+          nextBtn +
+          '<button type="button" class="btn' + (nextBtn ? '' : ' primary') + '" id="vqAgain">새 ' + total + '문제 풀기</button>' +
           (wrong.length ? '<button type="button" class="btn" id="vqRetryWrong">틀린 ' + wrong.length + '개 다시 모르는 단어로 체크</button>' : '') +
         '</div></div>' +
         (wrong.length
@@ -1856,9 +2042,11 @@
     panel.onclick = function (e) {
       var say = e.target.closest('[data-say]');
       if (say) { e.stopPropagation(); speak(say.getAttribute('data-say')); return; }
-      var id = e.target.closest('button') ? e.target.closest('button').id : '';
+      var btn = e.target.closest('button');
+      var id = btn ? btn.id : '';
       if (id === 'vocabBack') { leaveVocabStudy(); return; }
-      if (id === 'vqAgain') { startVocabQuiz(); return; }
+      if (id === 'vocabNextChunk') { startVocabStudy(Number(btn.getAttribute('data-chunk'))); return; }
+      if (id === 'vqAgain') { if (q.chunkQuiz) startChunkQuiz(q.chunk); else startVocabQuiz(); return; }
       if (id === 'vqRetryWrong') {
         wrong.forEach(function (it) {
           var w = wordById(it.id);
@@ -1866,6 +2054,7 @@
         });
         State.vocabFilter = 'need';
         State.vocabMode = 'list';
+        State.vocabChunkSel = null;
         renderVocab();
         toast('틀린 ' + wrong.length + '개를 모르는 단어로 체크했어요.', 'ok');
       }
@@ -3029,6 +3218,7 @@
     articles: function () { return issueArticles(curIssue()); },
     openIssue: function (id, tab) { goIssue(id, tab || 'read'); },
     switchTab: switchTab,
+    vocabChunks: function (issueId) { return syncChunks(issueId || State.currentId); },
     openAdmin: openAdmin,
     refresh: function () { if (ME && ME.is_admin && !State.preview) loadAdmin(); else if (State.currentId) goIssue(State.currentId, State.tab); }
   };

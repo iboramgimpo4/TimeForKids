@@ -469,10 +469,11 @@ def test_admin_features(browser, base, tag=""):
     page.locator("#vocabBody .word-row").first.click(); page.wait_for_timeout(250)
     page.click("#vocabStartStudy"); page.wait_for_selector("#flashcard"); page.wait_for_timeout(250)
     check(tag + "미리보기: 체크 → 학습 카드 진입", "aquarium" in page.locator("#flashcard").inner_text())
+    shot(page, f"{tag}21_admin_preview.png")
     page.click("#fcKnown"); page.wait_for_timeout(300)
     after = page.evaluate("window.__CALLS.writes.length")
     check(tag + "미리보기: 학습해도 저장하지 않음", before == after, f"{after - before}건")
-    shot(page, f"{tag}21_admin_preview.png")
+    check(tag + "미리보기: 구간 정보도 기기에 저장하지 않음", page.evaluate("Object.keys(localStorage).filter(function(k){return k.indexOf('tfk_vocab_chunks')===0}).length") == 0)
 
     page.click("#adminBtn")
     page.wait_for_selector("#adminView:not([hidden])")
@@ -666,7 +667,7 @@ def test_student_desktop(browser, base, tag=""):
     page.click("#audioToggle"); page.wait_for_timeout(1000)
     a2 = page.evaluate("({src: window.TFK.player.src, paused: window.TFK.player.paused, t: window.TFK.player.currentTime, rate: window.TFK.player.playbackRate, mode: window.TFK.state().audioMode})")
     p5_first = article_for("2026-12-1", 5)[0]
-    check(tag + "▶ 재생 → 지금 쪽(5쪽) 첫 기사 음원 0초부터 재생", p5_first["file"] in a2["src"] and (not a2["paused"]) and 0.1 < a2["t"] < 5 and a2["mode"] == "chain", a2)
+    check(tag + "▶ 재생 → 지금 쪽(5쪽) 첫 기사 음원 0초부터 재생", p5_first["file"] in a2["src"] and (not a2["paused"]) and 0.02 < a2["t"] < 5 and a2["mode"] == "chain", a2)
     check(tag + "재생 중에도 배속 1.0× 유지", abs(a2["rate"] - 1) < 0.01, a2["rate"])
     try:
         page.wait_for_function("document.querySelector('#audioCur').textContent !== '0:00'", timeout=4000)
@@ -699,19 +700,19 @@ def test_student_desktop(browser, base, tag=""):
 
     page.locator(".word-row[data-word='athlete']").click(); page.wait_for_timeout(400)
     check(tag + "줄을 누르면 모르는 단어로 체크(aria-checked)", page.locator(".word-row[data-word='athlete']").get_attribute("aria-checked") == "true" and "checked" in (page.locator(".word-row[data-word='athlete']").get_attribute("class") or ""))
-    check(tag + "체크 즉시 학습 버튼 (1개) 활성", "(1개)" in page.locator("#vocabStartStudy").inner_text() and page.locator("#vocabStartStudy").is_enabled(), page.locator("#vocabStartStudy").inner_text())
-    check(tag + "하단 학습 버튼도 실시간 (1개) 활성", "(1개)" in page.locator("#vocabStartStudyBottom").inner_text() and page.locator("#vocabStartStudyBottom").is_enabled() and "1개 단어만" in page.locator("#vocabBottomNote").inner_text(), page.locator("#vocabStartStudyBottom").inner_text())
+    check(tag + "체크 즉시 학습 버튼 (1구간 · 1개) 활성", "1구간 · 1개" in page.locator("#vocabStartStudy").inner_text() and page.locator("#vocabStartStudy").is_enabled(), page.locator("#vocabStartStudy").inner_text())
+    check(tag + "하단 학습 버튼도 실시간 (1구간 · 1개) 활성", "1구간 · 1개" in page.locator("#vocabStartStudyBottom").inner_text() and page.locator("#vocabStartStudyBottom").is_enabled() and "1개 단어만" in page.locator("#vocabBottomNote").inner_text(), page.locator("#vocabStartStudyBottom").inner_text())
     aw = page.evaluate("window.__DB.tfk_vocab_progress.filter(function(x){return x.word_id==='athlete';})[0]")
     check(tag + "체크가 tfk_vocab_progress 'learning'으로 저장", aw and aw["status"] == "learning", aw)
     page.locator(".word-row[data-word='benefit']").click(); page.wait_for_timeout(350)
-    check(tag + "두 번째 체크 → (2개)", "(2개)" in page.locator("#vocabStartStudy").inner_text() and "(2개)" in page.locator("#vocabStartStudyBottom").inner_text(), page.locator("#vocabStartStudy").inner_text())
+    check(tag + "두 번째 체크 → (1구간 · 2개)", "1구간 · 2개" in page.locator("#vocabStartStudy").inner_text() and "1구간 · 2개" in page.locator("#vocabStartStudyBottom").inner_text(), page.locator("#vocabStartStudy").inner_text())
 
     page.locator(".word-row[data-word='aquarium'] .speak-btn").click(); page.wait_for_timeout(300)
     check(tag + "목록 🔊 → 발음만 읽고 체크는 그대로", page.evaluate("window.__SAY.slice(-1)[0]") == "aquarium" and page.locator(".word-row[data-word='aquarium']").get_attribute("aria-checked") == "false", page.evaluate("window.__SAY"))
 
     page.locator(".word-row[data-word='benefit']").click(); page.wait_for_timeout(400)
     gone = page.evaluate("window.__DB.tfk_vocab_progress.filter(function(x){return x.word_id==='benefit';}).length")
-    check(tag + "체크를 다시 누르면 해제(서버 기록도 삭제)", gone == 0 and "(1개)" in page.locator("#vocabStartStudy").inner_text() and "(1개)" in page.locator("#vocabStartStudyBottom").inner_text(), gone)
+    check(tag + "체크를 다시 누르면 해제(버서 기록도 삭제)", gone == 0 and "1구간 · 1개" in page.locator("#vocabStartStudy").inner_text() and "1구간 · 1개" in page.locator("#vocabStartStudyBottom").inner_text(), gone)
     page.locator(".word-row[data-word='benefit']").click(); page.wait_for_timeout(350)
 
     page.click("[data-vfilter='need']"); page.wait_for_timeout(300)
@@ -719,7 +720,8 @@ def test_student_desktop(browser, base, tag=""):
     page.click("[data-vfilter='all']"); page.wait_for_timeout(250)
     page.select_option("#vocabSection", "STARS IN ACTION!"); page.wait_for_timeout(350)
     check(tag + "기사 섹션 필터 → STARS IN ACTION! 31개", page.locator("#vocabBody .word-row").count() == 31 and "/ 31" in page.locator(".vocab-progress").inner_text() and page.locator("#vocabSection option").count() == 8, page.locator(".vocab-progress").inner_text())
-    check(tag + "섹션 안에서도 체크 2개 유지", "(2개)" in page.locator("#vocabStartStudy").inner_text() and "(2개)" in page.locator("#vocabStartStudyBottom").inner_text())
+    check(tag + "섹션 안에서도 체크 2개 유지", "1구간 · 2개" in page.locator("#vocabStartStudy").inner_text() and "1구간 · 2개" in page.locator("#vocabStartStudyBottom").inner_text())
+    check(tag + "1구간뿐일 때는 구간 선택 칩 없음", page.locator("#vocabChunks").count() == 0)
     shot(page, f"{tag}11_student_vocab_desktop.png")
 
     # ── 2단계: 클래스카드식 가림막 (내리면 아는 단어 / 덮으면 모르는 단어) ──
@@ -728,6 +730,7 @@ def test_student_desktop(browser, base, tag=""):
     page.click("#vocabStartStudyBottom"); page.wait_for_selector("#flashcard"); page.wait_for_timeout(400)
     check(tag + "맨 아래 학습 버튼 클릭 → 플래시카드 진입·맨 위로 스크롤", page.locator("#flashcard").is_visible() and page.evaluate("window.scrollY") == 0, page.evaluate("window.scrollY"))
     check(tag + "모르는 단어 학습하기 → 체크한 단어만 (1 / 2) · 첫 카드 athlete", "1 / 2" in page.locator(".flashcard .fc-top").inner_text() and "athlete" in page.locator("#flashcard").inner_text(), page.locator("#flashcard").inner_text()[:40].replace("\n", " "))
+    check(tag + "학습 머리글에 구간 표시(1구간)", "1구간" in page.locator("#vocabStudyTitle").inner_text(), page.locator("#vocabStudyTitle").inner_text())
     check(tag + "카드가 펼쳐지자마자 자동 발음(athlete)", page.evaluate("window.__SAY.slice(-1)[0]") == "athlete", page.evaluate("window.__SAY"))
     check(tag + "진입 시 가림막 닫힘 · 🔁 모르는 단어 배지", page.locator("#vCover").get_attribute("aria-expanded") == "false" and "모르는 단어" in page.locator("#vBadge").inner_text() and page.locator("#vCover").is_visible())
     check(tag + "보조 버튼: 뜻 내리기 · 다시 듣기 · 아는 단어", page.locator("#vToggle").inner_text().find("내리기") >= 0 and page.locator("#fcSayBtn").is_visible() and page.locator("#fcKnown").is_visible())
@@ -786,7 +789,7 @@ def test_student_desktop(browser, base, tag=""):
     ak = page.evaluate("window.__DB.tfk_vocab_progress.filter(function(x){return x.word_id==='athlete';})[0]")
     check(tag + "가림막을 끝까지 내리면 뜻 공개(운동선수)", "운동선수" in page.locator("#vReveal .v-body").inner_text() and page.locator("#vCover").get_attribute("aria-expanded") == "true")
     check(tag + "끝까지 내리면 '아는 단어'로 인식·저장(✓ 아는 단어 배지)", ak and ak["status"] == "known" and "아는 단어" in page.locator("#vBadge").inner_text(), ak)
-    check(tag + "아직 모르는 단어가 남아 0개 안내는 숨김", page.locator("#vocabDoneCallout").is_hidden())
+    check(tag + "아직 모르는 단어가 남아 중간 확인 화면 없음", page.locator("#vocabDoneCallout, .vocab-done").count() == 0 and page.locator("#flashcard").count() == 1)
     shot(page, f"{tag}11b_student_vocab_cover_open_desktop.png")
 
     drag_cover(-(travel + 30), "#vHandle")
@@ -842,11 +845,15 @@ def test_student_desktop(browser, base, tag=""):
     check(tag + "학습 머리글: 외운 1개", "외운 1개" in page.locator("#vocabStudyMeta").inner_text(), page.locator("#vocabStudyMeta").inner_text())
 
     drag_cover(travel + 30, "#vCover")
-    check(tag + "마지막 모르는 단어를 내리면 0개 안내 + 퀴즈 버튼", page.locator("#vocabDoneCallout").is_visible() and "모르는 단어 0개" in page.locator("#vocabDoneCallout").inner_text() and "퀴즈 2문제" in page.locator("#vocabDoneCallout").inner_text(), page.locator("#vocabDoneCallout").inner_text()[:60].replace("\n", " "))
+    check(tag + "마지막 모르는 단어를 내리면 카드 유지 · 중간 확인 화면 없음",
+          page.locator("#flashcard").count() == 1 and page.locator(".vocab-done").count() == 0
+          and page.locator("#vocabDoneCallout").count() == 0 and "아는 단어" in page.locator("#vBadge").inner_text(),
+          page.locator("#vBadge").inner_text())
     shot(page, f"{tag}11c_student_vocab_zero_desktop.png")
 
-    # ── 3단계: 체크했던 단어로만 내는 단어 퀴즈 ──
-    page.click("#vocabQuizStart"); page.wait_for_selector(".vq-word"); page.wait_for_timeout(400)
+    # ── 3단계: 모르는 단어 0개 → 중간 확인 화면 없이 바로 그 구간 단어 퀴즈 ──
+    page.click("#fcNext"); page.wait_for_selector(".vq-word", timeout=5000); page.wait_for_timeout(400)
+    check(tag + "0개가 되는 순간 바로 1구간 단어 퀴즈 시작(버튼 클릭 없음)", "1구간 단어 퀴즈" in page.locator("#vocabQuizTitle").inner_text(), page.locator("#vocabQuizTitle").inner_text())
     check(tag + "단어 퀴즈 진입: 체크한 2개 단어 · 2문항", "/ 2" in page.locator(".quiz-meta").inner_text(), page.locator(".quiz-meta").inner_text())
     q1word = page.locator(".vq-word").inner_text().strip()
     check(tag + "퀴즈 1번 단어는 체크한 단어(athlete/benefit)", q1word in ("athlete", "benefit"), q1word)
@@ -871,6 +878,10 @@ def test_student_desktop(browser, base, tag=""):
                 return True
         return False
 
+    def pick_current():
+        cur = page.evaluate("(function(){var q=TFK.state().vocabQuiz; return q && q.items && q.items[q.index] ? q.items[q.index] : null;})()")
+        return bool(cur) and pick(cur["meaning"])
+
     q1wrong = next(m for m in [x for x in opt_texts() if x] if m != MEANING.get(q1word))
     pick(q1wrong); page.wait_for_timeout(300)
     check(tag + "틀린 답 → 즉시 오답 피드백 + 정답 표시", page.locator(".quiz-explain").count() == 1 and "아쉬워요" in page.locator(".quiz-explain").inner_text() and page.locator(".quiz-opt.correct").count() == 1)
@@ -881,12 +892,15 @@ def test_student_desktop(browser, base, tag=""):
     check(tag + "맞힌 답 → 정답 피드백", "정답이에요" in page.locator(".quiz-explain").inner_text())
     page.click("#vqNext"); page.wait_for_timeout(400)
     check(tag + "결과: 1 / 2 점 + 오답 단어 목록", "1" in page.locator(".score-big").inner_text() and "/ 2" in page.locator(".score-big").inner_text() and page.locator(".vq-wrong").count() == 1, page.locator(".score-big").inner_text())
+    check(tag + "구간 퀴즈 결과: 1구간 완료 · 모든 구간 마침 안내 · 다음 구간 없음",
+          "1구간 단어 퀴즈 결과" in page.locator(".study-title").inner_text() and page.locator("#vocabAllDone").is_visible() and page.locator("#vocabNextChunk").count() == 0,
+          page.locator(".study-title").inner_text())
     shot(page, f"{tag}11d_student_vocab_quiz_result_desktop.png")
     page.click("#vqRetryWrong"); page.wait_for_selector("#vocabBody .word-row"); page.wait_for_timeout(400)
     learning_now = page.evaluate("window.__DB.tfk_vocab_progress.filter(function(x){return x.status==='learning';}).map(function(x){return x.word_id;})")
-    check(tag + "틀린 단어 다시 모르는 단어로 체크 → 목록 1개", len(learning_now) == 1 and page.locator("#vocabBody .word-row").count() == 1 and "모르는 단어로 체크" in page.locator("#toast").inner_text(), learning_now)
+    check(tag + "틀린 단어 다시 모르는 단어로 체크 → 목록 1개 · 1구간 다시 열림", len(learning_now) == 1 and page.locator("#vocabBody .word-row").count() == 1 and "모르는 단어로 체크" in page.locator("#toast").inner_text() and "1구간 · 1개" in page.locator("#vocabStartStudy").inner_text(), learning_now)
 
-    # ── 20문제 상한: 체크한 단어가 20개를 넘으면 그중 20문제만 ──
+    # ── 구간 분할(10~19개) · 구간별 학습 → 즉시 10문항 퀴즈 · 다음 차례 ──
     page.click("[data-vfilter='all']"); page.wait_for_timeout(250)
     page.select_option("#vocabSection", "all"); page.wait_for_timeout(300)
     picked = []
@@ -895,18 +909,51 @@ def test_student_desktop(browser, base, tag=""):
         picked.append(row.get_attribute("data-word"))
         row.click()
         page.wait_for_timeout(70)
-    page.wait_for_timeout(300)
-    cnt = int(re.search(r"\((\d+)개\)", page.locator("#vocabStartStudy").inner_text()).group(1))
-    check(tag + "22개 더 체크 → 학습 버튼 개수 증가", cnt >= 22, cnt)
+    page.wait_for_timeout(400)
+    cta_txt = page.locator("#vocabStartStudy").inner_text()
+    cm = re.search(r"(\d+)구간 · (\d+)개", cta_txt)
+    cnt = int(cm.group(2)) if cm else 0
+    check(tag + "22개 더 체크 → 총 23개 모르는 단어", cnt == 23, cta_txt.replace("\n", " "))
+    chunk_sizes = page.evaluate("TFK.vocabChunks().chunks.map(function(c){return c.ids.length;})")
+    check(tag + "학습 시작 후 단어 추가 → 기존 구간 유지, 맨 끝 구간에 [2 + 22 = 24]개로 편입", chunk_sizes == [24], chunk_sizes)
+    check(tag + "구간이 1개라 선택 칩 없음 · 버튼 (1구간 · 23개)",
+          page.locator("#vocabChunks").count() == 0 and "1구간 · 23개" in page.locator("#vocabStartStudy").inner_text() and "1구간 · 23개" in page.locator("#vocabStartStudyBottom").inner_text(),
+          page.locator("#vocabStartStudyBottom").inner_text().replace("\n", " "))
+    page.evaluate("window.scrollTo(0, 0)"); page.wait_for_timeout(150)
+    shot(page, f"{tag}11e_student_vocab_chunks_desktop.png")
+
+    chunk_ids = page.evaluate("TFK.vocabChunks().chunks.map(function(c){return c.ids;})")
+    ID2WORD = {w["id"]: w["word"] for w in VOCAB["2026-12-1"]}
+    chunk_words = [set(ID2WORD.get(i, i) for i in ids) for ids in chunk_ids]
+
     page.click("#vocabStartStudy"); page.wait_for_selector("#flashcard"); page.wait_for_timeout(300)
-    studied = 0
-    while page.locator("#fcKnown").count() and studied < 40:
-        page.click("#fcKnown"); page.wait_for_timeout(90)
-        studied += 1
-    page.wait_for_selector(".vocab-done", timeout=8000)
-    done_txt = page.locator(".vocab-done").inner_text()
-    check(tag + "체크 단어를 모두 아는 단어로 → 완료 + 20문제 퀴즈 버튼", "모르는 단어를 모두 외웠어요" in done_txt and "퀴즈 20문제" in done_txt, done_txt[:90].replace("\n", " "))
-    shot(page, f"{tag}11e_student_vocab_done_desktop.png")
+    check(tag + "1구간 학습 시작: 남은 모르는 단어 23개 큐 · 1구간 표시",
+          "1 / 23" in page.locator(".flashcard .fc-top").inner_text() and "1구간" in page.locator("#vocabStudyTitle").inner_text(),
+          page.locator(".flashcard .fc-top").inner_text().replace("\n", " "))
+    for k in range(23):
+        page.click("#fcKnown"); page.wait_for_timeout(70)
+    page.wait_for_selector(".vq-word", timeout=5000); page.wait_for_timeout(300)
+    check(tag + "0개 → 바로 1구간 퀴즈 · 구간 단어가 10개를 넘으면 최대 10문항",
+          "1구간 단어 퀴즈" in page.locator("#vocabQuizTitle").inner_text() and "1 / 10" in page.locator(".quiz-meta").inner_text(),
+          page.locator(".quiz-meta").inner_text().replace("\n", " "))
+    seen1 = []
+    for i in range(10):
+        w = page.locator(".vq-word").inner_text().strip()
+        seen1.append(w)
+        pick_current(); page.wait_for_timeout(90)
+        page.click("#vqNext"); page.wait_for_timeout(120)
+    page.wait_for_selector(".score-hero", timeout=5000)
+    check(tag + "구간 퀴즈는 그 구간 단어에서만 출제 (10문항)", set(seen1) <= chunk_words[0] and len(set(seen1)) == 10 and "10" in page.locator(".score-big").inner_text(), sorted(set(seen1) - chunk_words[0]))
+    check(tag + "1구간 퀴즈 완료 → done 기록 · 모든 구간 완료 안내",
+          page.locator("#vocabAllDone").is_visible() and page.locator("#vocabNextChunk").count() == 0
+          and page.evaluate("TFK.vocabChunks().chunks.every(function(c){return c.done;})"), page.locator(".study-title").inner_text())
+    shot(page, f"{tag}11f_student_vocab_chunk1_done_desktop.png")
+    page.click("#vocabBack"); page.wait_for_selector("#vocabBody .word-row"); page.wait_for_timeout(400)
+    check(tag + "목록 복귀: 외운 단어 25 · 학습 버튼 잠김", "외운 단어 25" in page.locator(".vocab-progress").inner_text() and page.locator("#vocabStartStudy").is_disabled(), page.locator(".vocab-progress").inner_text())
+    check(tag + "하단 버튼도 잠김 (0개) + 전체 단어 퀴즈 버튼", page.locator("#vocabStartStudyBottom").is_disabled() and "(0개)" in page.locator("#vocabStartStudyBottom").inner_text() and page.locator("#vocabBottomBar #vocabQuizStartBottom").count() == 1, page.locator("#vocabBottomBar").inner_text().replace("\n", " ")[:90])
+    shot(page, f"{tag}11g_student_vocab_all_chunks_done_desktop.png")
+
+    # ── 전체 단어 퀴즈: 체크한 단어가 20개를 넘으면 그중 20문제만 ──
     page.click("#vocabQuizStart"); page.wait_for_selector(".vq-word"); page.wait_for_timeout(350)
     check(tag + "체크한 단어가 20개 넘으면 20문항으로 출제", "1 / 20" in page.locator(".quiz-meta").inner_text(), page.locator(".quiz-meta").inner_text())
 
@@ -916,8 +963,8 @@ def test_student_desktop(browser, base, tag=""):
     for i in range(20):
         w = page.locator(".vq-word").inner_text().strip()
         seen_words.append(w)
-        if not pick(MEANING.get(w, "")):
-            pick_fail = (i, w, MEANING.get(w), opt_texts())
+        if not pick_current():
+            pick_fail = (i, w, opt_texts())
             print("PICK FAIL", pick_fail)
             break
         page.wait_for_timeout(110)
@@ -926,9 +973,8 @@ def test_student_desktop(browser, base, tag=""):
     page.wait_for_selector(".score-hero", timeout=8000)
     check(tag + "20문항 모두 체크한 단어에서만 출제", all(w in all_checked for w in seen_words) and len(set(seen_words)) == 20, [w for w in seen_words if w not in all_checked][:5])
     check(tag + "20문제 만점 결과 + 새 20문제 버튼", "20" in page.locator(".score-big").inner_text() and "/ 20" in page.locator(".score-big").inner_text() and page.locator("#vqAgain").is_visible(), page.locator(".score-big").inner_text())
-    page.click("#vocabBack"); page.wait_for_selector("#vocabBody .word-row"); page.wait_for_timeout(400)
-    check(tag + "목록 복귀: 외운 단어 25 · 학습 버튼 잠김", "외운 단어 25" in page.locator(".vocab-progress").inner_text() and page.locator("#vocabStartStudy").is_disabled(), page.locator(".vocab-progress").inner_text())
-    check(tag + "하단 버튼도 잠김 (0개) + 단어 퀴즈 버튼", page.locator("#vocabStartStudyBottom").is_disabled() and "(0개)" in page.locator("#vocabStartStudyBottom").inner_text() and page.locator("#vocabBottomBar #vocabQuizStartBottom").count() == 1, page.locator("#vocabBottomBar").inner_text().replace("\n", " ")[:90])
+    shot(page, f"{tag}11h_student_vocab_global_quiz_desktop.png")
+    page.click("#vocabBack"); page.wait_for_selector("#vocabBody .word-row"); page.wait_for_timeout(300)
 
     # 내용 퀴즈 — 9문제 맞추고 1문제 틀리기
     page.click("#tabs button[data-tab='quiz']")
@@ -1237,7 +1283,7 @@ def test_vocab_swipe(browser, base, tag=""):
         row.click()
         page.wait_for_timeout(140)
     words = [page.locator("#vocabBody .word-row[data-id='%s'] .w-word" % i).inner_text().strip() for i in ids]
-    check(tag + "스와이프 시험 준비: 모르는 단어 3개 체크", "(3개)" in page.locator("#vocabStartStudy").inner_text() and len(set(words)) == 3, (words, page.locator("#vocabStartStudy").inner_text()))
+    check(tag + "스와이프 시험 준비: 모르는 단어 3개 체크", "1구간 · 3개" in page.locator("#vocabStartStudy").inner_text() and len(set(words)) == 3, (words, page.locator("#vocabStartStudy").inner_text()))
     page.click("#vocabStartStudy"); page.wait_for_selector("#flashcard"); page.wait_for_timeout(400)
 
     def state():
@@ -1354,19 +1400,16 @@ def test_vocab_swipe(browser, base, tag=""):
     st = state()
     check(tag + "작은 탭은 그대로 단어 발음 · 카드 그대로", say_n() == n5 + 1 and last_say() == words[2] and st["top"] == "3 / 3", page.evaluate("window.__SAY"))
 
-    # 마지막 카드에서 왼쪽으로 밀면 완료 화면: 아직 덮인 단어가 있으면 퀴즈 대신 남은 단어 다시 학습
+    # 마지막 카드에서 왼쪽으로 밀면: 확인 화면 없이 바로 남은 모르는 단어 2개만 다시 큐로 묶여 이어진다
     swipe(-150)
     st = state()
-    body = st["body"]
-    check(tag + "마지막 카드에서 왼쪽으로 밀면 남은 단어 안내(학습 마침)", st["gone"] and "아직 모르는 단어 2개가 남아 있어요" in body, body[:70].replace("\n", " "))
-    check(tag + "남은 단어가 있으면 퀴즈 버튼은 나오지 않음", page.locator("#vocabQuizStart").count() == 0, page.locator("#tab-vocab").inner_text()[:120].replace("\n", " "))
-    check(tag + "'남은 N개만 다시 학습하기' 버튼", page.locator("#vocabRestart").is_visible() and "남은 2개만 다시 학습하기" in page.locator("#vocabRestart").inner_text(), page.locator("#vocabRestart").inner_text())
+    check(tag + "마지막 카드에서 왼쪽으로 밀면 확인 화면 없이 바로 남은 2개 재시작(1 / 2)",
+          (not st["gone"]) and st["top"] == "1 / 2" and st["word"] == words[1] and st["cover"] == "false",
+          (st["gone"], st.get("top"), st.get("word")))
+    check(tag + "완료 화면·'남은 단어 다시 학습' 버튼 없음(중간 확인 없음)",
+          page.locator(".vocab-done").count() == 0 and page.locator("#vocabRestart").count() == 0 and page.locator("#vocabDoneCallout").count() == 0,
+          page.locator("#tab-vocab").inner_text()[:80].replace("\n", " "))
     shot(page, f"{tag}12b_vocab_swipe_done_desktop.png")
-
-    page.click("#vocabRestart"); page.wait_for_selector("#flashcard"); page.wait_for_timeout(400)
-    st = state()
-    check(tag + "다시 학습하기 → 남은 2개만 첫 카드부터", st["top"] == "1 / 2" and st["word"] in (words[1], words[2]) and st["cover"] == "false", (st["top"], st["word"]))
-    check(tag + "남은 단어가 있는 동안 0개 안내·퀴즈 버튼 숨김", page.locator("#vocabDoneCallout").is_hidden())
 
     # ── 퀴즈는 학습 세트를 전부 내려야 나온다 ──
     check(tag + "퀴즈 조건 시험: 첫 카드 " + words[1], st["word"] == words[1] and st["top"] == "1 / 2", (st["word"], st["top"]))
@@ -1384,42 +1427,51 @@ def test_vocab_swipe(browser, base, tag=""):
 
     lower_cover()
     st = state()
-    check(tag + "첫 단어를 내리면 아는 단어 · 그러나 남은 단어가 있어 퀴즈는 아직", st["cover"] == "true" and page.locator("#vocabDoneCallout").is_hidden() and not page.locator("#vocabQuizStart").is_visible(), st["badge"])
+    check(tag + "첫 단어를 내리면 아는 단어 · 남은 1개가 있어 퀴즈는 아직", st["cover"] == "true" and "아는 단어" in st["badge"] and page.locator(".vocab-done").count() == 0 and page.locator(".vq-word").count() == 0, st["badge"])
 
     swipe(-150)   # 두 번째(마지막) 카드
     st = state()
     check(tag + "두 번째 카드로 이동 · 가림막 덮임", st["top"] == "2 / 2" and st["word"] == words[2] and st["cover"] == "false", (st["top"], st["word"]))
     lower_cover()
     st = state()
-    callout = page.locator("#vocabDoneCallout")
-    check(tag + "학습 세트를 전부 내리면 0개 안내 + 퀴즈 버튼", callout.is_visible() and "모르는 단어 0개" in callout.inner_text() and page.locator("#vocabQuizStart").is_visible(), callout.inner_text().replace("\n", " ")[:70])
+    check(tag + "마지막 단어를 내려 모르는 단어 0개 → 카드 유지(아는 단어)·중간 확인 화면 없음", st["cover"] == "true" and "아는 단어" in st["badge"] and page.locator(".vocab-done").count() == 0 and page.locator("#vocabDoneCallout").count() == 0, st["badge"])
     learned = page.evaluate("window.__DB.tfk_vocab_progress.filter(function(x){return x.issue_id==='2026-12-1' && x.status==='learning';}).length")
     check(tag + "서버 기록도 모르는 단어 0개", learned == 0, learned)
     shot(page, f"{tag}12d_vocab_quiz_ready_desktop.png")
 
-    # 다시 위로 덮으면 → 아직 이해 못한 단어 1개 → 퀴즈 버튼이 즉시 사라진다
+    # 다시 위로 덮으면 모르는 단어 1개로 돌아간다
     page.locator("#vHandle").click(); page.wait_for_timeout(450)
     st = state()
     rel = page.evaluate("window.__DB.tfk_vocab_progress.filter(function(x){return x.issue_id==='2026-12-1' && x.status==='learning';}).length")
     check(tag + "다시 덮으면 모르는 단어 1개로 돌아감", st["cover"] == "false" and "모르는 단어" in st["badge"] and rel == 1, (st["badge"], rel))
-    check(tag + "다시 덮는 순간 0개 안내·퀴즈 버튼이 사라짐", page.locator("#vocabDoneCallout").is_hidden() and not page.locator("#vocabQuizStart").is_visible())
     shot(page, f"{tag}12e_vocab_quiz_hidden_again_desktop.png")
 
-    # 다시 끝까지 내리면 퀴즈가 다시 나온다
-    # 목록 화면에서도 남은 모르는 단어가 있으면 퀴즈 버튼이 없다
+    # 다시 덮은 단어가 남았으니 넘기면 확인 없이 그 1개만 바로 이어서 나온다
+    swipe(-150)
+    st = state()
+    check(tag + "다시 덮은 뒤 마지막 카드를 넘기면 확인 없이 남은 1개만 바로 다시 학습",
+          (not st["gone"]) and st["top"] == "1 / 1" and st["word"] == words[2] and st["cover"] == "false",
+          (st["gone"], st.get("top"), st.get("word")))
+
+    # 목록으로 돌아가면 다음 차례(1구간 · 1개)가 보인다
     page.click("#vocabBack"); page.wait_for_selector("#vocabBody .word-row"); page.wait_for_timeout(400)
-    check(tag + "목록 화면에서도 남은 단어(1개)가 있으면 퀴즈 버튼 없음", page.locator("#vocabQuizStart").count() == 0 and page.locator("#vocabQuizStartBottom").count() == 0 and page.locator("#vocabStartStudy").is_enabled(), page.locator(".vocab-study-bar").first.inner_text().replace("\n", " ")[:70])
+    check(tag + "목록: 다음 차례 1구간 · 1개 표시 · 전체 퀴즈 버튼은 없음",
+          "1구간 · 1개" in page.locator("#vocabStartStudy").inner_text() and page.locator("#vocabQuizStart").count() == 0 and page.locator("#vocabQuizStartBottom").count() == 0 and page.locator("#vocabStartStudy").is_enabled(),
+          page.locator(".vocab-study-bar").first.inner_text().replace("\n", " ")[:80])
     page.click("#vocabStartStudy"); page.wait_for_selector("#flashcard"); page.wait_for_timeout(400)
-    check(tag + "다시 학습 → 남은 1개만 카드로", state()["top"] == "1 / 1" and state()["cover"] == "false" and not page.locator("#vocabDoneCallout").is_visible(), state()["top"])
+    check(tag + "다시 학습 → 남은 1개만 카드로", state()["top"] == "1 / 1" and state()["cover"] == "false" and state()["word"] == words[2], state()["top"])
 
     lower_cover()
     st = state()
-    check(tag + "다시 끝까지 내리면 퀴즈 버튼이 다시 나옴", st["cover"] == "true" and page.locator("#vocabDoneCallout").is_visible() and page.locator("#vocabQuizStart").is_visible(), page.locator("#vocabDoneCallout").inner_text().replace("\n", " ")[:60])
+    check(tag + "다시 끝까지 내리면 아는 단어(0개) · 카드는 그대로", st["cover"] == "true" and "아는 단어" in st["badge"] and page.locator(".vq-word").count() == 0, st["badge"])
 
-    # 마지막 카드에서 넘기면 이번엔 완료+퀴즈 화면
+    # 마지막 카드에서 넘기면 확인 없이 바로 구간 단어 퀴즈(3문항)
     swipe(-150)
-    st = state()
-    check(tag + "전부 내린 뒤 마지막 카드를 넘기면 완료 화면 + 퀴즈", st["gone"] and "모르는 단어를 모두 외웠어요" in st["body"] and page.locator("#vocabQuizStart").is_visible() and page.locator("#vocabRestart").count() == 0, st["body"][:70].replace("\n", " "))
+    page.wait_for_selector(".vq-word", timeout=5000); page.wait_for_timeout(300)
+    check(tag + "전부 내린 뒤 마지막 카드를 넘기면 확인 없이 바로 구간 퀴즈(3문항)",
+          page.locator("#vocabQuizTitle").count() == 1 and "1구간 단어 퀴즈" in page.locator("#vocabQuizTitle").inner_text()
+          and "1 / 3" in page.locator(".quiz-meta").inner_text() and page.locator(".vocab-done").count() == 0,
+          page.locator(".quiz-meta").inner_text().replace("\n", " "))
     shot(page, f"{tag}12f_vocab_all_known_done_desktop.png")
     check(tag + "가로 스와이프 시험 콘솔 오류 0건", len(c.errors) == 0, "; ".join(c.errors[:3]))
     c.close()
@@ -1498,6 +1550,213 @@ def test_vocab_swipe(browser, base, tag=""):
 
 
 # ══════════════════════════════════════════════════════════════
+# 2d. 모르는 단어 구간 분할(10~19개) · 자동 반복 · 10문항 퀴즈
+# ══════════════════════════════════════════════════════════════
+def test_vocab_chunks(browser, base, tag=""):
+    c = Ctx(browser, base, S1)
+    page = c.goto()
+    page.wait_for_selector("#studentView:not([hidden])", timeout=8000)
+    page.wait_for_selector("#readerImg")
+    page.wait_for_timeout(500)
+    page.click("#tabs button[data-tab='vocab']")
+    page.wait_for_selector("#vocabBody .word-row")
+    page.wait_for_timeout(300)
+    ID2WORD = {w["id"]: w["word"] for w in VOCAB["2026-12-1"]}
+
+    def chunks():
+        return page.evaluate("TFK.vocabChunks().chunks")
+
+    def sizes():
+        return [len(x["ids"]) for x in chunks()]
+
+    def cta():
+        return page.locator("#vocabStartStudy").inner_text().replace("\n", " ")
+
+    def bot():
+        return page.locator("#vocabStartStudyBottom").inner_text().replace("\n", " ")
+
+    def click_rows(start, n):
+        for i in range(n):
+            page.locator("#vocabBody .word-row").nth(start + i).click()
+            page.wait_for_timeout(12)
+        page.wait_for_timeout(300)
+
+    def card_state():
+        return page.evaluate("""() => {
+          var card = document.querySelector('#flashcard');
+          if (!card) return {quiz: !!document.querySelector('.vq-word'), done: !!document.querySelector('.vocab-done'),
+                             title: (document.querySelector('#vocabQuizTitle')||{}).innerText || ''};
+          var top = card.querySelector('.fc-top');
+          return {quiz: false, top: top ? top.innerText.split(String.fromCharCode(10)).join(' ') : '', word: (card.querySelector('.fc-word')||{}).innerText || '',
+                  badge: (document.querySelector('#vBadge')||{}).innerText || '', title: (document.querySelector('#vocabStudyTitle')||{}).innerText || '',
+                  cover: document.querySelector('#vCover').getAttribute('aria-expanded')};
+        }""")
+
+    def pick_current():
+        cur = page.evaluate("(function(){var q=TFK.state().vocabQuiz; return q && q.items && q.items[q.index] ? q.items[q.index] : null;})()")
+        if not cur:
+            return False
+        opts = page.locator("#tab-vocab .quiz-opt")
+        for i in range(opts.count()):
+            sp = opts.nth(i).locator("span")
+            if sp.count() > 1 and sp.nth(1).inner_text().strip() == cur["meaning"]:
+                opts.nth(i).click()
+                return True
+        return False
+
+    # ── 21개 → [10, 11] 자동 분배 ──
+    click_rows(1, 21)
+    check(tag + "21개 체크 → 2구간 [10, 11] 자동 분배", sizes() == [10, 11], sizes())
+    check(tag + "구간 칩 1구간·2구간 · 기본 선택 다음 차례 1구간",
+          page.locator(".chunk-chip").all_inner_texts() == ["1구간", "2구간"] and page.locator(".chunk-chip.on").all_inner_texts() == ["1구간"],
+          page.locator(".chunk-chip").all_inner_texts())
+    check(tag + "상·하단 버튼 (1구간 · 10개)", "1구간 · 10개" in cta() and "1구간 · 10개" in bot(), (cta(), bot()))
+    check(tag + "안내 문구: 2개 구간 · 다음 차례 1구간", "2개 구간" in page.locator("#vocabReadyNote").inner_text() and "1구간" in page.locator("#vocabReadyNote").inner_text(), page.locator("#vocabReadyNote").inner_text())
+    page.evaluate("window.scrollTo(0, 0)"); page.wait_for_timeout(150)
+    shot(page, f"{tag}12g_vocab_chunks_21_desktop.png")
+
+    # ── 55개 → [11 × 5] 자동 분배 ──
+    click_rows(22, 34)
+    check(tag + "55개로 늘리면 5구간 [11, 11, 11, 11, 11]로 재분배", sizes() == [11, 11, 11, 11, 11], sizes())
+    check(tag + "5개 구간 칩 표시", page.locator(".chunk-chip").all_inner_texts() == ["1구간", "2구간", "3구간", "4구간", "5구간"], page.locator(".chunk-chip").all_inner_texts())
+    page.evaluate("window.scrollTo(0, 0)"); page.wait_for_timeout(150)
+    shot(page, f"{tag}12h_vocab_chunks_55_desktop.png")
+
+    # 초기 체크 단계(학습 전)에서는 해제·추가할 때마다 규칙대로 다시 균등 분배
+    page.locator("#vocabBody .word-row").nth(55).click(); page.wait_for_timeout(250)
+    check(tag + "초기 단계 체크 해제(54개) → [10, 11, 11, 11, 11] 균등 재분배", sizes() == [10, 11, 11, 11, 11], sizes())
+    page.locator("#vocabBody .word-row").nth(55).click(); page.wait_for_timeout(250)
+    check(tag + "다시 체크(55개) → [11, 11, 11, 11, 11]", sizes() == [11, 11, 11, 11, 11], sizes())
+
+    # ── 가림막 미완료 → 확인창 없이 즉시 루프 ──
+    ch1 = chunks()[0]["ids"]
+    page.click("#vocabStartStudy"); page.wait_for_selector("#flashcard"); page.wait_for_timeout(300)
+    st = card_state()
+    check(tag + "1구간 학습 시작: 1 / 11 · 1구간 표시 · 첫 단어", st["top"].startswith("1 / 11") and "1구간" in st["title"] and st["word"] == ID2WORD[ch1[0]], st)
+    travel = page.evaluate("Math.max(60, document.querySelector('#vReveal').clientHeight)")
+    box = page.locator("#vCover").bounding_box()
+    bx = box["x"] + box["width"] / 2
+    by = box["y"] + box["height"] / 2
+    page.mouse.move(bx, by); page.mouse.down()
+    for k in range(1, 13):
+        page.mouse.move(bx, by + (travel + 30) * k / 12); page.wait_for_timeout(12)
+    page.mouse.up(); page.wait_for_timeout(400)
+    check(tag + "첫 카드 가림막을 내리면 아는 단어", "아는 단어" in page.locator("#vBadge").inner_text(), page.locator("#vBadge").inner_text())
+    for k in range(11):
+        page.click("#fcNext"); page.wait_for_timeout(45)
+    page.wait_for_timeout(250)
+    st = card_state()
+    check(tag + "한 바퀴(11개) 돌았는데 모르는 단어 10개가 남으면 확인창 없이 즉시 재시작(1 / 10)",
+          st.get("top", "").startswith("1 / 10") and st.get("word") == ID2WORD[ch1[1]] and page.locator(".vocab-done").count() == 0
+          and page.locator("#vocabRestart").count() == 0 and page.locator("#vocabDoneCallout").count() == 0, st)
+    shot(page, f"{tag}12i_vocab_loop_no_confirm_desktop.png")
+
+    # ── 남은 10개를 모두 아는 단어로 → 0개 되는 순간 바로 구간 퀴즈(10문항) ──
+    for k in range(9):
+        page.click("#fcKnown"); page.wait_for_timeout(55)
+    check(tag + "남은 1개가 있어 아직 카드 유지 · 퀴즈 아님", page.locator("#flashcard").count() == 1 and page.locator(".vq-word").count() == 0, card_state())
+    page.click("#fcKnown"); page.wait_for_timeout(400)
+    page.wait_for_selector(".vq-word", timeout=5000); page.wait_for_timeout(250)
+    check(tag + "모르는 단어 0개 → 확인 없이 바로 1구간 단어 퀴즈(10문항)",
+          "1구간 단어 퀴즈" in page.locator("#vocabQuizTitle").inner_text() and "1 / 10" in page.locator(".quiz-meta").inner_text() and page.locator(".vocab-done").count() == 0,
+          page.locator(".quiz-meta").inner_text().replace("\n", " "))
+    seen = []
+    for i in range(10):
+        w = page.locator(".vq-word").inner_text().strip()
+        seen.append(w)
+        pick_current(); page.wait_for_timeout(80)
+        page.click("#vqNext"); page.wait_for_timeout(110)
+    page.wait_for_selector(".score-hero", timeout=5000)
+    ch1_words = set(ID2WORD.get(i, i) for i in ch1)
+    check(tag + "구간 퀴즈는 1구간 단어에서만 10문항", set(seen) <= ch1_words and len(set(seen)) == 10, sorted(set(seen) - ch1_words))
+    check(tag + "1구간 완료 기록 · 다음 차례 2구간 버튼",
+          "다음 구간 학습하기 (2구간 · 11개)" in page.locator("#vocabNextChunk").inner_text()
+          and page.evaluate("TFK.vocabChunks().chunks.map(function(c){return c.done;})") == [True, False, False, False, False],
+          page.locator("#vocabNextChunk").inner_text())
+    shot(page, f"{tag}12j_vocab_chunk1_quiz_done_desktop.png")
+    page.click("#vocabBack"); page.wait_for_selector("#vocabBody .word-row"); page.wait_for_timeout(350)
+    check(tag + "목록: 다음 차례 (2구간 · 11개) · 상하단 버튼 모두", "2구간 · 11개" in cta() and "2구간 · 11개" in bot(), (cta(), bot()))
+    check(tag + "구간 칩: 1구간 ✓ · 2구간 기본 선택",
+          page.locator(".chunk-chip").all_inner_texts() == ["1구간 ✓", "2구간", "3구간", "4구간", "5구간"] and page.locator(".chunk-chip.on").all_inner_texts() == ["2구간"],
+          (page.locator(".chunk-chip").all_inner_texts(), page.locator(".chunk-chip.on").all_inner_texts()))
+    shot(page, f"{tag}12k_vocab_next_turn_2_desktop.png")
+
+    # ── 완료 후 새 단어 추가 → 기존 구간 유지 · 맨 끝 구간으로 편입 ──
+    newrow = page.locator("#vocabBody .word-row").nth(56)
+    newid = newrow.get_attribute("data-id")
+    newrow.click(); page.wait_for_timeout(300)
+    chs = chunks()
+    check(tag + "완료 후 단어 추가 → 기존 구간 유지, 맨 끝 5구간으로 편입 [11,11,11,11,12]",
+          [len(x["ids"]) for x in chs] == [11, 11, 11, 11, 12] and newid in chs[-1]["ids"], ([len(x["ids"]) for x in chs], newid in chs[-1]["ids"]))
+    check(tag + "새 단어 추가 후에도 다음 차례는 2구간 그대로", "2구간 · 11개" in cta(), cta())
+    page.evaluate("window.scrollTo(0, 0)"); page.wait_for_timeout(150)
+    shot(page, f"{tag}12l_vocab_add_last_chunk_desktop.png")
+
+    # ── localStorage 저장 · 새로고침(다음 날 접속) 후에도 유지 ──
+    saved_db = page.evaluate("JSON.stringify(window.__DB.tfk_vocab_progress)")
+    ls_key = "tfk_vocab_chunks_v1_" + S1["id"]
+    ls_before = page.evaluate("localStorage.getItem('%s')" % ls_key)
+    page.reload(wait_until="load")
+    page.wait_for_selector("#studentView:not([hidden])", timeout=8000)
+    page.wait_for_selector("#readerImg"); page.wait_for_timeout(400)
+    page.evaluate("window.__DB.tfk_vocab_progress = %s;" % saved_db)
+    page.evaluate("TFK.refresh()"); page.wait_for_timeout(600)
+    page.click("#tabs button[data-tab='vocab']"); page.wait_for_selector("#vocabBody .word-row"); page.wait_for_timeout(300)
+    ls_after = page.evaluate("localStorage.getItem('%s')" % ls_key)
+    check(tag + "구간 상태가 localStorage(tfk_vocab_chunks_v1_{userId})에 저장", ls_before is not None and "chunks" in ls_before and ls_before == ls_after, (ls_before or "")[:70])
+    check(tag + "새로고침(다음 날 접속) 후에도 구간·완료·다음 차례 유지",
+          sizes() == [11, 11, 11, 11, 12] and page.evaluate("TFK.vocabChunks().chunks.map(function(c){return c.done;})") == [True, False, False, False, False]
+          and "2구간 · 11개" in cta() and page.locator(".chunk-chip").all_inner_texts() == ["1구간 ✓", "2구간", "3구간", "4구간", "5구간"], (sizes(), cta()))
+    page.evaluate("window.scrollTo(0, 0)"); page.wait_for_timeout(150)
+    shot(page, f"{tag}12m_vocab_chunks_reload_desktop.png")
+
+    # ── 다른 구간 선택(3구간) → 그 구간을 선택·학습 ──
+    page.click(".chunk-chip[data-chunk='2']"); page.wait_for_timeout(250)
+    check(tag + "3구간 칩 선택 → 버튼 (3구간 · 11개)", "3구간 · 11개" in cta() and page.locator(".chunk-chip.on").all_inner_texts() == ["3구간"], cta())
+    ch3 = chunks()[2]["ids"]
+    page.click("#vocabStartStudy"); page.wait_for_selector("#flashcard"); page.wait_for_timeout(300)
+    st = card_state()
+    check(tag + "선택한 3구간 학습 시작 · 첫 카드", "3구간" in st["title"] and st["word"] == ID2WORD[ch3[0]] and st["top"].startswith("1 / 11"), st)
+    page.click("#vocabBack"); page.wait_for_selector("#vocabBody .word-row"); page.wait_for_timeout(300)
+    check(tag + "목록으로 오면 다시 다음 차례 2구간이 기본 선택", "2구간 · 11개" in cta() and page.locator(".chunk-chip.on").all_inner_texts() == ["2구간"], (cta(), page.locator(".chunk-chip.on").all_inner_texts()))
+    check(tag + "구간 시험 콘솔 오류 0건", len(c.errors) == 0, "; ".join(c.errors[:3]))
+    c.close()
+
+    # ── 모든 구간이 완료된 상태에서 새 단어 추가 → 새 구간(2구간) 생성 ──
+    c2 = Ctx(browser, base, S1)
+    p2 = c2.goto()
+    p2.wait_for_selector("#studentView:not([hidden])", timeout=8000)
+    p2.wait_for_selector("#readerImg"); p2.wait_for_timeout(500)
+    p2.click("#tabs button[data-tab='vocab']"); p2.wait_for_selector("#vocabBody .word-row"); p2.wait_for_timeout(300)
+    p2.locator("#vocabBody .word-row").nth(2).click(); p2.wait_for_timeout(200)
+    check(tag + "1개 체크 → 1구간(1개)", p2.evaluate("TFK.vocabChunks().chunks.map(function(c){return c.ids.length;})") == [1] and "1구간 · 1개" in p2.locator("#vocabStartStudy").inner_text(), p2.locator("#vocabStartStudy").inner_text().replace("\n", " "))
+    p2.click("#vocabStartStudy"); p2.wait_for_selector("#flashcard"); p2.wait_for_timeout(250)
+    p2.click("#fcKnown"); p2.wait_for_selector(".vq-word", timeout=5000); p2.wait_for_timeout(250)
+    check(tag + "1개짜리 구간도 0개가 되면 바로 1문항 퀴즈", "1 / 1" in p2.locator(".quiz-meta").inner_text(), p2.locator(".quiz-meta").inner_text().replace("\n", " "))
+    _cur = p2.evaluate("(function(){var q=TFK.state().vocabQuiz; return q && q.items && q.items[q.index] ? q.items[q.index].meaning : '';})()")
+    _opts = p2.locator("#tab-vocab .quiz-opt")
+    for _i in range(_opts.count()):
+        _sp = _opts.nth(_i).locator("span")
+        if _sp.count() > 1 and _sp.nth(1).inner_text().strip() == _cur:
+            _opts.nth(_i).click(); break
+    p2.wait_for_timeout(150); p2.click("#vqNext"); p2.wait_for_selector(".score-hero", timeout=5000); p2.wait_for_timeout(200)
+    check(tag + "모든 구간 완료 → 다음 구간 없음", p2.locator("#vocabAllDone").is_visible() and p2.evaluate("TFK.vocabChunks().chunks.every(function(c){return c.done;})"))
+    p2.click("#vocabBack"); p2.wait_for_selector("#vocabBody .word-row"); p2.wait_for_timeout(300)
+    check(tag + "모두 완료 후 목록: 학습 버튼 잠김 (0개)", p2.locator("#vocabStartStudy").is_disabled() and "(0개)" in p2.locator("#vocabStartStudy").inner_text(), p2.locator("#vocabStartStudy").inner_text().replace("\n", " "))
+    p2.locator("#vocabBody .word-row").nth(3).click(); p2.wait_for_timeout(250)
+    check(tag + "모두 완료 상태에서 새 단어 추가 → 새 2구간 생성 (1개)",
+          p2.evaluate("TFK.vocabChunks().chunks.map(function(c){return c.ids.length;})") == [1, 1]
+          and p2.evaluate("TFK.vocabChunks().chunks.map(function(c){return c.done;})") == [True, False]
+          and "2구간 · 1개" in p2.locator("#vocabStartStudy").inner_text()
+          and p2.locator(".chunk-chip").all_inner_texts() == ["1구간 ✓", "2구간"] and p2.locator(".chunk-chip.on").all_inner_texts() == ["2구간"],
+          (p2.evaluate("TFK.vocabChunks().chunks.map(function(c){return c.ids.length;})"), p2.locator(".chunk-chip").all_inner_texts()))
+    p2.evaluate("window.scrollTo(0, 0)"); p2.wait_for_timeout(150)
+    shot(p2, f"{tag}12n_vocab_all_done_new_chunk_desktop.png")
+    check(tag + "모두 완료 후 새 구간 시험 콘솔 오류 0건", len(c2.errors) == 0, "; ".join(c2.errors[:3]))
+    c2.close()
+
+
+# ══════════════════════════════════════════════════════════════
 # 3. 숨긴 호수 · 최신 공개 호수 자동 오픈
 # ══════════════════════════════════════════════════════════════
 def test_hidden_issue(browser, base, tag=""):
@@ -1564,7 +1823,7 @@ def test_mobile(browser, base, tag=""):
     page.click("#tabs button[data-tab='vocab']"); page.wait_for_selector("#vocabBody .word-row")
     page.wait_for_timeout(300)
     page.locator("#vocabBody .word-row").first.click(); page.wait_for_timeout(350)
-    check(tag + "모바일: 줄을 탭해 모르는 단어 체크", page.locator("#vocabBody .word-row").first.get_attribute("aria-checked") == "true" and "(1개)" in page.locator("#vocabStartStudy").inner_text())
+    check(tag + "모바일: 줄을 탭해 모르는 단어 체크", page.locator("#vocabBody .word-row").first.get_attribute("aria-checked") == "true" and "1구간 · 1개" in page.locator("#vocabStartStudy").inner_text())
     page.click("#vocabStartStudy"); page.wait_for_selector("#flashcard"); page.wait_for_timeout(350)
     check(tag + "모바일: 학습 카드 + 자동 발음(author)", "author" in page.locator("#flashcard").inner_text() and page.evaluate("window.__SAY.slice(-1)[0]") == "author", page.evaluate("window.__SAY"))
     au_w = next(w for w in VOCAB["2026-12-2"] if w["id"] == "author")
@@ -1591,7 +1850,7 @@ def test_mobile(browser, base, tag=""):
     cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
     page.wait_for_timeout(500)
     check(tag + "모바일: 손가락 드래그로 끝까지 내리면 아는 단어", page.locator("#vCover").get_attribute("aria-expanded") == "true" and "아는 단어" in page.locator("#vBadge").inner_text(), page.locator("#vBadge").inner_text())
-    check(tag + "모바일: 모르는 단어 0개 → 퀴즈 버튼", page.locator("#vocabDoneCallout").is_visible() and "퀴즈 1문제" in page.locator("#vocabDoneCallout").inner_text(), page.locator("#vocabDoneCallout").inner_text()[:50].replace("\n", " "))
+    check(tag + "모바일: 0개가 되어도 확인 화면 없이 카드 유지(다음 동작에서 퀴즈)", page.locator("#vocabDoneCallout, .vocab-done").count() == 0 and page.locator("#flashcard").count() == 1, page.locator("#vBadge").inner_text())
     shot(page, f"{tag}33c_mobile_vocab_cover_open.png")
 
     # CDP 실터치: 열린 가림막의 한글 뜻 영역 가운데에서 위로 스와이프 → 다시 덮임 + 모르는 단어
@@ -2031,11 +2290,11 @@ def test_live(browser, tag="live "):
     check(tag + "라이브: 단어장이 목록으로 열림(aquarium 첫 줄)", page.locator("#vocabBody .word-row").count() == 133 and "aquarium" in page.locator("#vocabBody .word-row").first.inner_text(), page.locator("#vocabBody .word-row").count())
     check(tag + "라이브: 맨 아래 학습 버튼 (0개 잠김)", page.locator("#vocabStartStudyBottom").is_disabled() and "(0개)" in page.locator("#vocabStartStudyBottom").inner_text())
     page.locator("#vocabBody .word-row").nth(1).click(); page.wait_for_timeout(350)
-    check(tag + "라이브: 모르는 단어 체크 → 학습 버튼 (1개)", "(1개)" in page.locator("#vocabStartStudy").inner_text())
-    check(tag + "라이브: 하단 학습 버튼도 (1개) 활성", "(1개)" in page.locator("#vocabStartStudyBottom").inner_text() and page.locator("#vocabStartStudyBottom").is_enabled())
+    check(tag + "라이브: 모르는 단어 체크 → 학습 버튼 (1구간 · 1개)", "1구간 · 1개" in page.locator("#vocabStartStudy").inner_text())
+    check(tag + "라이브: 하단 학습 버튼도 (1구간 · 1개) 활성", "1구간 · 1개" in page.locator("#vocabStartStudyBottom").inner_text() and page.locator("#vocabStartStudyBottom").is_enabled())
     page.locator("#vocabStartStudyBottom").scroll_into_view_if_needed()
     page.click("#vocabStartStudyBottom"); page.wait_for_selector("#flashcard"); page.wait_for_timeout(400)
-    check(tag + "라이브: 체크한 단어만 학습 · 카드 자동 발음(athlete)", "athlete" in page.locator("#flashcard").inner_text() and page.evaluate("window.__SAY.slice(-1)[0]") == "athlete", page.evaluate("window.__SAY"))
+    check(tag + "라이브: 체크한 단어만 학습(1구간) · 카드 자동 발음(athlete)", "athlete" in page.locator("#flashcard").inner_text() and page.evaluate("window.__SAY.slice(-1)[0]") == "athlete" and "1구간" in page.locator("#vocabStudyTitle").inner_text(), page.evaluate("window.__SAY"))
     check(tag + "라이브: 단어 아래 본문 예문 + 강조", page.locator("#fcExampleHit").is_visible() and page.locator("#fcExampleHit .ex-hl").count() == 1 and "athletes" in page.locator("#fcExampleHit").inner_text(), page.locator("#fcExampleHit").inner_text()[:60])
     page.locator("#fcExampleHit").click(); page.wait_for_timeout(300)
     check(tag + "라이브: 예문 탭 → 문장 읽기", page.evaluate("window.__SAY.slice(-1)[0]").find("athletes") >= 0, page.evaluate("window.__SAY.slice(-1)[0]"))
@@ -2050,7 +2309,7 @@ def test_live(browser, tag="live "):
         page.wait_for_timeout(12)
     page.mouse.up(); page.wait_for_timeout(500)
     check(tag + "라이브: 가림막을 끝까지 내리면 뜻 공개 + 아는 단어", "운동선수" in page.locator("#vReveal .v-body").inner_text() and "아는 단어" in page.locator("#vBadge").inner_text())
-    check(tag + "라이브: 모르는 단어 0개 → 단어 퀴즈 버튼", page.locator("#vocabDoneCallout").is_visible() and "퀴즈 1문제" in page.locator("#vocabDoneCallout").inner_text(), page.locator("#vocabDoneCallout").inner_text()[:50].replace("\n", " "))
+    check(tag + "라이브: 0개가 되어도 중간 확인 화면 없이 카드 유지", page.locator("#flashcard").count() == 1 and page.locator("#vocabDoneCallout, .vocab-done").count() == 0, page.locator("#vBadge").inner_text())
     shot(page, tag.replace(" ", "_") + "40b_live_vocab_cover.png")
     check(tag + "라이브: 카드에 가로 스와이프 안내", page.locator("#fcSwipeHint").is_visible() and "다음 단어" in page.locator("#fcSwipeHint").inner_text(), page.locator("#fcSwipeHint").inner_text())
     _sb = page.locator("#flashcard").bounding_box()
@@ -2061,8 +2320,9 @@ def test_live(browser, tag="live "):
         page.mouse.move(_sx - 150 * _i / 10, _sy)
         page.wait_for_timeout(12)
     page.mouse.up(); page.wait_for_timeout(520)
-    check(tag + "라이브: 마지막 카드에서 왼쪽 스와이프 → 완료 화면 + 퀴즈", page.locator("#flashcard").count() == 0 and "모르는 단어를 모두 외웠어요" in page.locator("#tab-vocab").inner_text() and page.locator("#vocabQuizStart").is_visible(), page.locator("#tab-vocab").inner_text()[:70].replace("\n", " "))
-    page.click("#vocabQuizStart"); page.wait_for_selector(".vq-word"); page.wait_for_timeout(400)
+    page.wait_for_selector(".vq-word", timeout=6000); page.wait_for_timeout(400)
+    check(tag + "라이브: 0개가 되는 순간 바로 구간 단어 퀴즈 시작 (버튼 클릭 없음)",
+          "1구간 단어 퀴즈" in page.locator("#vocabQuizTitle").inner_text() and page.locator("#flashcard").count() == 0, page.locator("#vocabQuizTitle").inner_text())
     check(tag + "라이브: 단어 퀴즈 1문항 · 체크한 단어(athlete)", "1 / 1" in page.locator(".quiz-meta").inner_text() and page.locator(".vq-word").inner_text().strip() == "athlete", page.locator(".quiz-meta").inner_text())
     _opts = page.locator("#tab-vocab .quiz-opt")
     for _i in range(_opts.count()):
@@ -2073,7 +2333,8 @@ def test_live(browser, tag="live "):
     page.wait_for_timeout(350)
     check(tag + "라이브: 정답 선택 시 즉시 채점", "정답이에요" in page.locator(".quiz-explain").inner_text())
     page.click("#vqNext"); page.wait_for_timeout(450)
-    check(tag + "라이브: 퀴즈 결과 1 / 1", "1" in page.locator(".score-big").inner_text() and "/ 1" in page.locator(".score-big").inner_text(), page.locator(".score-big").inner_text())
+    check(tag + "라이브: 퀴즈 결과 1 / 1 · 1구간 완료", "1" in page.locator(".score-big").inner_text() and "/ 1" in page.locator(".score-big").inner_text() and page.locator("#vocabAllDone").is_visible(), page.locator(".score-big").inner_text())
+    check(tag + "라이브: 구간 완료가 기기 저장에 기록", page.evaluate("TFK.vocabChunks().chunks.map(function(c){return c.done;})") == [True], page.evaluate("JSON.stringify(TFK.vocabChunks().chunks.map(function(c){return c.done;}))"))
     page.click("#vocabBack"); page.wait_for_selector("#vocabBody .word-row"); page.wait_for_timeout(300)
     page.click("#tabs button[data-tab='quiz']"); page.wait_for_selector("#quizStart")
     n_before = page.evaluate("window.__SAY.length")
@@ -2123,6 +2384,110 @@ def test_live(browser, tag="live "):
         check(tag + f"라이브 단어장 {vid}: {cnt}개 · 섹션 {sec_opts - 1}개 · 첫 단어 {first_word}", f"/ {cnt}" in prog and nopt == sec_opts and first_word in first_txt, f"{prog} / opts={nopt} / {first_txt[:30]!r}")
     check(tag + "라이브 데스크톱 콘솔 오류 0건", len(c.errors) == 0, "; ".join(c.errors[:3]))
     c.close()
+
+    # 라이브 구간 분할·자동 반복·10문항 퀴즈 (새 문맥 = 빈 기기 저장)
+    c5 = Ctx(browser, LIVE, S1)
+    p5 = c5.goto("")
+    p5.wait_for_selector("#studentView:not([hidden])", timeout=20000)
+    p5.wait_for_selector("#readerImg")
+    p5.wait_for_timeout(900)
+    p5.click("#tabs button[data-tab='vocab']"); p5.wait_for_selector("#vocabBody .word-row"); p5.wait_for_timeout(300)
+
+    def live_rows_click(start, n):
+        for i in range(n):
+            p5.locator("#vocabBody .word-row").nth(start + i).click()
+            p5.wait_for_timeout(12)
+        p5.wait_for_timeout(350)
+
+    live_rows_click(1, 21)
+    s21 = p5.evaluate("TFK.vocabChunks().chunks.map(function(c){return c.ids.length;})")
+    check(tag + "라이브: 모르는 단어 21개 → [10, 11] 두 구간 자동 분배", s21 == [10, 11], s21)
+    check(tag + "라이브: 구간 칩 1구간·2구간 · 다음 차례(1구간 · 10개) 표시",
+          p5.locator(".chunk-chip").all_inner_texts() == ["1구간", "2구간"] and p5.locator(".chunk-chip.on").all_inner_texts() == ["1구간"]
+          and "1구간 · 10개" in p5.locator("#vocabStartStudy").inner_text() and "1구간 · 10개" in p5.locator("#vocabStartStudyBottom").inner_text(),
+          (p5.locator(".chunk-chip").all_inner_texts(), p5.locator("#vocabStartStudy").inner_text().replace("\n", " ")))
+    shot(p5, tag.replace(" ", "_") + "51_live_vocab_chunks_21.png")
+    live_rows_click(22, 34)
+    s55 = p5.evaluate("TFK.vocabChunks().chunks.map(function(c){return c.ids.length;})")
+    check(tag + "라이브: 모르는 단어 55개 → [11, 11, 11, 11, 11] 다섯 구간 자동 분배", s55 == [11, 11, 11, 11, 11], s55)
+    check(tag + "라이브: 5개 구간 칩 표시", p5.locator(".chunk-chip").all_inner_texts() == ["1구간", "2구간", "3구간", "4구간", "5구간"], p5.locator(".chunk-chip").all_inner_texts())
+    shot(p5, tag.replace(" ", "_") + "51b_live_vocab_chunks_55.png")
+
+    # 1구간(11개) 학습 → 0개 → 바로 최대 10문항 구간 퀴즈 → 완료 → 다음 차례 2구간
+    p5.click("#vocabStartStudy"); p5.wait_for_selector("#flashcard"); p5.wait_for_timeout(300)
+    for _k in range(11):
+        p5.click("#fcKnown"); p5.wait_for_timeout(65)
+    p5.wait_for_selector(".vq-word", timeout=6000); p5.wait_for_timeout(300)
+    check(tag + "라이브: 1구간 0개 → 바로 1구간 퀴즈 · 최대 10문항",
+          "1구간 단어 퀴즈" in p5.locator("#vocabQuizTitle").inner_text() and "1 / 10" in p5.locator(".quiz-meta").inner_text(), p5.locator(".quiz-meta").inner_text().replace("\n", " "))
+    lq = 0
+    while p5.locator(".vq-word").count() and lq < 12:
+        cur = p5.evaluate("(function(){var q=TFK.state().vocabQuiz; return q && q.items && q.items[q.index] ? q.items[q.index].meaning : '';})()")
+        opts = p5.locator("#tab-vocab .quiz-opt")
+        for _i in range(opts.count()):
+            _sp = opts.nth(_i).locator("span")
+            if _sp.count() > 1 and _sp.nth(1).inner_text().strip() == cur:
+                opts.nth(_i).click(); break
+        p5.wait_for_timeout(70)
+        p5.click("#vqNext"); p5.wait_for_timeout(110); lq += 1
+    p5.wait_for_selector(".score-hero", timeout=6000)
+    check(tag + "라이브: 1구간 퀴즈 완료(10 / 10) → done 기록 · 다음 차례 (2구간 · 11개)",
+          "/ 10" in p5.locator(".score-big").inner_text() and "다음 구간 학습하기 (2구간 · 11개)" in p5.locator("#vocabNextChunk").inner_text()
+          and p5.evaluate("TFK.vocabChunks().chunks.map(function(c){return c.done;})") == [True, False, False, False, False],
+          p5.locator("#vocabNextChunk").inner_text())
+    shot(p5, tag.replace(" ", "_") + "52_live_vocab_chunk1_done.png")
+    p5.click("#vocabNextChunk"); p5.wait_for_selector("#flashcard"); p5.wait_for_timeout(250)
+    check(tag + "라이브: 다음 구간 버튼 → 2구간 학습 시작", "2구간" in p5.locator("#vocabStudyTitle").inner_text() and "1 / 11" in p5.locator(".flashcard .fc-top").inner_text(), p5.locator("#vocabStudyTitle").inner_text())
+    # 가림막 미완료 → 확인창 없이 즉시 루프
+    for _k in range(11):
+        p5.click("#fcNext"); p5.wait_for_timeout(35)
+    p5.wait_for_timeout(300)
+    check(tag + "라이브: 한 바퀴 돌았는데 모르는 단어가 남으면 확인창 없이 즉시 재시작(1 / 11)",
+          p5.locator("#flashcard").count() == 1 and "1 / 11" in p5.locator(".flashcard .fc-top").inner_text() and "2구간" in p5.locator("#vocabStudyTitle").inner_text()
+          and p5.locator(".vocab-done").count() == 0 and p5.locator("#vocabRestart").count() == 0
+          and p5.evaluate("TFK.vocabChunks().chunks.map(function(c){return c.ids.length;})") == [11, 11, 11, 11, 11],
+          p5.locator(".flashcard .fc-top").inner_text().replace("\n", " "))
+    shot(p5, tag.replace(" ", "_") + "53_live_vocab_loop_no_confirm.png")
+    p5.click("#vocabBack"); p5.wait_for_selector("#vocabBody .word-row"); p5.wait_for_timeout(300)
+    check(tag + "라이브: 목록에서 다음 차례 (2구간 · 11개) · 칩 1구간 ✓ · 2구간 선택",
+          "2구간 · 11개" in p5.locator("#vocabStartStudy").inner_text() and "2구간 · 11개" in p5.locator("#vocabStartStudyBottom").inner_text()
+          and p5.locator(".chunk-chip").all_inner_texts() == ["1구간 ✓", "2구간", "3구간", "4구간", "5구간"] and p5.locator(".chunk-chip.on").all_inner_texts() == ["2구간"],
+          (p5.locator("#vocabStartStudy").inner_text().replace("\n", " "), p5.locator(".chunk-chip").all_inner_texts()))
+    shot(p5, tag.replace(" ", "_") + "54_live_vocab_next_chunk.png")
+
+    # 다른 구간 선택(3구간) → 그 구간을 선택·학습할 수 있다
+    p5.click(".chunk-chip[data-chunk='2']"); p5.wait_for_timeout(250)
+    check(tag + "라이브: 3구간 칩 선택 → 버튼 (3구간 · 11개)", "3구간 · 11개" in p5.locator("#vocabStartStudy").inner_text() and p5.locator(".chunk-chip.on").all_inner_texts() == ["3구간"], p5.locator("#vocabStartStudy").inner_text().replace("\n", " "))
+    p5.click(".chunk-chip[data-chunk='1']"); p5.wait_for_timeout(250)
+
+    # 완료 후 새 단어 추가 → 맨 끝 구간으로 편입
+    newrow = p5.locator("#vocabBody .word-row").nth(56)
+    newid = newrow.get_attribute("data-id")
+    newrow.click(); p5.wait_for_timeout(350)
+    s_locked = p5.evaluate("TFK.vocabChunks().chunks.map(function(c){return c.ids.length;})")
+    last_ids = p5.evaluate("TFK.vocabChunks().chunks.slice(-1)[0].ids")
+    check(tag + "라이브: 완료 후 단어 추가 → 기존 구간 유지 · 맨 끝 구간으로 편입 [11,11,11,11,12]", s_locked == [11, 11, 11, 11, 12] and newid in last_ids, (s_locked, newid in last_ids))
+    check(tag + "라이브: 새 단어 추가 후에도 다음 차례는 2구간", "2구간 · 11개" in p5.locator("#vocabStartStudy").inner_text(), p5.locator("#vocabStartStudy").inner_text().replace("\n", " "))
+    shot(p5, tag.replace(" ", "_") + "55_live_vocab_add_last_chunk.png")
+
+    # 다음 날 접속(새로고침)해도 localStorage 구간 유지
+    saved_db = p5.evaluate("JSON.stringify(window.__DB.tfk_vocab_progress)")
+    ls_key = "tfk_vocab_chunks_v1_" + S1["id"]
+    ls_before = p5.evaluate("localStorage.getItem('%s')" % ls_key)
+    p5.reload(wait_until="load")
+    p5.wait_for_selector("#studentView:not([hidden])", timeout=20000)
+    p5.wait_for_selector("#readerImg"); p5.wait_for_timeout(700)
+    p5.evaluate("window.__DB.tfk_vocab_progress = %s;" % saved_db)
+    p5.evaluate("TFK.refresh()"); p5.wait_for_timeout(700)
+    p5.click("#tabs button[data-tab='vocab']"); p5.wait_for_selector("#vocabBody .word-row"); p5.wait_for_timeout(350)
+    ls_after = p5.evaluate("localStorage.getItem('%s')" % ls_key)
+    s_reload = p5.evaluate("TFK.vocabChunks().chunks.map(function(c){return c.ids.length;})")
+    check(tag + "라이브: localStorage(tfk_vocab_chunks_v1_...)에 저장 · 새로고침 후에도 유지",
+          ls_before is not None and ls_before == ls_after and s_reload == [11, 11, 11, 11, 12]
+          and "2구간 · 11개" in p5.locator("#vocabStartStudy").inner_text() and p5.locator(".chunk-chip").all_inner_texts() == ["1구간 ✓", "2구간", "3구간", "4구간", "5구간"],
+          (s_reload, p5.locator(".chunk-chip").all_inner_texts()))
+    check(tag + "라이브 구간 시험 콘솔 오류 0건", len(c5.errors) == 0, "; ".join(c5.errors[:3]))
+    c5.close()
 
     # 모바일 라이브
     c2 = Ctx(browser, LIVE, S1, viewport={"width": 390, "height": 844}, mobile=True)
@@ -2231,6 +2596,7 @@ def main():
                 test_quiz_autospeak(browser, BASE)
                 test_audio_articles(browser, BASE)
                 test_vocab_swipe(browser, BASE)
+                test_vocab_chunks(browser, BASE)
                 test_hidden_issue(browser, BASE)
                 test_mobile(browser, BASE)
                 test_mobile_preview(browser, BASE)

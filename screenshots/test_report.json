@@ -1,5 +1,5 @@
 {
- "pass": 340,
+ "pass": 378,
  "fail": 0,
  "results": [
   {
@@ -110,7 +110,7 @@
   {
    "name": "숨김 토글 → tfk_issue_visibility 저장",
    "ok": true,
-   "detail": "[{'issue_id': '2026-11-2', 'visible': False, 'updated_at': '2026-12-16T14:05:22.592Z', 'id': 101, 'created_at': '2026-12-16T14:05:22.592Z'}]"
+   "detail": "[{'issue_id': '2026-11-2', 'visible': False, 'updated_at': '2026-12-17T00:36:25.054Z', 'id': 101, 'created_at': '2026-12-17T00:36:25.054Z'}]"
   },
   {
    "name": "숨김 상태 표시",
@@ -120,7 +120,7 @@
   {
    "name": "다시 공개로 되돌리기",
    "ok": true,
-   "detail": "[{'issue_id': '2026-11-2', 'visible': True, 'updated_at': '2026-12-16T14:05:23.525Z', 'id': 101, 'created_at': '2026-12-16T14:05:22.592Z'}]"
+   "detail": "[{'issue_id': '2026-11-2', 'visible': True, 'updated_at': '2026-12-17T00:36:25.989Z', 'id': 101, 'created_at': '2026-12-17T00:36:25.054Z'}]"
   },
   {
    "name": "제출물: 퀴즈 기록(8 / 10)",
@@ -173,6 +173,11 @@
    "detail": "0건"
   },
   {
+   "name": "미리보기: 구간 정보도 기기에 저장하지 않음",
+   "ok": true,
+   "detail": ""
+  },
+  {
    "name": "관리자로 돌아오기",
    "ok": true,
    "detail": ""
@@ -215,7 +220,7 @@
   {
    "name": "프로필 is_active=false · withdrawn_at 기록",
    "ok": true,
-   "detail": "{'id': '33333333-3333-4333-8333-333333333333', 'username': 'junho2', 'display_name': '박준호', 'name': '박준호', 'is_admin': False, 'is_active': False, 'withdrawn_at': '2026-12-16T14:05:29.360Z'}"
+   "detail": "{'id': '33333333-3333-4333-8333-333333333333', 'username': 'junho2', 'display_name': '박준호', 'name': '박준호', 'is_admin': False, 'is_active': False, 'withdrawn_at': '2026-12-17T00:36:32.273Z'}"
   },
   {
    "name": "목록에 흐린 탈퇴 표시 · 탈퇴 배지 · 재가입 버튼",
@@ -395,7 +400,7 @@
   {
    "name": "▶ 재생 → 지금 쪽(5쪽) 첫 기사 음원 0초부터 재생",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p05.mp3', 'paused': False, 't': 0.899022, 'rate': 1, 'mode': 'chain'}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p05.mp3', 'paused': False, 't': 0.854769, 'rate': 1, 'mode': 'chain'}"
   },
   {
    "name": "재생 중에도 배속 1.0× 유지",
@@ -453,24 +458,24 @@
    "detail": ""
   },
   {
-   "name": "체크 즉시 학습 버튼 (1개) 활성",
+   "name": "체크 즉시 학습 버튼 (1구간 · 1개) 활성",
    "ok": true,
-   "detail": "📖 모르는 단어 학습하기\n(1개)"
+   "detail": "📖 모르는 단어 학습하기\n(1구간 · 1개)"
   },
   {
-   "name": "하단 학습 버튼도 실시간 (1개) 활성",
+   "name": "하단 학습 버튼도 실시간 (1구간 · 1개) 활성",
    "ok": true,
-   "detail": "📖 모르는 단어 학습하기\n(1개)"
+   "detail": "📖 모르는 단어 학습하기\n(1구간 · 1개)"
   },
   {
    "name": "체크가 tfk_vocab_progress 'learning'으로 저장",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T14:05:40.557Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-17T00:36:43.720Z'}"
   },
   {
-   "name": "두 번째 체크 → (2개)",
+   "name": "두 번째 체크 → (1구간 · 2개)",
    "ok": true,
-   "detail": "📖 모르는 단어 학습하기\n(2개)"
+   "detail": "📖 모르는 단어 학습하기\n(1구간 · 2개)"
   },
   {
    "name": "목록 🔊 → 발음만 읽고 체크는 그대로",
@@ -478,7 +483,7 @@
    "detail": "['aquarium']"
   },
   {
-   "name": "체크를 다시 누르면 해제(서버 기록도 삭제)",
+   "name": "체크를 다시 누르면 해제(버서 기록도 삭제)",
    "ok": true,
    "detail": "0"
   },
@@ -498,6 +503,11 @@
    "detail": ""
   },
   {
+   "name": "1구간뿐일 때는 구간 선택 칩 없음",
+   "ok": true,
+   "detail": ""
+  },
+  {
    "name": "맨 아래 학습 버튼 클릭 → 플래시카드 진입·맨 위로 스크롤",
    "ok": true,
    "detail": "0"
@@ -506,6 +516,11 @@
    "name": "모르는 단어 학습하기 → 체크한 단어만 (1 / 2) · 첫 카드 athlete",
    "ok": true,
    "detail": "1 / 2 🔁 모르는 단어 athlete 🔊 \"I love seeing "
+  },
+  {
+   "name": "학습 머리글에 구간 표시(1구간)",
+   "ok": true,
+   "detail": "📖 모르는 단어 학습 · 1구간"
   },
   {
    "name": "카드가 펼쳐지자마자 자동 발음(athlete)",
@@ -575,17 +590,17 @@
   {
    "name": "끝까지 내리면 '아는 단어'로 인식·저장(✓ 아는 단어 배지)",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'known', 'id': 101, 'created_at': '2026-12-16T14:05:40.557Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'known', 'id': 101, 'created_at': '2026-12-17T00:36:43.720Z'}"
   },
   {
-   "name": "아직 모르는 단어가 남아 0개 안내는 숨김",
+   "name": "아직 모르는 단어가 남아 중간 확인 화면 없음",
    "ok": true,
    "detail": ""
   },
   {
    "name": "다시 위로 덮으면 '모르는 단어'로 되돌림(🔁 모르는 단어)",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T14:05:40.557Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-17T00:36:43.720Z'}"
   },
   {
    "name": "다시 덮으면 뜻이 가려짐",
@@ -605,7 +620,7 @@
   {
    "name": "뜻 영역에서 위로 드래그 → 다시 덮임 + 모르는 단어로 저장",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T14:05:40.557Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-1', 'word_id': 'athlete', 'status': 'learning', 'id': 101, 'created_at': '2026-12-17T00:36:43.720Z'}"
   },
   {
    "name": "뜻 영역에서 빠른 위로 플릭 → 덮임",
@@ -638,9 +653,14 @@
    "detail": "2 / 2 · ✓ 외운 1개"
   },
   {
-   "name": "마지막 모르는 단어를 내리면 0개 안내 + 퀴즈 버튼",
+   "name": "마지막 모르는 단어를 내리면 카드 유지 · 중간 확인 화면 없음",
    "ok": true,
-   "detail": "🎉 모르는 단어 0개! 🎯 단어 퀴즈 2문제 풀기"
+   "detail": "✓ 아는 단어"
+  },
+  {
+   "name": "0개가 되는 순간 바로 1구간 단어 퀴즈 시작(버튼 클릭 없음)",
+   "ok": true,
+   "detail": "🎯 1구간 단어 퀴즈"
   },
   {
    "name": "단어 퀴즈 진입: 체크한 2개 단어 · 2문항",
@@ -650,7 +670,7 @@
   {
    "name": "퀴즈 1번 단어는 체크한 단어(athlete/benefit)",
    "ok": true,
-   "detail": "athlete"
+   "detail": "benefit"
   },
   {
    "name": "퀴즈 선택지 4개(같은 챕터 뜻으로 채움)",
@@ -660,7 +680,7 @@
   {
    "name": "퀴즈 문항 자동 발음",
    "ok": true,
-   "detail": "['aquarium', 'athlete', 'athlete', '\"I love seeing the smiles on the girls\\' faces, and I really enjoy helping other athletes get what they need to thrive,\" Alani says.', 'athlete', 'benefit', 'athlete']"
+   "detail": "['aquarium', 'athlete', 'athlete', '\"I love seeing the smiles on the girls\\' faces, and I really enjoy helping other athletes get what they need to thrive,\" Alani says.', 'athlete', 'benefit', 'benefit']"
   },
   {
    "name": "퀴즈 🔊 버튼",
@@ -675,7 +695,7 @@
   {
    "name": "2번 단어도 체크한 단어",
    "ok": true,
-   "detail": "benefit"
+   "detail": "athlete"
   },
   {
    "name": "맞힌 답 → 정답 피드백",
@@ -688,19 +708,59 @@
    "detail": "1 / 2"
   },
   {
-   "name": "틀린 단어 다시 모르는 단어로 체크 → 목록 1개",
+   "name": "구간 퀴즈 결과: 1구간 완료 · 모든 구간 마침 안내 · 다음 구간 없음",
    "ok": true,
-   "detail": "['athlete']"
+   "detail": "🎯 1구간 단어 퀴즈 결과"
   },
   {
-   "name": "22개 더 체크 → 학습 버튼 개수 증가",
+   "name": "틀린 단어 다시 모르는 단어로 체크 → 목록 1개 · 1구간 다시 열림",
    "ok": true,
-   "detail": "23"
+   "detail": "['benefit']"
   },
   {
-   "name": "체크 단어를 모두 아는 단어로 → 완료 + 20문제 퀴즈 버튼",
+   "name": "22개 더 체크 → 총 23개 모르는 단어",
    "ok": true,
-   "detail": "🎉 모르는 단어를 모두 외웠어요!  체크한 23개 단어를 모두 아는 단어로 바꿨어요. 이제 단어 퀴즈로 확인해 볼까요?  🎯 단어 퀴즈 20문제 풀기"
+   "detail": "📖 모르는 단어 학습하기 (1구간 · 23개)"
+  },
+  {
+   "name": "학습 시작 후 단어 추가 → 기존 구간 유지, 맨 끝 구간에 [2 + 22 = 24]개로 편입",
+   "ok": true,
+   "detail": "[24]"
+  },
+  {
+   "name": "구간이 1개라 선택 칩 없음 · 버튼 (1구간 · 23개)",
+   "ok": true,
+   "detail": "📖 모르는 단어 학습하기 (1구간 · 23개)"
+  },
+  {
+   "name": "1구간 학습 시작: 남은 모르는 단어 23개 큐 · 1구간 표시",
+   "ok": true,
+   "detail": "1 / 23 🔁 모르는 단어"
+  },
+  {
+   "name": "0개 → 바로 1구간 퀴즈 · 구간 단어가 10개를 넘으면 최대 10문항",
+   "ok": true,
+   "detail": "문제 1 / 10 0개 맞힘"
+  },
+  {
+   "name": "구간 퀴즈는 그 구간 단어에서만 출제 (10문항)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "1구간 퀴즈 완료 → done 기록 · 모든 구간 완료 안내",
+   "ok": true,
+   "detail": "🎯 1구간 단어 퀴즈 결과"
+  },
+  {
+   "name": "목록 복귀: 외운 단어 25 · 학습 버튼 잠김",
+   "ok": true,
+   "detail": "외운 단어 25 / 133"
+  },
+  {
+   "name": "하단 버튼도 잠김 (0개) + 전체 단어 퀴즈 버튼",
+   "ok": true,
+   "detail": "📖 모르는 단어 학습하기 (0개) 🎯 단어 퀴즈 20문제 풀기 아직 체크한 단어가 없어요. 먼저 리스트에서 모르는 단어를 눌러 체크해 주세요."
   },
   {
    "name": "체크한 단어가 20개 넘으면 20문항으로 출제",
@@ -721,16 +781,6 @@
    "name": "20문제 만점 결과 + 새 20문제 버튼",
    "ok": true,
    "detail": "20 / 20"
-  },
-  {
-   "name": "목록 복귀: 외운 단어 25 · 학습 버튼 잠김",
-   "ok": true,
-   "detail": "외운 단어 25 / 133"
-  },
-  {
-   "name": "하단 버튼도 잠김 (0개) + 단어 퀴즈 버튼",
-   "ok": true,
-   "detail": "📖 모르는 단어 학습하기 (0개) 🎯 단어 퀴즈 20문제 풀기 아직 체크한 단어가 없어요. 먼저 리스트에서 모르는 단어를 눌러 체크해 주세요."
   },
   {
    "name": "퀴즈 시작 화면: 10문항 · 최고 점수 8 / 10",
@@ -1100,12 +1150,12 @@
   {
    "name": "목차에서 기사를 누르면 그 쪽으로 가서 재생(6쪽 CYCLING FOR GOOD)",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p06.mp3', 't': 1.282731, 'paused': False, 'dur': 119.24898, 'mode': 'article', 'idx': 6, 'page': 6, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p06.mp3', 't': 1.329392, 'paused': False, 'dur': 119.24898, 'mode': 'article', 'idx': 6, 'page': 6, 'ended': False}"
   },
   {
    "name": "🔊 누르면 그 기사 음원(p01-cover.mp3)이 바로 재생",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p01-cover.mp3', 't': 1.336624, 'paused': False, 'dur': 39.262041, 'mode': 'article', 'idx': 0, 'page': 1, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p01-cover.mp3', 't': 1.338263, 'paused': False, 'dur': 39.262041, 'mode': 'article', 'idx': 0, 'page': 1, 'ended': False}"
   },
   {
    "name": "재생 중인 기사 칩 강조 + 진행 막대",
@@ -1130,7 +1180,7 @@
   {
    "name": "끝난 기사 스피커를 다시 누르면 처음부터 다시 재생",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p01-cover.mp3', 't': 0.93118, 'paused': False, 'dur': 39.262041, 'mode': 'article', 'idx': 0, 'page': 1, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p01-cover.mp3', 't': 0.92637, 'paused': False, 'dur': 39.262041, 'mode': 'article', 'idx': 0, 'page': 1, 'ended': False}"
   },
   {
    "name": "같은 스피커를 다시 누르면 일시정지",
@@ -1150,12 +1200,12 @@
   {
    "name": "2쪽 STARS IN ACTION ① 은 p02-02.mp3 처음부터",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p02-02.mp3', 't': 0.834215, 'paused': False, 'dur': 124.970862, 'mode': 'article', 'idx': 2, 'page': 2, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p02-02.mp3', 't': 0.829552, 'paused': False, 'dur': 124.970862, 'mode': 'article', 'idx': 2, 'page': 2, 'ended': False}"
   },
   {
    "name": "기사 듣던 중 쪽을 넘기면 3쪽 기사(p03.mp3)로 이어 듣기",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p03.mp3', 't': 1.430193, 'paused': False, 'dur': 135.392449, 'mode': 'article', 'idx': 3, 'page': 3, 'ended': False} / file=2026-12-1/p03.mp3"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p03.mp3', 't': 1.429059, 'paused': False, 'dur': 135.392449, 'mode': 'article', 'idx': 3, 'page': 3, 'ended': False} / file=2026-12-1/p03.mp3"
   },
   {
    "name": "3쪽 기사(STARS IN ACTION ②)도 0초부터 — 2쪽 마지막 문장이 섞이지 않음",
@@ -1170,7 +1220,7 @@
   {
    "name": "상단 ▶ → 지금 쪽(2쪽) 첫 기사 p02-01.mp3 를 0초부터 재생",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p02-01.mp3', 't': 1.031936, 'paused': False, 'dur': 47.098776, 'mode': 'chain', 'idx': 1, 'page': 2, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p02-01.mp3', 't': 1.035302, 'paused': False, 'dur': 47.098776, 'mode': 'chain', 'idx': 1, 'page': 2, 'ended': False}"
   },
   {
    "name": "상단 모드 표시 '이어 듣기'",
@@ -1180,12 +1230,12 @@
   {
    "name": "한 쪽에 기사 2개: 1번 기사가 끝나면 2번 기사(p02-02.mp3)를 0초부터 이어 재생",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p02-02.mp3', 't': 0.96465, 'paused': False, 'dur': 124.970862, 'mode': 'chain', 'idx': 2, 'page': 2, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p02-02.mp3', 't': 0.970334, 'paused': False, 'dur': 124.970862, 'mode': 'chain', 'idx': 2, 'page': 2, 'ended': False}"
   },
   {
    "name": "2쪽 마지막 기사가 끝나면 3쪽으로 자동 넘김 + 3쪽 첫 기사 0초부터 재생",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p03.mp3', 't': 0.942088, 'paused': False, 'dur': 135.392449, 'mode': 'chain', 'idx': 3, 'page': 3, 'ended': False} / expected=2026-12-1/p03.mp3"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p03.mp3', 't': 0.948584, 'paused': False, 'dur': 135.392449, 'mode': 'chain', 'idx': 3, 'page': 3, 'ended': False} / expected=2026-12-1/p03.mp3"
   },
   {
    "name": "자동 넘김 뒤 화면 이미지·기사 버튼도 3쪽",
@@ -1195,7 +1245,7 @@
   {
    "name": "이어 듣기 중 손으로 쪽을 넘기면 그 쪽 첫 기사(p02-01.mp3) 0초부터 재생",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p02-01.mp3', 't': 0.937786, 'paused': False, 'dur': 47.098776, 'mode': 'chain', 'idx': 1, 'page': 2, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p02-01.mp3', 't': 0.934952, 'paused': False, 'dur': 47.098776, 'mode': 'chain', 'idx': 1, 'page': 2, 'ended': False}"
   },
   {
    "name": "쪽 자동 넘김 끄기 → 해제",
@@ -1205,17 +1255,17 @@
   {
    "name": "자동 넘김이 꺼져도 수동으로 넘긴 쪽 기사(p04.mp3)는 0초부터 재생",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p04.mp3', 't': 0.897275, 'paused': False, 'dur': 73.926531, 'mode': 'chain', 'idx': 4, 'page': 4, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p04.mp3', 't': 0.94556, 'paused': False, 'dur': 73.926531, 'mode': 'chain', 'idx': 4, 'page': 4, 'ended': False}"
   },
   {
    "name": "쪽 자동 넘김을 끄면 쪽의 마지막 기사가 끝나도 다음 쪽으로 넘어가지 않고 정지",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p04.mp3', 't': 73.926531, 'paused': True, 'dur': 73.926531, 'mode': 'chain', 'idx': 4, 'page': 4, 'ended': True}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p04.mp3', 't': 73.784188, 'paused': True, 'dur': 73.926531, 'mode': 'chain', 'idx': 4, 'page': 4, 'ended': True}"
   },
   {
    "name": "8쪽에서 상단 ▶ → 8쪽 첫 기사(p08.mp3) 재생",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p08.mp3', 't': 0.929136, 'paused': False, 'dur': 163.84, 'mode': 'chain', 'idx': 8, 'page': 8, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p08.mp3', 't': 0.92077, 'paused': False, 'dur': 163.84, 'mode': 'chain', 'idx': 8, 'page': 8, 'ended': False}"
   },
   {
    "name": "8쪽 마지막 기사가 끝나면 더 넘어가지 않고 정지",
@@ -1245,7 +1295,7 @@
   {
    "name": "4쪽 스피커 → p04.mp3 처음부터 재생",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-11-1/p04.mp3', 't': 1.03392, 'paused': False, 'dur': 102.44, 'mode': 'article', 'idx': 5, 'page': 4, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-11-1/p04.mp3', 't': 1.0331, 'paused': False, 'dur': 102.44, 'mode': 'article', 'idx': 5, 'page': 4, 'ended': False}"
   },
   {
    "name": "11월 1챕터 5쪽: ② 기사가 별도 파일 p05.mp3",
@@ -1260,7 +1310,7 @@
   {
    "name": "5쪽 스피커 → p05.mp3 를 0초부터 재생",
    "ok": true,
-   "detail": "t=1.14 src=http://127.0.0.1:8795/assets/audio/2026-11-1/p05.mp3"
+   "detail": "t=1.13 src=http://127.0.0.1:8795/assets/audio/2026-11-1/p05.mp3"
   },
   {
    "name": "기사별 음원 파일이 모두 assets/audio 에 있고 total.mp3 는 없음",
@@ -1290,7 +1340,7 @@
   {
    "name": "모바일: 기사 버튼 탭 → 그 기사 음원 재생",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p02-01.mp3', 't': 1.133382, 'paused': False, 'dur': 47.098776, 'mode': 'article', 'idx': 1, 'page': 2, 'ended': False}"
+   "detail": "{'src': 'http://127.0.0.1:8795/assets/audio/2026-12-1/p02-01.mp3', 't': 1.134962, 'paused': False, 'dur': 47.098776, 'mode': 'article', 'idx': 1, 'page': 2, 'ended': False}"
   },
   {
    "name": "기사 음원 모바일 콘솔 오류 0건",
@@ -1300,7 +1350,7 @@
   {
    "name": "스와이프 시험 준비: 모르는 단어 3개 체크",
    "ok": true,
-   "detail": "(['city council', 'clinic', 'donate'], '📖 모르는 단어 학습하기\\n(3개)')"
+   "detail": "(['city council', 'clinic', 'donate'], '📖 모르는 단어 학습하기\\n(1구간 · 3개)')"
   },
   {
    "name": "스와이프: 첫 카드 1 / 3 · 가로 넘기기 안내 문구",
@@ -1373,29 +1423,14 @@
    "detail": "['city council', 'clinic', 'city council', 'clinic', 'donate', 'donate']"
   },
   {
-   "name": "마지막 카드에서 왼쪽으로 밀면 남은 단어 안내(학습 마침)",
+   "name": "마지막 카드에서 왼쪽으로 밀면 확인 화면 없이 바로 남은 2개 재시작(1 / 2)",
    "ok": true,
-   "detail": "← 목록으로 돌아가기 📖 모르는 단어 학습 💪 아직 모르는 단어 2개가 남아 있어요  가림막을 다시 덮은 단어는 아직 이해하지"
+   "detail": "(False, '1 / 2', 'clinic')"
   },
   {
-   "name": "남은 단어가 있으면 퀴즈 버튼은 나오지 않음",
+   "name": "완료 화면·'남은 단어 다시 학습' 버튼 없음(중간 확인 없음)",
    "ok": true,
-   "detail": "← 목록으로 돌아가기 📖 모르는 단어 학습 💪 아직 모르는 단어 2개가 남아 있어요  가림막을 다시 덮은 단어는 아직 이해하지 못한 단어예요. 남은 단어를 모두 내리면 단어 퀴즈가 나와요.  🔁 남은 2개만 다시 학"
-  },
-  {
-   "name": "'남은 N개만 다시 학습하기' 버튼",
-   "ok": true,
-   "detail": "🔁 남은 2개만 다시 학습하기"
-  },
-  {
-   "name": "다시 학습하기 → 남은 2개만 첫 카드부터",
-   "ok": true,
-   "detail": "('1 / 2', 'clinic')"
-  },
-  {
-   "name": "남은 단어가 있는 동안 0개 안내·퀴즈 버튼 숨김",
-   "ok": true,
-   "detail": ""
+   "detail": "← 목록으로 돌아가기 📖 모르는 단어 학습 · 1구간 1 / 2 · ✓ 외운 1개 1 / 2 🔁 모르는 단어 clinic 🔊 They creat"
   },
   {
    "name": "퀴즈 조건 시험: 첫 카드 clinic",
@@ -1403,7 +1438,7 @@
    "detail": "('clinic', '1 / 2')"
   },
   {
-   "name": "첫 단어를 내리면 아는 단어 · 그러나 남은 단어가 있어 퀴즈는 아직",
+   "name": "첫 단어를 내리면 아는 단어 · 남은 1개가 있어 퀴즈는 아직",
    "ok": true,
    "detail": "✓ 아는 단어"
   },
@@ -1413,9 +1448,9 @@
    "detail": "('2 / 2', 'donate')"
   },
   {
-   "name": "학습 세트를 전부 내리면 0개 안내 + 퀴즈 버튼",
+   "name": "마지막 단어를 내려 모르는 단어 0개 → 카드 유지(아는 단어)·중간 확인 화면 없음",
    "ok": true,
-   "detail": "🎉 모르는 단어 0개! 🎯 단어 퀴즈 3문제 풀기"
+   "detail": "✓ 아는 단어"
   },
   {
    "name": "서버 기록도 모르는 단어 0개",
@@ -1428,14 +1463,14 @@
    "detail": "('🔁 모르는 단어', 1)"
   },
   {
-   "name": "다시 덮는 순간 0개 안내·퀴즈 버튼이 사라짐",
+   "name": "다시 덮은 뒤 마지막 카드를 넘기면 확인 없이 남은 1개만 바로 다시 학습",
    "ok": true,
-   "detail": ""
+   "detail": "(False, '1 / 1', 'donate')"
   },
   {
-   "name": "목록 화면에서도 남은 단어(1개)가 있으면 퀴즈 버튼 없음",
+   "name": "목록: 다음 차례 1구간 · 1개 표시 · 전체 퀴즈 버튼은 없음",
    "ok": true,
-   "detail": "📖 모르는 단어 학습하기 (1개) 외운 단어 3 / 133"
+   "detail": "📖 모르는 단어 학습하기 (1구간 · 1개) 외운 단어 3 / 133"
   },
   {
    "name": "다시 학습 → 남은 1개만 카드로",
@@ -1443,14 +1478,14 @@
    "detail": "1 / 1"
   },
   {
-   "name": "다시 끝까지 내리면 퀴즈 버튼이 다시 나옴",
+   "name": "다시 끝까지 내리면 아는 단어(0개) · 카드는 그대로",
    "ok": true,
-   "detail": "🎉 모르는 단어 0개! 🎯 단어 퀴즈 3문제 풀기"
+   "detail": "✓ 아는 단어"
   },
   {
-   "name": "전부 내린 뒤 마지막 카드를 넘기면 완료 화면 + 퀴즈",
+   "name": "전부 내린 뒤 마지막 카드를 넘기면 확인 없이 바로 구간 퀴즈(3문항)",
    "ok": true,
-   "detail": "← 목록으로 돌아가기 📖 모르는 단어 학습 🎉 모르는 단어를 모두 외웠어요!  체크한 1개 단어를 모두 아는 단어로 바꿨어요."
+   "detail": "문제 1 / 3 0개 맞힘"
   },
   {
    "name": "가로 스와이프 시험 콘솔 오류 0건",
@@ -1489,6 +1524,161 @@
   },
   {
    "name": "모바일 스와이프 콘솔 오류 0건",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "21개 체크 → 2구간 [10, 11] 자동 분배",
+   "ok": true,
+   "detail": "[10, 11]"
+  },
+  {
+   "name": "구간 칩 1구간·2구간 · 기본 선택 다음 차례 1구간",
+   "ok": true,
+   "detail": "['1구간', '2구간']"
+  },
+  {
+   "name": "상·하단 버튼 (1구간 · 10개)",
+   "ok": true,
+   "detail": "('📖 모르는 단어 학습하기 (1구간 · 10개)', '📖 모르는 단어 학습하기 (1구간 · 10개)')"
+  },
+  {
+   "name": "안내 문구: 2개 구간 · 다음 차례 1구간",
+   "ok": true,
+   "detail": "체크한 모르는 단어 21개를 2개 구간으로 나눴어요. 다음 차례는 1구간(10개)이에요."
+  },
+  {
+   "name": "55개로 늘리면 5구간 [11, 11, 11, 11, 11]로 재분배",
+   "ok": true,
+   "detail": "[11, 11, 11, 11, 11]"
+  },
+  {
+   "name": "5개 구간 칩 표시",
+   "ok": true,
+   "detail": "['1구간', '2구간', '3구간', '4구간', '5구간']"
+  },
+  {
+   "name": "초기 단계 체크 해제(54개) → [10, 11, 11, 11, 11] 균등 재분배",
+   "ok": true,
+   "detail": "[10, 11, 11, 11, 11]"
+  },
+  {
+   "name": "다시 체크(55개) → [11, 11, 11, 11, 11]",
+   "ok": true,
+   "detail": "[11, 11, 11, 11, 11]"
+  },
+  {
+   "name": "1구간 학습 시작: 1 / 11 · 1구간 표시 · 첫 단어",
+   "ok": true,
+   "detail": "{'quiz': False, 'top': '1 / 11 🔁 모르는 단어', 'word': 'athlete', 'badge': '🔁 모르는 단어', 'title': '📖 모르는 단어 학습 · 1구간', 'cover': 'false'}"
+  },
+  {
+   "name": "첫 카드 가림막을 내리면 아는 단어",
+   "ok": true,
+   "detail": "✓ 아는 단어"
+  },
+  {
+   "name": "한 바퀴(11개) 돌았는데 모르는 단어 10개가 남으면 확인창 없이 즉시 재시작(1 / 10)",
+   "ok": true,
+   "detail": "{'quiz': False, 'top': '1 / 10 🔁 모르는 단어', 'word': 'benefit', 'badge': '🔁 모르는 단어', 'title': '📖 모르는 단어 학습 · 1구간', 'cover': 'false'}"
+  },
+  {
+   "name": "남은 1개가 있어 아직 카드 유지 · 퀴즈 아님",
+   "ok": true,
+   "detail": "{'quiz': False, 'top': '10 / 10 🔁 모르는 단어', 'word': 'hurricane', 'badge': '🔁 모르는 단어', 'title': '📖 모르는 단어 학습 · 1구간', 'cover': 'false'}"
+  },
+  {
+   "name": "모르는 단어 0개 → 확인 없이 바로 1구간 단어 퀴즈(10문항)",
+   "ok": true,
+   "detail": "문제 1 / 10 0개 맞힘"
+  },
+  {
+   "name": "구간 퀴즈는 1구간 단어에서만 10문항",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "1구간 완료 기록 · 다음 차례 2구간 버튼",
+   "ok": true,
+   "detail": "📖 다음 구간 학습하기 (2구간 · 11개)"
+  },
+  {
+   "name": "목록: 다음 차례 (2구간 · 11개) · 상하단 버튼 모두",
+   "ok": true,
+   "detail": "('📖 모르는 단어 학습하기 (2구간 · 11개)', '📖 모르는 단어 학습하기 (2구간 · 11개)')"
+  },
+  {
+   "name": "구간 칩: 1구간 ✓ · 2구간 기본 선택",
+   "ok": true,
+   "detail": "(['1구간 ✓', '2구간', '3구간', '4구간', '5구간'], ['2구간'])"
+  },
+  {
+   "name": "완료 후 단어 추가 → 기존 구간 유지, 맨 끝 5구간으로 편입 [11,11,11,11,12]",
+   "ok": true,
+   "detail": "([11, 11, 11, 11, 12], True)"
+  },
+  {
+   "name": "새 단어 추가 후에도 다음 차례는 2구간 그대로",
+   "ok": true,
+   "detail": "📖 모르는 단어 학습하기 (2구간 · 11개)"
+  },
+  {
+   "name": "구간 상태가 localStorage(tfk_vocab_chunks_v1_{userId})에 저장",
+   "ok": true,
+   "detail": "{\"2026-12-1\":{\"chunks\":[{\"ids\":[\"athlete\",\"benefit\",\"bracelet\",\"charit"
+  },
+  {
+   "name": "새로고침(다음 날 접속) 후에도 구간·완료·다음 차례 유지",
+   "ok": true,
+   "detail": "([11, 11, 11, 11, 12], '📖 모르는 단어 학습하기 (2구간 · 11개)')"
+  },
+  {
+   "name": "3구간 칩 선택 → 버튼 (3구간 · 11개)",
+   "ok": true,
+   "detail": "📖 모르는 단어 학습하기 (3구간 · 11개)"
+  },
+  {
+   "name": "선택한 3구간 학습 시작 · 첫 카드",
+   "ok": true,
+   "detail": "{'quiz': False, 'top': '1 / 11 🔁 모르는 단어', 'word': 'shelter', 'badge': '🔁 모르는 단어', 'title': '📖 모르는 단어 학습 · 3구간', 'cover': 'false'}"
+  },
+  {
+   "name": "목록으로 오면 다시 다음 차례 2구간이 기본 선택",
+   "ok": true,
+   "detail": "('📖 모르는 단어 학습하기 (2구간 · 11개)', ['2구간'])"
+  },
+  {
+   "name": "구간 시험 콘솔 오류 0건",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "1개 체크 → 1구간(1개)",
+   "ok": true,
+   "detail": "📖 모르는 단어 학습하기 (1구간 · 1개)"
+  },
+  {
+   "name": "1개짜리 구간도 0개가 되면 바로 1문항 퀴즈",
+   "ok": true,
+   "detail": "문제 1 / 1 0개 맞힘"
+  },
+  {
+   "name": "모든 구간 완료 → 다음 구간 없음",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "모두 완료 후 목록: 학습 버튼 잠김 (0개)",
+   "ok": true,
+   "detail": "📖 모르는 단어 학습하기 (0개)"
+  },
+  {
+   "name": "모두 완료 상태에서 새 단어 추가 → 새 2구간 생성 (1개)",
+   "ok": true,
+   "detail": "([1, 1], ['1구간 ✓', '2구간'])"
+  },
+  {
+   "name": "모두 완료 후 새 구간 시험 콘솔 오류 0건",
    "ok": true,
    "detail": ""
   },
@@ -1598,9 +1788,9 @@
    "detail": "✓ 아는 단어"
   },
   {
-   "name": "모바일: 모르는 단어 0개 → 퀴즈 버튼",
+   "name": "모바일: 0개가 되어도 확인 화면 없이 카드 유지(다음 동작에서 퀴즈)",
    "ok": true,
-   "detail": "🎉 모르는 단어 0개! 🎯 단어 퀴즈 1문제 풀기"
+   "detail": "✓ 아는 단어"
   },
   {
    "name": "모바일: 뜻 영역 가운데 위로 터치 스와이프 → 가림막 다시 덮임",
@@ -1610,7 +1800,7 @@
   {
    "name": "모바일: 위로 스와이프 → 'learning'으로 저장",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-2', 'word_id': 'author', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T14:07:44.288Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-2', 'word_id': 'author', 'status': 'learning', 'id': 101, 'created_at': '2026-12-17T00:39:18.764Z'}"
   },
   {
    "name": "모바일: 다시 손가락으로 내려 열기(아는 단어)",
@@ -1620,7 +1810,7 @@
   {
    "name": "모바일: 카드 하단 여백에서 위로 스와이프해도 덮임",
    "ok": true,
-   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-2', 'word_id': 'author', 'status': 'learning', 'id': 101, 'created_at': '2026-12-16T14:07:44.288Z'}"
+   "detail": "{'user_id': '22222222-2222-4222-8222-222222222222', 'learner': '김민지', 'issue_id': '2026-12-2', 'word_id': 'author', 'status': 'learning', 'id': 101, 'created_at': '2026-12-17T00:39:18.764Z'}"
   },
   {
    "name": "모바일: 퀴즈 즉시 채점",

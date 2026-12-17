@@ -25,7 +25,7 @@
   {
    "name": "live 라이브: 상단 ▶ → 1쪽 첫 기사(p01-cover.mp3) 재생 시작",
    "ok": true,
-   "detail": "{'src': 'https://iboramgimpo4.github.io/TimeForKids/assets/audio/2026-12-1/p01-cover.mp3', 't': 0.872506, 'paused': False, 'rate': 1, 'mode': 'chain'}"
+   "detail": "{'src': 'https://iboramgimpo4.github.io/TimeForKids/assets/audio/2026-12-1/p01-cover.mp3', 't': 0.90851, 'paused': False, 'rate': 1, 'mode': 'chain'}"
   },
   {
    "name": "live 라이브: 배속 1.0× 고정 · 배속 버튼 없음",
@@ -110,7 +110,7 @@
   {
    "name": "live 라이브: 내용 퀴즈 첫 문제 질문 자동 발음",
    "ok": true,
-   "detail": "How many signatures did Alexa collect on her petition?"
+   "detail": "Why did Alexa collect signatures on a petition?"
   },
   {
    "name": "live 라이브: 질문 옆 🔊 다시 듣기 버튼",
@@ -120,7 +120,7 @@
   {
    "name": "live 라이브: 🔊 버튼으로 질문 다시 듣기",
    "ok": true,
-   "detail": "How many signatures did Alexa collect on her petition?"
+   "detail": "Why did Alexa collect signatures on a petition?"
   },
   {
    "name": "live 라이브: 퀴즈 즉시 채점",
@@ -160,7 +160,7 @@
   {
    "name": "live 라이브: 11월호 기사 버튼 → 기사 음원 재생",
    "ok": true,
-   "detail": "{'src': 'https://iboramgimpo4.github.io/TimeForKids/assets/audio/2026-11-1/p01-cover.mp3', 't': 1.28929, 'paused': False, 'dur': 35.004082, 'mode': 'article', 'idx': 0, 'page': 1, 'ended': False}"
+   "detail": "{'src': 'https://iboramgimpo4.github.io/TimeForKids/assets/audio/2026-11-1/p01-cover.mp3', 't': 1.33645, 'paused': False, 'dur': 35.004082, 'mode': 'article', 'idx': 0, 'page': 1, 'ended': False}"
   },
   {
    "name": "live 라이브 단어장 2026-12-1: 133개 · 섹션 7개 · 첫 단어 aquarium",
@@ -200,7 +200,7 @@
   {
    "name": "live 라이브 모바일: 퀴즈 질문 자동 발음",
    "ok": true,
-   "detail": "What is Election Day for this year's midterm elections?"
+   "detail": "Why are the midterm elections held?"
   },
   {
    "name": "live 라이브 모바일: 질문 + 🔊 버튼 한 줄 · 넘침 없음",
