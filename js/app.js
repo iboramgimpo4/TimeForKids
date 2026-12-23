@@ -871,7 +871,6 @@
           '<button type="button" class="zoom-label" id="zoomLabel" aria-label="확대 배율 · 누르면 100%로 초기화" title="눌러서 100%로">' + Math.round(State.zoom * 100) + '%</button>' +
           '<button type="button" class="btn small ghost" id="zoomIn" aria-label="확대">＋</button>' +
           '<button type="button" class="btn small ghost" id="zoomReset">원래대로</button>' +
-          '<button type="button" class="btn small ghost" id="readFullscreen" aria-label="전체화면으로 보기">⛶ 전체화면</button>' +
         '</div>' +
       '</div>' +
       '<div class="page-articles" id="pageArticles"></div>' +
@@ -910,8 +909,12 @@
     box.hidden = false;
     var list = issueArticles(issue);
     var idxs = pageArticleIndexes(issue, State.page);
-    var head = '<div class="pa-head"><b>' + State.page + '쪽 기사</b>' +
-      (idxs.length ? '<span>' + idxs.length + '개 · 스피커를 누르면 바로 들려요</span>' : '<span class="pa-none">이 쪽은 기사별 음원이 없어요.</span>') +
+    var head = '<div class="pa-head">' +
+      '<div class="pa-title"><b>' + State.page + '쪽 기사</b>' +
+      (idxs.length
+        ? '<span class="pa-count">' + idxs.length + '개</span><span class="pa-hint">· 스피커를 누르면 바로 들려요</span>'
+        : '<span class="pa-none">이 쪽은 기사별 음원이 없어요.</span>') +
+      '</div>' +
       '<button type="button" class="pa-all-btn" id="toggleAllArticles" aria-expanded="' + (State.showAllArticles ? 'true' : 'false') + '">' +
       (State.showAllArticles ? '이 쪽 기사만 보기' : '이 호 기사 전체 보기 (' + list.length + ')') + '</button></div>';
     var html = head;
@@ -1036,7 +1039,6 @@
     if ($('#zoomOut')) $('#zoomOut').addEventListener('click', function () { setZoom(State.zoom - ZOOM_STEP, true); });
     if ($('#zoomReset')) $('#zoomReset').addEventListener('click', function () { setZoom(1, true); });
     if ($('#zoomLabel')) $('#zoomLabel').addEventListener('click', function () { setZoom(1, true); });
-    if ($('#readFullscreen')) $('#readFullscreen').addEventListener('click', openFullscreen);
     if ($('#readerFsBadge')) $('#readerFsBadge').addEventListener('click', function (e) { e.stopPropagation(); openFullscreen(); });
     attachZoomPan(view, img, makeViewCtrl('normal'));
     if ($('#prevPage')) $('#prevPage').addEventListener('click', function () { setPage(State.page - 1); });
@@ -1409,7 +1411,7 @@
     State.fsPushed = false;
     if (!fromPop && pushed) { try { history.back(); } catch (e) { /* 무시 */ } }
     if (!fromPop) { try { window.scrollTo(0, State.fsScrollY || 0); } catch (e) { /* 무시 */ } }
-    var btn = $('#readFullscreen');
+    var btn = $('#readerFsBadge');
     if (btn) { try { btn.focus({ preventScroll: true }); } catch (e) { /* 무시 */ } }
   }
   function toggleMainAudio() {

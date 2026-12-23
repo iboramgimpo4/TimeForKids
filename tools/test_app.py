@@ -1336,8 +1336,9 @@ def test_reader_fullscreen_zoom(browser, base, tag=""):
         }""")
 
     # ── 전체화면 열기 (데스크톱) ──
-    check(tag + "v23 전체화면: 뷰어 도구줄에 '⛶ 전체화면' 버튼", page.locator("#readFullscreen").is_visible() and "전체화면" in page.locator("#readFullscreen").inner_text())
-    page.click("#readFullscreen"); page.wait_for_timeout(450)
+    check(tag + "v23 전체화면: 잡지 오른쪽 위 ⛶ 배지로 열기 (v25: 도구줄 버튼 제거)",
+          page.locator("#readerFsBadge").is_visible() and page.locator("#readFullscreen").count() == 0)
+    page.click("#readerFsBadge"); page.wait_for_timeout(450)
     i0 = fs_info()
     check(tag + "v23 전체화면: fixed 오버레이가 화면 전체(inset:0) 덮음",
           (not i0["hidden"]) and i0["pos"] == "fixed" and abs(i0["w"] - i0["vw"]) < 1 and abs(i0["h"] - i0["vh"]) < 1
@@ -1422,7 +1423,7 @@ def test_reader_fullscreen_zoom(browser, base, tag=""):
     # ── 기사별 음원: 일반 뷰어에서 재생 중 전체화면 진입해도 중단 없음 ──
     page.click("#audioToggle"); page.wait_for_timeout(1100)
     a0 = page.evaluate("({src: window.TFK.player.src, paused: window.TFK.player.paused, t: window.TFK.player.currentTime})")
-    page.click("#readFullscreen"); page.wait_for_timeout(650)
+    page.click("#readerFsBadge"); page.wait_for_timeout(650)
     a1 = page.evaluate("({src: window.TFK.player.src, paused: window.TFK.player.paused, t: window.TFK.player.currentTime})")
     i6 = fs_info()
     check(tag + "v23 전체화면: 재생 중 열어도 음원 계속 재생(같은 음원 · 시간 진행)",
@@ -1453,7 +1454,7 @@ def test_reader_fullscreen_zoom(browser, base, tag=""):
 
     # ── 브라우저 뒤로가기: 앱을 벗어나지 않고 오버레이만 닫힘 ──
     page.wait_for_timeout(200)
-    page.click("#readFullscreen"); page.wait_for_timeout(400)
+    page.click("#readerFsBadge"); page.wait_for_timeout(400)
     check(tag + "v23 전체화면: 다시 열기", not fs_info()["hidden"])
     page.go_back(); page.wait_for_timeout(450)
     q2 = fs_info()
@@ -1461,7 +1462,7 @@ def test_reader_fullscreen_zoom(browser, base, tag=""):
           q2["hidden"] and page.locator("#studentView").is_visible() and page.url.startswith(base), (q2["hidden"], page.url))
 
     # ── 탭 전환 안전 ──
-    page.click("#readFullscreen"); page.wait_for_timeout(350)
+    page.click("#readerFsBadge"); page.wait_for_timeout(350)
     page.evaluate("window.TFK.switchTab('vocab')"); page.wait_for_timeout(350)
     check(tag + "v23 전체화면: 다른 탭으로 전환하면 오버레이 자동 닫힘 · 스크롤 복구",
           fs_info()["hidden"] and fs_info()["bodyOv"] != "hidden" and page.locator("#tab-vocab").is_visible())
@@ -1543,8 +1544,9 @@ def test_reader_fullscreen_zoom(browser, base, tag=""):
                    vvScale: window.visualViewport ? window.visualViewport.scale : 1 };
         }""")
 
-    check(tag + "v23 모바일: 전체화면 버튼 보임 · 가로 넘침 없음", mp.locator("#readFullscreen").is_visible() and m_overflow() <= 2, m_overflow())
-    mp.locator("#readFullscreen").tap(); mp.wait_for_timeout(450)
+    check(tag + "v23 모바일: ⛶ 배지 보임 · 도구줄에 전체화면 버튼 없음 · 가로 넘침 없음",
+          mp.locator("#readerFsBadge").is_visible() and mp.locator("#readFullscreen").count() == 0 and m_overflow() <= 2, m_overflow())
+    mp.locator("#readerFsBadge").tap(); mp.wait_for_timeout(450)
     m0 = m_fs()
     check(tag + "v23 모바일 전체화면: 390×844 화면 전체 덮음 · body 스크롤 잠금",
           (not m0["hidden"]) and abs(m0["w"] - 390) < 1 and abs(m0["h"] - 844) < 1 and m0["bodyOv"] == "hidden", (m0["x"], m0["y"], m0["w"], m0["h"], m0["bodyOv"]))
@@ -1651,7 +1653,7 @@ def test_reader_fullscreen_zoom(browser, base, tag=""):
     tp = tb.goto()
     tp.wait_for_selector("#studentView:not([hidden])", timeout=8000)
     tp.wait_for_selector("#readerImg"); tp.wait_for_timeout(700)
-    tp.locator("#readFullscreen").tap(); tp.wait_for_timeout(450)
+    tp.locator("#readerFsBadge").tap(); tp.wait_for_timeout(450)
     t_info = tp.evaluate("""() => {
       const ov = document.querySelector('#fsOverlay'), img = document.querySelector('#fsImg');
       const r = ov.getBoundingClientRect(), ir = img.getBoundingClientRect();
@@ -1785,11 +1787,11 @@ def test_reader_tap_fullscreen(browser, base, tag=""):
     dd = page.evaluate("({hidden: document.querySelector('#fsOverlay').hidden, fs: TFK.state().fs, zoom: TFK.state().zoom})")
     check(tag + "v24 100%에서 마우스 드래그 → 전체화면 미열림", dd["hidden"] and not dd["fs"] and dd["zoom"] == 1, dd)
 
-    # 기존 도구줄 '⛶ 전체화면' 버튼 유지
-    check(tag + "v24 기존 도구줄 '⛶ 전체화면' 버튼 유지",
-          page.locator("#readFullscreen").is_visible() and "전체화면" in page.locator("#readFullscreen").inner_text())
-    page.click("#readFullscreen"); page.wait_for_timeout(400)
-    check(tag + "v24 도구줄 버튼으로도 전체화면 열림", not page.evaluate("document.querySelector('#fsOverlay').hidden"))
+    # v25: 도구줄의 '⛶ 전체화면' 버튼은 제거(잡지 1번 탭 + 오른쪽 위 ⛶ 배지로만 열기)
+    check(tag + "v25 도구줄 '⛶ 전체화면' 버튼 제거 · 도구줄에 '전체화면' 문구 없음",
+          page.locator("#readFullscreen").count() == 0 and "전체화면" not in page.locator(".reader-tools").inner_text())
+    page.locator("#readerFsBadge").click(); page.wait_for_timeout(400)
+    check(tag + "v25 ⛶ 배지로 다시 열림", not page.evaluate("document.querySelector('#fsOverlay').hidden"))
     page.keyboard.press("Escape"); page.wait_for_timeout(350)
 
     console_clean(page, tag + "v24 탭·배지 전체화면(데스크톱)")
@@ -1951,6 +1953,156 @@ def test_reader_tap_fullscreen(browser, base, tag=""):
     mp.evaluate("window.scrollTo(0, 0)"); mp.wait_for_timeout(200)
 
     console_clean(mp, tag + "v24 탭·배지 전체화면(모바일 390×844)")
+    m.close()
+
+
+# ══════════════════════════════════════════════════════════════
+# 2f. v25 상단 레이아웃 다이어트 — 도구줄 한 줄 · 기사 헤더 한 줄 정렬
+# ══════════════════════════════════════════════════════════════
+LAYOUT_V25_JS = """() => {
+  const R = el => { const r = el.getBoundingClientRect(); return {x: r.x, y: r.y, w: r.width, h: r.height, right: r.right, bottom: r.bottom, cy: r.y + r.height / 2}; };
+  const tb = document.querySelector('.reader-toolbar');
+  const toolsBox = document.querySelector('.reader-tools');
+  const toolEls = [...document.querySelectorAll('.reader-tools > *')];
+  const tools = toolEls.map(e => ({id: e.id, ...R(e), text: e.innerText.trim()}));
+  const head = document.querySelector('.pa-head');
+  const title = head.querySelector('.pa-title');
+  const b = title.querySelector('b');
+  const btn = document.querySelector('#toggleAllArticles');
+  const hint = head.querySelector('.pa-hint');
+  const pa = document.querySelector('#pageArticles');
+  const img = document.querySelector('#readerImg');
+  const badge = document.querySelector('#readerFsBadge');
+  return {
+    tools, toolsBox: R(toolsBox), toolbarBox: R(tb), toolbarText: tb.innerText.replace(/\\s+/g, ' ').trim(),
+    toolRowCount: new Set(toolEls.map(e => Math.round(e.getBoundingClientRect().y + e.getBoundingClientRect().height / 2))).size,
+    toolTexts: toolEls.map(e => e.innerText.trim()),
+    hasReadFullscreen: !!document.querySelector('#readFullscreen'),
+    fullscreenWordCount: (tb.innerText.match(/전체화면/g) || []).length,
+    badgeVisible: badge ? badge.getClientRects().length > 0 : false,
+    head: R(head), headText: head.innerText.replace(/\\s+/g, ' ').trim(),
+    title: R(title), b: R(b), btn: R(btn), btnText: btn.innerText.trim(),
+    hintShown: hint ? getComputedStyle(hint).display !== 'none' : false,
+    pa: R(pa), img: R(img), vw: window.innerWidth, vh: window.innerHeight,
+    overflow: document.documentElement.scrollWidth - window.innerWidth,
+    paOverflow: pa.scrollWidth - pa.clientWidth,
+    imgTop: R(img).y,
+    fsHint: document.querySelector('#readerFsHint') ? document.querySelector('#readerFsHint').innerText : ''
+  };
+}"""
+
+
+def test_reader_layout_v25(browser, base, tag=""):
+    # ── 데스크톱 1360×900 ──
+    c = Ctx(browser, base, S1)
+    page = c.goto()
+    page.wait_for_selector("#studentView:not([hidden])", timeout=8000)
+    page.wait_for_selector("#readerImg")
+    page.wait_for_timeout(700)
+    d = page.evaluate(LAYOUT_V25_JS)
+    check(tag + "v25 도구줄: '⛶ 전체화면' 버튼 제거 · 도구줄에 전체화면 문구 없음",
+          (not d["hasReadFullscreen"]) and d["fullscreenWordCount"] == 0, (d["hasReadFullscreen"], d["toolbarText"]))
+    check(tag + "v25 도구줄: 쪽 표시·−·배율·＋·원래대로 5개가 한 줄",
+          d["toolRowCount"] == 1 and d["toolTexts"] == ["1 / 8", "−", "100%", "＋", "원래대로"]
+          and d["toolsBox"]["h"] <= 32, (d["toolRowCount"], d["toolTexts"], d["toolsBox"]["h"]))
+    check(tag + "v25 기사 헤더: 한 줄 · '쪽 기사'와 '이 호 기사 전체 보기' 버튼이 같은 Y축에 정렬",
+          d["head"]["h"] <= 32 and abs(d["b"]["cy"] - d["btn"]["cy"]) <= 2
+          and d["title"]["right"] <= d["btn"]["x"] + 1 and d["btn"]["right"] <= d["pa"]["right"] - 4,
+          (d["head"]["h"], d["b"]["cy"], d["btn"]["cy"], d["headText"]))
+    check(tag + "v25 기사 헤더: 넓은 화면은 보조 안내 문구 표시 · '1쪽 기사 1개' · '이 호 기사 전체 보기 (9)'",
+          d["hintShown"] and "1쪽 기사 1개" in d["headText"] and "스피커를 누르면 바로 들려요" in d["headText"]
+          and d["btnText"] == "이 호 기사 전체 보기 (9)", d["headText"])
+    check(tag + "v25 기존 기능 유지: 모서리 ⛶ 배지 표시 · 탭 안내 문구 · 가로 넘침 없음",
+          d["badgeVisible"] and "한 번 탭" in d["fsHint"] and d["overflow"] <= 2, (d["badgeVisible"], d["overflow"]))
+    shot(page, f"{tag}90_v25_layout_desktop.png")
+
+    # 전체 보기 펼침/접힘 동작 + 헤더 한 줄 유지
+    page.click("#toggleAllArticles"); page.wait_for_timeout(350)
+    d2 = page.evaluate(LAYOUT_V25_JS)
+    check(tag + "v25 전체 보기 펼침: 기사 9줄 · 버튼 '이 쪽 기사만 보기' · 헤더 한 줄 유지",
+          page.locator("#allArticles .all-row").count() == 9 and d2["btnText"] == "이 쪽 기사만 보기"
+          and d2["head"]["h"] <= 32 and abs(d2["b"]["cy"] - d2["btn"]["cy"]) <= 2, (d2["btnText"], d2["head"]["h"]))
+    page.click("#toggleAllArticles"); page.wait_for_timeout(300)
+    check(tag + "v25 전체 보기 접힘: 버튼 원상 복귀", page.locator("#allArticles").count() == 0
+          and page.locator("#toggleAllArticles").inner_text().strip() == "이 호 기사 전체 보기 (9)")
+    console_clean(page, tag + "v25 상단 레이아웃(데스크톱)")
+    c.close()
+
+    # ── 모바일 390×844 ──
+    m = Ctx(browser, base, S1, viewport={"width": 390, "height": 844}, mobile=True)
+    mp = m.goto()
+    mp.wait_for_selector("#studentView:not([hidden])", timeout=8000)
+    mp.wait_for_selector("#readerImg"); mp.wait_for_timeout(700)
+    v = mp.evaluate(LAYOUT_V25_JS)
+    check(tag + "v25 모바일 도구줄: '⛶ 전체화면' 버튼 없음 · 5개 요소가 390px 한 줄",
+          (not v["hasReadFullscreen"]) and v["fullscreenWordCount"] == 0 and v["toolRowCount"] == 1
+          and v["toolTexts"] == ["1 / 8", "−", "100%", "＋", "원래대로"]
+          and v["toolsBox"]["h"] <= 32, (v["hasReadFullscreen"], v["toolRowCount"], v["toolTexts"], v["toolsBox"]["h"]))
+    check(tag + "v25 모바일 도구줄: 5개 요소가 도구줄 상자 안에 한 줄로 들어감(넘침 없음)",
+          all(t["x"] >= v["toolsBox"]["x"] - 1 and t["right"] <= v["toolsBox"]["right"] + 1 for t in v["tools"])
+          and all(abs(t["cy"] - v["tools"][0]["cy"]) <= 2 for t in v["tools"])
+          and v["tools"][0]["x"] <= v["toolsBox"]["x"] + 2
+          and v["tools"][-1]["right"] >= v["toolsBox"]["right"] - 2, v["tools"])
+    check(tag + "v25 모바일 기사 헤더: '1쪽 기사 1개' + '이 호 기사 전체 보기 (9)' 한 줄 · 같은 Y축 정렬",
+          v["head"]["h"] <= 30 and abs(v["b"]["cy"] - v["btn"]["cy"]) <= 2
+          and v["headText"] == "1쪽 기사 1개 이 호 기사 전체 보기 (9)"
+          and v["title"]["right"] <= v["btn"]["x"] + 1 and v["btn"]["right"] <= v["pa"]["right"] - 4,
+          (v["head"]["h"], v["b"]["cy"], v["btn"]["cy"], v["headText"]))
+    check(tag + "v25 모바일: 보조 안내 문구 숨김 · 가로 넘침 없음(문서·기사 박스)",
+          (not v["hintShown"]) and v["overflow"] <= 2 and v["paOverflow"] <= 1,
+          (v["hintShown"], v["overflow"], v["paOverflow"]))
+    check(tag + "v25 모바일: 상단 여백을 줄여 첫 화면에 잡지 사진이 더 많이 보임(사진 위 545px 이하 · 보이는 높이 290px 이상)",
+          v["imgTop"] <= 545 and (844 - v["imgTop"]) >= 290, v["imgTop"])
+    shot(mp, f"{tag}91_v25_layout_mobile.png")
+
+    # 사용자 스크린샷과 같은 7쪽(기사 1개)에서 확인
+    mp.evaluate("TFK.setPage(7)"); mp.wait_for_timeout(500)
+    mp.evaluate("window.scrollTo(0, 0)"); mp.wait_for_timeout(200)
+    p7 = mp.evaluate(LAYOUT_V25_JS)
+    check(tag + "v25 모바일 7쪽: '7쪽 기사 1개' + '이 호 기사 전체 보기 (9)' 한 줄 정렬",
+          p7["head"]["h"] <= 30 and abs(p7["b"]["cy"] - p7["btn"]["cy"]) <= 2
+          and p7["headText"] == "7쪽 기사 1개 이 호 기사 전체 보기 (9)" and (not p7["hintShown"])
+          and p7["btn"]["right"] <= p7["pa"]["right"] - 4 and p7["overflow"] <= 2,
+          (p7["head"]["h"], p7["headText"], p7["overflow"]))
+    check(tag + "v25 모바일 7쪽 도구줄: '7 / 8' 한 줄 유지 · 기사 스피커 버튼(OUR RESOLUTIONS) 표시",
+          p7["toolRowCount"] == 1 and p7["toolTexts"] == ["7 / 8", "−", "100%", "＋", "원래대로"]
+          and mp.locator("#pageArticles .art-chip").count() == 1
+          and "OUR RESOLUTIONS" in mp.locator("#pageArticles .art-chip").first.inner_text(), p7["toolTexts"])
+    shot(mp, f"{tag}92_v25_layout_mobile_p7.png")
+
+    # 전체 보기 펼쳐도 헤더는 한 줄
+    mp.locator("#toggleAllArticles").tap(); mp.wait_for_timeout(400)
+    p7b = mp.evaluate(LAYOUT_V25_JS)
+    check(tag + "v25 모바일 7쪽 전체 보기 펼침: 9줄 · 헤더 한 줄 유지 · 가로 넘침 없음",
+          mp.locator("#allArticles .all-row").count() == 9 and p7b["head"]["h"] <= 30
+          and abs(p7b["b"]["cy"] - p7b["btn"]["cy"]) <= 2 and p7b["overflow"] <= 2, (p7b["head"]["h"], p7b["overflow"]))
+    shot(mp, f"{tag}93_v25_all_articles_mobile.png")
+    mp.locator("#toggleAllArticles").tap(); mp.wait_for_timeout(350)
+    check(tag + "v25 모바일 7쪽 전체 보기 접힘", mp.locator("#allArticles").count() == 0
+          and mp.locator("#toggleAllArticles").inner_text().strip() == "이 호 기사 전체 보기 (9)")
+
+    # 기존 기능 유지: 배율 버튼 · 쪽 넘기기 · ⛶ 배지 전체화면(음원·배율 버튼) · 기사 스피커
+    mp.locator("#zoomIn").tap(); mp.wait_for_timeout(250)
+    check(tag + "v25 모바일 도구줄 ＋ → 150%", mp.locator("#zoomLabel").inner_text() == "150%", mp.locator("#zoomLabel").inner_text())
+    mp.locator("#zoomReset").tap(); mp.wait_for_timeout(250)
+    check(tag + "v25 모바일 도구줄 원래대로 → 100%", mp.locator("#zoomLabel").inner_text() == "100%", mp.locator("#zoomLabel").inner_text())
+    mp.evaluate("TFK.setPage(7)"); mp.wait_for_timeout(350)
+    mp.locator("#pageArticles .art-chip").first.tap(); mp.wait_for_timeout(700)
+    arts = mp.evaluate("({paused: window.TFK.player.paused, src: window.TFK.player.src, on: document.querySelectorAll('#pageArticles .art-chip.on').length})")
+    check(tag + "v25 모바일 7쪽 기사 스피커 → 그 기사 음원 재생 · 버튼 강조",
+          (not arts["paused"]) and "2026-12-1/" in arts["src"] and arts["on"] == 1, arts)
+    mp.locator("#audioToggle").tap(); mp.wait_for_timeout(250)   # 정지
+    mp.evaluate("window.scrollTo(0, 0)"); mp.wait_for_timeout(250)
+    mp.locator("#readerFsBadge").tap(); mp.wait_for_timeout(500)
+    fs1 = mp.evaluate("({hidden: document.querySelector('#fsOverlay').hidden, fs: TFK.state().fs, zoom: document.querySelector('#fsZoomLabel').textContent, chips: document.querySelectorAll('#fsArticles .art-chip').length, audio: !!document.querySelector('#fsAudioToggle'), zoomIn: !!document.querySelector('#fsZoomIn'), src: document.querySelector('#fsImg').getAttribute('src')})")
+    check(tag + "v25 모바일 기존 기능: ⛶ 배지 탭 → 전체화면(7쪽 · 배율·음원·기사 버튼 유지)",
+          (not fs1["hidden"]) and fs1["fs"] and fs1["zoom"] == "100%" and "page-07.jpg" in fs1["src"]
+          and fs1["chips"] == 1 and fs1["audio"] and fs1["zoomIn"], fs1)
+    mp.locator("#fsClose").tap(); mp.wait_for_timeout(400)
+    check(tag + "v25 모바일 전체화면 닫기 → 본문 복귀",
+          mp.evaluate("document.querySelector('#fsOverlay').hidden") and not mp.evaluate("TFK.state().fs"))
+
+    console_clean(mp, tag + "v25 상단 레이아웃(모바일 390×844)")
     m.close()
 
 
@@ -2848,8 +3000,8 @@ def test_icons(tag="", base=None):
     sw = read("sw.js").decode("utf-8")
     m = re.search(r"TFK_CACHE\s*=\s*'tfk-app-v(\d+)'", sw)
     ver = int(m.group(1)) if m else -1
-    check(tag + "서비스워커 캐시 v24 이상 · 아이콘 프리캐시 포함",
-          ver >= 24 and "icons/icon-512-maskable.png" in sw and "'icons/icon-512.png'" in sw, ver)
+    check(tag + "서비스워커 캐시 v25 이상 · 아이콘 프리캐시 포함",
+          ver >= 25 and "icons/icon-512-maskable.png" in sw and "'icons/icon-512.png'" in sw, ver)
 
 
 def test_missing_tables(browser, base, tag=""):
@@ -3220,6 +3372,19 @@ def test_live(browser, tag="live "):
     page.keyboard.press("Escape"); page.wait_for_timeout(450)
     page.evaluate("window.scrollTo(0, 0)"); page.wait_for_timeout(200)
 
+    # ── v25: 상단 레이아웃 다이어트 (도구줄 한 줄 · 기사 헤더 한 줄 정렬) ──
+    lv25 = page.evaluate(LAYOUT_V25_JS)
+    check(tag + "라이브 v25: 도구줄 '⛶ 전체화면' 버튼 제거 · 5개 요소 한 줄",
+          (not lv25["hasReadFullscreen"]) and lv25["fullscreenWordCount"] == 0 and lv25["toolRowCount"] == 1
+          and lv25["toolTexts"] == ["1 / 8", "−", "100%", "＋", "원래대로"],
+          (lv25["hasReadFullscreen"], lv25["toolTexts"], lv25["toolRowCount"]))
+    check(tag + "라이브 v25: 기사 헤더 한 줄 · '이 호 기사 전체 보기' 버튼 같은 Y축 정렬 · 보조 문구 표시",
+          lv25["head"]["h"] <= 32 and abs(lv25["b"]["cy"] - lv25["btn"]["cy"]) <= 2 and lv25["hintShown"]
+          and "1쪽 기사 1개" in lv25["headText"] and "스피커를 누르면 바로 들려요" in lv25["headText"]
+          and lv25["btnText"] == "이 호 기사 전체 보기 (9)" and lv25["overflow"] <= 2,
+          (lv25["headText"], lv25["head"]["h"], lv25["b"]["cy"], lv25["btn"]["cy"], lv25["hintShown"]))
+    shot(page, tag.replace(" ", "_") + "82_live_v25_layout_desktop.png")
+
     # 5개 탭 라이브 전환
     page.click("#tabs button[data-tab='vocab']"); page.wait_for_selector("#vocabBody .word-row")
     page.wait_for_timeout(400)
@@ -3490,6 +3655,31 @@ def test_live(browser, tag="live "):
     check(tag + "라이브 모바일 v24: 전체화면 닫기 → 본문 복귀",
           p2.evaluate("document.querySelector('#fsOverlay').hidden") and p2.evaluate("getComputedStyle(document.body).overflow") != "hidden")
     p2.evaluate("window.scrollTo(0, 0)"); p2.wait_for_timeout(200)
+
+    # ── 라이브 모바일 v25: 도구줄 한 줄 · 기사 헤더 한 줄 정렬 ──
+    mv25 = p2.evaluate(LAYOUT_V25_JS)
+    check(tag + "라이브 모바일 v25: 도구줄 '⛶ 전체화면' 제거 · 390px 한 줄 · 넘침 없음",
+          (not mv25["hasReadFullscreen"]) and mv25["fullscreenWordCount"] == 0 and mv25["toolRowCount"] == 1
+          and mv25["toolTexts"] == ["1 / 8", "−", "100%", "＋", "원래대로"]
+          and all(t["right"] <= mv25["toolsBox"]["right"] + 1 for t in mv25["tools"]) and mv25["overflow"] <= 2,
+          (mv25["hasReadFullscreen"], mv25["toolTexts"], mv25["toolRowCount"], mv25["overflow"]))
+    check(tag + "라이브 모바일 v25: 기사 헤더 '1쪽 기사 1개' + 전체 보기 버튼 한 줄 · 같은 Y축 · 보조 문구 숨김",
+          mv25["head"]["h"] <= 30 and abs(mv25["b"]["cy"] - mv25["btn"]["cy"]) <= 2
+          and mv25["headText"] == "1쪽 기사 1개 이 호 기사 전체 보기 (9)" and (not mv25["hintShown"])
+          and mv25["btn"]["right"] <= mv25["pa"]["right"] - 4 and mv25["paOverflow"] <= 1,
+          (mv25["headText"], mv25["head"]["h"], mv25["b"]["cy"], mv25["btn"]["cy"], mv25["hintShown"]))
+    shot(p2, tag.replace(" ", "_") + "82b_live_v25_layout_mobile.png")
+    p2.evaluate("TFK.setPage(7)"); p2.wait_for_timeout(500)
+    p2.evaluate("window.scrollTo(0, 0)"); p2.wait_for_timeout(200)
+    mv7 = p2.evaluate(LAYOUT_V25_JS)
+    check(tag + "라이브 모바일 v25 7쪽: '7쪽 기사 1개' 헤더 한 줄 · 도구줄 '7 / 8' 한 줄",
+          mv7["headText"] == "7쪽 기사 1개 이 호 기사 전체 보기 (9)" and mv7["head"]["h"] <= 30
+          and abs(mv7["b"]["cy"] - mv7["btn"]["cy"]) <= 2 and mv7["toolRowCount"] == 1
+          and mv7["toolTexts"][0] == "7 / 8" and mv7["overflow"] <= 2,
+          (mv7["headText"], mv7["toolTexts"], mv7["overflow"]))
+    shot(p2, tag.replace(" ", "_") + "82c_live_v25_layout_mobile_p7.png")
+    p2.evaluate("TFK.setPage(1)"); p2.wait_for_timeout(400)
+    p2.evaluate("window.scrollTo(0, 0)"); p2.wait_for_timeout(200)
     p2.click("#menuBtn"); p2.wait_for_timeout(350)
     shot(p2, tag.replace(" ", "_") + "44_live_drawer_mobile.png")
     p2.locator("#issueNav .issue-link[data-issue='2026-12-2']").click(); p2.wait_for_timeout(900)
@@ -3588,6 +3778,7 @@ def main():
                 test_student_desktop(browser, BASE)
                 test_reader_fullscreen_zoom(browser, BASE)
                 test_reader_tap_fullscreen(browser, BASE)
+                test_reader_layout_v25(browser, BASE)
                 test_quiz_autospeak(browser, BASE)
                 test_audio_articles(browser, BASE)
                 test_vocab_swipe(browser, BASE)
