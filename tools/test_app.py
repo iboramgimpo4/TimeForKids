@@ -785,9 +785,9 @@ def test_student_desktop(browser, base, tag=""):
     check(tag + "확대(+) → 이미지 폭 증가 · 150%", info3["cw"] > bw * 1.3 and page.locator("#zoomLabel").inner_text() == "150%", f"{bw} → {info3['cw']}")
     page.click("#zoomReset"); page.wait_for_timeout(300)
     check(tag + "원래대로 → 100%", page.locator("#zoomLabel").inner_text() == "100%" and abs(img_info()["cw"] - bw) < 3)
-    page.locator("#readerImg").click(position={"x": 200, "y": 300}); page.wait_for_timeout(300)
+    page.locator("#readerImg").click(position={"x": 200, "y": 300}); page.wait_for_timeout(450)
     check(tag + "이미지 클릭 확대 → 200%", page.locator("#zoomLabel").inner_text() == "200%")
-    page.locator("#readerImg").click(position={"x": 200, "y": 300}); page.wait_for_timeout(300)
+    page.locator("#readerImg").click(position={"x": 200, "y": 300}); page.wait_for_timeout(450)
     check(tag + "이미지 다시 클릭 → 100%", page.locator("#zoomLabel").inner_text() == "100%")
     page.keyboard.press("ArrowRight"); page.wait_for_timeout(500)
     check(tag + "키보드 → 다음 쪽(6쪽)", page.locator("#pageIndicator").inner_text() == "6 / 8")
@@ -1299,6 +1299,383 @@ def test_student_desktop(browser, base, tag=""):
 
     check(tag + "학생 흐름 콘솔 오류 0건", len(c.errors) == 0, "; ".join(c.errors[:3]))
     c.close()
+
+
+# ══════════════════════════════════════════════════════════════
+# 2d. 타임지 보기 전체화면(모달) · 확대/축소 · 핀치 · 더블탭 · 드래그 이동 (v23)
+# ══════════════════════════════════════════════════════════════
+def test_reader_fullscreen_zoom(browser, base, tag=""):
+    c = Ctx(browser, base, S1)
+    page = c.goto()
+    page.wait_for_selector("#studentView:not([hidden])", timeout=8000)
+    page.wait_for_selector("#readerImg")
+    page.wait_for_timeout(700)
+
+    def fs_info():
+        return page.evaluate("""() => {
+          const ov = document.querySelector('#fsOverlay'), img = document.querySelector('#fsImg'), v = document.querySelector('#fsViewport');
+          const r = ov.getBoundingClientRect(), ir = img.getBoundingClientRect();
+          const t = document.querySelector('.fs-bar-top').getBoundingClientRect();
+          const b = document.querySelector('.fs-bar-bottom').getBoundingClientRect();
+          return { hidden: ov.hidden, pos: getComputedStyle(ov).position, x: r.x, y: r.y, w: r.width, h: r.height,
+                   vw: innerWidth, vh: innerHeight, role: ov.getAttribute('role'), modal: ov.getAttribute('aria-modal'),
+                   bodyOv: getComputedStyle(document.body).overflow, htmlOv: getComputedStyle(document.documentElement).overflow,
+                   src: img.getAttribute('src') || '', iw: ir.width, ih: ir.height, iTop: ir.top, iBot: ir.bottom, iLeft: ir.left, iRight: ir.right,
+                   tBot: t.bottom, bTop: b.top, ind: document.querySelector('#fsPageIndicator').textContent,
+                   zoom: document.querySelector('#fsZoomLabel').textContent,
+                   sl: v.scrollLeft, st: v.scrollTop, sw: v.scrollWidth, sh: v.scrollHeight, cw: v.clientWidth, ch: v.clientHeight,
+                   chips: document.querySelectorAll('#fsArticles .art-chip').length,
+                   chipOn: document.querySelectorAll('#fsArticles .art-chip.on').length,
+                   aBtn: document.querySelector('#fsAudioToggle').textContent };
+        }""")
+
+    # ── 전체화면 열기 (데스크톱) ──
+    check(tag + "v23 전체화면: 뷰어 도구줄에 '⛶ 전체화면' 버튼", page.locator("#readFullscreen").is_visible() and "전체화면" in page.locator("#readFullscreen").inner_text())
+    page.click("#readFullscreen"); page.wait_for_timeout(450)
+    i0 = fs_info()
+    check(tag + "v23 전체화면: fixed 오버레이가 화면 전체(inset:0) 덮음",
+          (not i0["hidden"]) and i0["pos"] == "fixed" and abs(i0["w"] - i0["vw"]) < 1 and abs(i0["h"] - i0["vh"]) < 1
+          and abs(i0["x"]) < 1 and abs(i0["y"]) < 1, (i0["pos"], i0["x"], i0["y"], i0["w"], i0["h"], i0["vw"], i0["vh"]))
+    check(tag + "v23 전체화면: role=dialog aria-modal · body·html 스크롤 잠금",
+          i0["role"] == "dialog" and i0["modal"] == "true" and i0["bodyOv"] == "hidden" and i0["htmlOv"] == "hidden",
+          (i0["role"], i0["modal"], i0["bodyOv"], i0["htmlOv"]))
+    check(tag + "v23 전체화면: 1쪽 이미지 · 쪽 표시 1 / 8 · 배율 100% · 닫기 버튼",
+          "page-01.jpg" in i0["src"] and i0["ind"] == "1 / 8" and i0["zoom"] == "100%"
+          and page.locator("#fsClose").is_visible() and "닫기" in page.locator("#fsClose").inner_text()
+          and page.locator("#fsPrev").is_visible() and page.locator("#fsNext").is_visible(), (i0["src"], i0["ind"], i0["zoom"]))
+    check(tag + "v23 전체화면: 100%에서 쪽 전체가 플로팅 바 사이에 들어옴",
+          i0["iTop"] >= i0["tBot"] - 2 and i0["iBot"] <= i0["bTop"] + 2 and i0["iLeft"] >= -1 and i0["iRight"] <= i0["vw"] + 1,
+          (i0["iTop"], i0["tBot"], i0["iBot"], i0["bTop"], i0["iLeft"], i0["iRight"], i0["vw"]))
+    shot(page, f"{tag}60_fullscreen_desktop.png")
+
+    # ── 전체화면 안에서 쪽 넘기기 ──
+    page.click("#fsNext"); page.wait_for_timeout(400)
+    i1 = fs_info()
+    check(tag + "v23 전체화면: ▶ 다음 쪽 → 2쪽 이미지 · 2 / 8 (본문 뷰어와 동기화)",
+          "page-02.jpg" in i1["src"] and i1["ind"] == "2 / 8" and page.locator("#pageIndicator").inner_text() == "2 / 8",
+          (i1["src"], i1["ind"]))
+    page.click("#fsPrev"); page.wait_for_timeout(400)
+    i2 = fs_info()
+    check(tag + "v23 전체화면: ◀ 이전 쪽 → 1쪽 이미지 · 1 / 8", "page-01.jpg" in i2["src"] and i2["ind"] == "1 / 8")
+    check(tag + "v23 전체화면: 1쪽에서 이전 쪽 버튼 잠김", page.locator("#fsPrev").is_disabled())
+
+    # ── + / − / 배율 라벨 리셋 ──
+    base_w = i2["iw"]
+    page.click("#fsZoomIn"); page.wait_for_timeout(250)
+    i3 = fs_info()
+    check(tag + "v23 전체화면: ＋ → 150% · 이미지 1.5배", i3["zoom"] == "150%" and abs(i3["iw"] - base_w * 1.5) < 3, (i3["zoom"], base_w, i3["iw"]))
+    for _ in range(6):
+        page.click("#fsZoomIn"); page.wait_for_timeout(70)
+    i4 = fs_info()
+    check(tag + "v23 전체화면: 최대 400%에서 더 확대되지 않음", i4["zoom"] == "400%", i4["zoom"])
+    page.click("#fsZoomOut"); page.wait_for_timeout(200)
+    check(tag + "v23 전체화면: − → 350%", fs_info()["zoom"] == "350%", fs_info()["zoom"])
+    page.click("#fsZoomLabel"); page.wait_for_timeout(350)
+    i5 = fs_info()
+    check(tag + "v23 전체화면: 배율(100%) 탭 → 100% 리셋 · 위치 중앙(스크롤 0)",
+          i5["zoom"] == "100%" and abs(i5["iw"] - base_w) < 3 and i5["sl"] == 0 and i5["st"] == 0, (i5["zoom"], i5["iw"], i5["sl"], i5["st"]))
+
+    # ── 더블클릭(PC) 확대 / 원복 ──
+    page.locator("#fsImg").dblclick(position={"x": 200, "y": 200}); page.wait_for_timeout(500)
+    check(tag + "v23 전체화면: 더블클릭 → 200%", fs_info()["zoom"] == "200%", fs_info()["zoom"])
+    page.locator("#fsImg").dblclick(position={"x": 200, "y": 200}); page.wait_for_timeout(500)
+    check(tag + "v23 전체화면: 더블클릭 다시 → 100%", fs_info()["zoom"] == "100%", fs_info()["zoom"])
+
+    # ── 확대 상태에서 마우스 드래그 이동 · 경계 클램핑 ──
+    page.click("#fsZoomIn"); page.click("#fsZoomIn"); page.click("#fsZoomIn"); page.wait_for_timeout(300)   # 250%
+    p0 = fs_info()
+    box = page.locator("#fsViewport").bounding_box()
+    cx, cy = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+    page.mouse.move(cx, cy); page.mouse.down(); page.mouse.move(cx - 140, cy - 120, steps=8); page.mouse.up(); page.wait_for_timeout(200)
+    p1 = fs_info()
+    check(tag + "v23 전체화면: 확대(250%) 상태에서 마우스 드래그 → 이동(팬)",
+          p1["sl"] > p0["sl"] + 20 or p1["st"] > p0["st"] + 20, (p0["sl"], p0["st"], p1["sl"], p1["st"]))
+    check(tag + "v23 전체화면: 확대 상태 표시(zoomed)", page.locator("#fsImg").evaluate("el => el.classList.contains('zoomed')"))
+    page.mouse.move(cx, cy); page.mouse.down(); page.mouse.move(cx - 6000, cy - 6000, steps=6); page.mouse.up(); page.wait_for_timeout(200)
+    p2 = fs_info()
+    check(tag + "v23 전체화면: 이미지 경계 밖으로 벗어나지 않게 클램핑",
+          0 <= p2["sl"] <= p2["sw"] - p2["cw"] and 0 <= p2["st"] <= p2["sh"] - p2["ch"]
+          and p2["sl"] >= p2["sw"] - p2["cw"] - 2 and p2["st"] >= p2["sh"] - p2["ch"] - 2,
+          (p2["sl"], p2["sw"] - p2["cw"], p2["st"], p2["sh"] - p2["ch"]))
+    shot(page, f"{tag}60a_fullscreen_desktop_zoomed.png")
+
+    # ── 쪽을 넘기면 확대·위치 초기화 ──
+    page.click("#fsNext"); page.wait_for_timeout(400)
+    p3 = fs_info()
+    check(tag + "v23 전체화면: 쪽을 넘기면 배율 100% · 스크롤 0으로 초기화",
+          p3["ind"] == "2 / 8" and p3["zoom"] == "100%" and p3["sl"] == 0 and p3["st"] == 0,
+          (p3["ind"], p3["zoom"], p3["sl"], p3["st"]))
+
+    # ── 닫기 → 스크롤 복구, 본문 뷰어 상태 유지 ──
+    page.click("#fsClose"); page.wait_for_timeout(350)
+    q0 = fs_info()
+    check(tag + "v23 전체화면: '닫기' → 오버레이 감춤 · body 스크롤 복구 · 2쪽 유지",
+          q0["hidden"] and q0["bodyOv"] != "hidden" and page.locator("#pageIndicator").inner_text() == "2 / 8"
+          and page.locator("#tab-read").is_visible(), (q0["hidden"], q0["bodyOv"]))
+
+    # ── 기사별 음원: 일반 뷰어에서 재생 중 전체화면 진입해도 중단 없음 ──
+    page.click("#audioToggle"); page.wait_for_timeout(1100)
+    a0 = page.evaluate("({src: window.TFK.player.src, paused: window.TFK.player.paused, t: window.TFK.player.currentTime})")
+    page.click("#readFullscreen"); page.wait_for_timeout(650)
+    a1 = page.evaluate("({src: window.TFK.player.src, paused: window.TFK.player.paused, t: window.TFK.player.currentTime})")
+    i6 = fs_info()
+    check(tag + "v23 전체화면: 재생 중 열어도 음원 계속 재생(같은 음원 · 시간 진행)",
+          "p02-01.mp3" in a1["src"] and a1["paused"] is False and a1["t"] > a0["t"] + 0.2, (a0, a1))
+    check(tag + "v23 전체화면 플로팅 바: ❚❚ 재생 버튼 · 이 쪽 기사 버튼 2개 표시",
+          i6["aBtn"] == "❚❚" and i6["chips"] == 2 and i6["chipOn"] == 1, (i6["aBtn"], i6["chips"], i6["chipOn"]))
+    page.click("#fsAudioToggle"); page.wait_for_timeout(250)
+    check(tag + "v23 전체화면 플로팅 바: 재생 버튼으로 일시정지", page.evaluate("window.TFK.player.paused") is True and fs_info()["aBtn"] == "▶")
+    page.click("#fsAudioToggle"); page.wait_for_timeout(500)
+    check(tag + "v23 전체화면 플로팅 바: 다시 눌러 이어 듣기", page.evaluate("window.TFK.player.paused") is False)
+    page.click("#fsAudioToggle"); page.wait_for_timeout(200)   # 일시정지
+    page.locator("#fsArticles .art-chip").nth(1).click(); page.wait_for_timeout(900)
+    st_chip = page.evaluate("({src: window.TFK.player.src, paused: window.TFK.player.paused, mode: window.TFK.state().audioMode, idx: window.TFK.state().artIdx})")
+    check(tag + "v23 전체화면: 기사 스피커 버튼 → 그 기사 음원(p02-02.mp3) 재생",
+          "p02-02.mp3" in st_chip["src"] and st_chip["paused"] is False and st_chip["mode"] == "article" and st_chip["idx"] == 2, st_chip)
+    check(tag + "v23 전체화면: 재생 중인 기사 버튼 강조", fs_info()["chipOn"] == 1)
+    shot(page, f"{tag}60b_fullscreen_audio_desktop.png")
+    page.click("#fsNext"); page.wait_for_timeout(900)          # 3쪽으로 넘기면 그 쪽 기사 이어 듣기
+    st_next = page.evaluate("({src: window.TFK.player.src, paused: window.TFK.player.paused, page: window.TFK.state().page})")
+    check(tag + "v23 전체화면: 듣던 중 쪽 넘기면 그 쪽 기사(p03.mp3) 이어 듣기",
+          st_next["page"] == 3 and "p03.mp3" in st_next["src"] and st_next["paused"] is False, st_next)
+    page.click("#fsAudioToggle"); page.wait_for_timeout(200)   # 일시정지
+
+    # ── ESC 닫기 ──
+    page.keyboard.press("Escape"); page.wait_for_timeout(350)
+    q1 = fs_info()
+    check(tag + "v23 전체화면: ESC 키 → 닫힘 · body 스크롤 복구", q1["hidden"] and q1["bodyOv"] != "hidden", (q1["hidden"], q1["bodyOv"]))
+
+    # ── 브라우저 뒤로가기: 앱을 벗어나지 않고 오버레이만 닫힘 ──
+    page.wait_for_timeout(200)
+    page.click("#readFullscreen"); page.wait_for_timeout(400)
+    check(tag + "v23 전체화면: 다시 열기", not fs_info()["hidden"])
+    page.go_back(); page.wait_for_timeout(450)
+    q2 = fs_info()
+    check(tag + "v23 전체화면: 뒤로가기 → 로그인 화면으로 나가지 않고 오버레이만 닫힘",
+          q2["hidden"] and page.locator("#studentView").is_visible() and page.url.startswith(base), (q2["hidden"], page.url))
+
+    # ── 탭 전환 안전 ──
+    page.click("#readFullscreen"); page.wait_for_timeout(350)
+    page.evaluate("window.TFK.switchTab('vocab')"); page.wait_for_timeout(350)
+    check(tag + "v23 전체화면: 다른 탭으로 전환하면 오버레이 자동 닫힘 · 스크롤 복구",
+          fs_info()["hidden"] and fs_info()["bodyOv"] != "hidden" and page.locator("#tab-vocab").is_visible())
+    page.click("#tabs button[data-tab='read']"); page.wait_for_timeout(400)
+
+    # ── 일반 뷰어: 400% 상한 · 라벨 리셋 · 드래그 이동 · 더블클릭 ──
+    for _ in range(9):
+        page.click("#zoomIn"); page.wait_for_timeout(60)
+    check(tag + "v23 일반 뷰어: ＋ 최대 400%", page.locator("#zoomLabel").inner_text() == "400%", page.locator("#zoomLabel").inner_text())
+    page.click("#zoomLabel"); page.wait_for_timeout(300)
+    check(tag + "v23 일반 뷰어: 배율(라벨) 탭 → 100% 리셋", page.locator("#zoomLabel").inner_text() == "100%")
+    page.click("#zoomIn"); page.click("#zoomIn"); page.wait_for_timeout(300)   # 200%
+    n0 = page.evaluate("({sl: readerViewport.scrollLeft, st: readerViewport.scrollTop, iw: readerImg.getBoundingClientRect().width})")
+    rb = page.locator("#readerViewport").bounding_box()
+    rx, ry = rb["x"] + rb["width"] / 2, rb["y"] + min(rb["height"] / 2, 200)
+    page.mouse.move(rx, ry); page.mouse.down(); page.mouse.move(rx - 120, ry - 80, steps=8); page.mouse.up(); page.wait_for_timeout(200)
+    n1 = page.evaluate("({sl: readerViewport.scrollLeft, st: readerViewport.scrollTop, maxL: readerViewport.scrollWidth - readerViewport.clientWidth, maxT: readerViewport.scrollHeight - readerViewport.clientHeight})")
+    check(tag + "v23 일반 뷰어: 확대 상태 마우스 드래그 → 이동(스크롤 범위 안)",
+          (n1["sl"] > n0["sl"] or n1["st"] > n0["st"]) and 0 <= n1["sl"] <= n1["maxL"] and 0 <= n1["st"] <= n1["maxT"],
+          (n0, n1))
+    page.click("#zoomLabel"); page.wait_for_timeout(300)
+    page.locator("#readerImg").dblclick(position={"x": 200, "y": 200}); page.wait_for_timeout(500)
+    check(tag + "v23 일반 뷰어: 더블클릭 → 200%", page.locator("#zoomLabel").inner_text() == "200%", page.locator("#zoomLabel").inner_text())
+    page.locator("#readerImg").dblclick(position={"x": 200, "y": 200}); page.wait_for_timeout(500)
+    check(tag + "v23 일반 뷰어: 더블클릭 다시 → 100%", page.locator("#zoomLabel").inner_text() == "100%", page.locator("#zoomLabel").inner_text())
+
+    console_clean(page, tag + "v23 전체화면·확대(데스크톱)")
+    c.close()
+
+    # ── 모바일 390×844: CSS 전체화면 · 핀치 · 드래그 · 더블탭 · 스와이프 ──
+    m = Ctx(browser, base, S1, viewport={"width": 390, "height": 844}, mobile=True)
+    mp = m.goto()
+    mp.wait_for_selector("#studentView:not([hidden])", timeout=8000)
+    mp.wait_for_selector("#readerImg"); mp.wait_for_timeout(700)
+    cdp = m.ctx.new_cdp_session(mp)
+
+    def m_overflow():
+        return mp.evaluate("document.documentElement.scrollWidth - window.innerWidth")
+
+    def touch1(x0, y0, x1, y1, steps=10, settle=380):
+        cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x0, "y": y0, "id": 1}]})
+        for k in range(1, steps + 1):
+            cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": x0 + (x1 - x0) * k / steps, "y": y0 + (y1 - y0) * k / steps, "id": 1}]})
+            mp.wait_for_timeout(16)
+        cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+        mp.wait_for_timeout(settle)
+
+    def pinch(cx, cy, d0, d1, steps=10):
+        cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": cx - d0, "y": cy, "id": 1}, {"x": cx + d0, "y": cy, "id": 2}]})
+        for k in range(1, steps + 1):
+            d = d0 + (d1 - d0) * k / steps
+            cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": cx - d, "y": cy, "id": 1}, {"x": cx + d, "y": cy, "id": 2}]})
+            mp.wait_for_timeout(16)
+        cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+        mp.wait_for_timeout(400)
+
+    def double_tap(x, y):
+        for _ in range(2):
+            cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x, "y": y, "id": 1}]})
+            mp.wait_for_timeout(25)
+            cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+            mp.wait_for_timeout(70)
+        mp.wait_for_timeout(450)
+
+    def m_fs():
+        return mp.evaluate("""() => {
+          const ov = document.querySelector('#fsOverlay'), img = document.querySelector('#fsImg'), v = document.querySelector('#fsViewport');
+          const r = ov.getBoundingClientRect(), ir = img.getBoundingClientRect();
+          const t = document.querySelector('.fs-bar-top').getBoundingClientRect();
+          const b = document.querySelector('.fs-bar-bottom').getBoundingClientRect();
+          return { hidden: ov.hidden, x: r.x, y: r.y, w: r.width, h: r.height, vw: innerWidth, vh: innerHeight,
+                   bodyOv: getComputedStyle(document.body).overflow, src: img.getAttribute('src') || '',
+                   iw: ir.width, iTop: ir.top, iBot: ir.bottom, iLeft: ir.left, iRight: ir.right, tBot: t.bottom, bTop: b.top,
+                   ind: document.querySelector('#fsPageIndicator').textContent, zoom: document.querySelector('#fsZoomLabel').textContent,
+                   fsZoom: window.TFK.state().fsZoom, sl: v.scrollLeft, st: v.scrollTop,
+                   maxL: v.scrollWidth - v.clientWidth, maxT: v.scrollHeight - v.clientHeight,
+                   chips: document.querySelectorAll('#fsArticles .art-chip').length,
+                   aBtn: document.querySelector('#fsAudioToggle').textContent,
+                   vvScale: window.visualViewport ? window.visualViewport.scale : 1 };
+        }""")
+
+    check(tag + "v23 모바일: 전체화면 버튼 보임 · 가로 넘침 없음", mp.locator("#readFullscreen").is_visible() and m_overflow() <= 2, m_overflow())
+    mp.locator("#readFullscreen").tap(); mp.wait_for_timeout(450)
+    m0 = m_fs()
+    check(tag + "v23 모바일 전체화면: 390×844 화면 전체 덮음 · body 스크롤 잠금",
+          (not m0["hidden"]) and abs(m0["w"] - 390) < 1 and abs(m0["h"] - 844) < 1 and m0["bodyOv"] == "hidden", (m0["x"], m0["y"], m0["w"], m0["h"], m0["bodyOv"]))
+    check(tag + "v23 모바일 전체화면: 플로팅 바·쪽·배율 버튼이 화면 폭 안",
+          m0["tBot"] > 0 and m0["bTop"] < 844 and mp.locator("#fsClose").is_visible() and mp.locator("#fsPageIndicator").inner_text() == "1 / 8" and m_overflow() <= 2, m0)
+    shot(mp, f"{tag}61_fullscreen_mobile.png")
+
+    # 두 손가락 핀치 줌 (브라우저 전체 확대 없이 앱 이미지만 확대)
+    vb = mp.locator("#fsViewport").bounding_box()
+    mx, my = vb["x"] + vb["width"] / 2, vb["y"] + vb["height"] / 2
+    ib = mp.locator("#fsImg").bounding_box()
+    pinch(mx, my, 30, 75)   # 2.5배 벌리기
+    m1 = m_fs()
+    check(tag + "v23 모바일: 두 손가락 핀치 → 이미지 확대(≈250%) · 브라우저 확대 아님",
+          1.8 < m1["fsZoom"] < 3.2 and abs(m1["iw"] - ib["width"] * m1["fsZoom"]) < 6 and m1["vvScale"] == 1,
+          (m1["fsZoom"], m1["iw"], ib["width"], m1["vvScale"]))
+    check(tag + "v23 모바일: 핀치 후 배율 표시 갱신", m1["zoom"] == str(round(m1["fsZoom"] * 100)) + "%", (m1["zoom"], m1["fsZoom"]))
+    shot(mp, f"{tag}61a_fullscreen_mobile_zoomed.png")
+
+    # 한 손가락 드래그 이동 + 경계 클램핑
+    s0 = m_fs()
+    touch1(mx, my, mx - 90, my - 70)
+    s1 = m_fs()
+    check(tag + "v23 모바일: 확대 상태 한 손가락 드래그 → 이동(팬) · 경계 안",
+          (s1["sl"] > s0["sl"] or s1["st"] > s0["st"]) and 0 <= s1["sl"] <= s1["maxL"] and 0 <= s1["st"] <= s1["maxT"],
+          (s0["sl"], s0["st"], s1["sl"], s1["st"], s1["maxL"], s1["maxT"]))
+    touch1(mx, my, mx - 400, my - 400)
+    touch1(mx, my, mx - 400, my - 400)
+    s2 = m_fs()
+    check(tag + "v23 모바일: 크게 끌어도 이미지 경계 밖으로 벗어나지 않음",
+          s2["sl"] <= s2["maxL"] + 1 and s2["st"] <= s2["maxT"] + 1 and s2["sl"] >= 0 and s2["st"] >= 0,
+          (s2["sl"], s2["maxL"], s2["st"], s2["maxT"]))
+
+    # 배율 라벨 탭 → 100% 리셋
+    mp.locator("#fsZoomLabel").tap(); mp.wait_for_timeout(350)
+    m2 = m_fs()
+    check(tag + "v23 모바일: 배율 탭 → 100% · 위치 중앙 초기화",
+          m2["zoom"] == "100%" and m2["sl"] == 0 and m2["st"] == 0 and abs(m2["iw"] - ib["width"]) < 4,
+          (m2["zoom"], m2["sl"], m2["st"], m2["iw"], ib["width"]))
+
+    # 더블탭 1× ↔ 2×
+    double_tap(mx, my)
+    check(tag + "v23 모바일: 더블탭 → 200%", m_fs()["zoom"] == "200%", m_fs()["zoom"])
+    double_tap(mx, my)
+    check(tag + "v23 모바일: 더블탭 다시 → 100%", m_fs()["zoom"] == "100%", m_fs()["zoom"])
+
+    # 확대 상태 스와이프는 쪽 넘김이 아니라 이동 / 100% 스와이프는 다음 쪽
+    double_tap(mx, my)   # 200%
+    touch1(mx + 80, my, mx - 100, my)
+    m3 = m_fs()
+    check(tag + "v23 모바일: 확대 상태 스와이프는 쪽 넘김이 아니라 이동", m3["ind"] == "1 / 8" and m3["zoom"] == "200%", (m3["ind"], m3["zoom"]))
+    mp.locator("#fsZoomLabel").tap(); mp.wait_for_timeout(250)
+    touch1(mx + 80, my, mx - 110, my)   # 100%에서 왼쪽 스와이프 → 다음 쪽
+    m4 = m_fs()
+    check(tag + "v23 모바일: 100%에서 왼쪽 스와이프 → 다음 쪽(2 / 8) · 배율 100% 유지",
+          m4["ind"] == "2 / 8" and mp.locator("#pageIndicator").inner_text() == "2 / 8" and m4["zoom"] == "100%" and "page-02.jpg" in m4["src"],
+          (m4["ind"], m4["zoom"], m4["src"]))
+
+    # 전체화면 플로팅 바에서 기사 음원 재생
+    check(tag + "v23 모바일: 2쪽 기사 버튼 2개", m_fs()["chips"] == 2, m_fs()["chips"])
+    mp.locator("#fsArticles .art-chip").first.tap(); mp.wait_for_timeout(900)
+    st_m = mp.evaluate("({src: window.TFK.player.src, paused: window.TFK.player.paused, mode: window.TFK.state().audioMode})")
+    check(tag + "v23 모바일: 기사 스피커 탭 → 재생 · 플로팅 바 버튼 ❚❚",
+          "p02-01.mp3" in st_m["src"] and st_m["paused"] is False and m_fs()["aBtn"] == "❚❚", st_m)
+    shot(mp, f"{tag}61b_fullscreen_mobile_audio.png")
+    mp.locator("#fsAudioToggle").tap(); mp.wait_for_timeout(250)
+    check(tag + "v23 모바일: 플로팅 바 재생 버튼 → 일시정지", mp.evaluate("window.TFK.player.paused") is True)
+
+    # 닫기
+    mp.locator("#fsClose").tap(); mp.wait_for_timeout(350)
+    m5 = m_fs()
+    check(tag + "v23 모바일: '닫기' → 오버레이 닫힘 · body 스크롤 복구 · 2쪽 유지 · 가로 넘침 없음",
+          m5["hidden"] and m5["bodyOv"] != "hidden" and mp.locator("#pageIndicator").inner_text() == "2 / 8" and m_overflow() <= 2,
+          (m5["hidden"], m5["bodyOv"], m_overflow()))
+
+    # ── 모바일 일반 뷰어: 핀치·드래그·더블탭도 동작 ──
+    mp.evaluate("document.querySelector('#readerViewport').scrollIntoView({block: 'center'})"); mp.wait_for_timeout(250)
+    nb = mp.locator("#readerImg").bounding_box()
+    nx, ny = nb["x"] + nb["width"] / 2, nb["y"] + min(nb["height"] / 2, 240)
+    pinch(nx, ny, 30, 70)
+    nz0 = mp.locator("#zoomLabel").inner_text()
+    nz = mp.evaluate("window.TFK.state().zoom")
+    check(tag + "v23 모바일 일반 뷰어: 두 손가락 핀치 → 확대", nz > 1.5 and nz0 == str(round(nz * 100)) + "%", (nz, nz0))
+    sc0 = mp.evaluate("({sl: readerViewport.scrollLeft, sy: window.scrollY})")
+    touch1(nx, ny, nx - 70, ny - 40)
+    sc1 = mp.evaluate("({sl: readerViewport.scrollLeft, sy: window.scrollY})")
+    check(tag + "v23 모바일 일반 뷰어: 확대 상태 드래그 → 이동", sc1["sl"] > sc0["sl"] and sc1["sy"] > sc0["sy"], (sc0, sc1))
+    mp.locator("#zoomLabel").tap(); mp.wait_for_timeout(300)
+    check(tag + "v23 모바일 일반 뷰어: 배율 탭 → 100% 리셋", mp.locator("#zoomLabel").inner_text() == "100%")
+    nb2 = mp.locator("#readerImg").bounding_box()
+    vpb2 = mp.evaluate("document.querySelector('#readerViewport').getBoundingClientRect().toJSON()")
+    dtx = nb2["x"] + nb2["width"] / 2
+    dty = max(vpb2["top"] + 40, min(nb2["y"] + nb2["height"] / 2, vpb2["bottom"] - 40, 680))
+    double_tap(dtx, dty)
+    check(tag + "v23 모바일 일반 뷰어: 더블탭 → 200%", mp.locator("#zoomLabel").inner_text() == "200%", mp.locator("#zoomLabel").inner_text())
+    double_tap(dtx, dty)
+    check(tag + "v23 모바일 일반 뷰어: 더블탭 다시 → 100%", mp.locator("#zoomLabel").inner_text() == "100%", mp.locator("#zoomLabel").inner_text())
+
+    console_clean(mp, tag + "v23 전체화면·확대(모바일 390×844)")
+    m.close()
+
+    # ── 태블릿 820×1180 (터치): 전체화면·핀치·닫기 ──
+    tb = Ctx(browser, base, S1, viewport={"width": 820, "height": 1180}, mobile=True)
+    tp = tb.goto()
+    tp.wait_for_selector("#studentView:not([hidden])", timeout=8000)
+    tp.wait_for_selector("#readerImg"); tp.wait_for_timeout(700)
+    tp.locator("#readFullscreen").tap(); tp.wait_for_timeout(450)
+    t_info = tp.evaluate("""() => {
+      const ov = document.querySelector('#fsOverlay'), img = document.querySelector('#fsImg');
+      const r = ov.getBoundingClientRect(), ir = img.getBoundingClientRect();
+      const t = document.querySelector('.fs-bar-top').getBoundingClientRect(), b = document.querySelector('.fs-bar-bottom').getBoundingClientRect();
+      return { hidden: ov.hidden, w: r.width, h: r.height, iw: ir.width, iTop: ir.top, iBot: ir.bottom, tBot: t.bottom, bTop: b.top,
+               sw: document.documentElement.scrollWidth - window.innerWidth, ind: document.querySelector('#fsPageIndicator').textContent };
+    }""")
+    check(tag + "v23 태블릿(820×1180) 전체화면: 화면 덮음 · 쪽 전체 표시 · 가로 넘침 없음",
+          (not t_info["hidden"]) and abs(t_info["w"] - 820) < 1 and abs(t_info["h"] - 1180) < 1
+          and t_info["iTop"] >= t_info["tBot"] - 2 and t_info["iBot"] <= t_info["bTop"] + 2 and t_info["sw"] <= 2 and t_info["ind"] == "1 / 8", t_info)
+    shot(tp, f"{tag}62_fullscreen_tablet.png")
+    tcdp = tb.ctx.new_cdp_session(tp)
+    tb_vb = tp.locator("#fsViewport").bounding_box()
+    tcx, tcy = tb_vb["x"] + tb_vb["width"] / 2, tb_vb["y"] + tb_vb["height"] / 2
+    tcdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": tcx - 40, "y": tcy, "id": 1}, {"x": tcx + 40, "y": tcy, "id": 2}]})
+    for k in range(1, 9):
+        d = 40 + 50 * k / 8
+        tcdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": tcx - d, "y": tcy, "id": 1}, {"x": tcx + d, "y": tcy, "id": 2}]})
+        tp.wait_for_timeout(16)
+    tcdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+    tp.wait_for_timeout(400)
+    tz = tp.evaluate("({z: window.TFK.state().fsZoom, label: document.querySelector('#fsZoomLabel').textContent})")
+    check(tag + "v23 태블릿: 핀치 확대 · 배율 표시", tz["z"] > 1.8 and tz["label"] == str(round(tz["z"] * 100)) + "%", tz)
+    tp.locator("#fsZoomLabel").tap(); tp.wait_for_timeout(250)
+    tp.click("#fsZoomIn"); tp.wait_for_timeout(200)
+    check(tag + "v23 태블릿: ＋ 버튼 확대(150%)", tp.locator("#fsZoomLabel").inner_text() == "150%", tp.locator("#fsZoomLabel").inner_text())
+    tp.locator("#fsClose").tap(); tp.wait_for_timeout(350)
+    check(tag + "v23 태블릿: 닫기 → 오버레이 닫힘 · 스크롤 복구", tp.locator("#fsOverlay").is_hidden() and tp.evaluate("getComputedStyle(document.body).overflow") != "hidden")
+    console_clean(tp, tag + "v23 전체화면·확대(태블릿 820×1180)")
+    tb.close()
 
 
 # ══════════════════════════════════════════════════════════════
@@ -2195,8 +2572,8 @@ def test_icons(tag="", base=None):
     sw = read("sw.js").decode("utf-8")
     m = re.search(r"TFK_CACHE\s*=\s*'tfk-app-v(\d+)'", sw)
     ver = int(m.group(1)) if m else -1
-    check(tag + "서비스워커 캐시 v22 이상 · 아이콘 프리캐시 포함",
-          ver >= 22 and "icons/icon-512-maskable.png" in sw and "'icons/icon-512.png'" in sw, ver)
+    check(tag + "서비스워커 캐시 v23 이상 · 아이콘 프리캐시 포함",
+          ver >= 23 and "icons/icon-512-maskable.png" in sw and "'icons/icon-512.png'" in sw, ver)
 
 
 def test_missing_tables(browser, base, tag=""):
@@ -2880,6 +3257,7 @@ def main():
                 test_tfk_members(browser, BASE)
                 test_withdraw_rejoin(browser, BASE)
                 test_student_desktop(browser, BASE)
+                test_reader_fullscreen_zoom(browser, BASE)
                 test_quiz_autospeak(browser, BASE)
                 test_audio_articles(browser, BASE)
                 test_vocab_swipe(browser, BASE)

@@ -175,6 +175,31 @@
 
 <div id="toast" class="toast" hidden></div>
 
+<!-- ── 타임지 전체화면 보기(모달 오버레이) ─────────────────── -->
+<div id="fsOverlay" class="fs-overlay" hidden role="dialog" aria-modal="true" aria-label="타임지 전체화면 보기">
+  <div class="fs-viewport" id="fsViewport">
+    <img id="fsImg" alt="" draggable="false">
+  </div>
+  <div class="fs-bar fs-bar-top">
+    <button id="fsClose" class="fs-btn fs-close" type="button" aria-label="전체화면 닫기">✕ 닫기</button>
+    <div class="fs-nav">
+      <button id="fsPrev" class="fs-btn" type="button" aria-label="이전 쪽">◀</button>
+      <span id="fsPageIndicator" class="fs-page">1 / 8</span>
+      <button id="fsNext" class="fs-btn" type="button" aria-label="다음 쪽">▶</button>
+    </div>
+    <div class="fs-zoom">
+      <button id="fsZoomOut" class="fs-btn" type="button" aria-label="축소">−</button>
+      <button id="fsZoomLabel" class="fs-btn fs-zoom-label" type="button" aria-label="확대 배율 · 누르면 100%로 초기화" title="눌러서 100%로">100%</button>
+      <button id="fsZoomIn" class="fs-btn" type="button" aria-label="확대">＋</button>
+    </div>
+  </div>
+  <div class="fs-bar fs-bar-bottom">
+    <button id="fsAudioToggle" class="fs-btn fs-audio-toggle" type="button" aria-label="재생/일시정지">▶</button>
+    <span id="fsAudioTime" class="fs-audio-time">0:00 / 0:00</span>
+    <div id="fsArticles" class="fs-articles"></div>
+  </div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/config.js"></script>
 <script src="js/app.js"></script>

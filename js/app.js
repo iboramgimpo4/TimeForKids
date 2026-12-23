@@ -112,7 +112,7 @@
     myData: {},             // id -> {attempts, summary, writing, vocab}
     drafts: { summary: {}, writing: {} },
     quiz: null,             // 현재 챕터 퀴즈 세션
-    page: 1, zoom: 1,
+    page: 1, zoom: 1, fs: false, fsZoom: 1, fsPushed: false, fsScrollY: 0,
     audioUrl: null,
     audioSrcAbs: null, audioMode: null, artIdx: null, autoTurn: true, artEnded: false, showAllArticles: false,
     vocabMode: 'list', vocabFilter: 'all', vocabSection: 'all', vocabIndex: 0, vocabFlipped: false,
@@ -240,6 +240,11 @@
       mode.textContent = single ? '기사별 음원' : '이어 듣기';
       mode.classList.toggle('article', single);
     }
+    /* 전체화면 플로팅 바의 재생 버튼·시간 표시도 같은 상태를 따른다 */
+    var fsBtn = $('#fsAudioToggle');
+    if (fsBtn) fsBtn.textContent = player.paused ? '▶' : '❚❚';
+    var fsTime = $('#fsAudioTime');
+    if (fsTime) fsTime.textContent = fmtClock(pos) + ' / ' + (total > 0 ? fmtClock(total) : '0:00');
   }
   /* 배속 기능은 빼고 항상 기본 1.0×로 재생한다 */
   function applyRate() {
@@ -750,12 +755,14 @@
   function goIssue(id, tab) {
     var issue = issueById(id);
     if (!issue || !isVisible(id)) return;
+    if (State.fs) closeFullscreen(false);
     if (State.currentId !== id) {
       stopAudio();
       stopSpeak();
       State.currentId = id;
       State.page = 1;
       State.zoom = 1;
+      State.fsZoom = 1;
       State.quiz = null;
       State.vocabMode = 'list';
       State.vocabFilter = 'all';
@@ -810,6 +817,7 @@
 
   function switchTab(tab) {
     if (!State.currentId) return;
+    if (State.fs) closeFullscreen(false);
     if (tab !== 'read') stopAudio();
     stopSpeak();
     /* 내용 퀴즈로 들어오면 지금 문제를 다시 읽어 준다 */
@@ -860,9 +868,10 @@
         '<div class="reader-tools">' +
           '<span class="page-indicator" id="pageIndicator">' + State.page + ' / ' + issue.pages + '</span>' +
           '<button type="button" class="btn small ghost" id="zoomOut" aria-label="축소">−</button>' +
-          '<span class="zoom-label" id="zoomLabel">' + Math.round(State.zoom * 100) + '%</span>' +
+          '<button type="button" class="zoom-label" id="zoomLabel" aria-label="확대 배율 · 누르면 100%로 초기화" title="눌러서 100%로">' + Math.round(State.zoom * 100) + '%</button>' +
           '<button type="button" class="btn small ghost" id="zoomIn" aria-label="확대">＋</button>' +
           '<button type="button" class="btn small ghost" id="zoomReset">원래대로</button>' +
+          '<button type="button" class="btn small ghost" id="readFullscreen" aria-label="전체화면으로 보기">⛶ 전체화면</button>' +
         '</div>' +
       '</div>' +
       '<div class="page-articles" id="pageArticles"></div>' +
@@ -934,7 +943,7 @@
     if (!box || !issue) return;
     var act = activeArticleIndex();
     var a = act == null ? null : issueArticles(issue)[act];
-    $$('#pageArticles .art-chip').forEach(function (btn) {
+    $$('#pageArticles .art-chip, #fsArticles .art-chip').forEach(function (btn) {
       var i = Number(btn.getAttribute('data-art'));
       var on = i === act;
       btn.classList.toggle('on', on);
@@ -950,7 +959,7 @@
         if (fill) fill.style.width = Math.round((on ? pct : 0) * 100) + '%';
       }
     });
-    $$('#pageArticles .all-row').forEach(function (btn) {
+    $$('#pageArticles .all-row, #fsArticles .all-row').forEach(function (btn) {
       btn.classList.toggle('on', Number(btn.getAttribute('data-art')) === act);
     });
   }
@@ -958,17 +967,7 @@
   function wireReader(issue) {
     var img = $('#readerImg'), view = $('#readerViewport');
     var at = $('#audioToggle');
-    if (at) at.addEventListener('click', function () {
-      if (!player.paused) { player.pause(); return; }
-      var issue = curIssue();
-      if (!issue || !issue.audioReady) return;
-      if (State.audioMode === 'chain' && curArticle() && !State.artEnded) {
-        ensurePlay();              /* 이어 듣던 자리에서 계속 */
-      } else {
-        playChainFromPage(State.page);   /* 지금 쪽 첫 기사부터 0초로 */
-      }
-      syncAudioUI(); updateArticleUI();
-    });
+    if (at) at.addEventListener('click', toggleMainAudio);
     var aut = $('#autoTurn');
     if (aut) aut.addEventListener('change', function () {
       State.autoTurn = aut.checked;
@@ -1027,24 +1026,12 @@
       player.currentTime = (a2.offset || 0) + v * a2.duration;
       syncAudioUI(); updateArticleUI();
     });
-    if ($('#zoomIn')) $('#zoomIn').addEventListener('click', function () { setZoom(State.zoom + 0.5, true); });
-    if ($('#zoomOut')) $('#zoomOut').addEventListener('click', function () { setZoom(State.zoom - 0.5, true); });
+    if ($('#zoomIn')) $('#zoomIn').addEventListener('click', function () { setZoom(State.zoom + ZOOM_STEP, true); });
+    if ($('#zoomOut')) $('#zoomOut').addEventListener('click', function () { setZoom(State.zoom - ZOOM_STEP, true); });
     if ($('#zoomReset')) $('#zoomReset').addEventListener('click', function () { setZoom(1, true); });
-    if (img) img.addEventListener('click', function (e) {
-      if (State.zoom <= 1) {
-        var rx = e.offsetX / Math.max(1, img.clientWidth);
-        var ry = e.offsetY / Math.max(1, img.clientHeight);
-        State.zoom = 2;
-        applyZoom(false);
-        var v = $('#readerViewport');
-        if (v) {
-          v.scrollLeft = Math.max(0, rx * v.scrollWidth - v.clientWidth / 2);
-          v.scrollTop = Math.max(0, ry * v.scrollHeight - v.clientHeight / 2);
-        }
-      } else {
-        setZoom(1, true);
-      }
-    });
+    if ($('#zoomLabel')) $('#zoomLabel').addEventListener('click', function () { setZoom(1, true); });
+    if ($('#readFullscreen')) $('#readFullscreen').addEventListener('click', openFullscreen);
+    attachZoomPan(view, img, makeViewCtrl('normal'));
     if ($('#prevPage')) $('#prevPage').addEventListener('click', function () { setPage(State.page - 1); });
     if ($('#nextPage')) $('#nextPage').addEventListener('click', function () { setPage(State.page + 1); });
     var dots = $('#pageDots');
@@ -1052,34 +1039,407 @@
       var b = e.target.closest('.dot');
       if (b) setPage(Number(b.getAttribute('data-page')));
     });
-    if (view) {
-      var startX = null, startY = null;
-      view.addEventListener('touchstart', function (e) {
-        if (State.zoom > 1 || e.touches.length !== 1) { startX = null; return; }
-        startX = e.touches[0].clientX; startY = e.touches[0].clientY;
-      }, { passive: true });
-      view.addEventListener('touchend', function (e) {
-        if (startX == null || !e.changedTouches || !e.changedTouches.length) return;
-        var dx = e.changedTouches[0].clientX - startX;
-        var dy = e.changedTouches[0].clientY - startY;
-        startX = null;
-        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-          if (dx < 0) setPage(State.page + 1); else setPage(State.page - 1);
-        }
-      }, { passive: true });
-    }
     syncAudioUI();
   }
 
-  function applyZoom(scrollCenter) {
+  /* ── 확대·축소 · 핀치 · 더블탭 · 드래그 이동 ─────────── */
+  var ZOOM_MIN = 1, ZOOM_MAX = 4, ZOOM_STEP = 0.5;
+
+  function clampZoom(z) {
+    if (!isFinite(z)) z = 1;
+    return Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, Math.round(z * 100) / 100));
+  }
+  function zoomPct(z) { return Math.round(z * 100) + '%'; }
+  function updateZoomLabels() {
+    if ($('#zoomLabel')) $('#zoomLabel').textContent = zoomPct(State.zoom);
+    if ($('#fsZoomLabel')) $('#fsZoomLabel').textContent = zoomPct(State.fsZoom);
+  }
+  /* 확대한 이미지에서 (fx, fy) 지점을 화면 좌표 (cx, cy) 아래에 그대로 붙잡아 둔다 */
+  function anchorScroll(view, img, fx, fy, cx, cy) {
+    if (!view || !img) return;
+    var vr = view.getBoundingClientRect();
+    var tx = img.offsetLeft + fx * img.clientWidth - (cx - vr.left);
+    var ty = img.offsetTop + fy * img.clientHeight - (cy - vr.top);
+    view.scrollLeft = Math.max(0, tx);
+    view.scrollTop = Math.max(0, ty);
+  }
+  /* 한 손가락 드래그로 이동(이미지 경계 밖으로 벗어나지 않게 스크롤 범위 안에서만 움직인다) */
+  function panBy(view, dx, dy) {
+    if (!view) return;
+    var sl0 = view.scrollLeft, st0 = view.scrollTop;
+    view.scrollLeft = Math.max(0, sl0 - dx);
+    view.scrollTop = Math.max(0, st0 - dy);
+    var restY = dy - (st0 - view.scrollTop);
+    /* 판(Viewport)이 세로로 더 못 움직이면(모바일 일반 뷰어처럼 높이가 늘어난 경우) 페이지를 대신 움직인다 */
+    if (Math.abs(restY) > 0.5) window.scrollBy(0, -restY);
+  }
+  function makeViewCtrl(which) {
+    var isFs = which === 'fs';
+    function viewEl() { return $(isFs ? '#fsViewport' : '#readerViewport'); }
+    function imgEl() { return $(isFs ? '#fsImg' : '#readerImg'); }
+    return {
+      getZoom: function () { return isFs ? State.fsZoom : State.zoom; },
+      setZoomAt: function (z, anchor, gesturing) {
+        if (isFs) {
+          State.fsZoom = clampZoom(z);
+          applyFsZoom(anchor ? { anchor: anchor } : false);
+        } else {
+          State.zoom = clampZoom(z);
+          var im = imgEl();
+          if (gesturing && im) im.classList.add('gesturing');
+          applyZoom(false, anchor || null);
+        }
+      },
+      endGesture: function () { var im = imgEl(); if (im) im.classList.remove('gesturing'); },
+      pan: function (dx, dy) { panBy(viewEl(), dx, dy); },
+      page: function (d) { setPage(State.page + d); },
+      toggleAt: function (cx, cy) {
+        var img = imgEl(), view = viewEl();
+        if (!img || !view) return;
+        if (this.getZoom() <= 1) {
+          var r = img.getBoundingClientRect();
+          var fx = Math.max(0, Math.min(1, (cx - r.left) / Math.max(1, r.width)));
+          var fy = Math.max(0, Math.min(1, (cy - r.top) / Math.max(1, r.height)));
+          if (isFs) { State.fsZoom = 2; applyFsZoom({ anchor: { fx: fx, fy: fy, cx: cx, cy: cy } }); }
+          else { State.zoom = 2; applyZoom(false, { fx: fx, fy: fy, cx: cx, cy: cy }); }
+        } else {
+          if (isFs) { State.fsZoom = 1; applyFsZoom({ center: true }); }
+          else { State.zoom = 1; applyZoom(true); }
+        }
+      }
+    };
+  }
+  function attachZoomPan(view, img, ctrl) {
+    if (!view || !img) return;
+    var pinch = null, drag = null, swipe = null;
+    var suppressUntil = 0;
+    var lastTapAt = 0, lastTapX = 0, lastTapY = 0;
+    var singleTimer = null, lastClickAt = 0, pendingPoint = null;
+    var SINGLE_TAP_DELAY = 220;
+    var DBL_WINDOW = 300;
+
+    function dist2(a, b) { var dx = a.clientX - b.clientX, dy = a.clientY - b.clientY; return Math.sqrt(dx * dx + dy * dy); }
+    function mid2(a, b) { return { x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2 }; }
+    function fracAt(cx, cy) {
+      var r = img.getBoundingClientRect();
+      return { fx: Math.max(0, Math.min(1, (cx - r.left) / Math.max(1, r.width))),
+               fy: Math.max(0, Math.min(1, (cy - r.top) / Math.max(1, r.height))) };
+    }
+    function cancelPendingTap() {
+      if (singleTimer) { clearTimeout(singleTimer); singleTimer = null; }
+      lastClickAt = 0;
+      pendingPoint = null;
+    }
+
+    view.addEventListener('touchstart', function (e) {
+      if (e.touches.length >= 2) {
+        swipe = null; drag = null;
+        var a = e.touches[0], b = e.touches[1], m = mid2(a, b), f = fracAt(m.x, m.y);
+        pinch = { d0: Math.max(1, dist2(a, b)), z0: ctrl.getZoom(), fx: f.fx, fy: f.fy };
+        cancelPendingTap();
+        suppressUntil = Date.now() + 300;
+      } else if (e.touches.length === 1) {
+        var t = e.touches[0];
+        if (ctrl.getZoom() > 1) {
+          drag = { lx: t.clientX, ly: t.clientY, sx: t.clientX, sy: t.clientY, moved: false, t: Date.now() };
+          swipe = null;
+        } else if (!pinch) {
+          swipe = { x: t.clientX, y: t.clientY, t: Date.now(), moved: false };
+          drag = null;
+        }
+      }
+    }, { passive: true });
+
+    view.addEventListener('touchmove', function (e) {
+      if (pinch) {
+        if (e.touches.length >= 2) {
+          if (e.cancelable) e.preventDefault();
+          var a = e.touches[0], b = e.touches[1], m = mid2(a, b);
+          var z = clampZoom(pinch.z0 * (dist2(a, b) / pinch.d0));
+          ctrl.setZoomAt(z, { fx: pinch.fx, fy: pinch.fy, cx: m.x, cy: m.y }, true);
+        }
+        return;
+      }
+      if (drag && e.touches.length === 1) {
+        if (e.cancelable) e.preventDefault();
+        var t = e.touches[0];
+        var dx = t.clientX - drag.lx, dy = t.clientY - drag.ly;
+        drag.lx = t.clientX; drag.ly = t.clientY;
+        if (Math.abs(t.clientX - drag.sx) + Math.abs(t.clientY - drag.sy) > 4) drag.moved = true;
+        if (drag.moved) ctrl.pan(dx, dy);
+        return;
+      }
+      if (swipe && e.touches.length === 1) {
+        var s = e.touches[0];
+        if (Math.abs(s.clientX - swipe.x) > 10 || Math.abs(s.clientY - swipe.y) > 10) swipe.moved = true;
+      }
+    }, { passive: false });
+
+    function endTouch(e) {
+      var now = Date.now();
+      if (pinch) {
+        if (!e.touches || e.touches.length < 2) {
+          pinch = null;
+          suppressUntil = now + 300;
+          ctrl.endGesture();
+          if (e.touches && e.touches.length === 1 && ctrl.getZoom() > 1) {
+            var t = e.touches[0];
+            drag = { lx: t.clientX, ly: t.clientY, sx: t.clientX, sy: t.clientY, moved: true };
+          } else drag = null;
+        }
+        return;
+      }
+      if (drag) {
+        if (drag.moved) suppressUntil = now + 300;
+        if (!e.touches || e.touches.length === 0) {
+          var wasDrag = drag;
+          drag = null;
+          var dct = (e.changedTouches && e.changedTouches[0]) || null;
+          /* 확대 상태에서 제자리 짧은 탭이 두 번이면 더블탭 → 1×로 원복 */
+          if (!wasDrag.moved && dct && now - wasDrag.t < DBL_WINDOW && now - lastTapAt < DBL_WINDOW
+              && Math.abs(dct.clientX - lastTapX) < 50 && Math.abs(dct.clientY - lastTapY) < 50) {
+            lastTapAt = 0;
+            cancelPendingTap();
+            suppressUntil = now + 450;
+            ctrl.toggleAt(dct.clientX, dct.clientY);
+          } else if (!wasDrag.moved && dct) {
+            lastTapAt = now; lastTapX = dct.clientX; lastTapY = dct.clientY;
+          }
+        }
+        return;
+      }
+      if (swipe) {
+        if (e.touches && e.touches.length > 0) return;
+        var st = swipe; swipe = null;
+        var ct = (e.changedTouches && e.changedTouches[0]) || null;
+        if (!ct) return;
+        var dx = ct.clientX - st.x, dy = ct.clientY - st.y;
+        var dt = now - st.t;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+          suppressUntil = now + 300;
+          ctrl.page(dx < 0 ? 1 : -1);
+        } else if (Math.abs(dx) < 12 && Math.abs(dy) < 12 && dt < 320) {
+          /* 짧게 두 번 탭(더블탭) → 한 번만 1× ↔ 2× 토글 */
+          if (now - lastTapAt < DBL_WINDOW && Math.abs(ct.clientX - lastTapX) < 50 && Math.abs(ct.clientY - lastTapY) < 50) {
+            lastTapAt = 0;
+            cancelPendingTap();
+            suppressUntil = now + 450;
+            ctrl.toggleAt(ct.clientX, ct.clientY);
+          } else {
+            lastTapAt = now; lastTapX = ct.clientX; lastTapY = ct.clientY;
+          }
+        }
+      }
+    }
+    view.addEventListener('touchend', endTouch, { passive: true });
+    view.addEventListener('touchcancel', function () { pinch = null; drag = null; swipe = null; ctrl.endGesture(); }, { passive: true });
+
+    /* PC 마우스 드래그 이동(확대 상태에서만) */
+    var mdown = null;
+    function onMouseMove(e) {
+      if (!mdown) return;
+      var dx = e.clientX - mdown.lx, dy = e.clientY - mdown.ly;
+      mdown.lx = e.clientX; mdown.ly = e.clientY;
+      if (Math.abs(e.clientX - mdown.sx) + Math.abs(e.clientY - mdown.sy) > 4) mdown.moved = true;
+      if (mdown.moved) { if (e.cancelable) e.preventDefault(); ctrl.pan(dx, dy); }
+    }
+    function onMouseUp() {
+      window.removeEventListener('mousemove', onMouseMove);
+      window.removeEventListener('mouseup', onMouseUp);
+      if (!mdown) return;
+      if (mdown.moved) suppressUntil = Date.now() + 300;
+      mdown = null;
+    }
+    view.addEventListener('mousedown', function (e) {
+      if (e.button !== 0 || ctrl.getZoom() <= 1) return;
+      mdown = { lx: e.clientX, ly: e.clientY, sx: e.clientX, sy: e.clientY, moved: false };
+      window.addEventListener('mousemove', onMouseMove);
+      window.addEventListener('mouseup', onMouseUp);
+    });
+
+    /* 탭/클릭: 한 번은 260ms 뒤 확대·원복, 그 안에 다시 누르면(더블탭·더블클릭) 한 번만 토글 */
+    img.addEventListener('click', function (e) {
+      var now = Date.now();
+      if (now < suppressUntil) return;
+      var cx = e.clientX || 0, cy = e.clientY || 0;
+      if (!cx && !cy) {
+        var r0 = img.getBoundingClientRect();
+        cx = r0.left + r0.width / 2; cy = r0.top + r0.height / 2;
+      }
+      if (now - lastClickAt < DBL_WINDOW) {
+        var p = pendingPoint || { cx: cx, cy: cy };
+        cancelPendingTap();
+        ctrl.toggleAt(p.cx, p.cy);
+        return;
+      }
+      cancelPendingTap();
+      lastClickAt = now;
+      pendingPoint = { cx: cx, cy: cy };
+      singleTimer = setTimeout(function () {
+        singleTimer = null; lastClickAt = 0;
+        var q = pendingPoint; pendingPoint = null;
+        if (q) ctrl.toggleAt(q.cx, q.cy);
+      }, SINGLE_TAP_DELAY);
+    });
+  }
+
+  /* ── ⛶ 전체화면 보기 (CSS 모달 오버레이 · 브라우저 Fullscreen API 미사용) ── */
+  function fsBaseWidth(img, view) {
+    var cs = window.getComputedStyle(view);
+    var padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+    var padY = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+    var vw = Math.max(10, view.clientWidth - padX);
+    var vh = Math.max(10, view.clientHeight - padY);
+    var ar = (img.naturalWidth && img.naturalHeight) ? (img.naturalWidth / img.naturalHeight) : 0.7483;
+    return Math.max(10, Math.min(vw, vh * ar));
+  }
+  function applyFsZoom(opts) {
+    var img = $('#fsImg'), view = $('#fsViewport');
+    if (!img || !view || !img.getAttribute('src')) return;
+    var z = State.fsZoom;
+    var baseW = fsBaseWidth(img, view);
+    img.style.width = Math.round(baseW * z) + 'px';
+    img.classList.toggle('zoomed', z > 1);
+    view.classList.toggle('zoomed', z > 1);
+    updateZoomLabels();
+    if (opts && opts.anchor) {
+      anchorScroll(view, img, opts.anchor.fx, opts.anchor.fy, opts.anchor.cx, opts.anchor.cy);
+    } else if (opts && opts.center) {
+      view.scrollLeft = 0; view.scrollTop = 0;
+    } else if (opts && opts.centerScroll) {
+      requestAnimationFrame(function () {
+        view.scrollLeft = Math.max(0, (view.scrollWidth - view.clientWidth) / 2);
+        view.scrollTop = Math.max(0, (view.scrollHeight - view.clientHeight) / 2);
+      });
+    }
+  }
+  function setFsZoom(z, mode) {
+    State.fsZoom = clampZoom(z);
+    applyFsZoom(mode || false);
+  }
+  function renderFsArticles() {
+    var box = $('#fsArticles');
+    if (!box) return;
+    var issue = curIssue();
+    if (!issue || !issue.audioReady || !issueArticles(issue).length) {
+      box.innerHTML = '<span class="fs-no-art">기사별 음원 없음</span>';
+      return;
+    }
+    var list = issueArticles(issue);
+    var idxs = pageArticleIndexes(issue, State.page);
+    if (!idxs.length) {
+      box.innerHTML = '<span class="fs-no-art">' + State.page + '쪽은 기사 음원이 없어요</span>';
+      return;
+    }
+    var html = '';
+    idxs.forEach(function (i) { html += chipHtml(list[i], i); });
+    box.innerHTML = html;
+    updateArticleUI();
+  }
+  function updateFsAudioUI() {
+    var btn = $('#fsAudioToggle');
+    if (btn) btn.textContent = player.paused ? '▶' : '❚❚';
+    syncAudioUI();
+  }
+  function syncFullscreenPage() {
+    if (!State.fs) return;
+    var issue = curIssue();
+    if (!issue) { closeFullscreen(true); return; }
+    var img = $('#fsImg');
+    var src = pageSrc(issue.id, State.page);
+    if (img && (img.getAttribute('src') || '') !== src) img.src = src;
+    if (img) img.alt = issue.title + ' ' + State.page + '쪽';
+    updatePager();
+    renderFsArticles();
+    applyFsZoom({ center: true });
+    updateFsAudioUI();
+  }
+  function openFullscreen() {
+    if (State.fs) return;
+    var issue = curIssue();
+    if (!issue || State.tab !== 'read') return;
+    var sv = $('#studentView');
+    if (!sv || sv.hidden) return;
+    State.fs = true;
+    State.fsZoom = 1;
+    State.fsScrollY = window.scrollY || window.pageYOffset || 0;
+    document.documentElement.classList.add('fs-open');
+    document.body.classList.add('fs-open');
+    var ov = $('#fsOverlay');
+    if (ov) ov.hidden = false;
+    try { history.pushState({ tfkFullscreen: true }, ''); State.fsPushed = true; } catch (e) { State.fsPushed = false; }
+    syncFullscreenPage();
+    var c = $('#fsClose');
+    if (c) { try { c.focus({ preventScroll: true }); } catch (e) { /* 무시 */ } }
+  }
+  function closeFullscreen(fromPop) {
+    if (!State.fs) return;
+    State.fs = false;
+    State.fsZoom = 1;
+    var ov = $('#fsOverlay');
+    if (ov) ov.hidden = true;
+    document.documentElement.classList.remove('fs-open');
+    document.body.classList.remove('fs-open');
+    var pushed = State.fsPushed;
+    State.fsPushed = false;
+    if (!fromPop && pushed) { try { history.back(); } catch (e) { /* 무시 */ } }
+    if (!fromPop) { try { window.scrollTo(0, State.fsScrollY || 0); } catch (e) { /* 무시 */ } }
+    var btn = $('#readFullscreen');
+    if (btn) { try { btn.focus({ preventScroll: true }); } catch (e) { /* 무시 */ } }
+  }
+  function toggleMainAudio() {
+    if (!player.paused) { player.pause(); return; }
+    var issue = curIssue();
+    if (!issue || !issue.audioReady) return;
+    if (State.audioMode === 'chain' && curArticle() && !State.artEnded) {
+      ensurePlay();              /* 이어 듣던 자리에서 계속 */
+    } else {
+      playChainFromPage(State.page);   /* 지금 쪽 첫 기사부터 0초로 */
+    }
+    syncAudioUI(); updateArticleUI();
+  }
+  function initFullscreen() {
+    var ov = $('#fsOverlay');
+    if (!ov || ov.__wired) return;
+    ov.__wired = true;
+    if ($('#fsClose')) $('#fsClose').addEventListener('click', function () { closeFullscreen(false); });
+    if ($('#fsPrev')) $('#fsPrev').addEventListener('click', function () { setPage(State.page - 1); });
+    if ($('#fsNext')) $('#fsNext').addEventListener('click', function () { setPage(State.page + 1); });
+    if ($('#fsZoomIn')) $('#fsZoomIn').addEventListener('click', function () { setFsZoom(State.fsZoom + ZOOM_STEP, { centerScroll: true }); });
+    if ($('#fsZoomOut')) $('#fsZoomOut').addEventListener('click', function () { setFsZoom(State.fsZoom - ZOOM_STEP, { centerScroll: true }); });
+    if ($('#fsZoomLabel')) $('#fsZoomLabel').addEventListener('click', function () { setFsZoom(1, { center: true }); });
+    if ($('#fsAudioToggle')) $('#fsAudioToggle').addEventListener('click', toggleMainAudio);
+    if ($('#fsArticles')) $('#fsArticles').addEventListener('click', function (e) {
+      var b = e.target.closest('.art-chip, .all-row');
+      if (b) playArticleAt(Number(b.getAttribute('data-art')));
+    });
+    var img = $('#fsImg');
+    if (img) img.addEventListener('load', function () { if (State.fs) applyFsZoom(State.fsZoom <= 1 ? { center: true } : false); });
+    attachZoomPan($('#fsViewport'), img, makeViewCtrl('fs'));
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && State.fs) { e.preventDefault(); closeFullscreen(false); }
+    });
+    window.addEventListener('popstate', function () { if (State.fs) closeFullscreen(true); });
+    window.addEventListener('resize', function () { if (State.fs) applyFsZoom(State.fsZoom <= 1 ? { center: true } : false); });
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && State.fs) applyFsZoom(State.fsZoom <= 1 ? { center: true } : false);
+    });
+  }
+
+  function applyZoom(scrollCenter, anchor) {
     var img = $('#readerImg'), view = $('#readerViewport');
     if (!img) return;
     var z = State.zoom;
     img.style.width = (z * 100) + '%';
     img.classList.toggle('zoomed', z > 1);
-    if (view) view.style.justifyContent = z > 1 ? 'flex-start' : 'center';
-    if ($('#zoomLabel')) $('#zoomLabel').textContent = Math.round(z * 100) + '%';
-    if (scrollCenter && view) {
+    if (view) {
+      view.style.justifyContent = z > 1 ? 'flex-start' : 'center';
+      view.classList.toggle('zoomed', z > 1);
+    }
+    updateZoomLabels();
+    if (view && anchor) {
+      anchorScroll(view, img, anchor.fx, anchor.fy, anchor.cx, anchor.cy);
+    } else if (scrollCenter && view) {
       requestAnimationFrame(function () {
         view.scrollLeft = Math.max(0, (view.scrollWidth - view.clientWidth) / 2);
         view.scrollTop = Math.max(0, (view.scrollHeight - view.clientHeight) / 2);
@@ -1087,7 +1447,7 @@
     }
   }
   function setZoom(z, scrollCenter) {
-    State.zoom = Math.max(1, Math.min(3, Math.round(z * 2) / 2));
+    State.zoom = clampZoom(z);
     applyZoom(scrollCenter);
   }
   function updatePager() {
@@ -1098,6 +1458,11 @@
     if (next) next.disabled = State.page >= issue.pages;
     if ($('#pageIndicator')) $('#pageIndicator').textContent = State.page + ' / ' + issue.pages;
     $$('#pageDots .dot').forEach(function (d) { d.classList.toggle('on', Number(d.getAttribute('data-page')) === State.page); });
+    var fsInd = $('#fsPageIndicator');
+    if (fsInd) fsInd.textContent = State.page + ' / ' + issue.pages;
+    var fsPrev = $('#fsPrev'), fsNext = $('#fsNext');
+    if (fsPrev) fsPrev.disabled = State.page <= 1;
+    if (fsNext) fsNext.disabled = State.page >= issue.pages;
   }
   function setPage(n, opts) {
     var issue = issueById(State.currentId);
@@ -1106,14 +1471,17 @@
     n = Math.max(1, Math.min(issue.pages, n));
     if (n === State.page) return;
     State.page = n;
-    if (!opts.fromAudio) State.zoom = 1;   /* 음원이 넘기는 쪽은 확대 상태를 그대로 둔다 */
+    /* 쪽을 넘기면 확대 배율·이동 위치를 기본(1×, 중앙)으로 깔끔하게 초기화 */
+    State.zoom = 1;
+    State.fsZoom = 1;
     var img = $('#readerImg');
     if (img) img.src = pageSrc(issue.id, n);
     applyZoom(false);
     updatePager();
     refreshArticles();
     var view = $('#readerViewport');
-    if (view) view.scrollTop = 0;
+    if (view) { view.scrollTop = 0; view.scrollLeft = 0; }
+    if (State.fs) syncFullscreenPage();
     if (!opts.fromAudio) syncAudioToPage(issue, n);
     else setTimeout(function () { if (State.page === n) syncAudioUI(); }, 0);
   }
@@ -2755,6 +3123,7 @@
 
   function openAdmin() {
     if (!ME || !ME.is_admin) return;
+    if (State.fs) closeFullscreen(false);
     stopAudio();
     State.preview = false;
     State.serverTablesOk = true;
@@ -3272,6 +3641,7 @@
 
   /* ── 이벤트 연결 ─────────────────────────────────────── */
   function wire() {
+    initFullscreen();
     var form = $('#loginForm');
     if (form) form.addEventListener('submit', signIn);
     if ($('#logoutBtn')) $('#logoutBtn').addEventListener('click', logout);
@@ -3381,6 +3751,9 @@
     articles: function () { return issueArticles(curIssue()); },
     openIssue: function (id, tab) { goIssue(id, tab || 'read'); },
     switchTab: switchTab,
+    openFullscreen: openFullscreen,
+    closeFullscreen: closeFullscreen,
+    setFsZoom: setFsZoom,
     vocabChunks: function (issueId) { return syncChunks(issueId || State.currentId); },
     openAdmin: openAdmin,
     refresh: function () { if (ME && ME.is_admin && !State.preview) loadAdmin(); else if (State.currentId) goIssue(State.currentId, State.tab); }
