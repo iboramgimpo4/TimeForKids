@@ -1,5 +1,5 @@
 {
- "pass": 89,
+ "pass": 94,
  "fail": 0,
  "results": [
   {
@@ -43,9 +43,9 @@
    "detail": "(32, 32)"
   },
   {
-   "name": "live 서비스워커 캐시 v24 이상 · 아이콘 프리캐시 포함",
+   "name": "live 서비스워커 캐시 v25 이상 · 아이콘 프리캐시 포함",
    "ok": true,
-   "detail": "24"
+   "detail": "25"
   },
   {
    "name": "live 라이브 데스크톱: 12월 1챕터 자동 오픈",
@@ -70,7 +70,7 @@
   {
    "name": "live 라이브: 상단 ▶ → 1쪽 첫 기사(p01-cover.mp3) 재생 시작",
    "ok": true,
-   "detail": "{'src': 'https://iboramgimpo4.github.io/TimeForKids/assets/audio/2026-12-1/p01-cover.mp3', 't': 0.892361, 'paused': False, 'rate': 1, 'mode': 'chain'}"
+   "detail": "{'src': 'https://iboramgimpo4.github.io/TimeForKids/assets/audio/2026-12-1/p01-cover.mp3', 't': 0.808804, 'paused': False, 'rate': 1, 'mode': 'chain'}"
   },
   {
    "name": "live 라이브: 배속 1.0× 고정 · 배속 버튼 없음",
@@ -80,7 +80,7 @@
   {
    "name": "live 라이브 v24: 잡지 오른쪽 위 모서리 ⛶ 배지 · aria-label·tabindex·cursor pointer",
    "ok": true,
-   "detail": "{'text': '⛶', 'aria': '전체화면으로 보기', 'tab': '0', 'cursor': 'pointer', 'radius': '999px', 'bg': 'rgba(20, 16, 13, 0.58)', 'br': 1294, 'by': 533.5625, 'vr': 1304, 'vt': 523.5625, 'w': 42, 'h': 42, 'hint': '잡지를 한 번 탭하거나 오른쪽 위 ⛶ 를 누르면 전체화면으로 열려요', 'overflow': 0}"
+   "detail": "{'text': '⛶', 'aria': '전체화면으로 보기', 'tab': '0', 'cursor': 'pointer', 'radius': '999px', 'bg': 'rgba(20, 16, 13, 0.58)', 'br': 1294, 'by': 517.953125, 'vr': 1304, 'vt': 507.953125, 'w': 42, 'h': 42, 'hint': '잡지를 한 번 탭하거나 오른쪽 위 ⛶ 를 누르면 전체화면으로 열려요', 'overflow': 0}"
   },
   {
    "name": "live 라이브 v24: ⛶ 배지 클릭 → 전체화면 열림(1쪽 100%)",
@@ -96,6 +96,16 @@
    "name": "live 라이브 v24: 잡지 1번 클릭(100%) → 전체화면 · 본문 배율 100% 유지",
    "ok": true,
    "detail": "{'hidden': False, 'fs': True, 'zoom': 1, 'label': '100%'}"
+  },
+  {
+   "name": "live 라이브 v25: 도구줄 '⛶ 전체화면' 버튼 제거 · 5개 요소 한 줄",
+   "ok": true,
+   "detail": "(False, ['1 / 8', '−', '100%', '＋', '원래대로'], 1)"
+  },
+  {
+   "name": "live 라이브 v25: 기사 헤더 한 줄 · '이 호 기사 전체 보기' 버튼 같은 Y축 정렬 · 보조 문구 표시",
+   "ok": true,
+   "detail": "('1쪽 기사 1개 · 스피커를 누르면 바로 들려요 이 호 기사 전체 보기 (9)', 25.390625, 420.2578125, 420.2578125, True)"
   },
   {
    "name": "live 라이브: 단어장이 목록으로 열림(aquarium 첫 줄)",
@@ -265,7 +275,7 @@
   {
    "name": "live 라이브: 11월호 기사 버튼 → 기사 음원 재생",
    "ok": true,
-   "detail": "{'src': 'https://iboramgimpo4.github.io/TimeForKids/assets/audio/2026-11-1/p01-cover.mp3', 't': 1.337356, 'paused': False, 'dur': 35.004082, 'mode': 'article', 'idx': 0, 'page': 1, 'ended': False}"
+   "detail": "{'src': 'https://iboramgimpo4.github.io/TimeForKids/assets/audio/2026-11-1/p01-cover.mp3', 't': 1.349642, 'paused': False, 'dur': 35.004082, 'mode': 'article', 'idx': 0, 'page': 1, 'ended': False}"
   },
   {
    "name": "live 라이브 단어장 2026-12-1: 133개 · 섹션 7개 · 첫 단어 aquarium",
@@ -380,7 +390,7 @@
   {
    "name": "live 라이브 모바일 v24: ⛶ 배지 뷰포트 오른쪽 위 모서리 · 가로 넘침 없음",
    "ok": true,
-   "detail": "{'visible': True, 'w': 40, 'h': 40, 'br': 368, 'by': 621.078125, 'vr': 376, 'vt': 613.078125, 'aria': '전체화면으로 보기', 'text': '⛶', 'overflow': 0}"
+   "detail": "{'visible': True, 'w': 40, 'h': 40, 'br': 368, 'by': 537.546875, 'vr': 376, 'vt': 529.546875, 'aria': '전체화면으로 보기', 'text': '⛶', 'overflow': 0}"
   },
   {
    "name": "live 라이브 모바일 v24: ⛶ 배지 탭 → 전체화면 열림",
@@ -391,6 +401,21 @@
    "name": "live 라이브 모바일 v24: 전체화면 닫기 → 본문 복귀",
    "ok": true,
    "detail": ""
+  },
+  {
+   "name": "live 라이브 모바일 v25: 도구줄 '⛶ 전체화면' 제거 · 390px 한 줄 · 넘침 없음",
+   "ok": true,
+   "detail": "(False, ['1 / 8', '−', '100%', '＋', '원래대로'], 1, 0)"
+  },
+  {
+   "name": "live 라이브 모바일 v25: 기사 헤더 '1쪽 기사 1개' + 전체 보기 버튼 한 줄 · 같은 Y축 · 보조 문구 숨김",
+   "ok": true,
+   "detail": "('1쪽 기사 1개 이 호 기사 전체 보기 (9)', 25.390625, 444.8515625, 444.8515625, False)"
+  },
+  {
+   "name": "live 라이브 모바일 v25 7쪽: '7쪽 기사 1개' 헤더 한 줄 · 도구줄 '7 / 8' 한 줄",
+   "ok": true,
+   "detail": "('7쪽 기사 1개 이 호 기사 전체 보기 (9)', ['7 / 8', '−', '100%', '＋', '원래대로'], 0)"
   },
   {
    "name": "live 라이브 모바일: 호수 이동",
