@@ -875,9 +875,15 @@
         '</div>' +
       '</div>' +
       '<div class="page-articles" id="pageArticles"></div>' +
-      '<div class="reader-viewport" id="readerViewport">' +
-        '<img id="readerImg" src="' + pageSrc(issue.id, State.page) + '" alt="' + esc(issue.title) + ' ' + State.page + '쪽" draggable="false">' +
+      '<div class="reader-stage" id="readerStage">' +
+        '<div class="fs-badge-rail">' +
+          '<button type="button" class="fs-badge" id="readerFsBadge" tabindex="0" aria-label="전체화면으로 보기" title="전체화면으로 보기">⛶</button>' +
+        '</div>' +
+        '<div class="reader-viewport" id="readerViewport">' +
+          '<img id="readerImg" src="' + pageSrc(issue.id, State.page) + '" alt="' + esc(issue.title) + ' ' + State.page + '쪽" draggable="false">' +
+        '</div>' +
       '</div>' +
+      '<div class="reader-fs-hint" id="readerFsHint">잡지를 한 번 탭하거나 오른쪽 위 <b>⛶</b> 를 누르면 전체화면으로 열려요</div>' +
       '<div class="pager">' +
         '<button type="button" class="btn" id="prevPage">◀ 이전 쪽</button>' +
         '<div class="dots" id="pageDots">' + dots + '</div>' +
@@ -1031,6 +1037,7 @@
     if ($('#zoomReset')) $('#zoomReset').addEventListener('click', function () { setZoom(1, true); });
     if ($('#zoomLabel')) $('#zoomLabel').addEventListener('click', function () { setZoom(1, true); });
     if ($('#readFullscreen')) $('#readFullscreen').addEventListener('click', openFullscreen);
+    if ($('#readerFsBadge')) $('#readerFsBadge').addEventListener('click', function (e) { e.stopPropagation(); openFullscreen(); });
     attachZoomPan(view, img, makeViewCtrl('normal'));
     if ($('#prevPage')) $('#prevPage').addEventListener('click', function () { setPage(State.page - 1); });
     if ($('#nextPage')) $('#nextPage').addEventListener('click', function () { setPage(State.page + 1); });
@@ -1096,7 +1103,7 @@
       toggleAt: function (cx, cy) {
         var img = imgEl(), view = viewEl();
         if (!img || !view) return;
-        if (this.getZoom() <= 1) {
+        if (this.getZoom() <= 1.001) {
           var r = img.getBoundingClientRect();
           var fx = Math.max(0, Math.min(1, (cx - r.left) / Math.max(1, r.width)));
           var fy = Math.max(0, Math.min(1, (cy - r.top) / Math.max(1, r.height)));
@@ -1106,6 +1113,11 @@
           if (isFs) { State.fsZoom = 1; applyFsZoom({ center: true }); }
           else { State.zoom = 1; applyZoom(true); }
         }
+      },
+      /* 짧게 한 번 탭/클릭: 일반 뷰어 100%에서는 전체화면을 열고, 확대 중·전체화면 안에서는 기존대로 확대/원복 */
+      singleTap: function (cx, cy) {
+        if (!isFs && this.getZoom() <= 1.001) { openFullscreen(); return; }
+        this.toggleAt(cx, cy);
       }
     };
   }
@@ -1228,40 +1240,53 @@
           } else {
             lastTapAt = now; lastTapX = ct.clientX; lastTapY = ct.clientY;
           }
+        } else {
+          /* 드래그 스크롤·길게 누름은 탭이 아니다 → 뒤따르는 클릭이 전체화면을 열지 않게 막는다 */
+          suppressUntil = now + 300;
         }
       }
     }
     view.addEventListener('touchend', endTouch, { passive: true });
     view.addEventListener('touchcancel', function () { pinch = null; drag = null; swipe = null; ctrl.endGesture(); }, { passive: true });
 
-    /* PC 마우스 드래그 이동(확대 상태에서만) */
-    var mdown = null;
+    /* PC 마우스: 확대 상태에서 드래그 이동(팬), 100%에서는 짧은 클릭만 탭으로 인정 */
+    var mdown = null, mouseUpInfo = null;
     function onMouseMove(e) {
       if (!mdown) return;
       var dx = e.clientX - mdown.lx, dy = e.clientY - mdown.ly;
       mdown.lx = e.clientX; mdown.ly = e.clientY;
-      if (Math.abs(e.clientX - mdown.sx) + Math.abs(e.clientY - mdown.sy) > 4) mdown.moved = true;
-      if (mdown.moved) { if (e.cancelable) e.preventDefault(); ctrl.pan(dx, dy); }
+      if (Math.abs(e.clientX - mdown.sx) + Math.abs(e.clientY - mdown.sy) > 6) mdown.moved = true;
+      if (mdown.moved && mdown.canPan) { if (e.cancelable) e.preventDefault(); ctrl.pan(dx, dy); }
     }
-    function onMouseUp() {
+    function onMouseUp(e) {
       window.removeEventListener('mousemove', onMouseMove);
       window.removeEventListener('mouseup', onMouseUp);
       if (!mdown) return;
-      if (mdown.moved) suppressUntil = Date.now() + 300;
+      var now = Date.now();
+      if (mdown.moved) suppressUntil = now + 300;
+      mouseUpInfo = { x: e.clientX, y: e.clientY, t: now, dur: now - mdown.t, moved: mdown.moved };
       mdown = null;
     }
     view.addEventListener('mousedown', function (e) {
-      if (e.button !== 0 || ctrl.getZoom() <= 1) return;
-      mdown = { lx: e.clientX, ly: e.clientY, sx: e.clientX, sy: e.clientY, moved: false };
+      if (e.button !== 0) return;
+      mdown = { lx: e.clientX, ly: e.clientY, sx: e.clientX, sy: e.clientY, moved: false, t: Date.now(), canPan: ctrl.getZoom() > 1.001 };
       window.addEventListener('mousemove', onMouseMove);
       window.addEventListener('mouseup', onMouseUp);
     });
 
-    /* 탭/클릭: 한 번은 260ms 뒤 확대·원복, 그 안에 다시 누르면(더블탭·더블클릭) 한 번만 토글 */
+    /* 탭/클릭: 한 번은 220ms 뒤 실행(일반 100%에서는 전체화면, 그 밖에는 확대·원복), 그 안에 다시 누르면(더블탭·더블클릭) 한 번만 토글 */
     img.addEventListener('click', function (e) {
       var now = Date.now();
       if (now < suppressUntil) return;
       var cx = e.clientX || 0, cy = e.clientY || 0;
+      if (mouseUpInfo) {
+        var gu = mouseUpInfo; mouseUpInfo = null;
+        if (now - gu.t < 1200) {
+          var movedDist = Math.abs(cx - gu.x) + Math.abs(cy - gu.y);
+          /* 드래그였거나 너무 오래 누르고 있었으면(길게 누름) 탭으로 보지 않는다 */
+          if (gu.moved || gu.dur > 650 || movedDist > 16) return;
+        }
+      }
       if (!cx && !cy) {
         var r0 = img.getBoundingClientRect();
         cx = r0.left + r0.width / 2; cy = r0.top + r0.height / 2;
@@ -1278,7 +1303,7 @@
       singleTimer = setTimeout(function () {
         singleTimer = null; lastClickAt = 0;
         var q = pendingPoint; pendingPoint = null;
-        if (q) ctrl.toggleAt(q.cx, q.cy);
+        if (q) ctrl.singleTap(q.cx, q.cy);
       }, SINGLE_TAP_DELAY);
     });
   }

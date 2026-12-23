@@ -277,6 +277,31 @@ body.admin-mode .main { max-width: 1120px; margin: 0 auto; }
 .reader-viewport img.gesturing { transition: none; }
 .reader-viewport .loading-note { color: #E8DFD2; font-size: 14px; align-self: center; margin: auto; }
 
+/* ── 모서리 ⛶ 전체화면 배지 (v24) ─────────────────────── */
+.reader-stage { position: relative; }
+/* 뷰포트 바깥(스크롤 컨테이너 밖)에 두어 잡지를 확대·이동해도 모서리에 그대로 붙어 있고,
+   페이지를 아래로 스크롤해도 탭 줄 아래에 닿는 동안 따라온다. */
+.fs-badge-rail {
+  position: sticky; top: calc(var(--topbar-h) + 10px); z-index: 6;
+  height: 0; display: flex; justify-content: flex-end; pointer-events: none;
+}
+.fs-badge {
+  pointer-events: auto; display: inline-flex; align-items: center; justify-content: center;
+  width: 42px; height: 42px; margin: 10px 10px 0 0; padding: 0;
+  border-radius: 999px; border: 1px solid rgba(255, 255, 255, .32);
+  background: rgba(20, 16, 13, .58); color: #fff;
+  font-family: inherit; font-size: 19px; font-weight: 800; line-height: 1;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, .35);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: background .12s, transform .1s;
+}
+.fs-badge:hover { background: rgba(20, 16, 13, .84); }
+.fs-badge:active { transform: scale(.95); }
+.fs-badge:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+.reader-fs-hint { margin: 8px 2px 0; font-size: 12px; line-height: 1.45; color: var(--muted); font-weight: 700; }
+.reader-fs-hint b { color: var(--ink); }
+
 /* ── 전체화면 보기(모달 오버레이) ─────────────────────── */
 html.fs-open, body.fs-open { overflow: hidden; height: 100%; overscroll-behavior: none; }
 .fs-overlay {
@@ -735,6 +760,9 @@ textarea.answer:focus { border-color: var(--red); }
   .issue-header { padding: 14px 16px 14px 20px; }
   .tabs { position: sticky; top: var(--topbar-h); z-index: 20; background: var(--paper); padding: 8px 0 6px; margin: -6px 0 10px; }
   .reader-viewport { max-height: none; min-height: 260px; padding: 8px; }
+  /* 모바일: 탭 줄( sticky, 약 48px ) 아래에 배지가 닿도록 */
+  .fs-badge-rail { top: calc(var(--topbar-h) + 56px); }
+  .fs-badge { width: 40px; height: 40px; margin: 8px 8px 0 0; font-size: 18px; }
   .reader-tools { margin-left: 0; width: 100%; justify-content: space-between; flex-wrap: wrap; row-gap: 6px; }
   .audio-player { flex-basis: 100%; }
   .page-articles { padding: 9px 10px 10px; }
